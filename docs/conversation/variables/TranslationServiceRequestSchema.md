@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const TranslationServiceRequestSchema: ZodObject<TranslationServiceRequest>;
 ```
 
-Defined in: [src/core/conversation/translation-config.schema.ts:40](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/conversation/translation-config.schema.ts#L40)
+Defined in: [src/core/conversation/translation-config.schema.ts:40](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/conversation/translation-config.schema.ts#L40)
 
 Translation service request schema.
 

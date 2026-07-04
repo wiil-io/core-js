@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -17,7 +17,7 @@ type DisplayOrderPositionIntent = {
 };
 ```
 
-Defined in: [src/core/type-definitions/display-order.ts:179](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/display-order.ts#L179)
+Defined in: [src/core/type-definitions/display-order.ts:179](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/display-order.ts#L179)
 
 Display order position intent schema.
 
@@ -25,4 +25,4 @@ Display order position intent schema.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="mode"></a> `mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/display-order.ts#L24) |
+| <a id="mode"></a> `mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/display-order.ts#L24) |

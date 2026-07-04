@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: BusinessLocationSorting
 
-Defined in: [src/core/business-mgt/business-location.schema.ts:253](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/business-location.schema.ts#L253)
+Defined in: [src/core/business-mgt/business-location.schema.ts:253](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/business-location.schema.ts#L253)
 
 Sorting options for business location queries.
 
@@ -16,5 +16,5 @@ Sorting options for business location queries.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"updatedAt"` \| `"status"` \| `"name"` | Field to sort by | [src/core/business-mgt/business-location.schema.ts:255](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/business-location.schema.ts#L255) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/business-location.schema.ts:257](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/business-location.schema.ts#L257) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"updatedAt"` \| `"status"` \| `"name"` | Field to sort by | [src/core/business-mgt/business-location.schema.ts:255](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/business-location.schema.ts#L255) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/business-location.schema.ts:257](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/business-location.schema.ts#L257) |

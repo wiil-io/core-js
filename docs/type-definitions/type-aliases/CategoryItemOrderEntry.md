@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type CategoryItemOrderEntry = {
 };
 ```
 
-Defined in: [src/core/type-definitions/display-order.ts:187](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/display-order.ts#L187)
+Defined in: [src/core/type-definitions/display-order.ts:187](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/display-order.ts#L187)
 
 Category item order entry schema.
 
@@ -21,5 +21,5 @@ Category item order entry schema.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="itemid"></a> `itemId` | `string` | [src/core/type-definitions/display-order.ts:165](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/display-order.ts#L165) |
-| <a id="displayorder"></a> `displayOrder` | `number` | [src/core/type-definitions/display-order.ts:166](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/display-order.ts#L166) |
+| <a id="itemid"></a> `itemId` | `string` | [src/core/type-definitions/display-order.ts:165](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/display-order.ts#L165) |
+| <a id="displayorder"></a> `displayOrder` | `number` | [src/core/type-definitions/display-order.ts:166](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/display-order.ts#L166) |

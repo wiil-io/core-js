@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CallTransferSchema: ZodObject<CallTransfer>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:303](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/conversation/conversation-config.schema.ts#L303)
+Defined in: [src/core/conversation/conversation-config.schema.ts:303](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/conversation/conversation-config.schema.ts#L303)
 
 Call transfer schema for tracking call transfer details in telephony conversations.
 

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -6,13 +6,13 @@
 
 # Enumeration: VariantAxisType
 
-Defined in: [src/core/type-definitions/business-definitions.ts:470](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/business-definitions.ts#L470)
+Defined in: [src/core/type-definitions/business-definitions.ts:470](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L470)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="swatch"></a> `SWATCH` | `"swatch"` | [src/core/type-definitions/business-definitions.ts:471](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/business-definitions.ts#L471) |
-| <a id="text"></a> `TEXT` | `"text"` | [src/core/type-definitions/business-definitions.ts:472](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/business-definitions.ts#L472) |
-| <a id="image"></a> `IMAGE` | `"image"` | [src/core/type-definitions/business-definitions.ts:473](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/business-definitions.ts#L473) |
-| <a id="numeric"></a> `NUMERIC` | `"numeric"` | [src/core/type-definitions/business-definitions.ts:474](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/type-definitions/business-definitions.ts#L474) |
+| <a id="swatch"></a> `SWATCH` | `"swatch"` | [src/core/type-definitions/business-definitions.ts:471](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L471) |
+| <a id="text"></a> `TEXT` | `"text"` | [src/core/type-definitions/business-definitions.ts:472](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L472) |
+| <a id="image"></a> `IMAGE` | `"image"` | [src/core/type-definitions/business-definitions.ts:473](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L473) |
+| <a id="numeric"></a> `NUMERIC` | `"numeric"` | [src/core/type-definitions/business-definitions.ts:474](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L474) |

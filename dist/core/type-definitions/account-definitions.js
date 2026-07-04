@@ -81,6 +81,8 @@ var BusinessSupportServices;
     BusinessSupportServices["RESERVATION_MANAGEMENT"] = "reservation_management";
     /** Property listing and rental management functionality */
     BusinessSupportServices["PROPERTY_MANAGEMENT"] = "property_management";
+    /** Membership and subscription management functionality */
+    BusinessSupportServices["MEMBERSHIP_MANAGEMENT"] = "membership_management";
     /** No business support services enabled */
     BusinessSupportServices["NONE"] = "none";
 })(BusinessSupportServices || (exports.BusinessSupportServices = BusinessSupportServices = {}));

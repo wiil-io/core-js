@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -10,6 +10,6 @@
 const TimestampQuerySchema: ZodObject<TimestampQuery>;
 ```
 
-Defined in: [src/request/models/paginated-quest.schema.ts:15](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/request/models/paginated-quest.schema.ts#L15)
+Defined in: [src/request/models/paginated-quest.schema.ts:15](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/request/models/paginated-quest.schema.ts#L15)
 
 Schema for queries based on a specific timestamp.

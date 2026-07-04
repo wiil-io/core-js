@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const TaxRuleSchema: ZodObject<TaxRule>;
 ```
 
-Defined in: [src/core/business-mgt/tax-rule.schema.ts:35](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/tax-rule.schema.ts#L35)
+Defined in: [src/core/business-mgt/tax-rule.schema.ts:35](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/tax-rule.schema.ts#L35)
 
 Tax rule schema.
 Defines tax configurations for orders including percentage and fixed amount taxes.

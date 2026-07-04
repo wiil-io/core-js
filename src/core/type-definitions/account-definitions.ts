@@ -78,6 +78,8 @@ export enum BusinessSupportServices {
   RESERVATION_MANAGEMENT = 'reservation_management',
   /** Property listing and rental management functionality */
   PROPERTY_MANAGEMENT = 'property_management',
+  /** Membership and subscription management functionality */
+  MEMBERSHIP_MANAGEMENT = 'membership_management',
   /** No business support services enabled */
   NONE = 'none',
 }

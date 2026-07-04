@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: RoomReservationQueryOptions
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:168](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L168)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:168](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L168)
 
 Room reservation query options.
  RoomReservationQueryOptions
@@ -15,7 +15,7 @@ Room reservation query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:170](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L170) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:172](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L172) |
-| <a id="filters"></a> `filters?` | [`RoomReservationFilters`](RoomReservationFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:174](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L174) |
-| <a id="sorting"></a> `sorting?` | [`RoomReservationSorting`](RoomReservationSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:176](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L176) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:170](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L170) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:172](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L172) |
+| <a id="filters"></a> `filters?` | [`RoomReservationFilters`](RoomReservationFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:174](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L174) |
+| <a id="sorting"></a> `sorting?` | [`RoomReservationSorting`](RoomReservationSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:176](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L176) |
