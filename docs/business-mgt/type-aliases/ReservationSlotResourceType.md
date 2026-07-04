@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.79**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type ReservationSlotResourceType =
   | RENTAL;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:348](https://github.com/wiil-io/core-js/blob/7bf38f479c29583d09bdbea11f27bc7a0daba926/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L348)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:348](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L348)
 
 Reservation slot resource type schema.
 Restricts slot queries to supported reservation resource types.

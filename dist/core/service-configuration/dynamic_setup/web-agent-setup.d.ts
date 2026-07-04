@@ -23,6 +23,10 @@ export declare const DynamicWebAgentSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodEnum<typeof import("../../type-definitions").AgentRoleTemplateIdentifier>>;
     capabilities: z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../../type-definitions").BusinessSupportServices>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    textKnowledgeSource: z.ZodOptional<z.ZodObject<{
+        name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        content: z.ZodString;
+    }, z.core.$strip>>;
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     voice: z.ZodOptional<z.ZodString>;
     providerType: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof import("../../type-definitions").SupportedProprietor>>>;
@@ -81,6 +85,10 @@ export declare const UpdateDynamicWebAgentSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodOptional<z.ZodEnum<typeof import("../../type-definitions").AgentRoleTemplateIdentifier>>>;
     capabilities: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../../type-definitions").BusinessSupportServices>>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodString>>>;
+    textKnowledgeSource: z.ZodOptional<z.ZodOptional<z.ZodObject<{
+        name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        content: z.ZodString;
+    }, z.core.$strip>>>;
     language: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodString>>>;
     voice: z.ZodOptional<z.ZodOptional<z.ZodString>>;
     providerType: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof import("../../type-definitions").SupportedProprietor>>>>;

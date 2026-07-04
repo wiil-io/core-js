@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.79**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../README.md)
 
 ***
 
@@ -24,6 +24,7 @@ Central export point for all service configuration schemas.
 | [DynamicTTSModelConfiguration](type-aliases/DynamicTTSModelConfiguration.md) | Text-to-speech model configuration schema. |
 | [DynamicAgentProcessingState](type-aliases/DynamicAgentProcessingState.md) | Agent processing state schema for tracking long-running setup operations. |
 | [DynamicAgentSetupResult](type-aliases/DynamicAgentSetupResult.md) | Agent setup result schema. Extends BaseModelSchema to include id, createdAt, and updatedAt fields. |
+| [TextBasedKnowledgeSource](type-aliases/TextBasedKnowledgeSource.md) | Text-based knowledge source schema. Used to create a new knowledge source from raw text during a web agent update. |
 | [CallTransferConfig](type-aliases/CallTransferConfig.md) | Type definition for call transfer configuration. |
 | [DeploymentConfiguration](type-aliases/DeploymentConfiguration.md) | Type definition for deployment configuration. |
 | [CreateDeploymentConfiguration](type-aliases/CreateDeploymentConfiguration.md) | Type definition for creating a new deployment configuration. |
@@ -93,6 +94,7 @@ Central export point for all service configuration schemas.
 | [CreateAgentConfigurationSchema](variables/CreateAgentConfigurationSchema.md) | Zod schema for creating a new agent configuration. |
 | [UpdateAgentConfigurationSchema](variables/UpdateAgentConfigurationSchema.md) | Zod schema for updating an existing agent configuration. |
 | [AgentConfigurationDeleteRequestSchema](variables/AgentConfigurationDeleteRequestSchema.md) | - |
+| [TextBasedKnowledgeSourceSchema](variables/TextBasedKnowledgeSourceSchema.md) | Text-based knowledge source schema. Used to create a new knowledge source from raw text during a web agent update. |
 | [DynamicBaseAgentSetupSchema](variables/DynamicBaseAgentSetupSchema.md) | Base agent setup schema. |
 | [DynamicModelConfigurationSchema](variables/DynamicModelConfigurationSchema.md) | Model configuration schema. |
 | [DynamicSTTModelConfigurationSchema](variables/DynamicSTTModelConfigurationSchema.md) | Speech-to-text model configuration schema. |

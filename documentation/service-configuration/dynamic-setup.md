@@ -130,6 +130,8 @@ Extends base setup with web-specific configuration options.
 |-------|------|----------|---------|-------------|
 | websiteUrl | string | Yes | - | URL of the website |
 | communicationType | enum | No | UNIFIED | Communication method |
+| knowledgeSourceIds | string[] | No | - | Existing knowledge source IDs to associate |
+| textKnowledgeSource | object | No | - | New text knowledge source to create and associate (see below) |
 | sttConfiguration | object | No | - | Speech-to-text config |
 | ttsConfiguration | object | No | - | Text-to-speech config |
 
@@ -179,6 +181,39 @@ Extends base setup with web-specific configuration options.
   }
 }
 ```
+
+### TextBasedKnowledgeSource (Dynamic Knowledge Creation)
+
+`textKnowledgeSource` lets the setup **create a brand-new knowledge source from raw text inline**, without pre-creating it. The new source is associated to the agent's **Instruction Configuration** — and therefore the **Agent Configuration** — so the agent can immediately use it for grounded responses.
+
+This complements `knowledgeSourceIds` (which links **existing** sources): use `knowledgeSourceIds` for sources that already exist, and `textKnowledgeSource` to seed a new one during setup.
+
+#### Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| name | string \| null | No | Optional human-readable name for the text knowledge source |
+| content | string | Yes | Raw text content to create as a new knowledge source (min 1 character) |
+
+#### Example (Web Agent with Inline Knowledge)
+
+```json
+{
+  "assistantName": "Maya",
+  "role_template_identifier": "customer-support-general",
+  "capabilities": ["appointment_management"],
+  "knowledgeSourceIds": ["knowledge_help_center"],
+  "textKnowledgeSource": {
+    "name": "Return Policy",
+    "content": "Customers may return unused items within 30 days of purchase with a receipt for a full refund."
+  },
+  "language": "en",
+  "websiteUrl": "https://www.example.com",
+  "communicationType": "UNIFIED"
+}
+```
+
+The created knowledge source is linked to the generated instruction configuration, so it is queryable by the agent as soon as setup completes.
 
 ### DynamicWebAgentSetupResult
 
@@ -460,19 +495,21 @@ Tracks the progress of long-running agent setup operations.
 
 11. **Deploy integration snippets** - Use the returned integrationSnippets for widget setup.
 
+12. **Seed knowledge inline** - Use `textKnowledgeSource` to create a new knowledge source during setup (linked to the instruction/agent configuration); use `knowledgeSourceIds` to reuse existing sources.
+
 ### Processing
 
-12. **Poll for status** - Check processingState for long-running operations.
+13. **Poll for status** - Check processingState for long-running operations.
 
-13. **Handle failures** - Implement retry logic when status is "failed".
+14. **Handle failures** - Implement retry logic when status is "failed".
 
-14. **Monitor progress** - Use progressPercentage to show users setup progress.
+15. **Monitor progress** - Use progressPercentage to show users setup progress.
 
 ### Updates
 
-15. **Use partial updates** - Only include fields you want to change.
+16. **Use partial updates** - Only include fields you want to change.
 
-16. **Don't change phone config** - phoneConfigurationId is immutable after creation.
+17. **Don't change phone config** - phoneConfigurationId is immutable after creation.
 
 ---
 

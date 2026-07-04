@@ -22,6 +22,10 @@ export declare const DynamicPhoneAgentSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodEnum<typeof import("../..").AgentRoleTemplateIdentifier>>;
     capabilities: z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../..").BusinessSupportServices>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    textKnowledgeSource: z.ZodOptional<z.ZodObject<{
+        name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        content: z.ZodString;
+    }, z.core.$strip>>;
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     voice: z.ZodOptional<z.ZodString>;
     providerType: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof import("../..").SupportedProprietor>>>;
@@ -83,6 +87,10 @@ export declare const UpdateDynamicPhoneAgentSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodOptional<z.ZodEnum<typeof import("../..").AgentRoleTemplateIdentifier>>>;
     capabilities: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../..").BusinessSupportServices>>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodString>>>;
+    textKnowledgeSource: z.ZodOptional<z.ZodOptional<z.ZodObject<{
+        name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        content: z.ZodString;
+    }, z.core.$strip>>>;
     providerType: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof import("../..").SupportedProprietor>>>>;
     providerModelId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
     testPhoneNumber: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;

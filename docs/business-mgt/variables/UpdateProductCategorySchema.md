@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.79**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const UpdateProductCategorySchema: ZodObject<UpdateProductCategory>;
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:358](https://github.com/wiil-io/core-js/blob/7bf38f479c29583d09bdbea11f27bc7a0daba926/src/core/business-mgt/product-management/product-config.schema.ts#L358)
+Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:358](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/business-mgt/product-management/product-config.schema.ts#L358)
 
 Schema for updating an existing product category.
 All fields optional except id (required).

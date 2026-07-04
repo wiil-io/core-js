@@ -11,6 +11,19 @@ import { BaseModelSchema } from "../base.schema";
  */
 
 /**
+ * Text-based knowledge source schema.
+ * Used to create a new knowledge source from raw text during a web agent update.
+ *
+ * @typedef {Object} TextBasedKnowledgeSource
+ * @property {string|null} [name] - Optional human-readable name for the text knowledge source
+ * @property {string} content - Raw text content to create as a new knowledge source
+ */
+export const TextBasedKnowledgeSourceSchema = z.object({
+    name: z.string().nullable().optional().describe("Optional human-readable name for the text knowledge source"),
+    content: z.string().min(1, "Content is required").describe("Raw text content to create as a new knowledge source"),
+}).describe("Schema for creating a new text knowledge source during a web agent update");
+
+/**
  * Base agent setup schema.
  *
  * @typedef {Object} DynamicBaseAgentSetup
@@ -19,6 +32,7 @@ import { BaseModelSchema } from "../base.schema";
  * @property {AgentRoleTemplateIdentifier} [role_template_identifier] - Role/persona for the agent
  * @property {AgentCapabilities[]} [capabilities] - List of enabled platform services
  * @property {string[]} [knowledgeSourceIds] - Knowledge source IDs to associate
+ * @property {TextBasedKnowledgeSource} [textKnowledgeSource] - New text knowledge source to create and associate
  * @property {string} [language] - Language ID (e.g., en, es, fr)
  * @property {string} [voice] - Voice ID for voice interactions
  * @property {SupportedProprietor} [providerType] - AI model provider type
@@ -30,6 +44,7 @@ export const DynamicBaseAgentSetupSchema = z.object({
     role_template_identifier: z.enum(AgentRoleTemplateIdentifier).optional().describe("The role or persona that the agent adopts with this instruction set"),
     capabilities: z.array(z.enum(AgentCapabilities)).optional().default([]).describe("List of platform services (tools) enabled for this agent configuration"),
     knowledgeSourceIds: z.array(z.string()).optional().describe("List of knowledge source IDs to associate with this assistant"),
+    textKnowledgeSource: TextBasedKnowledgeSourceSchema.optional().describe("New text knowledge source to create and associate with this web agent"),
     language: z.string().optional().default("en").describe("Language ID for the assistant, e.g., en, es, fr, etc."),
     voice: z.string().optional().describe("Voice ID for the assistant, if applicable, used for voice interactions"),
     providerType: z.enum(SupportedProprietor).nullable().optional().describe("The AI model provider type for this agent configuration, e.g., OPENAI, AZURE, etc."),
@@ -115,3 +130,4 @@ export type DynamicSTTModelConfiguration = z.infer<typeof DynamicSTTModelConfigu
 export type DynamicTTSModelConfiguration = z.infer<typeof DynamicTTSModelConfigurationSchema>;
 export type DynamicAgentProcessingState = z.infer<typeof DynamicAgentProcessingStateSchema>;
 export type DynamicAgentSetupResult = z.infer<typeof DynamicAgentSetupResultSchema>;
+export type TextBasedKnowledgeSource = z.infer<typeof TextBasedKnowledgeSourceSchema>;

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.79**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateProvisioningConfigSchema: ZodObject<CreateProvisioningConfig>;
 ```
 
-Defined in: [src/core/service-configuration/provisioning-config.ts:184](https://github.com/wiil-io/core-js/blob/7bf38f479c29583d09bdbea11f27bc7a0daba926/src/core/service-configuration/provisioning-config.ts#L184)
+Defined in: [src/core/service-configuration/provisioning-config.ts:184](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/service-configuration/provisioning-config.ts#L184)
 
 Zod schema for creating a new provisioning configuration chain.
 

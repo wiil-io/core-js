@@ -8,6 +8,18 @@ import { AgentRoleTemplateIdentifier, SupportedProprietor } from "../type-defini
  * channels (phone, web) and reusable provider model configuration schemas.
  */
 /**
+ * Text-based knowledge source schema.
+ * Used to create a new knowledge source from raw text during a web agent update.
+ *
+ * @typedef {Object} TextBasedKnowledgeSource
+ * @property {string|null} [name] - Optional human-readable name for the text knowledge source
+ * @property {string} content - Raw text content to create as a new knowledge source
+ */
+export declare const TextBasedKnowledgeSourceSchema: z.ZodObject<{
+    name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    content: z.ZodString;
+}, z.core.$strip>;
+/**
  * Base agent setup schema.
  *
  * @typedef {Object} DynamicBaseAgentSetup
@@ -16,6 +28,7 @@ import { AgentRoleTemplateIdentifier, SupportedProprietor } from "../type-defini
  * @property {AgentRoleTemplateIdentifier} [role_template_identifier] - Role/persona for the agent
  * @property {AgentCapabilities[]} [capabilities] - List of enabled platform services
  * @property {string[]} [knowledgeSourceIds] - Knowledge source IDs to associate
+ * @property {TextBasedKnowledgeSource} [textKnowledgeSource] - New text knowledge source to create and associate
  * @property {string} [language] - Language ID (e.g., en, es, fr)
  * @property {string} [voice] - Voice ID for voice interactions
  * @property {SupportedProprietor} [providerType] - AI model provider type
@@ -27,6 +40,10 @@ export declare const DynamicBaseAgentSetupSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodEnum<typeof AgentRoleTemplateIdentifier>>;
     capabilities: z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../type-definitions").BusinessSupportServices>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    textKnowledgeSource: z.ZodOptional<z.ZodObject<{
+        name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        content: z.ZodString;
+    }, z.core.$strip>>;
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     voice: z.ZodOptional<z.ZodString>;
     providerType: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof SupportedProprietor>>>;
@@ -127,3 +144,4 @@ export type DynamicSTTModelConfiguration = z.infer<typeof DynamicSTTModelConfigu
 export type DynamicTTSModelConfiguration = z.infer<typeof DynamicTTSModelConfigurationSchema>;
 export type DynamicAgentProcessingState = z.infer<typeof DynamicAgentProcessingStateSchema>;
 export type DynamicAgentSetupResult = z.infer<typeof DynamicAgentSetupResultSchema>;
+export type TextBasedKnowledgeSource = z.infer<typeof TextBasedKnowledgeSourceSchema>;

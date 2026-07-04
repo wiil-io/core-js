@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.79**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.80**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const EmailRecipientSchema: ZodObject<EmailRecipient>;
 ```
 
-Defined in: [src/core/conversation/outbound-email.schema.ts:22](https://github.com/wiil-io/core-js/blob/7bf38f479c29583d09bdbea11f27bc7a0daba926/src/core/conversation/outbound-email.schema.ts#L22)
+Defined in: [src/core/conversation/outbound-email.schema.ts:22](https://github.com/wiil-io/core-js/blob/a3457c2b2af254ecdbbfb28660425446ab13825e/src/core/conversation/outbound-email.schema.ts#L22)
 
 Email recipient schema (embedded in EmailRequestSchema).
 
