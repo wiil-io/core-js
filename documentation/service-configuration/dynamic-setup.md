@@ -129,7 +129,7 @@ Extends base setup with web-specific configuration options.
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | websiteUrl | string | Yes | - | URL of the website |
-| communicationType | enum | No | UNIFIED | Communication method |
+| communicationType | enum | No | unified | Communication method (OttCommunicationType) |
 | knowledgeSourceIds | string[] | No | - | Existing knowledge source IDs to associate |
 | textKnowledgeSource | object | No | - | New text knowledge source to create and associate (see below) |
 | sttConfiguration | object | No | - | Speech-to-text config |
@@ -141,9 +141,9 @@ Extends base setup with web-specific configuration options.
 
 | Type | Description |
 |------|-------------|
-| UNIFIED | Combined text and media communication |
-| TEXT_ONLY | Text-only communication |
-| MEDIA_ENABLED | Rich media support |
+| text | Text-only communication |
+| voice | Voice communication |
+| unified | Combined text and voice communication |
 
 #### Example (Create Web Agent)
 
@@ -155,7 +155,7 @@ Extends base setup with web-specific configuration options.
   "knowledgeSourceIds": ["knowledge_help_center"],
   "language": "en",
   "websiteUrl": "https://www.example.com",
-  "communicationType": "UNIFIED"
+  "communicationType": "unified"
 }
 ```
 
@@ -167,7 +167,7 @@ Extends base setup with web-specific configuration options.
   "role_template_identifier": "sales-representative",
   "capabilities": ["product_order_management"],
   "websiteUrl": "https://shop.example.com",
-  "communicationType": "UNIFIED",
+  "communicationType": "unified",
   "sttConfiguration": {
     "providerType": "DEEPGRAM",
     "providerModelId": "nova-2",
@@ -209,7 +209,7 @@ This complements `knowledgeSourceIds` (which links **existing** sources): use `k
   },
   "language": "en",
   "websiteUrl": "https://www.example.com",
-  "communicationType": "UNIFIED"
+  "communicationType": "unified"
 }
 ```
 
@@ -257,7 +257,7 @@ Schema for updating existing web agent configurations. All fields are optional e
   "id": "agent_maya_web",
   "assistantName": "Maya 2.0",
   "capabilities": ["appointment_management", "reservation_management"],
-  "communicationType": "MEDIA_ENABLED"
+  "communicationType": "voice"
 }
 ```
 
@@ -491,7 +491,7 @@ Tracks the progress of long-running agent setup operations.
 
 9. **Specify correct URL** - Use the exact website URL where the widget will be deployed.
 
-10. **Consider communication type** - Choose UNIFIED for most cases, TEXT_ONLY for simple chat.
+10. **Consider communication type** - Choose `unified` for most cases, `text` for simple chat, `voice` for voice-only.
 
 11. **Deploy integration snippets** - Use the returned integrationSnippets for widget setup.
 

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ResourceCategoryQueryOptions
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:126](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L126)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:126](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L126)
 
 Resource category query options.
  ResourceCategoryQueryOptions
@@ -15,7 +15,7 @@ Resource category query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:128](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L128) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:130](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L130) |
-| <a id="filters"></a> `filters?` | [`ResourceCategoryFilters`](ResourceCategoryFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:132](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L132) |
-| <a id="sorting"></a> `sorting?` | [`ResourceCategorySorting`](ResourceCategorySorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:134](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L134) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:128](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L128) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:130](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L130) |
+| <a id="filters"></a> `filters?` | [`ResourceCategoryFilters`](ResourceCategoryFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:132](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L132) |
+| <a id="sorting"></a> `sorting?` | [`ResourceCategorySorting`](ResourceCategorySorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:134](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L134) |

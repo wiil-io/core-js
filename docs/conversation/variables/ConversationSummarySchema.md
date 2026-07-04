@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const ConversationSummarySchema: ZodObject<ConversationSummary>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:48](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/conversation/conversation-config.schema.ts#L48)
+Defined in: [src/core/conversation/conversation-config.schema.ts:48](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-config.schema.ts#L48)
 
 Conversation summary schema.
 

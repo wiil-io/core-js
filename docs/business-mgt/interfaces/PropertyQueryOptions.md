@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: PropertyQueryOptions
 
-Defined in: [src/core/business-mgt/property-management/property-config.schema.ts:489](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/property-management/property-config.schema.ts#L489)
+Defined in: [src/core/business-mgt/property-management/property-config.schema.ts:489](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/property-management/property-config.schema.ts#L489)
 
 Property query options.
  PropertyQueryOptions
@@ -15,7 +15,7 @@ Property query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/property-management/property-config.schema.ts:491](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/property-management/property-config.schema.ts#L491) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/property-management/property-config.schema.ts:493](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/property-management/property-config.schema.ts#L493) |
-| <a id="filters"></a> `filters?` | [`PropertyFilters`](PropertyFilters.md) | Optional filters | [src/core/business-mgt/property-management/property-config.schema.ts:495](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/property-management/property-config.schema.ts#L495) |
-| <a id="sorting"></a> `sorting?` | [`PropertySorting`](PropertySorting.md) | Optional sorting | [src/core/business-mgt/property-management/property-config.schema.ts:497](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/property-management/property-config.schema.ts#L497) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/property-management/property-config.schema.ts:491](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/property-management/property-config.schema.ts#L491) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/property-management/property-config.schema.ts:493](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/property-management/property-config.schema.ts#L493) |
+| <a id="filters"></a> `filters?` | [`PropertyFilters`](PropertyFilters.md) | Optional filters | [src/core/business-mgt/property-management/property-config.schema.ts:495](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/property-management/property-config.schema.ts#L495) |
+| <a id="sorting"></a> `sorting?` | [`PropertySorting`](PropertySorting.md) | Optional sorting | [src/core/business-mgt/property-management/property-config.schema.ts:497](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/property-management/property-config.schema.ts#L497) |

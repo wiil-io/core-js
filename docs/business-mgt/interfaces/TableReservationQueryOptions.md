@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: TableReservationQueryOptions
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:142](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L142)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:142](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L142)
 
 Table reservation query options.
  TableReservationQueryOptions
@@ -15,7 +15,7 @@ Table reservation query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:144](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L144) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:146](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L146) |
-| <a id="filters"></a> `filters?` | [`TableReservationFilters`](TableReservationFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:148](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L148) |
-| <a id="sorting"></a> `sorting?` | [`TableReservationSorting`](TableReservationSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:150](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L150) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:144](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L144) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:146](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L146) |
+| <a id="filters"></a> `filters?` | [`TableReservationFilters`](TableReservationFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:148](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L148) |
+| <a id="sorting"></a> `sorting?` | [`TableReservationSorting`](TableReservationSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:150](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L150) |

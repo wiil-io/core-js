@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,15 +6,15 @@
 
 # Enumeration: PropertyInquiryStatus
 
-Defined in: [src/core/type-definitions/business-definitions.ts:398](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L398)
+Defined in: [src/core/type-definitions/business-definitions.ts:398](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L398)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="new"></a> `NEW` | `"new"` | [src/core/type-definitions/business-definitions.ts:399](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L399) |
-| <a id="contacted"></a> `CONTACTED` | `"contacted"` | [src/core/type-definitions/business-definitions.ts:400](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L400) |
-| <a id="viewing_scheduled"></a> `VIEWING_SCHEDULED` | `"viewing_scheduled"` | [src/core/type-definitions/business-definitions.ts:401](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L401) |
-| <a id="follow_up"></a> `FOLLOW_UP` | `"follow_up"` | [src/core/type-definitions/business-definitions.ts:402](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L402) |
-| <a id="converted"></a> `CONVERTED` | `"converted"` | [src/core/type-definitions/business-definitions.ts:403](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L403) |
-| <a id="closed"></a> `CLOSED` | `"closed"` | [src/core/type-definitions/business-definitions.ts:404](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L404) |
+| <a id="new"></a> `NEW` | `"new"` | [src/core/type-definitions/business-definitions.ts:399](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L399) |
+| <a id="contacted"></a> `CONTACTED` | `"contacted"` | [src/core/type-definitions/business-definitions.ts:400](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L400) |
+| <a id="viewing_scheduled"></a> `VIEWING_SCHEDULED` | `"viewing_scheduled"` | [src/core/type-definitions/business-definitions.ts:401](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L401) |
+| <a id="follow_up"></a> `FOLLOW_UP` | `"follow_up"` | [src/core/type-definitions/business-definitions.ts:402](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L402) |
+| <a id="converted"></a> `CONVERTED` | `"converted"` | [src/core/type-definitions/business-definitions.ts:403](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L403) |
+| <a id="closed"></a> `CLOSED` | `"closed"` | [src/core/type-definitions/business-definitions.ts:404](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L404) |

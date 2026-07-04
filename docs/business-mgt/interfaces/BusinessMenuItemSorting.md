@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: BusinessMenuItemSorting
 
-Defined in: [src/core/business-mgt/menu-management/menu-config.schema.ts:224](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/menu-management/menu-config.schema.ts#L224)
+Defined in: [src/core/business-mgt/menu-management/menu-config.schema.ts:224](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/menu-management/menu-config.schema.ts#L224)
 
 Business menu item sorting options.
  BusinessMenuItemSorting
@@ -15,5 +15,5 @@ Business menu item sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"displayOrder"` \| `"name"` \| `"price"` | Field to sort by | [src/core/business-mgt/menu-management/menu-config.schema.ts:226](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/menu-management/menu-config.schema.ts#L226) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/menu-management/menu-config.schema.ts:228](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/menu-management/menu-config.schema.ts#L228) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"displayOrder"` \| `"name"` \| `"price"` | Field to sort by | [src/core/business-mgt/menu-management/menu-config.schema.ts:226](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/menu-management/menu-config.schema.ts#L226) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/menu-management/menu-config.schema.ts:228](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/menu-management/menu-config.schema.ts#L228) |

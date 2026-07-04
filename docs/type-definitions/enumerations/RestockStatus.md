@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,13 +6,13 @@
 
 # Enumeration: RestockStatus
 
-Defined in: [src/core/type-definitions/business-definitions.ts:173](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L173)
+Defined in: [src/core/type-definitions/business-definitions.ts:173](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L173)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="needed"></a> `NEEDED` | `"needed"` | [src/core/type-definitions/business-definitions.ts:174](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L174) |
-| <a id="ordered"></a> `ORDERED` | `"ordered"` | [src/core/type-definitions/business-definitions.ts:175](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L175) |
-| <a id="received"></a> `RECEIVED` | `"received"` | [src/core/type-definitions/business-definitions.ts:176](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L176) |
-| <a id="cancelled"></a> `CANCELLED` | `"cancelled"` | [src/core/type-definitions/business-definitions.ts:177](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L177) |
+| <a id="needed"></a> `NEEDED` | `"needed"` | [src/core/type-definitions/business-definitions.ts:174](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L174) |
+| <a id="ordered"></a> `ORDERED` | `"ordered"` | [src/core/type-definitions/business-definitions.ts:175](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L175) |
+| <a id="received"></a> `RECEIVED` | `"received"` | [src/core/type-definitions/business-definitions.ts:176](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L176) |
+| <a id="cancelled"></a> `CANCELLED` | `"cancelled"` | [src/core/type-definitions/business-definitions.ts:177](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L177) |

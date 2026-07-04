@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,11 +6,11 @@
 
 # Enumeration: PropertyInquiryType
 
-Defined in: [src/core/type-definitions/business-definitions.ts:393](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L393)
+Defined in: [src/core/type-definitions/business-definitions.ts:393](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L393)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="offer"></a> `OFFER` | `"offer"` | [src/core/type-definitions/business-definitions.ts:394](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L394) |
-| <a id="general"></a> `GENERAL` | `"general"` | [src/core/type-definitions/business-definitions.ts:395](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/type-definitions/business-definitions.ts#L395) |
+| <a id="offer"></a> `OFFER` | `"offer"` | [src/core/type-definitions/business-definitions.ts:394](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L394) |
+| <a id="general"></a> `GENERAL` | `"general"` | [src/core/type-definitions/business-definitions.ts:395](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L395) |

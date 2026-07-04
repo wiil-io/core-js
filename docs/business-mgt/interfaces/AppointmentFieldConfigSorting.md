@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.81**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: AppointmentFieldConfigSorting
 
-Defined in: [src/core/business-mgt/service-management/appointment-field-config.schema.ts:106](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L106)
+Defined in: [src/core/business-mgt/service-management/appointment-field-config.schema.ts:106](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L106)
 
 Appointment field config sorting options.
  AppointmentFieldConfigSorting
@@ -15,5 +15,5 @@ Appointment field config sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"updatedAt"` | Field to sort by | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:108](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L108) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:110](https://github.com/wiil-io/core-js/blob/c22703b12be59cfb6349f7ab875bee2b4c409d69/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L110) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"updatedAt"` | Field to sort by | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:108](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L108) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:110](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L110) |
