@@ -130,6 +130,7 @@ Extends base setup with web-specific configuration options.
 |-------|------|----------|---------|-------------|
 | websiteUrl | string | Yes | - | URL of the website |
 | communicationType | enum | No | unified | Communication method (OttCommunicationType) |
+| widgetConfiguration | object \| null | No | - | Web chat widget configuration as a key-value string map (keys are widget properties such as `primaryColor`, `widgetTitle`, `position`, `theme`, `features` — see the [Widget Configuration Guide](./widget-configuration-guide.mdx)) |
 | knowledgeSourceIds | string[] | No | - | Existing knowledge source IDs to associate |
 | textKnowledgeSource | object | No | - | New text knowledge source to create and associate (see below) |
 | sttConfiguration | object | No | - | Speech-to-text config |
@@ -155,7 +156,14 @@ Extends base setup with web-specific configuration options.
   "knowledgeSourceIds": ["knowledge_help_center"],
   "language": "en",
   "websiteUrl": "https://www.example.com",
-  "communicationType": "unified"
+  "communicationType": "unified",
+  "widgetConfiguration": {
+    "primaryColor": "#0d9488",
+    "widgetTitle": "Chat with Maya",
+    "position": "bottom-right",
+    "theme": "light",
+    "features": "chat,voice"
+  }
 }
 ```
 

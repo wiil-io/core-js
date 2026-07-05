@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: RoomAssignmentQueryOptions
 
-Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:117](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L117)
+Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:117](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L117)
 
 Room assignment query options.
  RoomAssignmentQueryOptions
@@ -15,7 +15,7 @@ Room assignment query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:119](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L119) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:121](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L121) |
-| <a id="filters"></a> `filters?` | [`RoomAssignmentFilters`](RoomAssignmentFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:123](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L123) |
-| <a id="sorting"></a> `sorting?` | [`RoomAssignmentSorting`](RoomAssignmentSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:125](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L125) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:119](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L119) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:121](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L121) |
+| <a id="filters"></a> `filters?` | [`RoomAssignmentFilters`](RoomAssignmentFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:123](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L123) |
+| <a id="sorting"></a> `sorting?` | [`RoomAssignmentSorting`](RoomAssignmentSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:125](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L125) |

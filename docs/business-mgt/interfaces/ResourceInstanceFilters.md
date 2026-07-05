@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ResourceInstanceFilters
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:118](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L118)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:118](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L118)
 
 Resource instance filter options.
  ResourceInstanceFilters
@@ -15,7 +15,7 @@ Resource instance filter options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="resourceid"></a> `resourceId?` | `string` | Filter by parent resource ID | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:120](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L120) |
-| <a id="locationid"></a> `locationId?` | `string` | Filter by business location ID | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:122](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L122) |
-| <a id="status"></a> `status?` | [`ResourceInstanceStatus`](../enumerations/ResourceInstanceStatus.md)[] | Filter by operational statuses | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:124](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L124) |
-| <a id="isavailable"></a> `isAvailable?` | `boolean` | Filter by assignment availability | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:126](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L126) |
+| <a id="resourceid"></a> `resourceId?` | `string` | Filter by parent resource ID | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:120](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L120) |
+| <a id="locationid"></a> `locationId?` | `string` | Filter by business location ID | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:122](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L122) |
+| <a id="status"></a> `status?` | [`ResourceInstanceStatus`](../enumerations/ResourceInstanceStatus.md)[] | Filter by operational statuses | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:124](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L124) |
+| <a id="isavailable"></a> `isAvailable?` | `boolean` | Filter by assignment availability | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:126](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L126) |

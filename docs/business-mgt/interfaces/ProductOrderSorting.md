@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ProductOrderSorting
 
-Defined in: [src/core/business-mgt/product-management/product-order.schema.ts:222](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-order.schema.ts#L222)
+Defined in: [src/core/business-mgt/product-management/product-order.schema.ts:222](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-order.schema.ts#L222)
 
 Product order sorting options.
  ProductOrderSorting
@@ -15,5 +15,5 @@ Product order sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"orderDate"` \| `"totalAmount"` | Field to sort by | [src/core/business-mgt/product-management/product-order.schema.ts:224](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-order.schema.ts#L224) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/product-management/product-order.schema.ts:226](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-order.schema.ts#L226) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"orderDate"` \| `"totalAmount"` | Field to sort by | [src/core/business-mgt/product-management/product-order.schema.ts:224](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-order.schema.ts#L224) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/product-management/product-order.schema.ts:226](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-order.schema.ts#L226) |

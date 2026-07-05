@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ConversationSorting
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:430](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-config.schema.ts#L430)
+Defined in: [src/core/conversation/conversation-config.schema.ts:430](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-config.schema.ts#L430)
 
 Conversation sorting options.
  ConversationSorting
@@ -15,5 +15,5 @@ Conversation sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"created_at"` \| `"customer_id"` | Field to sort by | [src/core/conversation/conversation-config.schema.ts:432](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-config.schema.ts#L432) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/conversation/conversation-config.schema.ts:434](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-config.schema.ts#L434) |
+| <a id="field"></a> `field` | `"created_at"` \| `"customer_id"` | Field to sort by | [src/core/conversation/conversation-config.schema.ts:432](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-config.schema.ts#L432) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/conversation/conversation-config.schema.ts:434](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-config.schema.ts#L434) |

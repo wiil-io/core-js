@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -19,7 +19,7 @@ type UpdateResourceRevision = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:166](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L166)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:166](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L166)
 
 Schema for updating an existing resource revision.
 All fields optional except id.
@@ -28,9 +28,9 @@ All fields optional except id.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="resourceid"></a> `resourceId?` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:65](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L65) |
-| <a id="label"></a> `label?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:66](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L66) |
-| <a id="status"></a> `status?` | \| [`DRAFT`](../enumerations/ResourceRevisionStatus.md#draft) \| [`ACTIVE`](../enumerations/ResourceRevisionStatus.md#active) \| [`ARCHIVED`](../enumerations/ResourceRevisionStatus.md#archived) | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:67](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L67) |
-| <a id="derivedfromrevisionid"></a> `derivedFromRevisionId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:68](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L68) |
-| <a id="publishedat"></a> `publishedAt?` | `number` \| `null` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:69](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L69) |
-| <a id="id"></a> `id` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:109](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L109) |
+| <a id="resourceid"></a> `resourceId?` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:65](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L65) |
+| <a id="label"></a> `label?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:66](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L66) |
+| <a id="status"></a> `status?` | \| [`DRAFT`](../enumerations/ResourceRevisionStatus.md#draft) \| [`ACTIVE`](../enumerations/ResourceRevisionStatus.md#active) \| [`ARCHIVED`](../enumerations/ResourceRevisionStatus.md#archived) | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:67](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L67) |
+| <a id="derivedfromrevisionid"></a> `derivedFromRevisionId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:68](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L68) |
+| <a id="publishedat"></a> `publishedAt?` | `number` \| `null` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:69](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L69) |
+| <a id="id"></a> `id` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:109](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L109) |

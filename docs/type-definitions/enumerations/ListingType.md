@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,12 +6,12 @@
 
 # Enumeration: ListingType
 
-Defined in: [src/core/type-definitions/business-definitions.ts:340](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L340)
+Defined in: [src/core/type-definitions/business-definitions.ts:340](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L340)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="sale"></a> `SALE` | `"sale"` | [src/core/type-definitions/business-definitions.ts:341](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L341) |
-| <a id="rent"></a> `RENT` | `"rent"` | [src/core/type-definitions/business-definitions.ts:342](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L342) |
-| <a id="both"></a> `BOTH` | `"both"` | [src/core/type-definitions/business-definitions.ts:343](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L343) |
+| <a id="sale"></a> `SALE` | `"sale"` | [src/core/type-definitions/business-definitions.ts:341](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L341) |
+| <a id="rent"></a> `RENT` | `"rent"` | [src/core/type-definitions/business-definitions.ts:342](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L342) |
+| <a id="both"></a> `BOTH` | `"both"` | [src/core/type-definitions/business-definitions.ts:343](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L343) |

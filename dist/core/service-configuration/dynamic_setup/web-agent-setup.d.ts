@@ -14,6 +14,7 @@ import { OttCommunicationType } from "../../type-definitions";
  * @typedef {Object} DynamicWebAgentSetup
  * @property {string} websiteUrl - URL of the website for this assistant
  * @property {OttCommunicationType} [communicationType] - Communication method (text, voice, unified)
+ * @property {Object|null} [widgetConfiguration] - Custom theme configuration for the web chat widget
  * @property {Object} [sttConfiguration] - Speech-to-text configuration for voice
  * @property {Object} [ttsConfiguration] - Text-to-speech configuration for voice
  */
@@ -23,16 +24,17 @@ export declare const DynamicWebAgentSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodEnum<typeof import("../../type-definitions").AgentRoleTemplateIdentifier>>;
     capabilities: z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../../type-definitions").BusinessSupportServices>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    textKnowledgeSource: z.ZodOptional<z.ZodObject<{
+    textKnowledgeSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         content: z.ZodString;
-    }, z.core.$strip>>;
+    }, z.core.$strip>>>;
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     voice: z.ZodOptional<z.ZodString>;
     providerType: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof import("../../type-definitions").SupportedProprietor>>>;
     providerModelId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     websiteUrl: z.ZodString;
     communicationType: z.ZodDefault<z.ZodOptional<z.ZodEnum<typeof OttCommunicationType>>>;
+    widgetConfiguration: z.ZodOptional<z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodString>>>;
     sttConfiguration: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         providerType: z.ZodEnum<typeof import("../../type-definitions").SupportedProprietor>;
         providerModelId: z.ZodString;
@@ -85,16 +87,17 @@ export declare const UpdateDynamicWebAgentSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodOptional<z.ZodEnum<typeof import("../../type-definitions").AgentRoleTemplateIdentifier>>>;
     capabilities: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../../type-definitions").BusinessSupportServices>>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodString>>>;
-    textKnowledgeSource: z.ZodOptional<z.ZodOptional<z.ZodObject<{
+    textKnowledgeSource: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
         name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         content: z.ZodString;
-    }, z.core.$strip>>>;
+    }, z.core.$strip>>>>;
     language: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodString>>>;
     voice: z.ZodOptional<z.ZodOptional<z.ZodString>>;
     providerType: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof import("../../type-definitions").SupportedProprietor>>>>;
     providerModelId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
     websiteUrl: z.ZodOptional<z.ZodString>;
     communicationType: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodEnum<typeof OttCommunicationType>>>>;
+    widgetConfiguration: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodString>>>>;
     sttConfiguration: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
         providerType: z.ZodEnum<typeof import("../../type-definitions").SupportedProprietor>;
         providerModelId: z.ZodString;

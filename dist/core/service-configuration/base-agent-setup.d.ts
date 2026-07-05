@@ -28,7 +28,7 @@ export declare const TextBasedKnowledgeSourceSchema: z.ZodObject<{
  * @property {AgentRoleTemplateIdentifier} [role_template_identifier] - Role/persona for the agent
  * @property {AgentCapabilities[]} [capabilities] - List of enabled platform services
  * @property {string[]} [knowledgeSourceIds] - Knowledge source IDs to associate
- * @property {TextBasedKnowledgeSource} [textKnowledgeSource] - New text knowledge source to create and associate
+ * @property {TextBasedKnowledgeSource|null} [textKnowledgeSource] - New text knowledge source to create and associate
  * @property {string} [language] - Language ID (e.g., en, es, fr)
  * @property {string} [voice] - Voice ID for voice interactions
  * @property {SupportedProprietor} [providerType] - AI model provider type
@@ -40,10 +40,10 @@ export declare const DynamicBaseAgentSetupSchema: z.ZodObject<{
     role_template_identifier: z.ZodOptional<z.ZodEnum<typeof AgentRoleTemplateIdentifier>>;
     capabilities: z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../type-definitions").BusinessSupportServices>>>>;
     knowledgeSourceIds: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    textKnowledgeSource: z.ZodOptional<z.ZodObject<{
+    textKnowledgeSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         content: z.ZodString;
-    }, z.core.$strip>>;
+    }, z.core.$strip>>>;
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     voice: z.ZodOptional<z.ZodString>;
     providerType: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof SupportedProprietor>>>;

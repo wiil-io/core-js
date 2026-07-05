@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ShippingAddressQueryOptions
 
-Defined in: [src/core/business-mgt/customer-management/shipping-address.schema.ts:127](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/customer-management/shipping-address.schema.ts#L127)
+Defined in: [src/core/business-mgt/customer-management/shipping-address.schema.ts:127](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/customer-management/shipping-address.schema.ts#L127)
 
 Shipping address query options.
  ShippingAddressQueryOptions
@@ -15,7 +15,7 @@ Shipping address query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/customer-management/shipping-address.schema.ts:129](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/customer-management/shipping-address.schema.ts#L129) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/customer-management/shipping-address.schema.ts:131](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/customer-management/shipping-address.schema.ts#L131) |
-| <a id="filters"></a> `filters?` | [`ShippingAddressFilters`](ShippingAddressFilters.md) | Optional filters | [src/core/business-mgt/customer-management/shipping-address.schema.ts:133](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/customer-management/shipping-address.schema.ts#L133) |
-| <a id="sorting"></a> `sorting?` | [`ShippingAddressSorting`](ShippingAddressSorting.md) | Optional sorting | [src/core/business-mgt/customer-management/shipping-address.schema.ts:135](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/customer-management/shipping-address.schema.ts#L135) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/customer-management/shipping-address.schema.ts:129](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/customer-management/shipping-address.schema.ts#L129) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/customer-management/shipping-address.schema.ts:131](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/customer-management/shipping-address.schema.ts#L131) |
+| <a id="filters"></a> `filters?` | [`ShippingAddressFilters`](ShippingAddressFilters.md) | Optional filters | [src/core/business-mgt/customer-management/shipping-address.schema.ts:133](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/customer-management/shipping-address.schema.ts#L133) |
+| <a id="sorting"></a> `sorting?` | [`ShippingAddressSorting`](ShippingAddressSorting.md) | Optional sorting | [src/core/business-mgt/customer-management/shipping-address.schema.ts:135](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/customer-management/shipping-address.schema.ts#L135) |

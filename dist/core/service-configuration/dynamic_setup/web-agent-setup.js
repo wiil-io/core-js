@@ -21,12 +21,14 @@ const type_definitions_1 = require("../../type-definitions");
  * @typedef {Object} DynamicWebAgentSetup
  * @property {string} websiteUrl - URL of the website for this assistant
  * @property {OttCommunicationType} [communicationType] - Communication method (text, voice, unified)
+ * @property {Object|null} [widgetConfiguration] - Custom theme configuration for the web chat widget
  * @property {Object} [sttConfiguration] - Speech-to-text configuration for voice
  * @property {Object} [ttsConfiguration] - Text-to-speech configuration for voice
  */
 exports.DynamicWebAgentSchema = base_agent_setup_1.DynamicBaseAgentSetupSchema.safeExtend({
     websiteUrl: zod_1.default.string().describe("URL of the website to use for this assistant, defining web-specific settings and integrations"),
     communicationType: zod_1.default.enum(type_definitions_1.OttCommunicationType).optional().default(type_definitions_1.OttCommunicationType.UNIFIED).describe("Type of over-the-top communication method for the web channel. options: text, voice, unified"),
+    widgetConfiguration: zod_1.default.record(zod_1.default.string(), zod_1.default.string()).nullable().optional().describe("Custom theme configuration for the web chat widget"),
     sttConfiguration: base_agent_setup_1.DynamicSTTModelConfigurationSchema.nullable().optional().describe("Speech-to-text model configuration for the web assistant, if using voice interactions"),
     ttsConfiguration: base_agent_setup_1.DynamicTTSModelConfigurationSchema.nullable().optional().describe("Text-to-speech model configuration for the web assistant, if using voice interactions"),
 }).refine((data) => {

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: MessageType
 
-Defined in: [src/core/conversation/conversation-message.schema.ts:20](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-message.schema.ts#L20)
+Defined in: [src/core/conversation/conversation-message.schema.ts:20](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-message.schema.ts#L20)
 
 Message type enum for distinguishing message senders.
 
@@ -17,7 +17,7 @@ routing, formatting, and context tracking.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="user"></a> `USER` | `"user"` | Message sent by end user/customer | [src/core/conversation/conversation-message.schema.ts:22](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-message.schema.ts#L22) |
-| <a id="agent"></a> `AGENT` | `"assistant"` | Message sent by AI agent | [src/core/conversation/conversation-message.schema.ts:24](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-message.schema.ts#L24) |
-| <a id="human_agent"></a> `HUMAN_AGENT` | `"human_agent"` | Message sent by human agent (live support) | [src/core/conversation/conversation-message.schema.ts:26](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-message.schema.ts#L26) |
-| <a id="system"></a> `SYSTEM` | `"system"` | System-generated message (events, notifications) | [src/core/conversation/conversation-message.schema.ts:28](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/conversation-message.schema.ts#L28) |
+| <a id="user"></a> `USER` | `"user"` | Message sent by end user/customer | [src/core/conversation/conversation-message.schema.ts:22](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-message.schema.ts#L22) |
+| <a id="agent"></a> `AGENT` | `"assistant"` | Message sent by AI agent | [src/core/conversation/conversation-message.schema.ts:24](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-message.schema.ts#L24) |
+| <a id="human_agent"></a> `HUMAN_AGENT` | `"human_agent"` | Message sent by human agent (live support) | [src/core/conversation/conversation-message.schema.ts:26](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-message.schema.ts#L26) |
+| <a id="system"></a> `SYSTEM` | `"system"` | System-generated message (events, notifications) | [src/core/conversation/conversation-message.schema.ts:28](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/conversation-message.schema.ts#L28) |

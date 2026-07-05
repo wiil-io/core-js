@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type ResourceChannelMapping = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:388](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L388)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:388](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L388)
 
 Resource channel mapping schema.
 Maps a reservation resource to an external platform resource ID.
@@ -22,5 +22,5 @@ Maps a reservation resource to an external platform resource ID.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:26](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L26) |
-| <a id="externalresourceid"></a> `externalResourceId` | `string` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:27](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L27) |
+| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:26](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L26) |
+| <a id="externalresourceid"></a> `externalResourceId` | `string` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:27](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L27) |

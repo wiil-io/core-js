@@ -32,7 +32,7 @@ export const TextBasedKnowledgeSourceSchema = z.object({
  * @property {AgentRoleTemplateIdentifier} [role_template_identifier] - Role/persona for the agent
  * @property {AgentCapabilities[]} [capabilities] - List of enabled platform services
  * @property {string[]} [knowledgeSourceIds] - Knowledge source IDs to associate
- * @property {TextBasedKnowledgeSource} [textKnowledgeSource] - New text knowledge source to create and associate
+ * @property {TextBasedKnowledgeSource|null} [textKnowledgeSource] - New text knowledge source to create and associate
  * @property {string} [language] - Language ID (e.g., en, es, fr)
  * @property {string} [voice] - Voice ID for voice interactions
  * @property {SupportedProprietor} [providerType] - AI model provider type
@@ -44,7 +44,7 @@ export const DynamicBaseAgentSetupSchema = z.object({
     role_template_identifier: z.enum(AgentRoleTemplateIdentifier).optional().describe("The role or persona that the agent adopts with this instruction set"),
     capabilities: z.array(z.enum(AgentCapabilities)).optional().default([]).describe("List of platform services (tools) enabled for this agent configuration"),
     knowledgeSourceIds: z.array(z.string()).optional().describe("List of knowledge source IDs to associate with this assistant"),
-    textKnowledgeSource: TextBasedKnowledgeSourceSchema.optional().describe("New text knowledge source to create and associate with this web agent"),
+    textKnowledgeSource: TextBasedKnowledgeSourceSchema.nullable().optional().describe("New text knowledge source to create and associate with this web agent"),
     language: z.string().optional().default("en").describe("Language ID for the assistant, e.g., en, es, fr, etc."),
     voice: z.string().optional().describe("Voice ID for the assistant, if applicable, used for voice interactions"),
     providerType: z.enum(SupportedProprietor).nullable().optional().describe("The AI model provider type for this agent configuration, e.g., OPENAI, AZURE, etc."),

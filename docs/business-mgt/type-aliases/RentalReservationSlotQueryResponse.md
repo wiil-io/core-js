@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -29,7 +29,7 @@ type RentalReservationSlotQueryResponse = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:360](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L360)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:360](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L360)
 
 Rental reservation slot query response schema.
 Returns generated rental slot candidates for the requested period.
@@ -38,8 +38,8 @@ Returns generated rental slot candidates for the requested period.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="resourcetype"></a> `resourceType` | [`RENTAL`](../../type-definitions/enumerations/ResourceType.md#rental) | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:323](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L323) |
-| <a id="pickupdate"></a> `pickupDate` | `string` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:324](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L324) |
-| <a id="returndate"></a> `returnDate` | `string` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:325](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L325) |
-| <a id="generatedat"></a> `generatedAt` | `number` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:326](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L326) |
-| <a id="slots"></a> `slots` | \{ `resourceId`: `string`; `pickupDate`: `string`; `returnDate`: `string`; `pickupTimeOfDay?`: `string` \| `null`; `returnTimeOfDay?`: `string` \| `null`; `durationMinutes?`: `number` \| `null`; `startTimeUtcSec`: `number`; `endTimeUtcSec`: `number`; `unitsAvailable`: `number`; `totalWithTax`: `number`; `priceQuote?`: `number` \| `null`; `isAvailable`: `boolean`; \}[] | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:327](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L327) |
+| <a id="resourcetype"></a> `resourceType` | [`RENTAL`](../../type-definitions/enumerations/ResourceType.md#rental) | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:323](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L323) |
+| <a id="pickupdate"></a> `pickupDate` | `string` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:324](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L324) |
+| <a id="returndate"></a> `returnDate` | `string` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:325](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L325) |
+| <a id="generatedat"></a> `generatedAt` | `number` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:326](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L326) |
+| <a id="slots"></a> `slots` | \{ `resourceId`: `string`; `pickupDate`: `string`; `returnDate`: `string`; `pickupTimeOfDay?`: `string` \| `null`; `returnTimeOfDay?`: `string` \| `null`; `durationMinutes?`: `number` \| `null`; `startTimeUtcSec`: `number`; `endTimeUtcSec`: `number`; `unitsAvailable`: `number`; `totalWithTax`: `number`; `priceQuote?`: `number` \| `null`; `isAvailable`: `boolean`; \}[] | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:327](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L327) |

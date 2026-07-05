@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ProductCategoryQueryOptions
 
-Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:546](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-config.schema.ts#L546)
+Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:546](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-config.schema.ts#L546)
 
 Product category query options.
  ProductCategoryQueryOptions
@@ -15,7 +15,7 @@ Product category query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/product-management/product-config.schema.ts:548](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-config.schema.ts#L548) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/product-management/product-config.schema.ts:550](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-config.schema.ts#L550) |
-| <a id="filters"></a> `filters?` | [`ProductCategoryFilters`](ProductCategoryFilters.md) | Optional filters | [src/core/business-mgt/product-management/product-config.schema.ts:552](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-config.schema.ts#L552) |
-| <a id="sorting"></a> `sorting?` | [`ProductCategorySorting`](ProductCategorySorting.md) | Optional sorting | [src/core/business-mgt/product-management/product-config.schema.ts:554](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-config.schema.ts#L554) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/product-management/product-config.schema.ts:548](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-config.schema.ts#L548) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/product-management/product-config.schema.ts:550](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-config.schema.ts#L550) |
+| <a id="filters"></a> `filters?` | [`ProductCategoryFilters`](ProductCategoryFilters.md) | Optional filters | [src/core/business-mgt/product-management/product-config.schema.ts:552](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-config.schema.ts#L552) |
+| <a id="sorting"></a> `sorting?` | [`ProductCategorySorting`](ProductCategorySorting.md) | Optional sorting | [src/core/business-mgt/product-management/product-config.schema.ts:554](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-config.schema.ts#L554) |

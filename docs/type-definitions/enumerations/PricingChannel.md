@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,14 +6,14 @@
 
 # Enumeration: PricingChannel
 
-Defined in: [src/core/type-definitions/business-definitions.ts:461](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L461)
+Defined in: [src/core/type-definitions/business-definitions.ts:461](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L461)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="all"></a> `ALL` | `"ALL"` | [src/core/type-definitions/business-definitions.ts:462](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L462) |
-| <a id="direct"></a> `DIRECT` | `"DIRECT"` | [src/core/type-definitions/business-definitions.ts:463](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L463) |
-| <a id="online"></a> `ONLINE` | `"ONLINE"` | [src/core/type-definitions/business-definitions.ts:464](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L464) |
-| <a id="phone"></a> `PHONE` | `"PHONE"` | [src/core/type-definitions/business-definitions.ts:465](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L465) |
-| <a id="walk_in"></a> `WALK_IN` | `"WALK_IN"` | [src/core/type-definitions/business-definitions.ts:466](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/business-definitions.ts#L466) |
+| <a id="all"></a> `ALL` | `"ALL"` | [src/core/type-definitions/business-definitions.ts:462](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L462) |
+| <a id="direct"></a> `DIRECT` | `"DIRECT"` | [src/core/type-definitions/business-definitions.ts:463](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L463) |
+| <a id="online"></a> `ONLINE` | `"ONLINE"` | [src/core/type-definitions/business-definitions.ts:464](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L464) |
+| <a id="phone"></a> `PHONE` | `"PHONE"` | [src/core/type-definitions/business-definitions.ts:465](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L465) |
+| <a id="walk_in"></a> `WALK_IN` | `"WALK_IN"` | [src/core/type-definitions/business-definitions.ts:466](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L466) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: RentalReservationQueryOptions
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:251](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L251)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:251](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L251)
 
 Rental reservation query options.
  RentalReservationQueryOptions
@@ -15,7 +15,7 @@ Rental reservation query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:253](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L253) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:255](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L255) |
-| <a id="filters"></a> `filters?` | [`RentalReservationFilters`](RentalReservationFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:257](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L257) |
-| <a id="sorting"></a> `sorting?` | [`RentalReservationSorting`](RentalReservationSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:259](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L259) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:253](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L253) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:255](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L255) |
+| <a id="filters"></a> `filters?` | [`RentalReservationFilters`](RentalReservationFilters.md) | Optional filters | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:257](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L257) |
+| <a id="sorting"></a> `sorting?` | [`RentalReservationSorting`](RentalReservationSorting.md) | Optional sorting | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:259](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L259) |

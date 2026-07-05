@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -17,7 +17,7 @@ type DisplayOrderResponse = {
 };
 ```
 
-Defined in: [src/core/type-definitions/display-order.ts:182](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/display-order.ts#L182)
+Defined in: [src/core/type-definitions/display-order.ts:182](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/display-order.ts#L182)
 
 Display order response schema.
 
@@ -25,9 +25,9 @@ Display order response schema.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="itemid"></a> `itemId` | `string` | [src/core/type-definitions/display-order.ts:92](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/display-order.ts#L92) |
-| <a id="targetcategoryid"></a> `targetCategoryId` | `string` | [src/core/type-definitions/display-order.ts:93](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/display-order.ts#L93) |
-| <a id="resolveddisplayorder"></a> `resolvedDisplayOrder` | `number` | [src/core/type-definitions/display-order.ts:94](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/display-order.ts#L94) |
-| <a id="resolvedposition"></a> `resolvedPosition?` | `number` | [src/core/type-definitions/display-order.ts:95](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/display-order.ts#L95) |
-| <a id="categoryversion"></a> `categoryVersion` | `number` | [src/core/type-definitions/display-order.ts:96](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/display-order.ts#L96) |
-| <a id="reindexed"></a> `reindexed` | `boolean` | [src/core/type-definitions/display-order.ts:97](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/display-order.ts#L97) |
+| <a id="itemid"></a> `itemId` | `string` | [src/core/type-definitions/display-order.ts:92](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/display-order.ts#L92) |
+| <a id="targetcategoryid"></a> `targetCategoryId` | `string` | [src/core/type-definitions/display-order.ts:93](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/display-order.ts#L93) |
+| <a id="resolveddisplayorder"></a> `resolvedDisplayOrder` | `number` | [src/core/type-definitions/display-order.ts:94](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/display-order.ts#L94) |
+| <a id="resolvedposition"></a> `resolvedPosition?` | `number` | [src/core/type-definitions/display-order.ts:95](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/display-order.ts#L95) |
+| <a id="categoryversion"></a> `categoryVersion` | `number` | [src/core/type-definitions/display-order.ts:96](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/display-order.ts#L96) |
+| <a id="reindexed"></a> `reindexed` | `boolean` | [src/core/type-definitions/display-order.ts:97](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/display-order.ts#L97) |

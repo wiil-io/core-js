@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -32,7 +32,7 @@ type SmsRequestResult = {
 };
 ```
 
-Defined in: [src/core/conversation/outbound-sms.schema.ts:104](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/outbound-sms.schema.ts#L104)
+Defined in: [src/core/conversation/outbound-sms.schema.ts:104](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/outbound-sms.schema.ts#L104)
 
 SMS request result schema.
 Response payload after submitting an SMS request.
@@ -41,6 +41,6 @@ Response payload after submitting an SMS request.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="success"></a> `success` | `boolean` | [src/core/conversation/outbound-sms.schema.ts:92](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/outbound-sms.schema.ts#L92) |
-| <a id="request"></a> `request?` | \| \{ `id`: `string`; `createdAt?`: `number`; `updatedAt?`: `number`; `phoneConfigurationId?`: `string` \| `null`; `to`: `string`; `from?`: `string` \| `null`; `body`: `string`; `templateId?`: `string` \| `null`; `variables?`: `Record`\<`string`, `any`\> \| `null`; `scheduledAt?`: `number`; `serviceConversationConfigId?`: `string` \| `null`; `status`: [`SmsStatus`](../../type-definitions/enumerations/SmsStatus.md); `maxRetries?`: `number`; `retryCount`: `number`; `retryDelayMinutes?`: `number`; `metadata?`: `Record`\<`string`, `any`\> \| `null`; \} \| `null` | [src/core/conversation/outbound-sms.schema.ts:93](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/outbound-sms.schema.ts#L93) |
-| <a id="error_message"></a> `error_message?` | `string` \| `null` | [src/core/conversation/outbound-sms.schema.ts:94](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/conversation/outbound-sms.schema.ts#L94) |
+| <a id="success"></a> `success` | `boolean` | [src/core/conversation/outbound-sms.schema.ts:92](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/outbound-sms.schema.ts#L92) |
+| <a id="request"></a> `request?` | \| \{ `id`: `string`; `createdAt?`: `number`; `updatedAt?`: `number`; `phoneConfigurationId?`: `string` \| `null`; `to`: `string`; `from?`: `string` \| `null`; `body`: `string`; `templateId?`: `string` \| `null`; `variables?`: `Record`\<`string`, `any`\> \| `null`; `scheduledAt?`: `number`; `serviceConversationConfigId?`: `string` \| `null`; `status`: [`SmsStatus`](../../type-definitions/enumerations/SmsStatus.md); `maxRetries?`: `number`; `retryCount`: `number`; `retryDelayMinutes?`: `number`; `metadata?`: `Record`\<`string`, `any`\> \| `null`; \} \| `null` | [src/core/conversation/outbound-sms.schema.ts:93](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/outbound-sms.schema.ts#L93) |
+| <a id="error_message"></a> `error_message?` | `string` \| `null` | [src/core/conversation/outbound-sms.schema.ts:94](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/conversation/outbound-sms.schema.ts#L94) |

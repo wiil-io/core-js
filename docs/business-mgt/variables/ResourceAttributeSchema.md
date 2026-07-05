@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ const ResourceAttributeSchema: ZodObject<{
 }, $strip>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:185](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L185)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:185](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L185)
 
 Resource attribute schema.
 Stores flexible key/value attributes for resource catalog filtering and integrations.

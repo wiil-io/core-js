@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: ConversationSummarySentiment
 
-Defined in: [src/core/type-definitions/conversation.type.definition.ts:86](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/conversation.type.definition.ts#L86)
+Defined in: [src/core/type-definitions/conversation.type.definition.ts:86](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/conversation.type.definition.ts#L86)
 
 Conversation summary sentiment classification.
 
@@ -17,6 +17,6 @@ used for analytics, routing, and follow-up prioritization.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="positive"></a> `POSITIVE` | `"positive"` | Customer expressed satisfaction, issue resolved, or positive outcome | [src/core/type-definitions/conversation.type.definition.ts:88](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/conversation.type.definition.ts#L88) |
-| <a id="neutral"></a> `NEUTRAL` | `"neutral"` | Neutral interaction without strong positive or negative indicators | [src/core/type-definitions/conversation.type.definition.ts:90](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/conversation.type.definition.ts#L90) |
-| <a id="negative"></a> `NEGATIVE` | `"negative"` | Customer expressed frustration, issue unresolved, or negative outcome | [src/core/type-definitions/conversation.type.definition.ts:92](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/type-definitions/conversation.type.definition.ts#L92) |
+| <a id="positive"></a> `POSITIVE` | `"positive"` | Customer expressed satisfaction, issue resolved, or positive outcome | [src/core/type-definitions/conversation.type.definition.ts:88](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/conversation.type.definition.ts#L88) |
+| <a id="neutral"></a> `NEUTRAL` | `"neutral"` | Neutral interaction without strong positive or negative indicators | [src/core/type-definitions/conversation.type.definition.ts:90](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/conversation.type.definition.ts#L90) |
+| <a id="negative"></a> `NEGATIVE` | `"negative"` | Customer expressed frustration, issue unresolved, or negative outcome | [src/core/type-definitions/conversation.type.definition.ts:92](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/conversation.type.definition.ts#L92) |

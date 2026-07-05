@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.82**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: ProductSetPricingMode
 
-Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:26](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-set.schema.ts#L26)
+Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:26](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-set.schema.ts#L26)
 
 Product set pricing mode.
 Determines how the set price is calculated.
@@ -15,5 +15,5 @@ Determines how the set price is calculated.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="fixed"></a> `FIXED` | `"FIXED"` | Set has a fixed price regardless of component prices | [src/core/business-mgt/product-management/product-set.schema.ts:28](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-set.schema.ts#L28) |
-| <a id="sum_of_items"></a> `SUM_OF_ITEMS` | `"SUM_OF_ITEMS"` | Set price is sum of included product prices | [src/core/business-mgt/product-management/product-set.schema.ts:30](https://github.com/wiil-io/core-js/blob/bd0438e448b90642f1094f636002cc284d0a5bd6/src/core/business-mgt/product-management/product-set.schema.ts#L30) |
+| <a id="fixed"></a> `FIXED` | `"FIXED"` | Set has a fixed price regardless of component prices | [src/core/business-mgt/product-management/product-set.schema.ts:28](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-set.schema.ts#L28) |
+| <a id="sum_of_items"></a> `SUM_OF_ITEMS` | `"SUM_OF_ITEMS"` | Set price is sum of included product prices | [src/core/business-mgt/product-management/product-set.schema.ts:30](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-set.schema.ts#L30) |
