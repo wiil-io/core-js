@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: MenuPricingRuleSorting
 
-Defined in: [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:164](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L164)
+Defined in: [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:164](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L164)
 
 Menu pricing rule sorting options.
  MenuPricingRuleSorting
@@ -15,5 +15,5 @@ Menu pricing rule sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"displayOrder"` \| `"name"` | Field to sort by | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:166](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L166) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:168](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L168) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"displayOrder"` \| `"name"` | Field to sort by | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:166](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L166) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:168](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L168) |

@@ -8,8 +8,9 @@ This document covers Agent Configuration and Instruction Configuration schemas, 
 2. [AgentConfiguration](#agentconfiguration)
 3. [InstructionConfiguration](#instructionconfiguration)
 4. [CallTransferConfig](#calltransferconfig)
-5. [Relationships](#relationships)
-6. [Best Practices](#best-practices)
+5. [AgentGraph](#agentgraph)
+6. [Relationships](#relationships)
+7. [Best Practices](#best-practices)
 
 ---
 
@@ -276,6 +277,72 @@ Defines call transfer rules for phone-based deployments.
       "transfer_number": "+15559999999",
       "transfer_type": "warm",
       "transfer_conditions": ["emergency", "urgent", "manager"]
+    }
+  ]
+}
+```
+
+---
+
+## AgentGraph
+
+A **read-only** composite view that returns an agent fully hydrated with its instruction configuration, attached knowledge sources, and every deployment (each paired with its channel). Intended for API responses, management UIs, and graph-aware operations.
+
+There are **no Create/Update variants** — the graph is assembled server-side from the underlying entities. To modify it, update the individual resources (AgentConfiguration, InstructionConfiguration, KnowledgeSource, DeploymentConfiguration).
+
+### Structure
+
+```
+AgentConfiguration (agent)
+  ├── instruction: InstructionConfiguration
+  │     └── knowledgeSources: KnowledgeSource[]
+  └── deployments: AgentDeploymentNode[]
+        └── channel: DeploymentChannel
+```
+
+### Fields
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| agent | AgentConfiguration | Yes | - | Core agent configuration — root node of the graph |
+| instruction | InstructionConfiguration \| null | No | - | Instruction configuration (role/persona) linked to this agent |
+| knowledgeSources | KnowledgeSource[] | No | [] | Knowledge sources attached to the instruction configuration |
+| deployments | AgentDeploymentNode[] | No | [] | All deployments that use this agent, each paired with its channel |
+
+### AgentDeploymentNode
+
+A single deployment node pairing a deployment configuration with its resolved channel.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| deployment | DeploymentConfiguration | Yes | Deployment configuration using this agent |
+| channel | DeploymentChannel \| null | No | Resolved deployment channel for this deployment |
+
+### Example
+
+> Abbreviated — each node contains the full schema for its resource type.
+
+```json
+{
+  "agent": {
+    "id": "agent_abc123xyz",
+    "modelId": "YUSI21217J1",
+    "name": "Sarah",
+    "assistantType": "PHONE",
+    "instructionConfigurationId": "instr_456def"
+  },
+  "instruction": {
+    "id": "instr_456def",
+    "instructionName": "customer-support-agent",
+    "role": "Customer Support Specialist"
+  },
+  "knowledgeSources": [
+    { "id": "knowledge_product_docs", "name": "Product Docs" }
+  ],
+  "deployments": [
+    {
+      "deployment": { "id": "deploy_web_001" },
+      "channel": { "id": "channel_web_widget" }
     }
   ]
 }

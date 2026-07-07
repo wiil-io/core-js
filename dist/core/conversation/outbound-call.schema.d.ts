@@ -85,8 +85,8 @@ export declare const CreateCallRequestSchema: z.ZodObject<{
     status: z.ZodDefault<z.ZodEnum<typeof CallRequestStatus>>;
     metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
     instructionConfigurationId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    agentConfigurationId: z.ZodString;
     phoneConfigurationId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    agentConfigurationId: z.ZodString;
     serviceConversationConfigId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     from: z.ZodString;
     to: z.ZodString;
@@ -110,8 +110,8 @@ export declare const UpdateCallRequestSchema: z.ZodObject<{
     status: z.ZodOptional<z.ZodDefault<z.ZodEnum<typeof CallRequestStatus>>>;
     metadata: z.ZodOptional<z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>>;
     instructionConfigurationId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
-    agentConfigurationId: z.ZodOptional<z.ZodString>;
     phoneConfigurationId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
+    agentConfigurationId: z.ZodOptional<z.ZodString>;
     serviceConversationConfigId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
     from: z.ZodOptional<z.ZodString>;
     to: z.ZodOptional<z.ZodString>;

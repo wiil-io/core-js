@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
 
 ***
 
@@ -26,7 +26,7 @@ type UpdateVariantAxis = {
 };
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-variant-axis.schema.ts:111](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L111)
+Defined in: [src/core/business-mgt/product-management/product-variant-axis.schema.ts:111](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L111)
 
 Schema for updating an existing variant axis.
 All fields optional except id (required).
@@ -35,8 +35,8 @@ All fields optional except id (required).
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="name"></a> `name?` | `string` | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:53](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L53) |
-| <a id="type"></a> `type?` | \| [`SWATCH`](../../type-definitions/enumerations/VariantAxisType.md#swatch) \| [`TEXT`](../../type-definitions/enumerations/VariantAxisType.md#text) \| [`IMAGE`](../../type-definitions/enumerations/VariantAxisType.md#image) \| [`NUMERIC`](../../type-definitions/enumerations/VariantAxisType.md#numeric) | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:54](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L54) |
-| <a id="values"></a> `values?` | \{ `id`: `string`; `label`: `string`; `swatchColor?`: `string` \| `null`; `imageId?`: `string` \| `null`; `numericValue?`: `number` \| `null`; `sortOrder`: `number`; \}[] | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:55](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L55) |
-| <a id="isactive"></a> `isActive?` | `boolean` | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:56](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L56) |
-| <a id="id"></a> `id` | `string` | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:78](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L78) |
+| <a id="name"></a> `name?` | `string` | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:53](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L53) |
+| <a id="type"></a> `type?` | \| [`SWATCH`](../../type-definitions/enumerations/VariantAxisType.md#swatch) \| [`TEXT`](../../type-definitions/enumerations/VariantAxisType.md#text) \| [`IMAGE`](../../type-definitions/enumerations/VariantAxisType.md#image) \| [`NUMERIC`](../../type-definitions/enumerations/VariantAxisType.md#numeric) | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:54](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L54) |
+| <a id="values"></a> `values?` | \{ `id`: `string`; `label`: `string`; `swatchColor?`: `string` \| `null`; `imageId?`: `string` \| `null`; `numericValue?`: `number` \| `null`; `sortOrder`: `number`; \}[] | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:55](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L55) |
+| <a id="isactive"></a> `isActive?` | `boolean` | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:56](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L56) |
+| <a id="id"></a> `id` | `string` | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:78](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L78) |

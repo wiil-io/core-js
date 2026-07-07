@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../README.md)
 
 ***
 
@@ -18,6 +18,8 @@ Central export point for all service configuration schemas.
 | [CreateAgentConfiguration](type-aliases/CreateAgentConfiguration.md) | Type definition for creating a new agent configuration. |
 | [UpdateAgentConfiguration](type-aliases/UpdateAgentConfiguration.md) | Type definition for updating an existing agent configuration. |
 | [AgentConfigurationDeleteRequest](type-aliases/AgentConfigurationDeleteRequest.md) | - |
+| [AgentDeploymentNode](type-aliases/AgentDeploymentNode.md) | A single deployment node within the agent graph, pairing a deployment configuration with its resolved channel. |
+| [AgentGraph](type-aliases/AgentGraph.md) | Full read-only agent graph. |
 | [DynamicBaseAgentSetup](type-aliases/DynamicBaseAgentSetup.md) | Base agent setup schema. |
 | [DynamicModelConfiguration](type-aliases/DynamicModelConfiguration.md) | Model configuration schema. |
 | [DynamicSTTModelConfiguration](type-aliases/DynamicSTTModelConfiguration.md) | Speech-to-text model configuration schema. |
@@ -94,6 +96,8 @@ Central export point for all service configuration schemas.
 | [CreateAgentConfigurationSchema](variables/CreateAgentConfigurationSchema.md) | Zod schema for creating a new agent configuration. |
 | [UpdateAgentConfigurationSchema](variables/UpdateAgentConfigurationSchema.md) | Zod schema for updating an existing agent configuration. |
 | [AgentConfigurationDeleteRequestSchema](variables/AgentConfigurationDeleteRequestSchema.md) | - |
+| [AgentDeploymentNodeSchema](variables/AgentDeploymentNodeSchema.md) | A single deployment node within the agent graph, pairing a deployment configuration with its resolved channel. |
+| [AgentGraphSchema](variables/AgentGraphSchema.md) | Full read-only agent graph. |
 | [TextBasedKnowledgeSourceSchema](variables/TextBasedKnowledgeSourceSchema.md) | Text-based knowledge source schema. Used to create a new knowledge source from raw text during a web agent update. |
 | [DynamicBaseAgentSetupSchema](variables/DynamicBaseAgentSetupSchema.md) | Base agent setup schema. |
 | [DynamicModelConfigurationSchema](variables/DynamicModelConfigurationSchema.md) | Model configuration schema. |

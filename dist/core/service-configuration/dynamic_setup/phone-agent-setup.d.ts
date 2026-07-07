@@ -83,10 +83,10 @@ export declare const UpdateDynamicPhoneAgentSchema: z.ZodObject<{
     voice: z.ZodOptional<z.ZodOptional<z.ZodString>>;
     language: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodString>>>;
     instructionConfigurationId: z.ZodOptional<z.ZodOptional<z.ZodString>>;
+    knowledgeSourceIds: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodString>>>;
     assistantName: z.ZodOptional<z.ZodString>;
     role_template_identifier: z.ZodOptional<z.ZodOptional<z.ZodEnum<typeof import("../..").AgentRoleTemplateIdentifier>>>;
     capabilities: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodArray<z.ZodEnum<typeof import("../..").BusinessSupportServices>>>>>;
-    knowledgeSourceIds: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodString>>>;
     textKnowledgeSource: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
         name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         content: z.ZodString;

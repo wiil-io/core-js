@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: AppointmentFieldConfigFilters
 
-Defined in: [src/core/business-mgt/service-management/appointment-field-config.schema.ts:93](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L93)
+Defined in: [src/core/business-mgt/service-management/appointment-field-config.schema.ts:93](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L93)
 
 Appointment field config filter options.
  AppointmentFieldConfigFilters
@@ -15,6 +15,6 @@ Appointment field config filter options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="reusedetails"></a> `reuseDetails?` | `boolean` | Filter by reuseDetails setting | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:95](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L95) |
-| <a id="ensureemail"></a> `ensureEmail?` | `boolean` | Filter by ensureEmail setting | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:97](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L97) |
-| <a id="ensurephone"></a> `ensurePhone?` | `boolean` | Filter by ensurePhone setting | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:99](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L99) |
+| <a id="reusedetails"></a> `reuseDetails?` | `boolean` | Filter by reuseDetails setting | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:95](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L95) |
+| <a id="ensureemail"></a> `ensureEmail?` | `boolean` | Filter by ensureEmail setting | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:97](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L97) |
+| <a id="ensurephone"></a> `ensurePhone?` | `boolean` | Filter by ensurePhone setting | [src/core/business-mgt/service-management/appointment-field-config.schema.ts:99](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/service-management/appointment-field-config.schema.ts#L99) |

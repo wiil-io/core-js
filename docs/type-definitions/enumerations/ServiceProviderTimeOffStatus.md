@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.83**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
 
 ***
 
@@ -6,12 +6,12 @@
 
 # Enumeration: ServiceProviderTimeOffStatus
 
-Defined in: [src/core/type-definitions/business-definitions.ts:85](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L85)
+Defined in: [src/core/type-definitions/business-definitions.ts:85](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L85)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="approved"></a> `APPROVED` | `"approved"` | [src/core/type-definitions/business-definitions.ts:86](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L86) |
-| <a id="pending"></a> `PENDING` | `"pending"` | [src/core/type-definitions/business-definitions.ts:87](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L87) |
-| <a id="rejected"></a> `REJECTED` | `"rejected"` | [src/core/type-definitions/business-definitions.ts:88](https://github.com/wiil-io/core-js/blob/9cd20593c9e37632807d8935ee30c4415fcd5c78/src/core/type-definitions/business-definitions.ts#L88) |
+| <a id="approved"></a> `APPROVED` | `"approved"` | [src/core/type-definitions/business-definitions.ts:86](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L86) |
+| <a id="pending"></a> `PENDING` | `"pending"` | [src/core/type-definitions/business-definitions.ts:87](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L87) |
+| <a id="rejected"></a> `REJECTED` | `"rejected"` | [src/core/type-definitions/business-definitions.ts:88](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L88) |
