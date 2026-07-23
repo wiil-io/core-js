@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -10,6 +10,6 @@
 const DynamicTTSModelConfigurationSchema: ZodObject<DynamicTTSModelConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/base-agent-setup.ts:87](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/service-configuration/base-agent-setup.ts#L87)
+Defined in: [src/core/service-configuration/base-agent-setup.ts:86](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/service-configuration/base-agent-setup.ts#L86)
 
 Text-to-speech model configuration schema.

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: EmailRequestSorting
 
-Defined in: [src/core/conversation/outbound-email.schema.ts:212](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L212)
+Defined in: [src/core/conversation/outbound-email.schema.ts:212](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L212)
 
 Email request sorting options.
  EmailRequestSorting
@@ -15,5 +15,5 @@ Email request sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"status"` \| `"subject"` \| `"scheduledAt"` \| `"retryCount"` | Field to sort by | [src/core/conversation/outbound-email.schema.ts:214](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L214) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/conversation/outbound-email.schema.ts:216](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L216) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"status"` \| `"subject"` \| `"scheduledAt"` \| `"retryCount"` | Field to sort by | [src/core/conversation/outbound-email.schema.ts:214](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L214) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/conversation/outbound-email.schema.ts:216](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L216) |

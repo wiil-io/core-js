@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type ResourceRevisionContext = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:169](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L169)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:169](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L169)
 
 Resource revision context schema.
 Identifies a resource definition and the revision currently in use.
@@ -22,5 +22,5 @@ Identifies a resource definition and the revision currently in use.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="resourceid"></a> `resourceId` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:153](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L153) |
-| <a id="resourcerevisionid"></a> `resourceRevisionId` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:154](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L154) |
+| <a id="resourceid"></a> `resourceId` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:153](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L153) |
+| <a id="resourcerevisionid"></a> `resourceRevisionId` | `string` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:154](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L154) |

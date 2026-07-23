@@ -27,6 +27,7 @@ export declare const DynamicWebAgentSchema: z.ZodObject<{
     textKnowledgeSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         content: z.ZodString;
+        metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
     }, z.core.$strip>>>;
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     voice: z.ZodOptional<z.ZodString>;
@@ -90,6 +91,7 @@ export declare const UpdateDynamicWebAgentSchema: z.ZodObject<{
     textKnowledgeSource: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
         name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         content: z.ZodString;
+        metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
     }, z.core.$strip>>>>;
     language: z.ZodOptional<z.ZodDefault<z.ZodOptional<z.ZodString>>>;
     voice: z.ZodOptional<z.ZodOptional<z.ZodString>>;

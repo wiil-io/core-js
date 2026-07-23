@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -14,7 +14,7 @@ type SimpleDaySchedule = {
 };
 ```
 
-Defined in: [src/core/type-definitions/business-definitions.ts:288](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L288)
+Defined in: [src/core/type-definitions/business-definitions.ts:288](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/type-definitions/business-definitions.ts#L288)
 
 Simple day schedule schema.
 Defines basic availability for a single day.
@@ -23,6 +23,6 @@ Defines basic availability for a single day.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="isopen"></a> `isOpen` | `boolean` | [src/core/type-definitions/business-definitions.ts:255](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L255) |
-| <a id="starttime"></a> `startTime` | `string` | [src/core/type-definitions/business-definitions.ts:256](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L256) |
-| <a id="endtime"></a> `endTime` | `string` | [src/core/type-definitions/business-definitions.ts:257](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/type-definitions/business-definitions.ts#L257) |
+| <a id="isopen"></a> `isOpen` | `boolean` | [src/core/type-definitions/business-definitions.ts:255](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/type-definitions/business-definitions.ts#L255) |
+| <a id="starttime"></a> `startTime` | `string` | [src/core/type-definitions/business-definitions.ts:256](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/type-definitions/business-definitions.ts#L256) |
+| <a id="endtime"></a> `endTime` | `string` | [src/core/type-definitions/business-definitions.ts:257](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/type-definitions/business-definitions.ts#L257) |

@@ -1,10 +1,10 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / HumanAgentChatMessage
 
-# Type Alias: HumanAgentChatMessage
+# ~~Type Alias: HumanAgentChatMessage~~
 
 ```ts
 type HumanAgentChatMessage = {
@@ -19,31 +19,21 @@ type HumanAgentChatMessage = {
 };
 ```
 
-Defined in: [src/core/conversation/conversation-message.schema.ts:291](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L291)
-
-Human agent chat message schema.
-
-Represents a message sent by a human support agent in a chat conversation.
-Used when conversations are handed over from AI to live agents for complex
-issue resolution or customer preference.
+Defined in: [src/core/conversation/conversation-message.schema.ts:214](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L214)
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="conversation_config_id"></a> `conversation_config_id` | `string` | [src/core/conversation/conversation-message.schema.ts:73](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L73) |
-| <a id="message"></a> `message` | `string` | [src/core/conversation/conversation-message.schema.ts:74](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L74) |
-| <a id="timestamp"></a> `timestamp` | `number` | [src/core/conversation/conversation-message.schema.ts:75](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L75) |
-| <a id="llm_conversation_id"></a> `llm_conversation_id?` | `string` \| `null` | [src/core/conversation/conversation-message.schema.ts:76](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L76) |
-| <a id="message_type"></a> `message_type` | [`HUMAN_AGENT`](../enumerations/MessageType.md#human_agent) | [src/core/conversation/conversation-message.schema.ts:223](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L223) |
-| <a id="agent_message_id"></a> `agent_message_id` | `string` | [src/core/conversation/conversation-message.schema.ts:224](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L224) |
-| <a id="agent_session_id"></a> `agent_session_id` | `string` | [src/core/conversation/conversation-message.schema.ts:225](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L225) |
-| <a id="last_user_message_id"></a> `last_user_message_id?` | `string` | [src/core/conversation/conversation-message.schema.ts:226](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L226) |
+| <a id="conversation_config_id"></a> `conversation_config_id` | `string` | [src/core/conversation/conversation-message.schema.ts:71](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L71) |
+| <a id="message"></a> `message` | `string` | [src/core/conversation/conversation-message.schema.ts:72](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L72) |
+| <a id="timestamp"></a> `timestamp` | `number` | [src/core/conversation/conversation-message.schema.ts:73](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L73) |
+| <a id="llm_conversation_id"></a> `llm_conversation_id?` | `string` \| `null` | [src/core/conversation/conversation-message.schema.ts:74](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L74) |
+| <a id="message_type"></a> `message_type` | [`HUMAN_AGENT`](../enumerations/MessageType.md#human_agent) | [src/core/conversation/conversation-message.schema.ts:161](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L161) |
+| <a id="agent_message_id"></a> `agent_message_id` | `string` | [src/core/conversation/conversation-message.schema.ts:162](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L162) |
+| <a id="agent_session_id"></a> `agent_session_id` | `string` | [src/core/conversation/conversation-message.schema.ts:163](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L163) |
+| <a id="last_user_message_id"></a> `last_user_message_id?` | `string` | [src/core/conversation/conversation-message.schema.ts:164](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L164) |
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Extends**: BaseChatMessageSchema with human agent-specific fields
-- **Message Type**: Always 'human_agent' (MessageType.HUMAN_AGENT)
-- **Triggered By**: Handover from AI agent or direct human agent assignment
-- **Session Tracking**: agent_session_id links to workforce management system
+No longer supported; scheduled for removal in a future major version.

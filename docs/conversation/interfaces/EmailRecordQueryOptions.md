@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: EmailRecordQueryOptions
 
-Defined in: [src/core/conversation/outbound-email.schema.ts:266](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L266)
+Defined in: [src/core/conversation/outbound-email.schema.ts:266](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L266)
 
 Email record query options.
  EmailRecordQueryOptions
@@ -15,7 +15,7 @@ Email record query options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/conversation/outbound-email.schema.ts:268](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L268) |
-| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/conversation/outbound-email.schema.ts:270](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L270) |
-| <a id="filters"></a> `filters?` | [`EmailRecordFilters`](EmailRecordFilters.md) | Optional filters | [src/core/conversation/outbound-email.schema.ts:272](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L272) |
-| <a id="sorting"></a> `sorting?` | [`EmailRecordSorting`](EmailRecordSorting.md) | Optional sorting | [src/core/conversation/outbound-email.schema.ts:274](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-email.schema.ts#L274) |
+| <a id="page"></a> `page` | `number` | Page number (1-indexed) | [src/core/conversation/outbound-email.schema.ts:268](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L268) |
+| <a id="pagesize"></a> `pageSize` | `number` | Items per page | [src/core/conversation/outbound-email.schema.ts:270](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L270) |
+| <a id="filters"></a> `filters?` | [`EmailRecordFilters`](EmailRecordFilters.md) | Optional filters | [src/core/conversation/outbound-email.schema.ts:272](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L272) |
+| <a id="sorting"></a> `sorting?` | [`EmailRecordSorting`](EmailRecordSorting.md) | Optional sorting | [src/core/conversation/outbound-email.schema.ts:274](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-email.schema.ts#L274) |

@@ -1,10 +1,10 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / BaseChatMessageSchema
 
-# Variable: BaseChatMessageSchema
+# ~~Variable: BaseChatMessageSchema~~
 
 ```ts
 const BaseChatMessageSchema: ZodObject<{
@@ -15,7 +15,7 @@ const BaseChatMessageSchema: ZodObject<{
 }, $strip>;
 ```
 
-Defined in: [src/core/conversation/conversation-message.schema.ts:72](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L72)
+Defined in: [src/core/conversation/conversation-message.schema.ts:70](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L70)
 
 Base chat message schema.
 
@@ -23,14 +23,6 @@ Foundation schema for all chat-based messages containing core fields shared by b
 assistant messages. Extended by UserChatMessageSchema and AssistantChatMessageSchema with
 role-specific identifiers for message threading and conversation flow tracking.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Extended By**: UserChatMessageSchema, AssistantChatMessageSchema for role-specific messages
-- **Relationship**: N:1 - Multiple messages belong to one conversation (via conversation_config_id)
-- **Storage**: Stored in conversation message arrays and separate message collections
-- **LLM Context**: llm_conversation_id enables multi-turn context tracking with LLM providers
-
-**Message Flow:**
-- User sends message → UserChatMessage created → Agent processes → AssistantChatMessage generated
-- Messages linked via user_message_id and assistant_message_id for threading
+No longer supported; scheduled for removal in a future major version.

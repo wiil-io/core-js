@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.KnowledgeSourceSchema = void 0;
+exports.CreateTextKnowledgeSourceSchema = exports.KnowledgeSourceSchema = void 0;
 const zod_1 = require("zod");
 const base_schema_1 = require("../base.schema");
 const type_definitions_1 = require("../type-definitions");
@@ -104,3 +104,20 @@ exports.KnowledgeSourceSchema = base_schema_1.BaseModelSchema.safeExtend({
     original_content_type: zod_1.z.string().optional().nullable().describe("Original MIME type of the source content (e.g., 'application/pdf', 'text/html', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')"),
     content_hash: zod_1.z.string().optional().nullable().describe("Hash of the content (e.g., SHA-256) for deduplication, change detection, and integrity verification"),
 });
+/**
+ * Zod schema for creating a knowledge source from raw text content.
+ *
+ * Accepts only caller-supplied fields — the raw text and optional naming/metadata. All storage,
+ * processing, tier, and tracking fields are assigned by the system during ingestion. Text knowledge
+ * sources are ingested and stored as `CORPUS`-type knowledge sources.
+ *
+ * @typedef {Object} CreateTextKnowledgeSource
+ * @property {string|null} [name] - Optional human-readable name; the server may auto-name from content if omitted
+ * @property {string} content - Raw text content to ingest (at least 1000 characters)
+ * @property {Record<string, any>} [metadata] - Additional metadata (tags, categories, custom attributes)
+ */
+exports.CreateTextKnowledgeSourceSchema = zod_1.z.object({
+    name: zod_1.z.string().nullable().optional().describe("Optional human-readable name for the text knowledge source; the server may derive one from the content if omitted"),
+    content: zod_1.z.string().min(1000, "Content must be at least 1000 characters").describe("Raw text content to ingest as a new knowledge source (minimum 1000 characters; stored as a CORPUS knowledge source)"),
+    metadata: zod_1.z.record(zod_1.z.string(), zod_1.z.any()).optional().describe("Additional metadata for the knowledge source including tags, categories, or custom attributes"),
+}).describe("Payload for creating a knowledge source from raw text content (ingested and stored as a CORPUS knowledge source)");

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: DiscountRuleSorting
 
-Defined in: [src/core/business-mgt/discount-rule.schema.ts:154](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/discount-rule.schema.ts#L154)
+Defined in: [src/core/business-mgt/discount-rule.schema.ts:154](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/discount-rule.schema.ts#L154)
 
 Discount rule sorting options.
  DiscountRuleSorting
@@ -15,5 +15,5 @@ Discount rule sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"value"` \| `"name"` \| `"priority"` | Field to sort by | [src/core/business-mgt/discount-rule.schema.ts:156](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/discount-rule.schema.ts#L156) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/discount-rule.schema.ts:158](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/discount-rule.schema.ts#L158) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"value"` \| `"name"` \| `"priority"` | Field to sort by | [src/core/business-mgt/discount-rule.schema.ts:156](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/discount-rule.schema.ts#L156) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/discount-rule.schema.ts:158](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/discount-rule.schema.ts#L158) |

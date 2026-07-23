@@ -1,5 +1,6 @@
 import z from "zod";
 import { AgentRoleTemplateIdentifier, SupportedProprietor } from "../type-definitions";
+import { type CreateTextKnowledgeSource } from "./knowledge.schema";
 /**
  * @fileoverview Shared base schemas for dynamic AI assistant setup and model configuration.
  * @module service-configuration/base-agent-setup
@@ -8,17 +9,18 @@ import { AgentRoleTemplateIdentifier, SupportedProprietor } from "../type-defini
  * channels (phone, web) and reusable provider model configuration schemas.
  */
 /**
- * Text-based knowledge source schema.
- * Used to create a new knowledge source from raw text during a web agent update.
- *
- * @typedef {Object} TextBasedKnowledgeSource
- * @property {string|null} [name] - Optional human-readable name for the text knowledge source
- * @property {string} content - Raw text content to create as a new knowledge source
+ * @deprecated Use {@link CreateTextKnowledgeSourceSchema} from `knowledge.schema` instead.
+ * Retained as an alias for backward compatibility.
  */
 export declare const TextBasedKnowledgeSourceSchema: z.ZodObject<{
     name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     content: z.ZodString;
+    metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
 }, z.core.$strip>;
+/**
+ * @deprecated Use {@link CreateTextKnowledgeSource} from `knowledge.schema` instead.
+ */
+export type TextBasedKnowledgeSource = CreateTextKnowledgeSource;
 /**
  * Base agent setup schema.
  *
@@ -28,7 +30,7 @@ export declare const TextBasedKnowledgeSourceSchema: z.ZodObject<{
  * @property {AgentRoleTemplateIdentifier} [role_template_identifier] - Role/persona for the agent
  * @property {AgentCapabilities[]} [capabilities] - List of enabled platform services
  * @property {string[]} [knowledgeSourceIds] - Knowledge source IDs to associate
- * @property {TextBasedKnowledgeSource|null} [textKnowledgeSource] - New text knowledge source to create and associate
+ * @property {CreateTextKnowledgeSource|null} [textKnowledgeSource] - New text knowledge source to create and associate
  * @property {string} [language] - Language ID (e.g., en, es, fr)
  * @property {string} [voice] - Voice ID for voice interactions
  * @property {SupportedProprietor} [providerType] - AI model provider type
@@ -43,6 +45,7 @@ export declare const DynamicBaseAgentSetupSchema: z.ZodObject<{
     textKnowledgeSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         content: z.ZodString;
+        metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
     }, z.core.$strip>>>;
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     voice: z.ZodOptional<z.ZodString>;
@@ -144,4 +147,3 @@ export type DynamicSTTModelConfiguration = z.infer<typeof DynamicSTTModelConfigu
 export type DynamicTTSModelConfiguration = z.infer<typeof DynamicTTSModelConfigurationSchema>;
 export type DynamicAgentProcessingState = z.infer<typeof DynamicAgentProcessingStateSchema>;
 export type DynamicAgentSetupResult = z.infer<typeof DynamicAgentSetupResultSchema>;
-export type TextBasedKnowledgeSource = z.infer<typeof TextBasedKnowledgeSourceSchema>;

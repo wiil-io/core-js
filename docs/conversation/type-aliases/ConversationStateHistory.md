@@ -1,10 +1,10 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / ConversationStateHistory
 
-# Type Alias: ConversationStateHistory
+# ~~Type Alias: ConversationStateHistory~~
 
 ```ts
 type ConversationStateHistory = {
@@ -15,33 +15,17 @@ type ConversationStateHistory = {
 };
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:396](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L396)
-
-Conversation state history schema for tracking status changes.
-
-Audit trail recording each status transition throughout a conversation's lifecycle. Enables tracking
-conversation progression from initiation to completion, understanding conversation flow patterns, and
-analyzing resolution times.
+Defined in: [src/core/conversation/conversation-config.schema.ts:301](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L301)
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="status"></a> `status` | [`ConversationStatus`](../../type-definitions/enumerations/ConversationStatus.md) | [src/core/conversation/conversation-config.schema.ts:198](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L198) |
-| <a id="timestamp"></a> `timestamp` | `number` | [src/core/conversation/conversation-config.schema.ts:199](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L199) |
-| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/conversation/conversation-config.schema.ts:200](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L200) |
-| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/conversation/conversation-config.schema.ts:201](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L201) |
+| <a id="status"></a> `status` | [`ConversationStatus`](../../type-definitions/enumerations/ConversationStatus.md) | [src/core/conversation/conversation-config.schema.ts:154](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L154) |
+| <a id="timestamp"></a> `timestamp` | `number` | [src/core/conversation/conversation-config.schema.ts:155](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L155) |
+| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/conversation/conversation-config.schema.ts:156](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L156) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/conversation/conversation-config.schema.ts:157](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L157) |
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Used In**: ServiceConversationConfig.state_history array
-- **Purpose**: Audit trail for status transitions and conversation lifecycle tracking
-- **Analytics**: Used for measuring average handling time, resolution rates, and conversation flow analysis
-
-**Status Lifecycle:**
-- **ACTIVE**: Conversation currently in progress with ongoing message exchange
-- **COMPLETED**: Conversation successfully concluded with issue resolved or information provided
-- **FAILED**: Conversation encountered errors or technical failures
-- **ABANDONED**: User left conversation without resolution
-- **TRANSFERRED**: Call transferred to human agent
+No longer supported; scheduled for removal in a future major version.

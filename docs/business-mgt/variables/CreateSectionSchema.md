@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateSectionSchema: ZodObject<CreateSection>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-section.schema.ts:189](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/reservation-mgt/reservation-section.schema.ts#L189)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-section.schema.ts:189](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/reservation-section.schema.ts#L189)
 
 Schema for creating a new floor plan section.
 Omits auto-generated fields.

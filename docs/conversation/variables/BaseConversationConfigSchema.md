@@ -1,10 +1,10 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / BaseConversationConfigSchema
 
-# Variable: BaseConversationConfigSchema
+# ~~Variable: BaseConversationConfigSchema~~
 
 ```ts
 const BaseConversationConfigSchema: ZodObject<{
@@ -115,7 +115,7 @@ const BaseConversationConfigSchema: ZodObject<{
 }, $strip>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:251](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L251)
+Defined in: [src/core/conversation/conversation-config.schema.ts:170](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L170)
 
 Base conversation configuration schema.
 
@@ -123,18 +123,6 @@ Foundation schema for all conversation types capturing the essential attributes 
 between a user and an AI agent. Conversations link to deployment configurations, track message history,
 monitor status progression, and collect voice processing metadata for telephony interactions.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Relationship to Deployments**: N:1 - Multiple conversations use one deployment configuration
-- **Relationship to Projects**: N:1 - Conversations are scoped to projects for organizational grouping
-- **Relationship to Channels**: N:1 - Multiple conversations occur through one channel
-- **Extended By**: ServiceConversationConfigSchema adds conversation-specific fields (id, call transfer, etc.)
-- **Storage**: Primary conversation record with embedded messages for performance
-
-**Conversation Types:**
-- **OTT_CHAT**: Over-the-top chat (web, mobile app messaging)
-- **TELEPHONY_CALL**: Voice phone calls with STT/TTS processing
-- **SMS**: Text message conversations
-- **EMAIL**: Email-based interactions
-- **WHATSAPP**: WhatsApp messaging conversations
+No longer supported; scheduled for removal in a future major version.

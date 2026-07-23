@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../README.md)
 
 ***
 
@@ -14,16 +14,18 @@ Central export point for conversation schemas.
 
 | Enumeration | Description |
 | ------ | ------ |
-| [MessageType](enumerations/MessageType.md) | Message type enum for distinguishing message senders. |
-| [SystemMessageEventType](enumerations/SystemMessageEventType.md) | System message event type enum. |
+| [~~MessageType~~](enumerations/MessageType.md) | Message type enum for distinguishing message senders. |
+| [~~SystemMessageEventType~~](enumerations/SystemMessageEventType.md) | System message event type enum. |
+| [TranslationParticipantRole](enumerations/TranslationParticipantRole.md) | Role a participant plays within a translation session. |
+| [TranslationSessionStatus](enumerations/TranslationSessionStatus.md) | Translation session lifecycle status. |
 
 ## Interfaces
 
 | Interface | Description |
 | ------ | ------ |
-| [ConversationFilters](interfaces/ConversationFilters.md) | Conversation filter options. ConversationFilters |
-| [ConversationSorting](interfaces/ConversationSorting.md) | Conversation sorting options. ConversationSorting |
-| [ConversationQueryOptions](interfaces/ConversationQueryOptions.md) | Conversation query options. ConversationQueryOptions |
+| [~~ConversationFilters~~](interfaces/ConversationFilters.md) | Conversation filter options. ConversationFilters |
+| [~~ConversationSorting~~](interfaces/ConversationSorting.md) | Conversation sorting options. ConversationSorting |
+| [~~ConversationQueryOptions~~](interfaces/ConversationQueryOptions.md) | Conversation query options. ConversationQueryOptions |
 | [CallRequestFilters](interfaces/CallRequestFilters.md) | Call request filter options. CallRequestFilters |
 | [CallRequestSorting](interfaces/CallRequestSorting.md) | Call request sorting options. CallRequestSorting |
 | [CallRequestQueryOptions](interfaces/CallRequestQueryOptions.md) | Call request query options. CallRequestQueryOptions |
@@ -44,21 +46,21 @@ Central export point for conversation schemas.
 
 | Type Alias | Description |
 | ------ | ------ |
-| [Message](type-aliases/Message.md) | Message schema for conversation messages. |
-| [DisplayMessage](type-aliases/DisplayMessage.md) | Display message schema. |
-| [ConversationContext](type-aliases/ConversationContext.md) | Conversation context schema. |
-| [ConversationSummary](type-aliases/ConversationSummary.md) | Conversation summary schema. |
-| [ServiceConversationConfigType](type-aliases/ServiceConversationConfigType.md) | Service conversation configuration schema. |
-| [CallTransfer](type-aliases/CallTransfer.md) | Call transfer schema for tracking call transfer details in telephony conversations. |
-| [ConversationStateHistory](type-aliases/ConversationStateHistory.md) | Conversation state history schema for tracking status changes. |
-| [UserChatMessage](type-aliases/UserChatMessage.md) | User chat message schema. |
-| [AssistantChatMessage](type-aliases/AssistantChatMessage.md) | Assistant chat message schema. |
-| [UserEmailMessage](type-aliases/UserEmailMessage.md) | User email message schema. |
-| [AssistantEmailMessage](type-aliases/AssistantEmailMessage.md) | Assistant email message schema. |
-| [HumanAgentChatMessage](type-aliases/HumanAgentChatMessage.md) | Human agent chat message schema. |
-| [HumanAgentEmailMessage](type-aliases/HumanAgentEmailMessage.md) | Human agent email message schema. |
-| [SystemMessage](type-aliases/SystemMessage.md) | System message schema. |
-| [ChatMessage](type-aliases/ChatMessage.md) | - |
+| [~~Message~~](type-aliases/Message.md) | - |
+| [~~DisplayMessage~~](type-aliases/DisplayMessage.md) | - |
+| [~~ConversationContext~~](type-aliases/ConversationContext.md) | - |
+| [~~ConversationSummary~~](type-aliases/ConversationSummary.md) | - |
+| [~~ServiceConversationConfigType~~](type-aliases/ServiceConversationConfigType.md) | - |
+| [~~CallTransfer~~](type-aliases/CallTransfer.md) | - |
+| [~~ConversationStateHistory~~](type-aliases/ConversationStateHistory.md) | - |
+| [~~UserChatMessage~~](type-aliases/UserChatMessage.md) | - |
+| [~~AssistantChatMessage~~](type-aliases/AssistantChatMessage.md) | - |
+| [~~UserEmailMessage~~](type-aliases/UserEmailMessage.md) | - |
+| [~~AssistantEmailMessage~~](type-aliases/AssistantEmailMessage.md) | - |
+| [~~HumanAgentChatMessage~~](type-aliases/HumanAgentChatMessage.md) | - |
+| [~~HumanAgentEmailMessage~~](type-aliases/HumanAgentEmailMessage.md) | - |
+| [~~SystemMessage~~](type-aliases/SystemMessage.md) | - |
+| [~~ChatMessage~~](type-aliases/ChatMessage.md) | - |
 | [CallingHours](type-aliases/CallingHours.md) | Calling hours configuration for outbound calls. |
 | [BusinessCallRequest](type-aliases/BusinessCallRequest.md) | Business call request schema. |
 | [CreateCallRequest](type-aliases/CreateCallRequest.md) | Schema for creating a new call request. Omits auto-generated fields. |
@@ -87,43 +89,48 @@ Central export point for conversation schemas.
 | [UpdateEmailTemplate](type-aliases/UpdateEmailTemplate.md) | Schema for updating an existing email template. |
 | [UpdateSmsTemplate](type-aliases/UpdateSmsTemplate.md) | Schema for updating an existing SMS template. |
 | [UpdateWhatsappTemplate](type-aliases/UpdateWhatsappTemplate.md) | Schema for updating an existing WhatsApp template. |
-| [TranslationServiceRequest](type-aliases/TranslationServiceRequest.md) | Translation service request schema. |
-| [CreateTranslationServiceRequest](type-aliases/CreateTranslationServiceRequest.md) | Schema for creating a new translation service request. Omits auto-generated fields. |
-| [TranslationConversationConfig](type-aliases/TranslationConversationConfig.md) | Translation conversation configuration schema. |
-| [CreateTranslationParticipant](type-aliases/CreateTranslationParticipant.md) | Schema for creating a new translation participant. Omits auto-generated fields. |
-| [UpdateTranslationParticipant](type-aliases/UpdateTranslationParticipant.md) | Schema for updating an existing translation participant. All fields are optional except id. |
-| [CreateTranslationServiceLog](type-aliases/CreateTranslationServiceLog.md) | Schema for creating a new translation service log. Omits auto-generated fields. |
-| [UpdateTranslationServiceLog](type-aliases/UpdateTranslationServiceLog.md) | Schema for updating an existing translation service log. All fields are optional except id. |
-| [TranslationMessage](type-aliases/TranslationMessage.md) | Translation message schema - represents one translation interaction. |
-| [TranslationParticipant](type-aliases/TranslationParticipant.md) | Translation participant schema. |
-| [TranslationServiceLog](type-aliases/TranslationServiceLog.md) | Translation service log schema. |
+| [TranslationParticipant](type-aliases/TranslationParticipant.md) | A participant in a translation session. |
+| [CreateTranslationParticipant](type-aliases/CreateTranslationParticipant.md) | Creation payload for a new translation participant. |
+| [UpdateTranslationParticipant](type-aliases/UpdateTranslationParticipant.md) | Mutable participant fields; session ownership, external identity, and role are immutable. |
+| [TranslationSessionParticipantRequest](type-aliases/TranslationSessionParticipantRequest.md) | Participant details supplied when requesting a translation session. |
+| [TranslationSessionInitiatorRequest](type-aliases/TranslationSessionInitiatorRequest.md) | Initiating participant details supplied when requesting a translation session. |
+| [TranslationSessionRequest](type-aliases/TranslationSessionRequest.md) | Request to create a two-party translation session. |
+| [TranslationParticipantAccess](type-aliases/TranslationParticipantAccess.md) | Runtime access credentials for one translation participant. |
+| [TranslationSessionAccess](type-aliases/TranslationSessionAccess.md) | Runtime access details returned after creating a translation session. |
+| [TranslationSessionStateHistory](type-aliases/TranslationSessionStateHistory.md) | A single lifecycle transition entry in a session's ordered state history. |
+| [TranslationSession](type-aliases/TranslationSession.md) | Durable root for a participant-to-participant translation session. |
+| [CreateTranslationSession](type-aliases/CreateTranslationSession.md) | Creation payload for a new translation session. Lifecycle and derived fields are set by the system, not the caller. |
+| [UpdateTranslationSession](type-aliases/UpdateTranslationSession.md) | Mutable translation session fields; identity and lifecycle are changed through dedicated operations (see [TransitionTranslationSessionSchema](variables/TransitionTranslationSessionSchema.md)). |
+| [TransitionTranslationSession](type-aliases/TransitionTranslationSession.md) | Command for changing a translation session's lifecycle status. |
+| [TranslationTranscriptEntry](type-aliases/TranslationTranscriptEntry.md) | An immutable completed transcript entry within a translation session. |
+| [CreateTranslationTranscriptEntry](type-aliases/CreateTranslationTranscriptEntry.md) | Creation payload for a new translation transcript entry. |
 
 ## Variables
 
 | Variable | Description |
 | ------ | ------ |
-| [ConversationSummarySchema](variables/ConversationSummarySchema.md) | Conversation summary schema. |
-| [MessageSchema](variables/MessageSchema.md) | Message schema for conversation messages. |
-| [DisplayMessageSchema](variables/DisplayMessageSchema.md) | Display message schema. |
-| [ConversationContextSchema](variables/ConversationContextSchema.md) | Conversation context schema. |
-| [ConversationMessageSchema](variables/ConversationMessageSchema.md) | Union of all conversation message types. |
-| [ConversationStateHistorySchema](variables/ConversationStateHistorySchema.md) | Conversation state history schema for tracking status changes. |
-| [BaseConversationConfigSchema](variables/BaseConversationConfigSchema.md) | Base conversation configuration schema. |
-| [CallTransferSchema](variables/CallTransferSchema.md) | Call transfer schema for tracking call transfer details in telephony conversations. |
-| [ServiceConversationConfigSchema](variables/ServiceConversationConfigSchema.md) | Service conversation configuration schema. |
-| [TestConfigSchema](variables/TestConfigSchema.md) | Test configuration schema. Base configuration for testing AI agents. |
-| [EvaluationSchema](variables/EvaluationSchema.md) | Evaluation schema for running AI agent evaluations. |
-| [ConversationConfigSchema](variables/ConversationConfigSchema.md) | OTT conversation configuration schema. Configuration for OTT (over-the-top) chat widget connections. |
-| [OttConversationConfigSchema](variables/OttConversationConfigSchema.md) | OTT conversation configuration with connection details. |
-| [BaseChatMessageSchema](variables/BaseChatMessageSchema.md) | Base chat message schema. |
-| [BaseEmailMessageSchema](variables/BaseEmailMessageSchema.md) | Base email message schema extending chat message with email-specific fields. |
-| [UserChatMessageSchema](variables/UserChatMessageSchema.md) | User chat message schema. |
-| [AssistantChatMessageSchema](variables/AssistantChatMessageSchema.md) | Assistant chat message schema. |
-| [UserEmailMessageSchema](variables/UserEmailMessageSchema.md) | User email message schema. |
-| [AssistantEmailMessageSchema](variables/AssistantEmailMessageSchema.md) | Assistant email message schema. |
-| [HumanAgentChatMessageSchema](variables/HumanAgentChatMessageSchema.md) | Human agent chat message schema. |
-| [HumanAgentEmailMessageSchema](variables/HumanAgentEmailMessageSchema.md) | Human agent email message schema. |
-| [SystemMessageSchema](variables/SystemMessageSchema.md) | System message schema. |
+| [~~ConversationSummarySchema~~](variables/ConversationSummarySchema.md) | Conversation summary schema. |
+| [~~MessageSchema~~](variables/MessageSchema.md) | Message schema for conversation messages. |
+| [~~DisplayMessageSchema~~](variables/DisplayMessageSchema.md) | Display message schema. |
+| [~~ConversationContextSchema~~](variables/ConversationContextSchema.md) | Conversation context schema. |
+| [~~ConversationMessageSchema~~](variables/ConversationMessageSchema.md) | Union of all conversation message types. |
+| [~~ConversationStateHistorySchema~~](variables/ConversationStateHistorySchema.md) | Conversation state history schema for tracking status changes. |
+| [~~BaseConversationConfigSchema~~](variables/BaseConversationConfigSchema.md) | Base conversation configuration schema. |
+| [~~CallTransferSchema~~](variables/CallTransferSchema.md) | Call transfer schema for tracking call transfer details in telephony conversations. |
+| [~~ServiceConversationConfigSchema~~](variables/ServiceConversationConfigSchema.md) | Service conversation configuration schema. |
+| [~~TestConfigSchema~~](variables/TestConfigSchema.md) | Test configuration schema. Base configuration for testing AI agents. |
+| [~~EvaluationSchema~~](variables/EvaluationSchema.md) | Evaluation schema for running AI agent evaluations. |
+| [~~ConversationConfigSchema~~](variables/ConversationConfigSchema.md) | OTT conversation configuration schema. Configuration for OTT (over-the-top) chat widget connections. |
+| [~~OttConversationConfigSchema~~](variables/OttConversationConfigSchema.md) | OTT conversation configuration with connection details. |
+| [~~BaseChatMessageSchema~~](variables/BaseChatMessageSchema.md) | Base chat message schema. |
+| [~~BaseEmailMessageSchema~~](variables/BaseEmailMessageSchema.md) | Base email message schema extending chat message with email-specific fields. |
+| [~~UserChatMessageSchema~~](variables/UserChatMessageSchema.md) | User chat message schema. |
+| [~~AssistantChatMessageSchema~~](variables/AssistantChatMessageSchema.md) | Assistant chat message schema. |
+| [~~UserEmailMessageSchema~~](variables/UserEmailMessageSchema.md) | User email message schema. |
+| [~~AssistantEmailMessageSchema~~](variables/AssistantEmailMessageSchema.md) | Assistant email message schema. |
+| [~~HumanAgentChatMessageSchema~~](variables/HumanAgentChatMessageSchema.md) | Human agent chat message schema. |
+| [~~HumanAgentEmailMessageSchema~~](variables/HumanAgentEmailMessageSchema.md) | Human agent email message schema. |
+| [~~SystemMessageSchema~~](variables/SystemMessageSchema.md) | System message schema. |
 | [CallingHoursSchema](variables/CallingHoursSchema.md) | Calling hours configuration for outbound calls. |
 | [BusinessCallRequestSchema](variables/BusinessCallRequestSchema.md) | Business call request schema. |
 | [CreateCallRequestSchema](variables/CreateCallRequestSchema.md) | Schema for creating a new call request. Omits auto-generated fields. |
@@ -152,13 +159,18 @@ Central export point for conversation schemas.
 | [UpdateEmailTemplateSchema](variables/UpdateEmailTemplateSchema.md) | Schema for updating an existing email template. |
 | [UpdateSmsTemplateSchema](variables/UpdateSmsTemplateSchema.md) | Schema for updating an existing SMS template. |
 | [UpdateWhatsappTemplateSchema](variables/UpdateWhatsappTemplateSchema.md) | Schema for updating an existing WhatsApp template. |
-| [TranslationServiceRequestSchema](variables/TranslationServiceRequestSchema.md) | Translation service request schema. |
-| [TranslationConversationConfigSchema](variables/TranslationConversationConfigSchema.md) | Translation conversation configuration schema. |
-| [CreateTranslationServiceRequestSchema](variables/CreateTranslationServiceRequestSchema.md) | Schema for creating a new translation service request. Omits auto-generated fields. |
-| [TranslationMessageSchema](variables/TranslationMessageSchema.md) | Translation message schema - represents one translation interaction. |
-| [TranslationParticipantSchema](variables/TranslationParticipantSchema.md) | Translation participant schema. |
-| [CreateTranslationParticipantSchema](variables/CreateTranslationParticipantSchema.md) | Schema for creating a new translation participant. Omits auto-generated fields. |
-| [UpdateTranslationParticipantSchema](variables/UpdateTranslationParticipantSchema.md) | Schema for updating an existing translation participant. All fields are optional except id. |
-| [TranslationServiceLogSchema](variables/TranslationServiceLogSchema.md) | Translation service log schema. |
-| [CreateTranslationServiceLogSchema](variables/CreateTranslationServiceLogSchema.md) | Schema for creating a new translation service log. Omits auto-generated fields. |
-| [UpdateTranslationServiceLogSchema](variables/UpdateTranslationServiceLogSchema.md) | Schema for updating an existing translation service log. All fields are optional except id. |
+| [TranslationParticipantSchema](variables/TranslationParticipantSchema.md) | A participant in a translation session. |
+| [CreateTranslationParticipantSchema](variables/CreateTranslationParticipantSchema.md) | Creation payload for a new translation participant. |
+| [UpdateTranslationParticipantSchema](variables/UpdateTranslationParticipantSchema.md) | Mutable participant fields; session ownership, external identity, and role are immutable. |
+| [TranslationSessionParticipantRequestSchema](variables/TranslationSessionParticipantRequestSchema.md) | Participant details supplied when requesting a translation session. |
+| [TranslationSessionInitiatorRequestSchema](variables/TranslationSessionInitiatorRequestSchema.md) | Initiating participant details supplied when requesting a translation session. |
+| [TranslationSessionRequestSchema](variables/TranslationSessionRequestSchema.md) | Request to create a two-party translation session. |
+| [TranslationParticipantAccessSchema](variables/TranslationParticipantAccessSchema.md) | Runtime access credentials for one translation participant. |
+| [TranslationSessionAccessSchema](variables/TranslationSessionAccessSchema.md) | Runtime access details returned after creating a translation session. |
+| [TranslationSessionStateHistorySchema](variables/TranslationSessionStateHistorySchema.md) | A single lifecycle transition entry in a session's ordered state history. |
+| [TranslationSessionSchema](variables/TranslationSessionSchema.md) | Durable root for a participant-to-participant translation session. |
+| [CreateTranslationSessionSchema](variables/CreateTranslationSessionSchema.md) | Creation payload for a new translation session. Lifecycle and derived fields are set by the system, not the caller. |
+| [UpdateTranslationSessionSchema](variables/UpdateTranslationSessionSchema.md) | Mutable translation session fields; identity and lifecycle are changed through dedicated operations (see [TransitionTranslationSessionSchema](variables/TransitionTranslationSessionSchema.md)). |
+| [TransitionTranslationSessionSchema](variables/TransitionTranslationSessionSchema.md) | Command for changing a translation session's lifecycle status. |
+| [TranslationTranscriptEntrySchema](variables/TranslationTranscriptEntrySchema.md) | An immutable completed transcript entry within a translation session. |
+| [CreateTranslationTranscriptEntrySchema](variables/CreateTranslationTranscriptEntrySchema.md) | Creation payload for a new translation transcript entry. |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const ProductSetItemSchema: ZodObject<ProductSetItem>;
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:80](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/product-management/product-set.schema.ts#L80)
+Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:80](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/product-management/product-set.schema.ts#L80)
 
 Product set item schema.
 Represents a product included in a set with quantity and requirement specifications.

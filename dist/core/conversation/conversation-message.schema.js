@@ -13,6 +13,9 @@ const zod_1 = __importDefault(require("zod"));
  * and agent-originated messages, enabling proper message threading, context tracking, and channel-specific
  * formatting.
  *
+ * @deprecated This module is no longer supported and is scheduled for removal in a future major
+ * version. Do not use these schemas for new integrations. Every export in this file is deprecated.
+ *
  * @module conversation/conversation-message
  */
 /**
@@ -20,6 +23,8 @@ const zod_1 = __importDefault(require("zod"));
  *
  * Identifies who sent a message in a conversation to enable proper message
  * routing, formatting, and context tracking.
+ *
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 var MessageType;
 (function (MessageType) {
@@ -37,6 +42,8 @@ var MessageType;
  *
  * Identifies the type of system event that triggered a system message,
  * used for handover tracking, agent status, and conversation transfers.
+ *
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 var SystemMessageEventType;
 (function (SystemMessageEventType) {
@@ -62,16 +69,7 @@ var SystemMessageEventType;
  * assistant messages. Extended by UserChatMessageSchema and AssistantChatMessageSchema with
  * role-specific identifiers for message threading and conversation flow tracking.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extended By**: UserChatMessageSchema, AssistantChatMessageSchema for role-specific messages
- * - **Relationship**: N:1 - Multiple messages belong to one conversation (via conversation_config_id)
- * - **Storage**: Stored in conversation message arrays and separate message collections
- * - **LLM Context**: llm_conversation_id enables multi-turn context tracking with LLM providers
- *
- * **Message Flow:**
- * - User sends message → UserChatMessage created → Agent processes → AssistantChatMessage generated
- * - Messages linked via user_message_id and assistant_message_id for threading
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.BaseChatMessageSchema = zod_1.default.object({
     conversation_config_id: zod_1.default.string().describe("ID of the conversation configuration this message belongs to (N:1 relationship, references ServiceConversationConfig for conversation context and metadata)"),
@@ -86,16 +84,7 @@ exports.BaseChatMessageSchema = zod_1.default.object({
  * identifier flag. Used as foundation for user and assistant email messages in email-based
  * conversation channels.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseChatMessageSchema with email-specific fields
- * - **Extended By**: UserEmailMessageSchema, AssistantEmailMessageSchema
- * - **Channel**: Used exclusively for EMAIL conversation type
- * - **Threading**: Subject line enables email thread grouping and conversation continuity
- *
- * **Email Features:**
- * - Subject line for email clients and threading
- * - isEmail flag distinguishes email messages from chat messages in unified message stores
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.BaseEmailMessageSchema = exports.BaseChatMessageSchema.safeExtend({
     subject: zod_1.default.string().describe("Subject line of the email message used in email clients and for email thread grouping, typically maintained across conversation for proper threading"),
@@ -108,17 +97,7 @@ exports.BaseEmailMessageSchema = exports.BaseChatMessageSchema.safeExtend({
  * identifiers for message threading and links to the previous assistant message to maintain
  * conversation context and flow.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseChatMessageSchema with user-specific fields
- * - **Message Type**: Always 'user' (MessageType.USER)
- * - **Threading**: Links to previous assistant message via last_assistant_message_id
- * - **Flow**: User message → Agent processes → AssistantChatMessage generated
- *
- * **Message Threading:**
- * - user_message_id: Unique identifier for this user message
- * - last_assistant_message_id: References the assistant's previous message being responded to
- * - Enables tracking conversation turns and maintaining context
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.UserChatMessageSchema = exports.BaseChatMessageSchema.safeExtend({
     message_type: zod_1.default.literal(MessageType.USER).default(MessageType.USER).describe("Message type identifier fixed to 'user' indicating this message was sent by the customer/end-user"),
@@ -132,17 +111,7 @@ exports.UserChatMessageSchema = exports.BaseChatMessageSchema.safeExtend({
  * identifiers and links to the user message being responded to, enabling proper conversation
  * threading and context tracking.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseChatMessageSchema with assistant-specific fields
- * - **Message Type**: Always 'assistant' (MessageType.AGENT)
- * - **Threading**: Links to user message being responded to via last_user_message_id
- * - **Flow**: User message received → Agent generates → AssistantChatMessage created
- *
- * **Message Threading:**
- * - assistant_message_id: Required unique identifier for this assistant message
- * - last_user_message_id: References the user message being responded to
- * - Enables conversation turn tracking and response latency measurement
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.AssistantChatMessageSchema = exports.BaseChatMessageSchema.safeExtend({
     message_type: zod_1.default.literal(MessageType.AGENT).default(MessageType.AGENT).describe("Message type identifier fixed to 'assistant' indicating this message was generated by the AI agent"),
@@ -155,17 +124,7 @@ exports.AssistantChatMessageSchema = exports.BaseChatMessageSchema.safeExtend({
  * Represents an email message sent by a user/customer. Extends base email schema with user-specific
  * fields and optional provider message ID for integration with external email services (Gmail, Outlook, etc.).
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseEmailMessageSchema with user-specific fields
- * - **Message Type**: Always 'user' (MessageType.USER)
- * - **Channel**: Used exclusively for EMAIL conversation type
- * - **Provider Integration**: Links to external email service message IDs
- *
- * **Email Integration:**
- * - provider_message_id enables tracking emails across platforms
- * - Supports Gmail API, Outlook Graph API, SendGrid, etc.
- * - Used for reply-to threading and email service synchronization
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.UserEmailMessageSchema = exports.BaseEmailMessageSchema.safeExtend({
     message_type: zod_1.default.literal(MessageType.USER).default(MessageType.USER).describe("Message type identifier fixed to 'user' indicating this email was sent by the customer/end-user"),
@@ -178,17 +137,7 @@ exports.UserEmailMessageSchema = exports.BaseEmailMessageSchema.safeExtend({
  * email schema with assistant message type, used for automated email responses and email-based
  * customer support interactions.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseEmailMessageSchema with assistant-specific fields
- * - **Message Type**: Always 'assistant' (MessageType.AGENT)
- * - **Channel**: Used exclusively for EMAIL conversation type
- * - **Use Cases**: Automated customer support replies, FAQ responses, ticket acknowledgments
- *
- * **Email Response Features:**
- * - Inherits subject line from BaseEmailMessageSchema for thread continuity
- * - Agent-generated content formatted for email clients
- * - Supports HTML formatting and attachments via message content
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.AssistantEmailMessageSchema = exports.BaseEmailMessageSchema.safeExtend({
     message_type: zod_1.default.literal(MessageType.AGENT).default(MessageType.AGENT).describe("Message type identifier fixed to 'assistant' indicating this email was generated by the AI agent"),
@@ -203,18 +152,7 @@ exports.AssistantEmailMessageSchema = exports.BaseEmailMessageSchema.safeExtend(
  * Used when conversations are handed over from AI to live agents for complex
  * issue resolution or customer preference.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseChatMessageSchema with human agent-specific fields
- * - **Message Type**: Always 'human_agent' (MessageType.HUMAN_AGENT)
- * - **Triggered By**: Handover from AI agent or direct human agent assignment
- * - **Session Tracking**: agent_session_id links to workforce management system
- *
- * @typedef {Object} HumanAgentChatMessage
- * @property {string} message_type - Fixed to 'human_agent'
- * @property {string} agent_message_id - Unique identifier for this human agent message
- * @property {string} agent_session_id - Agent workforce session ID for tracking
- * @property {string} [last_user_message_id] - ID of the user message being responded to
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.HumanAgentChatMessageSchema = exports.BaseChatMessageSchema.safeExtend({
     message_type: zod_1.default.literal(MessageType.HUMAN_AGENT).default(MessageType.HUMAN_AGENT).describe("Message type identifier fixed to 'human_agent' indicating this message was sent by a human support agent"),
@@ -229,16 +167,7 @@ exports.HumanAgentChatMessageSchema = exports.BaseChatMessageSchema.safeExtend({
  * conversations require human intervention for complex issues, escalations,
  * or sensitive customer interactions.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseEmailMessageSchema with human agent-specific fields
- * - **Message Type**: Always 'human_agent' (MessageType.HUMAN_AGENT)
- * - **Channel**: Used exclusively for EMAIL conversation type
- * - **Session Tracking**: agent_session_id links to workforce management system
- *
- * @typedef {Object} HumanAgentEmailMessage
- * @property {string} message_type - Fixed to 'human_agent'
- * @property {string} agent_session_id - Agent workforce session ID
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.HumanAgentEmailMessageSchema = exports.BaseEmailMessageSchema.safeExtend({
     message_type: zod_1.default.literal(MessageType.HUMAN_AGENT).default(MessageType.HUMAN_AGENT).describe("Message type identifier fixed to 'human_agent' indicating this email was sent by a human support agent"),
@@ -254,18 +183,7 @@ exports.HumanAgentEmailMessageSchema = exports.BaseEmailMessageSchema.safeExtend
  * handovers, agent joins/leaves, and transfers. Not directly visible to users
  * but recorded for audit trails and conversation state tracking.
  *
- * @remarks
- * **Architecture Context:**
- * - **Extends**: BaseChatMessageSchema with system-specific fields
- * - **Message Type**: Always 'system' (MessageType.SYSTEM)
- * - **Purpose**: Audit trail, conversation state tracking, event logging
- * - **Visibility**: Typically hidden from end users, visible in admin dashboards
- *
- * @typedef {Object} SystemMessage
- * @property {string} message_type - Fixed to 'system'
- * @property {string} system_message_id - Unique identifier for this system message
- * @property {SystemMessageEventType} event_type - Type of system event
- * @property {Object} [metadata] - Additional event-specific metadata
+ * @deprecated No longer supported; scheduled for removal in a future major version.
  */
 exports.SystemMessageSchema = exports.BaseChatMessageSchema.safeExtend({
     message_type: zod_1.default.literal(MessageType.SYSTEM).default(MessageType.SYSTEM).describe("Message type identifier fixed to 'system' indicating this is a system-generated event message"),

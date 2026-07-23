@@ -1,16 +1,16 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / ConversationStateHistorySchema
 
-# Variable: ConversationStateHistorySchema
+# ~~Variable: ConversationStateHistorySchema~~
 
 ```ts
 const ConversationStateHistorySchema: ZodObject<ConversationStateHistory>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:197](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L197)
+Defined in: [src/core/conversation/conversation-config.schema.ts:153](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L153)
 
 Conversation state history schema for tracking status changes.
 
@@ -18,16 +18,6 @@ Audit trail recording each status transition throughout a conversation's lifecyc
 conversation progression from initiation to completion, understanding conversation flow patterns, and
 analyzing resolution times.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Used In**: ServiceConversationConfig.state_history array
-- **Purpose**: Audit trail for status transitions and conversation lifecycle tracking
-- **Analytics**: Used for measuring average handling time, resolution rates, and conversation flow analysis
-
-**Status Lifecycle:**
-- **ACTIVE**: Conversation currently in progress with ongoing message exchange
-- **COMPLETED**: Conversation successfully concluded with issue resolved or information provided
-- **FAILED**: Conversation encountered errors or technical failures
-- **ABANDONED**: User left conversation without resolution
-- **TRANSFERRED**: Call transferred to human agent
+No longer supported; scheduled for removal in a future major version.

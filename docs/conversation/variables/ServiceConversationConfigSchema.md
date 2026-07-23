@@ -1,16 +1,16 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / ServiceConversationConfigSchema
 
-# Variable: ServiceConversationConfigSchema
+# ~~Variable: ServiceConversationConfigSchema~~
 
 ```ts
 const ServiceConversationConfigSchema: ZodObject<ServiceConversationConfigType>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:332](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L332)
+Defined in: [src/core/conversation/conversation-config.schema.ts:225](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L225)
 
 Service conversation configuration schema.
 
@@ -18,16 +18,6 @@ Complete conversation record extending base configuration with conversation-spec
 provider metadata, call direction, recording URLs, and transfer details. This is the primary
 schema used for storing and retrieving conversation records in the system.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Extends**: BaseConversationConfigSchema with conversation-specific fields
-- **Storage**: Primary conversation entity in database with unique id
-- **Provider Integration**: Tracks external provider IDs for email services, telephony platforms
-- **Call Recordings**: resource_url links to call recording storage for compliance and quality assurance
-
-**Use Cases:**
-- Creating new conversations for inbound/outbound interactions
-- Retrieving conversation history with full message arrays
-- Analyzing call recordings and transfer patterns
-- Integrating with external email providers (Gmail, Outlook, etc.)
+No longer supported; scheduled for removal in a future major version.

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const UpdateSmsRequestSchema: ZodObject<UpdateSmsRequest>;
 ```
 
-Defined in: [src/core/conversation/outbound-sms.schema.ts:79](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/outbound-sms.schema.ts#L79)
+Defined in: [src/core/conversation/outbound-sms.schema.ts:79](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/outbound-sms.schema.ts#L79)
 
 Schema for updating an existing SMS request.
 All fields optional except id (required).

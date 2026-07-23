@@ -1,26 +1,17 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [service-configuration](../README.md) / TextBasedKnowledgeSource
 
-# Type Alias: TextBasedKnowledgeSource
+# ~~Type Alias: TextBasedKnowledgeSource~~
 
 ```ts
-type TextBasedKnowledgeSource = {
-  name?: string | null;
-  content: string;
-};
+type TextBasedKnowledgeSource = CreateTextKnowledgeSource;
 ```
 
-Defined in: [src/core/service-configuration/base-agent-setup.ts:133](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/service-configuration/base-agent-setup.ts#L133)
+Defined in: [src/core/service-configuration/base-agent-setup.ts:23](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/service-configuration/base-agent-setup.ts#L23)
 
-Text-based knowledge source schema.
-Used to create a new knowledge source from raw text during a web agent update.
+## Deprecated
 
-## Type Declaration
-
-| Name | Type | Defined in |
-| ------ | ------ | ------ |
-| <a id="name"></a> `name?` | `string` \| `null` | [src/core/service-configuration/base-agent-setup.ts:22](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/service-configuration/base-agent-setup.ts#L22) |
-| <a id="content"></a> `content` | `string` | [src/core/service-configuration/base-agent-setup.ts:23](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/service-configuration/base-agent-setup.ts#L23) |
+Use [CreateTextKnowledgeSource](CreateTextKnowledgeSource.md) from `knowledge.schema` instead.

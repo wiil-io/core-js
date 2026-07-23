@@ -1,10 +1,10 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / ConversationMessageSchema
 
-# Variable: ConversationMessageSchema
+# ~~Variable: ConversationMessageSchema~~
 
 ```ts
 const ConversationMessageSchema: ZodUnion<readonly [ZodObject<{
@@ -70,9 +70,13 @@ const ConversationMessageSchema: ZodUnion<readonly [ZodObject<{
 }, $strip>]>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:161](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L161)
+Defined in: [src/core/conversation/conversation-config.schema.ts:134](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L134)
 
 Union of all conversation message types.
 
 Discriminated union supporting user, AI agent, human agent, and system messages
 for both chat and email channels.
+
+## Deprecated
+
+No longer supported; scheduled for removal in a future major version.

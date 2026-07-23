@@ -1,31 +1,22 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / UserEmailMessageSchema
 
-# Variable: UserEmailMessageSchema
+# ~~Variable: UserEmailMessageSchema~~
 
 ```ts
 const UserEmailMessageSchema: ZodObject<UserEmailMessage>;
 ```
 
-Defined in: [src/core/conversation/conversation-message.schema.ts:170](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L170)
+Defined in: [src/core/conversation/conversation-message.schema.ts:129](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L129)
 
 User email message schema.
 
 Represents an email message sent by a user/customer. Extends base email schema with user-specific
 fields and optional provider message ID for integration with external email services (Gmail, Outlook, etc.).
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Extends**: BaseEmailMessageSchema with user-specific fields
-- **Message Type**: Always 'user' (MessageType.USER)
-- **Channel**: Used exclusively for EMAIL conversation type
-- **Provider Integration**: Links to external email service message IDs
-
-**Email Integration:**
-- provider_message_id enables tracking emails across platforms
-- Supports Gmail API, Outlook Graph API, SendGrid, etc.
-- Used for reply-to threading and email service synchronization
+No longer supported; scheduled for removal in a future major version.

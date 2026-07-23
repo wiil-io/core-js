@@ -1,16 +1,16 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / CallTransferSchema
 
-# Variable: CallTransferSchema
+# ~~Variable: CallTransferSchema~~
 
 ```ts
 const CallTransferSchema: ZodObject<CallTransfer>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:303](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L303)
+Defined in: [src/core/conversation/conversation-config.schema.ts:207](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L207)
 
 Call transfer schema for tracking call transfer details in telephony conversations.
 
@@ -18,20 +18,6 @@ Captures metadata about call transfers to human agents including transfer type, 
 and outcome. Used for measuring transfer rates, analyzing escalation patterns, and tracking agent
 handoff performance in telephony deployments.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Used In**: ServiceConversationConfig.call_transfer field for telephony conversations
-- **Triggered By**: Agent detecting escalation keywords, user request, or configured transfer conditions
-- **References**: CallTransferConfig from agent configuration for transfer destinations
-- **Analytics**: Used for measuring AI containment rates and identifying improvement areas
-
-**Transfer Types:**
-- **blind**: Immediate unattended transfer without agent introduction (faster, no screening)
-- **warm**: Attended transfer where agent is briefed before caller is connected (professional, allows declining)
-
-**Transfer Lifecycle:**
-- **pending**: Transfer initiated, waiting for recipient to answer
-- **completed**: Transfer successful, caller connected to human agent
-- **failed**: Transfer failed due to busy line, no answer, or technical error
-- **returned**: Call returned to AI agent after human agent consultation
+No longer supported; scheduled for removal in a future major version.

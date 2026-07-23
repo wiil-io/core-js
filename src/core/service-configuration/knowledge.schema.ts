@@ -117,3 +117,26 @@ export const KnowledgeSourceSchema = BaseModelSchema.safeExtend({
  * content storage, and processing information.
  */
 export type KnowledgeSource = z.infer<typeof KnowledgeSourceSchema>;
+
+/**
+ * Zod schema for creating a knowledge source from raw text content.
+ *
+ * Accepts only caller-supplied fields — the raw text and optional naming/metadata. All storage,
+ * processing, tier, and tracking fields are assigned by the system during ingestion. Text knowledge
+ * sources are ingested and stored as `CORPUS`-type knowledge sources.
+ *
+ * @typedef {Object} CreateTextKnowledgeSource
+ * @property {string|null} [name] - Optional human-readable name; the server may auto-name from content if omitted
+ * @property {string} content - Raw text content to ingest (at least 1000 characters)
+ * @property {Record<string, any>} [metadata] - Additional metadata (tags, categories, custom attributes)
+ */
+export const CreateTextKnowledgeSourceSchema = z.object({
+  name: z.string().nullable().optional().describe("Optional human-readable name for the text knowledge source; the server may derive one from the content if omitted"),
+  content: z.string().min(1000, "Content must be at least 1000 characters").describe("Raw text content to ingest as a new knowledge source (minimum 1000 characters; stored as a CORPUS knowledge source)"),
+  metadata: z.record(z.string(), z.any()).optional().describe("Additional metadata for the knowledge source including tags, categories, or custom attributes"),
+}).describe("Payload for creating a knowledge source from raw text content (ingested and stored as a CORPUS knowledge source)");
+
+/**
+ * Type definition for the create-text-knowledge-source payload.
+ */
+export type CreateTextKnowledgeSource = z.infer<typeof CreateTextKnowledgeSourceSchema>;

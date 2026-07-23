@@ -1,10 +1,10 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / BaseEmailMessageSchema
 
-# Variable: BaseEmailMessageSchema
+# ~~Variable: BaseEmailMessageSchema~~
 
 ```ts
 const BaseEmailMessageSchema: ZodObject<{
@@ -17,7 +17,7 @@ const BaseEmailMessageSchema: ZodObject<{
 }, $strip>;
 ```
 
-Defined in: [src/core/conversation/conversation-message.schema.ts:97](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L97)
+Defined in: [src/core/conversation/conversation-message.schema.ts:86](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L86)
 
 Base email message schema extending chat message with email-specific fields.
 
@@ -25,14 +25,6 @@ Extends BaseChatMessageSchema with email-specific attributes including subject l
 identifier flag. Used as foundation for user and assistant email messages in email-based
 conversation channels.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Extends**: BaseChatMessageSchema with email-specific fields
-- **Extended By**: UserEmailMessageSchema, AssistantEmailMessageSchema
-- **Channel**: Used exclusively for EMAIL conversation type
-- **Threading**: Subject line enables email thread grouping and conversation continuity
-
-**Email Features:**
-- Subject line for email clients and threading
-- isEmail flag distinguishes email messages from chat messages in unified message stores
+No longer supported; scheduled for removal in a future major version.

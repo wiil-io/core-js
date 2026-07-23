@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../README.md)
 
 ***
 
@@ -20,13 +20,13 @@ Central export point for all service configuration schemas.
 | [AgentConfigurationDeleteRequest](type-aliases/AgentConfigurationDeleteRequest.md) | - |
 | [AgentDeploymentNode](type-aliases/AgentDeploymentNode.md) | A single deployment node within the agent graph, pairing a deployment configuration with its resolved channel. |
 | [AgentGraph](type-aliases/AgentGraph.md) | Full read-only agent graph. |
+| [~~TextBasedKnowledgeSource~~](type-aliases/TextBasedKnowledgeSource.md) | - |
 | [DynamicBaseAgentSetup](type-aliases/DynamicBaseAgentSetup.md) | Base agent setup schema. |
 | [DynamicModelConfiguration](type-aliases/DynamicModelConfiguration.md) | Model configuration schema. |
 | [DynamicSTTModelConfiguration](type-aliases/DynamicSTTModelConfiguration.md) | Speech-to-text model configuration schema. |
 | [DynamicTTSModelConfiguration](type-aliases/DynamicTTSModelConfiguration.md) | Text-to-speech model configuration schema. |
 | [DynamicAgentProcessingState](type-aliases/DynamicAgentProcessingState.md) | Agent processing state schema for tracking long-running setup operations. |
 | [DynamicAgentSetupResult](type-aliases/DynamicAgentSetupResult.md) | Agent setup result schema. Extends BaseModelSchema to include id, createdAt, and updatedAt fields. |
-| [TextBasedKnowledgeSource](type-aliases/TextBasedKnowledgeSource.md) | Text-based knowledge source schema. Used to create a new knowledge source from raw text during a web agent update. |
 | [CallTransferConfig](type-aliases/CallTransferConfig.md) | Type definition for call transfer configuration. |
 | [DeploymentConfiguration](type-aliases/DeploymentConfiguration.md) | Type definition for deployment configuration. |
 | [CreateDeploymentConfiguration](type-aliases/CreateDeploymentConfiguration.md) | Type definition for creating a new deployment configuration. |
@@ -61,6 +61,7 @@ Central export point for all service configuration schemas.
 | [DeploymentChannelInfo](type-aliases/DeploymentChannelInfo.md) | Type definition for deployment channel with deployment info. |
 | [DeploymentChannelDeletionRequest](type-aliases/DeploymentChannelDeletionRequest.md) | - |
 | [KnowledgeSource](type-aliases/KnowledgeSource.md) | Type definition for Knowledge Source. |
+| [CreateTextKnowledgeSource](type-aliases/CreateTextKnowledgeSource.md) | Type definition for the create-text-knowledge-source payload. |
 | [PhoneConfiguration](type-aliases/PhoneConfiguration.md) | Type definition for Phone Configuration. |
 | [UpdatePhoneConfiguration](type-aliases/UpdatePhoneConfiguration.md) | Type definition for updating an existing phone configuration. |
 | [BasePhoneNumberInfo](type-aliases/BasePhoneNumberInfo.md) | Type definition for base phone number information. |
@@ -98,7 +99,7 @@ Central export point for all service configuration schemas.
 | [AgentConfigurationDeleteRequestSchema](variables/AgentConfigurationDeleteRequestSchema.md) | - |
 | [AgentDeploymentNodeSchema](variables/AgentDeploymentNodeSchema.md) | A single deployment node within the agent graph, pairing a deployment configuration with its resolved channel. |
 | [AgentGraphSchema](variables/AgentGraphSchema.md) | Full read-only agent graph. |
-| [TextBasedKnowledgeSourceSchema](variables/TextBasedKnowledgeSourceSchema.md) | Text-based knowledge source schema. Used to create a new knowledge source from raw text during a web agent update. |
+| [~~TextBasedKnowledgeSourceSchema~~](variables/TextBasedKnowledgeSourceSchema.md) | - |
 | [DynamicBaseAgentSetupSchema](variables/DynamicBaseAgentSetupSchema.md) | Base agent setup schema. |
 | [DynamicModelConfigurationSchema](variables/DynamicModelConfigurationSchema.md) | Model configuration schema. |
 | [DynamicSTTModelConfigurationSchema](variables/DynamicSTTModelConfigurationSchema.md) | Speech-to-text model configuration schema. |
@@ -139,6 +140,7 @@ Central export point for all service configuration schemas.
 | [DeploymentChannelWithDeploymentSchema](variables/DeploymentChannelWithDeploymentSchema.md) | Zod schema for deployment channel with deployment information. |
 | [DeploymentChannelDeletionRequestSchema](variables/DeploymentChannelDeletionRequestSchema.md) | - |
 | [KnowledgeSourceSchema](variables/KnowledgeSourceSchema.md) | Zod schema for Knowledge Source validation. |
+| [CreateTextKnowledgeSourceSchema](variables/CreateTextKnowledgeSourceSchema.md) | Zod schema for creating a knowledge source from raw text content. |
 | [PhoneConfigurationSchema](variables/PhoneConfigurationSchema.md) | Zod schema for Phone Configuration validation. |
 | [UpdatePhoneConfigurationSchema](variables/UpdatePhoneConfigurationSchema.md) | Zod schema for updating an existing phone configuration. |
 | [BasePhoneNumberInfoSchema](variables/BasePhoneNumberInfoSchema.md) | Zod schema for base phone number information. |

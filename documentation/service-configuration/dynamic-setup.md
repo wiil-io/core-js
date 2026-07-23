@@ -200,8 +200,11 @@ This complements `knowledgeSourceIds` (which links **existing** sources): use `k
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
+| content | string | Yes | Raw text content to create as a new knowledge source (minimum 1000 characters) |
 | name | string \| null | No | Optional human-readable name for the text knowledge source |
-| content | string | Yes | Raw text content to create as a new knowledge source (min 1 character) |
+| metadata | object | No | Additional metadata (tags, categories, custom attributes) |
+
+This field uses the canonical `CreateTextKnowledgeSourceSchema` (see [Knowledge & Provisioning → Create Text Knowledge Source](./knowledge-provisioning.md#create-text-knowledge-source)); the created source is stored as a **`CORPUS`** knowledge source.
 
 #### Example (Web Agent with Inline Knowledge)
 

@@ -20,8 +20,7 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./conversation-config.schema"), exports);
 __exportStar(require("./conversation-message.schema"), exports);
-__exportStar(require("./translation-config.schema"), exports);
-__exportStar(require("./translation-conversation.schema"), exports);
+__exportStar(require("./translation-conversation"), exports);
 __exportStar(require("./outbound-call.schema"), exports);
 __exportStar(require("./outbound-email.schema"), exports);
 __exportStar(require("./outbound-sms.schema"), exports);

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -10,6 +10,6 @@
 const DynamicAgentProcessingStateSchema: ZodObject<DynamicAgentProcessingState>;
 ```
 
-Defined in: [src/core/service-configuration/base-agent-setup.ts:100](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/service-configuration/base-agent-setup.ts#L100)
+Defined in: [src/core/service-configuration/base-agent-setup.ts:99](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/service-configuration/base-agent-setup.ts#L99)
 
 Agent processing state schema for tracking long-running setup operations.

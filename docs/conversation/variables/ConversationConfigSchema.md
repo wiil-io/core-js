@@ -1,10 +1,10 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / ConversationConfigSchema
 
-# Variable: ConversationConfigSchema
+# ~~Variable: ConversationConfigSchema~~
 
 ```ts
 const ConversationConfigSchema: ZodObject<{
@@ -14,7 +14,11 @@ const ConversationConfigSchema: ZodObject<{
 }, $strip>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:374](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L374)
+Defined in: [src/core/conversation/conversation-config.schema.ts:273](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L273)
 
 OTT conversation configuration schema.
 Configuration for OTT (over-the-top) chat widget connections.
+
+## Deprecated
+
+No longer supported; scheduled for removal in a future major version.

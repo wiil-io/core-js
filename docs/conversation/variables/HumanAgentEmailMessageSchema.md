@@ -1,16 +1,16 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / HumanAgentEmailMessageSchema
 
-# Variable: HumanAgentEmailMessageSchema
+# ~~Variable: HumanAgentEmailMessageSchema~~
 
 ```ts
 const HumanAgentEmailMessageSchema: ZodObject<HumanAgentEmailMessage>;
 ```
 
-Defined in: [src/core/conversation/conversation-message.schema.ts:247](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-message.schema.ts#L247)
+Defined in: [src/core/conversation/conversation-message.schema.ts:176](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L176)
 
 Human agent email message schema.
 
@@ -18,10 +18,6 @@ Represents an email message sent by a human support agent. Used when email
 conversations require human intervention for complex issues, escalations,
 or sensitive customer interactions.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Extends**: BaseEmailMessageSchema with human agent-specific fields
-- **Message Type**: Always 'human_agent' (MessageType.HUMAN_AGENT)
-- **Channel**: Used exclusively for EMAIL conversation type
-- **Session Tracking**: agent_session_id links to workforce management system
+No longer supported; scheduled for removal in a future major version.

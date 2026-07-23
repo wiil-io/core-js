@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -10,7 +10,6 @@
 const UpdateTranslationParticipantSchema: ZodObject<UpdateTranslationParticipant>;
 ```
 
-Defined in: [src/core/conversation/translation-conversation.schema.ts:108](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/translation-conversation.schema.ts#L108)
+Defined in: src/core/conversation/translation-conversation/translation-participant.schema.ts:44
 
-Schema for updating an existing translation participant.
-All fields are optional except id.
+Mutable participant fields; session ownership, external identity, and role are immutable.

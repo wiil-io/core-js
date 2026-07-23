@@ -105,3 +105,24 @@ export declare const KnowledgeSourceSchema: z.ZodObject<{
  * content storage, and processing information.
  */
 export type KnowledgeSource = z.infer<typeof KnowledgeSourceSchema>;
+/**
+ * Zod schema for creating a knowledge source from raw text content.
+ *
+ * Accepts only caller-supplied fields — the raw text and optional naming/metadata. All storage,
+ * processing, tier, and tracking fields are assigned by the system during ingestion. Text knowledge
+ * sources are ingested and stored as `CORPUS`-type knowledge sources.
+ *
+ * @typedef {Object} CreateTextKnowledgeSource
+ * @property {string|null} [name] - Optional human-readable name; the server may auto-name from content if omitted
+ * @property {string} content - Raw text content to ingest (at least 1000 characters)
+ * @property {Record<string, any>} [metadata] - Additional metadata (tags, categories, custom attributes)
+ */
+export declare const CreateTextKnowledgeSourceSchema: z.ZodObject<{
+    name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    content: z.ZodString;
+    metadata: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
+}, z.core.$strip>;
+/**
+ * Type definition for the create-text-knowledge-source payload.
+ */
+export type CreateTextKnowledgeSource = z.infer<typeof CreateTextKnowledgeSourceSchema>;

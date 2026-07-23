@@ -153,6 +153,30 @@ Provides contextual information and domain knowledge for AI agents.
 }
 ```
 
+### Create Text Knowledge Source
+
+`CreateTextKnowledgeSourceSchema` supports creating a knowledge source directly from **raw text**
+content — no file upload, URL, or crawl. The text is ingested and stored as a **`CORPUS`** knowledge
+source. The payload accepts only caller-supplied fields; all storage, processing, tier, and tracking
+fields are assigned by the system.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| content | string | Yes | Raw text content to ingest (minimum 1000 characters) |
+| name | string \| null | No | Optional name; the server may derive one from the content if omitted |
+| metadata | object | No | Additional metadata (tags, categories, custom attributes) |
+
+```json
+{
+  "name": "Return Policy",
+  "content": "Customers may return unused items within 30 days of purchase with a receipt for a full refund.",
+  "metadata": { "category": "policies" }
+}
+```
+
+> The same schema powers the inline `textKnowledgeSource` field on dynamic web-agent setup
+> (see [Dynamic Agent Setup](./dynamic-setup.md#textbasedknowledgesource-dynamic-knowledge-creation)).
+
 ---
 
 ## ProvisioningConfigChain

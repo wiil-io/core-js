@@ -7,6 +7,7 @@ exports.DynamicAgentSetupResultSchema = exports.DynamicAgentProcessingStateSchem
 const zod_1 = __importDefault(require("zod"));
 const type_definitions_1 = require("../type-definitions");
 const base_schema_1 = require("../base.schema");
+const knowledge_schema_1 = require("./knowledge.schema");
 /**
  * @fileoverview Shared base schemas for dynamic AI assistant setup and model configuration.
  * @module service-configuration/base-agent-setup
@@ -15,17 +16,10 @@ const base_schema_1 = require("../base.schema");
  * channels (phone, web) and reusable provider model configuration schemas.
  */
 /**
- * Text-based knowledge source schema.
- * Used to create a new knowledge source from raw text during a web agent update.
- *
- * @typedef {Object} TextBasedKnowledgeSource
- * @property {string|null} [name] - Optional human-readable name for the text knowledge source
- * @property {string} content - Raw text content to create as a new knowledge source
+ * @deprecated Use {@link CreateTextKnowledgeSourceSchema} from `knowledge.schema` instead.
+ * Retained as an alias for backward compatibility.
  */
-exports.TextBasedKnowledgeSourceSchema = zod_1.default.object({
-    name: zod_1.default.string().nullable().optional().describe("Optional human-readable name for the text knowledge source"),
-    content: zod_1.default.string().min(1, "Content is required").describe("Raw text content to create as a new knowledge source"),
-}).describe("Schema for creating a new text knowledge source during a web agent update");
+exports.TextBasedKnowledgeSourceSchema = knowledge_schema_1.CreateTextKnowledgeSourceSchema;
 /**
  * Base agent setup schema.
  *
@@ -35,7 +29,7 @@ exports.TextBasedKnowledgeSourceSchema = zod_1.default.object({
  * @property {AgentRoleTemplateIdentifier} [role_template_identifier] - Role/persona for the agent
  * @property {AgentCapabilities[]} [capabilities] - List of enabled platform services
  * @property {string[]} [knowledgeSourceIds] - Knowledge source IDs to associate
- * @property {TextBasedKnowledgeSource|null} [textKnowledgeSource] - New text knowledge source to create and associate
+ * @property {CreateTextKnowledgeSource|null} [textKnowledgeSource] - New text knowledge source to create and associate
  * @property {string} [language] - Language ID (e.g., en, es, fr)
  * @property {string} [voice] - Voice ID for voice interactions
  * @property {SupportedProprietor} [providerType] - AI model provider type
@@ -47,7 +41,7 @@ exports.DynamicBaseAgentSetupSchema = zod_1.default.object({
     role_template_identifier: zod_1.default.enum(type_definitions_1.AgentRoleTemplateIdentifier).optional().describe("The role or persona that the agent adopts with this instruction set"),
     capabilities: zod_1.default.array(zod_1.default.enum(type_definitions_1.AgentCapabilities)).optional().default([]).describe("List of platform services (tools) enabled for this agent configuration"),
     knowledgeSourceIds: zod_1.default.array(zod_1.default.string()).optional().describe("List of knowledge source IDs to associate with this assistant"),
-    textKnowledgeSource: exports.TextBasedKnowledgeSourceSchema.nullable().optional().describe("New text knowledge source to create and associate with this web agent"),
+    textKnowledgeSource: knowledge_schema_1.CreateTextKnowledgeSourceSchema.nullable().optional().describe("New text knowledge source to create and associate with this web agent"),
     language: zod_1.default.string().optional().default("en").describe("Language ID for the assistant, e.g., en, es, fr, etc."),
     voice: zod_1.default.string().optional().describe("Voice ID for the assistant, if applicable, used for voice interactions"),
     providerType: zod_1.default.enum(type_definitions_1.SupportedProprietor).nullable().optional().describe("The AI model provider type for this agent configuration, e.g., OPENAI, AZURE, etc."),

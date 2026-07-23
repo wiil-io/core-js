@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: RoomAssignmentType
 
-Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:29](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L29)
+Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:29](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L29)
 
 Room assignment lock type.
 
@@ -14,5 +14,5 @@ Room assignment lock type.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="soft"></a> `SOFT` | `"soft"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:30](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L30) |
-| <a id="hard"></a> `HARD` | `"hard"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:31](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L31) |
+| <a id="soft"></a> `SOFT` | `"soft"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:30](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L30) |
+| <a id="hard"></a> `HARD` | `"hard"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts:31](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/assignment/reservation-room-assignment.schema.ts#L31) |

@@ -1,16 +1,16 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.84**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
 
 ***
 
 [Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [conversation](../README.md) / MessageSchema
 
-# Variable: MessageSchema
+# ~~Variable: MessageSchema~~
 
 ```ts
 const MessageSchema: ZodObject<Message>;
 ```
 
-Defined in: [src/core/conversation/conversation-config.schema.ts:77](https://github.com/wiil-io/core-js/blob/4521ad41802c814feb781bd245fa370931672e1f/src/core/conversation/conversation-config.schema.ts#L77)
+Defined in: [src/core/conversation/conversation-config.schema.ts:57](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-config.schema.ts#L57)
 
 Message schema for conversation messages.
 
@@ -18,9 +18,6 @@ Lightweight message representation used within conversation configurations. Simp
 compared to the full ConversationMessageSchema for efficient storage and retrieval in conversation
 message arrays.
 
-## Remarks
+## Deprecated
 
-**Architecture Context:**
-- **Used In**: Conversation message arrays for quick access
-- **Relationship**: Simplified version of full message schemas (UserChatMessage, AssistantChatMessage, etc.)
-- **Storage**: Embedded within conversation documents for fast message loading
+No longer supported; scheduled for removal in a future major version.
