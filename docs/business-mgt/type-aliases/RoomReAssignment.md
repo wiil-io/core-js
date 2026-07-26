@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
 
 ***
 
@@ -15,7 +15,7 @@ type RoomReAssignment = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:122](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L122)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:122](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L122)
 
 Schema for reassigning a room reservation to a different room instance.
 
@@ -23,7 +23,7 @@ Schema for reassigning a room reservation to a different room instance.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="reservationid"></a> `reservationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:108](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L108) |
-| <a id="fromroominstanceid"></a> `fromRoomInstanceId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:109](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L109) |
-| <a id="toroominstanceid"></a> `toRoomInstanceId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:110](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L110) |
-| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:111](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L111) |
+| <a id="reservationid"></a> `reservationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:108](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L108) |
+| <a id="fromroominstanceid"></a> `fromRoomInstanceId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:109](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L109) |
+| <a id="toroominstanceid"></a> `toRoomInstanceId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:110](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L110) |
+| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:111](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L111) |

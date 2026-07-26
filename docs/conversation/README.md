@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../README.md)
 
 ***
 
@@ -16,8 +16,6 @@ Central export point for conversation schemas.
 | ------ | ------ |
 | [~~MessageType~~](enumerations/MessageType.md) | Message type enum for distinguishing message senders. |
 | [~~SystemMessageEventType~~](enumerations/SystemMessageEventType.md) | System message event type enum. |
-| [TranslationParticipantRole](enumerations/TranslationParticipantRole.md) | Role a participant plays within a translation session. |
-| [TranslationSessionStatus](enumerations/TranslationSessionStatus.md) | Translation session lifecycle status. |
 
 ## Interfaces
 
@@ -89,21 +87,6 @@ Central export point for conversation schemas.
 | [UpdateEmailTemplate](type-aliases/UpdateEmailTemplate.md) | Schema for updating an existing email template. |
 | [UpdateSmsTemplate](type-aliases/UpdateSmsTemplate.md) | Schema for updating an existing SMS template. |
 | [UpdateWhatsappTemplate](type-aliases/UpdateWhatsappTemplate.md) | Schema for updating an existing WhatsApp template. |
-| [TranslationParticipant](type-aliases/TranslationParticipant.md) | A participant in a translation session. |
-| [CreateTranslationParticipant](type-aliases/CreateTranslationParticipant.md) | Creation payload for a new translation participant. |
-| [UpdateTranslationParticipant](type-aliases/UpdateTranslationParticipant.md) | Mutable participant fields; session ownership, external identity, and role are immutable. |
-| [TranslationSessionParticipantRequest](type-aliases/TranslationSessionParticipantRequest.md) | Participant details supplied when requesting a translation session. |
-| [TranslationSessionInitiatorRequest](type-aliases/TranslationSessionInitiatorRequest.md) | Initiating participant details supplied when requesting a translation session. |
-| [TranslationSessionRequest](type-aliases/TranslationSessionRequest.md) | Request to create a two-party translation session. |
-| [TranslationParticipantAccess](type-aliases/TranslationParticipantAccess.md) | Runtime access credentials for one translation participant. |
-| [TranslationSessionAccess](type-aliases/TranslationSessionAccess.md) | Runtime access details returned after creating a translation session. |
-| [TranslationSessionStateHistory](type-aliases/TranslationSessionStateHistory.md) | A single lifecycle transition entry in a session's ordered state history. |
-| [TranslationSession](type-aliases/TranslationSession.md) | Durable root for a participant-to-participant translation session. |
-| [CreateTranslationSession](type-aliases/CreateTranslationSession.md) | Creation payload for a new translation session. Lifecycle and derived fields are set by the system, not the caller. |
-| [UpdateTranslationSession](type-aliases/UpdateTranslationSession.md) | Mutable translation session fields; identity and lifecycle are changed through dedicated operations (see [TransitionTranslationSessionSchema](variables/TransitionTranslationSessionSchema.md)). |
-| [TransitionTranslationSession](type-aliases/TransitionTranslationSession.md) | Command for changing a translation session's lifecycle status. |
-| [TranslationTranscriptEntry](type-aliases/TranslationTranscriptEntry.md) | An immutable completed transcript entry within a translation session. |
-| [CreateTranslationTranscriptEntry](type-aliases/CreateTranslationTranscriptEntry.md) | Creation payload for a new translation transcript entry. |
 
 ## Variables
 
@@ -159,18 +142,3 @@ Central export point for conversation schemas.
 | [UpdateEmailTemplateSchema](variables/UpdateEmailTemplateSchema.md) | Schema for updating an existing email template. |
 | [UpdateSmsTemplateSchema](variables/UpdateSmsTemplateSchema.md) | Schema for updating an existing SMS template. |
 | [UpdateWhatsappTemplateSchema](variables/UpdateWhatsappTemplateSchema.md) | Schema for updating an existing WhatsApp template. |
-| [TranslationParticipantSchema](variables/TranslationParticipantSchema.md) | A participant in a translation session. |
-| [CreateTranslationParticipantSchema](variables/CreateTranslationParticipantSchema.md) | Creation payload for a new translation participant. |
-| [UpdateTranslationParticipantSchema](variables/UpdateTranslationParticipantSchema.md) | Mutable participant fields; session ownership, external identity, and role are immutable. |
-| [TranslationSessionParticipantRequestSchema](variables/TranslationSessionParticipantRequestSchema.md) | Participant details supplied when requesting a translation session. |
-| [TranslationSessionInitiatorRequestSchema](variables/TranslationSessionInitiatorRequestSchema.md) | Initiating participant details supplied when requesting a translation session. |
-| [TranslationSessionRequestSchema](variables/TranslationSessionRequestSchema.md) | Request to create a two-party translation session. |
-| [TranslationParticipantAccessSchema](variables/TranslationParticipantAccessSchema.md) | Runtime access credentials for one translation participant. |
-| [TranslationSessionAccessSchema](variables/TranslationSessionAccessSchema.md) | Runtime access details returned after creating a translation session. |
-| [TranslationSessionStateHistorySchema](variables/TranslationSessionStateHistorySchema.md) | A single lifecycle transition entry in a session's ordered state history. |
-| [TranslationSessionSchema](variables/TranslationSessionSchema.md) | Durable root for a participant-to-participant translation session. |
-| [CreateTranslationSessionSchema](variables/CreateTranslationSessionSchema.md) | Creation payload for a new translation session. Lifecycle and derived fields are set by the system, not the caller. |
-| [UpdateTranslationSessionSchema](variables/UpdateTranslationSessionSchema.md) | Mutable translation session fields; identity and lifecycle are changed through dedicated operations (see [TransitionTranslationSessionSchema](variables/TransitionTranslationSessionSchema.md)). |
-| [TransitionTranslationSessionSchema](variables/TransitionTranslationSessionSchema.md) | Command for changing a translation session's lifecycle status. |
-| [TranslationTranscriptEntrySchema](variables/TranslationTranscriptEntrySchema.md) | An immutable completed transcript entry within a translation session. |
-| [CreateTranslationTranscriptEntrySchema](variables/CreateTranslationTranscriptEntrySchema.md) | Creation payload for a new translation transcript entry. |

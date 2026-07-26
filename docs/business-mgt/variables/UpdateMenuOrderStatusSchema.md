@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const UpdateMenuOrderStatusSchema: ZodObject<UpdateMenuOrderStatus>;
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:192](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/menu-management/menu.order.schema.ts#L192)
+Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:192](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/menu-management/menu.order.schema.ts#L192)
 
 Quick status update schema for menu orders.
 Streamlined update for status transitions.

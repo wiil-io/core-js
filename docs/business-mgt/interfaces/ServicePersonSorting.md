@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ServicePersonSorting
 
-Defined in: [src/core/business-mgt/service-management/service-person.schema.ts:105](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/service-person.schema.ts#L105)
+Defined in: [src/core/business-mgt/service-management/service-person.schema.ts:105](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/service-person.schema.ts#L105)
 
 Service person sorting options.
  ServicePersonSorting
@@ -15,5 +15,5 @@ Service person sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"name"` \| `"commissionPercent"` | Field to sort by | [src/core/business-mgt/service-management/service-person.schema.ts:107](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/service-person.schema.ts#L107) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/service-management/service-person.schema.ts:109](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/service-person.schema.ts#L109) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"name"` \| `"commissionPercent"` | Field to sort by | [src/core/business-mgt/service-management/service-person.schema.ts:107](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/service-person.schema.ts#L107) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/service-management/service-person.schema.ts:109](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/service-person.schema.ts#L109) |

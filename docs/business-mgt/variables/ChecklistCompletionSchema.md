@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const ChecklistCompletionSchema: ZodObject<ChecklistCompletion>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:57](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L57)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:57](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L57)
 
 Checklist completion schema.
 Tracks completion of checklist items defined on Resource.checklistTemplate.

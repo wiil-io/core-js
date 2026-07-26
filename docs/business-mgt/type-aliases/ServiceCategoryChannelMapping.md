@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type ServiceCategoryChannelMapping = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:220](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/business-service-config.schema.ts#L220)
+Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:220](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/business-service-config.schema.ts#L220)
 
 Per-channel service category ID mapping.
 
@@ -21,5 +21,5 @@ Per-channel service category ID mapping.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:70](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/business-service-config.schema.ts#L70) |
-| <a id="externalcategoryid"></a> `externalCategoryId` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:71](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/business-service-config.schema.ts#L71) |
+| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:70](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/business-service-config.schema.ts#L70) |
+| <a id="externalcategoryid"></a> `externalCategoryId` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:71](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/business-service-config.schema.ts#L71) |

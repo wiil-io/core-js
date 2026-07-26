@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: AppointmentAdditionalInfoSorting
 
-Defined in: [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:113](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L113)
+Defined in: [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:113](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L113)
 
 Appointment additional info sorting options.
  AppointmentAdditionalInfoSorting
@@ -15,5 +15,5 @@ Appointment additional info sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"updatedAt"` | Field to sort by | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:115](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L115) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:117](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L117) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"updatedAt"` | Field to sort by | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:115](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L115) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:117](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L117) |

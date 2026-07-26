@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.85**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # ~~Enumeration: SystemMessageEventType~~
 
-Defined in: [src/core/conversation/conversation-message.schema.ts:44](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L44)
+Defined in: [src/core/conversation/conversation-message.schema.ts:44](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L44)
 
 System message event type enum.
 
@@ -21,10 +21,10 @@ No longer supported; scheduled for removal in a future major version.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="handover_requested"></a> `HANDOVER_REQUESTED` | `"handover_requested"` | User or AI requested handover to human agent | [src/core/conversation/conversation-message.schema.ts:46](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L46) |
-| <a id="handover_accepted"></a> `HANDOVER_ACCEPTED` | `"handover_accepted"` | Human agent accepted the handover request | [src/core/conversation/conversation-message.schema.ts:48](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L48) |
-| <a id="handover_completed"></a> `HANDOVER_COMPLETED` | `"handover_completed"` | Handover to human agent completed successfully | [src/core/conversation/conversation-message.schema.ts:50](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L50) |
-| <a id="handover_failed"></a> `HANDOVER_FAILED` | `"handover_failed"` | Handover attempt failed | [src/core/conversation/conversation-message.schema.ts:52](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L52) |
-| <a id="agent_joined"></a> `AGENT_JOINED` | `"agent_joined"` | Human agent joined the conversation | [src/core/conversation/conversation-message.schema.ts:54](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L54) |
-| <a id="agent_left"></a> `AGENT_LEFT` | `"agent_left"` | Human agent left the conversation | [src/core/conversation/conversation-message.schema.ts:56](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L56) |
-| <a id="conversation_transferred"></a> `CONVERSATION_TRANSFERRED` | `"conversation_transferred"` | Conversation transferred to another agent or queue | [src/core/conversation/conversation-message.schema.ts:58](https://github.com/wiil-io/core-js/blob/6053e7078f3edecbec5d4e21789b08d67daeab24/src/core/conversation/conversation-message.schema.ts#L58) |
+| <a id="handover_requested"></a> `HANDOVER_REQUESTED` | `"handover_requested"` | User or AI requested handover to human agent | [src/core/conversation/conversation-message.schema.ts:46](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L46) |
+| <a id="handover_accepted"></a> `HANDOVER_ACCEPTED` | `"handover_accepted"` | Human agent accepted the handover request | [src/core/conversation/conversation-message.schema.ts:48](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L48) |
+| <a id="handover_completed"></a> `HANDOVER_COMPLETED` | `"handover_completed"` | Handover to human agent completed successfully | [src/core/conversation/conversation-message.schema.ts:50](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L50) |
+| <a id="handover_failed"></a> `HANDOVER_FAILED` | `"handover_failed"` | Handover attempt failed | [src/core/conversation/conversation-message.schema.ts:52](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L52) |
+| <a id="agent_joined"></a> `AGENT_JOINED` | `"agent_joined"` | Human agent joined the conversation | [src/core/conversation/conversation-message.schema.ts:54](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L54) |
+| <a id="agent_left"></a> `AGENT_LEFT` | `"agent_left"` | Human agent left the conversation | [src/core/conversation/conversation-message.schema.ts:56](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L56) |
+| <a id="conversation_transferred"></a> `CONVERSATION_TRANSFERRED` | `"conversation_transferred"` | Conversation transferred to another agent or queue | [src/core/conversation/conversation-message.schema.ts:58](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/conversation/conversation-message.schema.ts#L58) |

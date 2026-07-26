@@ -27,9 +27,9 @@ All changes below were verified with `npx tsc --noEmit` (exit 0) after each step
 - Removed `DecommissionConfigSchema` + unused conversation type aliases; removed menu-pricing-rule `priority` (redundant with discount priority).
 - **Deprecated** `conversation-config.schema.ts` and `conversation-message.schema.ts` — every export tagged `@deprecated`.
 
-## Translation domain — normalized rewrite
+## Translation domain — removed
 
-- Replaced legacy `translation-config` / `translation-conversation` schemas with a new **`translation-conversation/`** module: `TranslationSession`, `TranslationParticipant`, `TranslationTranscriptEntry` (renamed from `TranslationUtterance`, plus `sequenceNumber`), request/access DTOs, `internal.ts`, barrel, and README. Dropped `organizationId` (client-facing).
+- The translation module and its documentation were **removed entirely** (`src/core/conversation/translation-conversation/`, `documentation/translation-config.md`, `documentation/translation-conversation.md`) — no longer supported.
 
 ## Documentation
 
