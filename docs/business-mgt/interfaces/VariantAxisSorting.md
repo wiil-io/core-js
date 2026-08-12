@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: VariantAxisSorting
 
-Defined in: [src/core/business-mgt/product-management/product-variant-axis.schema.ts:135](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L135)
+Defined in: [src/core/business-mgt/product-management/product-variant-axis.schema.ts:135](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L135)
 
 Variant axis sorting options.
  VariantAxisSorting
@@ -15,5 +15,5 @@ Variant axis sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"name"` | Field to sort by | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:137](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L137) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:139](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L139) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"name"` | Field to sort by | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:137](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L137) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/product-management/product-variant-axis.schema.ts:139](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant-axis.schema.ts#L139) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -6,12 +6,12 @@
 
 # Enumeration: OttCommunicationType
 
-Defined in: [src/core/type-definitions/service-config.definitions.ts:68](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/service-config.definitions.ts#L68)
+Defined in: [src/core/type-definitions/service-config.definitions.ts:68](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L68)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="text"></a> `TEXT` | `"text"` | [src/core/type-definitions/service-config.definitions.ts:69](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/service-config.definitions.ts#L69) |
-| <a id="voice"></a> `VOICE` | `"voice"` | [src/core/type-definitions/service-config.definitions.ts:70](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/service-config.definitions.ts#L70) |
-| <a id="unified"></a> `UNIFIED` | `"unified"` | [src/core/type-definitions/service-config.definitions.ts:71](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/service-config.definitions.ts#L71) |
+| <a id="text"></a> `TEXT` | `"text"` | [src/core/type-definitions/service-config.definitions.ts:69](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L69) |
+| <a id="voice"></a> `VOICE` | `"voice"` | [src/core/type-definitions/service-config.definitions.ts:70](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L70) |
+| <a id="unified"></a> `UNIFIED` | `"unified"` | [src/core/type-definitions/service-config.definitions.ts:71](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L71) |

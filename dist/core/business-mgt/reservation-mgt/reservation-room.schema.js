@@ -31,7 +31,7 @@ exports.RoomRatePerNightSchema = zod_1.z.object({
  * @property {string} [locationId] - Business location where the room reservation is booked
  * @property {string} [channelId] - Channel that created or owns the booking
  * @property {string} resourceId - Room resource or category being reserved
- * @property {string} guestId - Guest or customer who owns the stay
+ * @property {string} primaryGuestId - Primary guest or customer who owns the stay
  * @property {number} personsNumber - Number of guests in the party
  * @property {number} checkIn - Check-in timestamp
  * @property {number} checkOut - Check-out timestamp
@@ -49,7 +49,7 @@ exports.RoomReservationSchema = base_schema_1.BaseModelSchema.safeExtend({
     locationId: zod_1.z.string().nullable().optional().describe("Business location ID where the room reservation is booked. Null applies when the reservation is not location-specific."),
     channelId: zod_1.z.string().nullable().optional().describe("Channel ID for multi-channel bookings (e.g., web, marketplace, partner)"),
     resourceId: zod_1.z.string().describe("Room type/category ID"),
-    guestId: zod_1.z.string().describe("Guest/customer ID"),
+    primaryGuestId: zod_1.z.string().describe("Primary guest/customer ID"),
     personsNumber: zod_1.z.number().int().positive().describe("Party size"),
     checkIn: zod_1.z.number().describe("Check-in timestamp"),
     checkOut: zod_1.z.number().describe("Check-out timestamp"),

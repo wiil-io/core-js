@@ -24,7 +24,7 @@ export declare const RoomRatePerNightSchema: z.ZodObject<{
  * @property {string} [locationId] - Business location where the room reservation is booked
  * @property {string} [channelId] - Channel that created or owns the booking
  * @property {string} resourceId - Room resource or category being reserved
- * @property {string} guestId - Guest or customer who owns the stay
+ * @property {string} primaryGuestId - Primary guest or customer who owns the stay
  * @property {number} personsNumber - Number of guests in the party
  * @property {number} checkIn - Check-in timestamp
  * @property {number} checkOut - Check-out timestamp
@@ -45,7 +45,7 @@ export declare const RoomReservationSchema: z.ZodObject<{
     locationId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     channelId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     resourceId: z.ZodString;
-    guestId: z.ZodString;
+    primaryGuestId: z.ZodString;
     personsNumber: z.ZodNumber;
     checkIn: z.ZodNumber;
     checkOut: z.ZodNumber;
@@ -87,7 +87,7 @@ export declare const CreateRoomReservationSchema: z.ZodObject<{
     }, z.core.$strip>>>;
     resourceId: z.ZodString;
     personsNumber: z.ZodNumber;
-    guestId: z.ZodString;
+    primaryGuestId: z.ZodString;
     checkIn: z.ZodNumber;
     checkOut: z.ZodNumber;
     ratePerNight: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -116,7 +116,7 @@ export declare const UpdateRoomReservationSchema: z.ZodObject<{
     }, z.core.$strip>>>>;
     resourceId: z.ZodOptional<z.ZodString>;
     personsNumber: z.ZodOptional<z.ZodNumber>;
-    guestId: z.ZodOptional<z.ZodString>;
+    primaryGuestId: z.ZodOptional<z.ZodString>;
     checkIn: z.ZodOptional<z.ZodNumber>;
     checkOut: z.ZodOptional<z.ZodNumber>;
     ratePerNight: z.ZodOptional<z.ZodDefault<z.ZodArray<z.ZodObject<{

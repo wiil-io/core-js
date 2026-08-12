@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type ProductSetChannelMapping = {
 };
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:272](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-set.schema.ts#L272)
+Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:272](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-set.schema.ts#L272)
 
 Product set channel mapping schema.
 Maps product sets to external platform identifiers.
@@ -22,5 +22,5 @@ Maps product sets to external platform identifiers.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/product-management/product-set.schema.ts:61](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-set.schema.ts#L61) |
-| <a id="externalproductsetid"></a> `externalProductSetId` | `string` | [src/core/business-mgt/product-management/product-set.schema.ts:62](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-set.schema.ts#L62) |
+| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/product-management/product-set.schema.ts:61](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-set.schema.ts#L61) |
+| <a id="externalproductsetid"></a> `externalProductSetId` | `string` | [src/core/business-mgt/product-management/product-set.schema.ts:62](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-set.schema.ts#L62) |

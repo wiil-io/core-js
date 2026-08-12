@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: ServiceGratuityMode
 
-Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:37](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/business-service-config.schema.ts#L37)
+Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:37](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/business-service-config.schema.ts#L37)
 
 Service gratuity mode options.
 
@@ -14,6 +14,6 @@ Service gratuity mode options.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="none"></a> `NONE` | `"NONE"` | No gratuity accepted | [src/core/business-mgt/service-management/business-service-config.schema.ts:39](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/business-service-config.schema.ts#L39) |
-| <a id="optional"></a> `OPTIONAL` | `"OPTIONAL"` | Gratuity is optional | [src/core/business-mgt/service-management/business-service-config.schema.ts:41](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/business-service-config.schema.ts#L41) |
-| <a id="required"></a> `REQUIRED` | `"REQUIRED"` | Gratuity is required | [src/core/business-mgt/service-management/business-service-config.schema.ts:43](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/service-management/business-service-config.schema.ts#L43) |
+| <a id="none"></a> `NONE` | `"NONE"` | No gratuity accepted | [src/core/business-mgt/service-management/business-service-config.schema.ts:39](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/business-service-config.schema.ts#L39) |
+| <a id="optional"></a> `OPTIONAL` | `"OPTIONAL"` | Gratuity is optional | [src/core/business-mgt/service-management/business-service-config.schema.ts:41](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/business-service-config.schema.ts#L41) |
+| <a id="required"></a> `REQUIRED` | `"REQUIRED"` | Gratuity is required | [src/core/business-mgt/service-management/business-service-config.schema.ts:43](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/business-service-config.schema.ts#L43) |

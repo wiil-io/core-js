@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: BusinessLocationStatus
 
-Defined in: [src/core/business-mgt/business-location.schema.ts:27](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/business-location.schema.ts#L27)
+Defined in: [src/core/business-mgt/business-location.schema.ts:27](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/business-location.schema.ts#L27)
 
 Business location lifecycle status.
 
@@ -17,5 +17,5 @@ separate boolean active flag.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="active"></a> `ACTIVE` | `"ACTIVE"` | Location is operational and available for use | [src/core/business-mgt/business-location.schema.ts:29](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/business-location.schema.ts#L29) |
-| <a id="inactive"></a> `INACTIVE` | `"INACTIVE"` | Location is not currently operational | [src/core/business-mgt/business-location.schema.ts:31](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/business-location.schema.ts#L31) |
+| <a id="active"></a> `ACTIVE` | `"ACTIVE"` | Location is operational and available for use | [src/core/business-mgt/business-location.schema.ts:29](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/business-location.schema.ts#L29) |
+| <a id="inactive"></a> `INACTIVE` | `"INACTIVE"` | Location is not currently operational | [src/core/business-mgt/business-location.schema.ts:31](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/business-location.schema.ts#L31) |

@@ -32,7 +32,7 @@ export const RoomRatePerNightSchema = z.object({
  * @property {string} [locationId] - Business location where the room reservation is booked
  * @property {string} [channelId] - Channel that created or owns the booking
  * @property {string} resourceId - Room resource or category being reserved
- * @property {string} guestId - Guest or customer who owns the stay
+ * @property {string} primaryGuestId - Primary guest or customer who owns the stay
  * @property {number} personsNumber - Number of guests in the party
  * @property {number} checkIn - Check-in timestamp
  * @property {number} checkOut - Check-out timestamp
@@ -50,7 +50,7 @@ export const RoomReservationSchema = BaseModelSchema.safeExtend({
     locationId: z.string().nullable().optional().describe("Business location ID where the room reservation is booked. Null applies when the reservation is not location-specific."),
     channelId: z.string().nullable().optional().describe("Channel ID for multi-channel bookings (e.g., web, marketplace, partner)"),
     resourceId: z.string().describe("Room type/category ID"),
-    guestId: z.string().describe("Guest/customer ID"),
+    primaryGuestId: z.string().describe("Primary guest/customer ID"),
     personsNumber: z.number().int().positive().describe("Party size"),
     checkIn: z.number().describe("Check-in timestamp"),
     checkOut: z.number().describe("Check-out timestamp"),

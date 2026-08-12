@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: AttributeDefSorting
 
-Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:492](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-config.schema.ts#L492)
+Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:492](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L492)
 
 Attribute definition sorting options.
  AttributeDefSorting
@@ -15,5 +15,5 @@ Attribute definition sorting options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="field"></a> `field` | `"createdAt"` \| `"name"` \| `"slug"` | Field to sort by | [src/core/business-mgt/product-management/product-config.schema.ts:494](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-config.schema.ts#L494) |
-| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/product-management/product-config.schema.ts:496](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/product-management/product-config.schema.ts#L496) |
+| <a id="field"></a> `field` | `"createdAt"` \| `"name"` \| `"slug"` | Field to sort by | [src/core/business-mgt/product-management/product-config.schema.ts:494](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L494) |
+| <a id="direction"></a> `direction` | `"asc"` \| `"desc"` | Sort direction | [src/core/business-mgt/product-management/product-config.schema.ts:496](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L496) |

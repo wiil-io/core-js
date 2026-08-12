@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -15,7 +15,7 @@ type ExternalRef = {
 };
 ```
 
-Defined in: [src/core/type-definitions/business-definitions.ts:13](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/business-definitions.ts#L13)
+Defined in: [src/core/type-definitions/business-definitions.ts:13](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L13)
 
 External reference schema for synchronization with external systems.
 
@@ -23,7 +23,7 @@ External reference schema for synchronization with external systems.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="externalid"></a> `externalId` | `string` | [src/core/type-definitions/business-definitions.ts:7](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/business-definitions.ts#L7) |
-| <a id="source"></a> `source` | `string` | [src/core/type-definitions/business-definitions.ts:8](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/business-definitions.ts#L8) |
-| <a id="url"></a> `url?` | `string` \| `null` | [src/core/type-definitions/business-definitions.ts:9](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/business-definitions.ts#L9) |
-| <a id="syncedat"></a> `syncedAt?` | `number` \| `null` | [src/core/type-definitions/business-definitions.ts:10](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/type-definitions/business-definitions.ts#L10) |
+| <a id="externalid"></a> `externalId` | `string` | [src/core/type-definitions/business-definitions.ts:7](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L7) |
+| <a id="source"></a> `source` | `string` | [src/core/type-definitions/business-definitions.ts:8](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L8) |
+| <a id="url"></a> `url?` | `string` \| `null` | [src/core/type-definitions/business-definitions.ts:9](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L9) |
+| <a id="syncedat"></a> `syncedAt?` | `number` \| `null` | [src/core/type-definitions/business-definitions.ts:10](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L10) |

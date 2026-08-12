@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.86**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: ResourceRevisionDeriveStrategy
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:29](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L29)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:29](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L29)
 
 Strategy for deriving a new resource revision.
 
@@ -14,5 +14,5 @@ Strategy for deriving a new resource revision.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="copy_current"></a> `COPY_CURRENT` | `"copy_current"` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:30](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L30) |
-| <a id="empty"></a> `EMPTY` | `"empty"` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:31](https://github.com/wiil-io/core-js/blob/30793649b5622aaac9a74cee0ec7a703cbadbd5d/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L31) |
+| <a id="copy_current"></a> `COPY_CURRENT` | `"copy_current"` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:30](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L30) |
+| <a id="empty"></a> `EMPTY` | `"empty"` | [src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts:31](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/resource-versioning.schema.ts#L31) |
