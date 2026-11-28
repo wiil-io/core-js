@@ -8,11 +8,12 @@ This document provides comprehensive documentation for the Product Sets domain, 
 2. [ProductSet](#productset)
 3. [ProductSetItem](#productsetitem)
 4. [ProductSetSelector](#productsetselector)
-5. [Display Schemas](#display-schemas)
+5. [Catalog Draft State](#catalog-draft-state)
 6. [Channel Mappings](#channel-mappings)
-7. [Query Options](#query-options)
+7. [Filters](#filters)
 8. [Relationships](#relationships)
 9. [Usage Examples](#usage-examples)
+10. [Best Practices](#best-practices)
 
 ---
 
@@ -29,8 +30,8 @@ The Product Sets domain enables bundling products into packages with flexible pr
 - **Dual targeting modes** - Explicit products or selector-based matching
 - **Flexible pricing** - Fixed price or sum of component products
 - **Variant-level specificity** - Bundle specific variants
-- **Location-specific sets** - Via `locationId`
-- **Version control** - Via `productRevisionId`
+- **External platform synchronization** - Per-integration channel mappings
+- **Draft awareness** - Responses expose any pending working-draft change via `draft`
 
 ---
 
@@ -43,20 +44,21 @@ Represents a bundle or set of products with configurable pricing and targeting.
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| productRevisionId | string \| null | No | null | Version control for product changes |
-| code | string | No | null | Stable internal code for integration matching |
+| code | string \| null | No | - | Stable internal code for integration matching (min 1 character) |
 | name | string | Yes | - | Product set name (min 1 character) |
-| description | string | No | null | Product set description |
-| channelMappings | array | No | null | Per-channel external set ID mappings |
+| description | string \| null | No | - | Product set description |
+| channelMappings | array \| null | No | - | Per-integration external set ID mappings (see [Channel Mappings](#channel-mappings)) |
 | targetingMode | enum | No | "EXPLICIT" | How set selects members (EXPLICIT or SELECTOR) |
 | pricingMode | enum | No | "SUM_OF_ITEMS" | How pricing is calculated |
-| fixedPrice | number | No | null | Set price when pricingMode is FIXED |
-| items | array | No | null | Explicit product members (for EXPLICIT targeting) |
-| selector | object | No | null | Selector definition (for SELECTOR targeting) |
+| fixedPrice | number \| null | No | - | Set price when pricingMode is FIXED (non-negative) |
+| items | array \| null | No | - | [ProductSetItem](#productsetitem) members (for EXPLICIT targeting) |
+| selector | object \| null | No | - | [ProductSetSelector](#productsetselector) definition (for SELECTOR targeting) |
 | isActive | boolean | No | true | Whether product set is active |
-| imageUrl | string | No | null | Public image URL for the set |
-| imageUrls | array | No | null | Multiple image URLs |
-| displayOrder | integer | No | null | Display order in catalog |
+| imageUrl | string (URL) \| null | No | - | Public image URL for the set |
+| imageUrls | string (URL)[] \| null | No | - | Public image URLs for the set |
+| displayOrder | integer \| null | No | - | Display order in catalog |
+| metadata | object \| null | No | - | Free-form key/value metadata |
+| draft | object \| null | No | - | Pending draft change state (read-only, see [Catalog Draft State](#catalog-draft-state)) |
 | createdAt | number | No | auto-generated | Unix timestamp of creation |
 | updatedAt | number | No | auto-generated | Unix timestamp of last update |
 
@@ -78,11 +80,11 @@ Represents a bundle or set of products with configurable pricing and targeting.
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All fields optional except `id` (required). Omitted fields are left unchanged; no defaults are applied.
 
 ### Validation Rules
 
@@ -96,6 +98,7 @@ All fields optional except `id` (required).
 | selector required when targetingMode is SELECTOR | "selector is required when targetingMode is SELECTOR" |
 | items empty when targetingMode is SELECTOR | "items must be empty when targetingMode is SELECTOR" |
 | No duplicate productId + productVariantId combinations | "Duplicate productId + productVariantId combination is not allowed in a product set" |
+| imageUrl and imageUrls entries are valid URLs | URL validation |
 
 ### Example
 
@@ -114,7 +117,45 @@ All fields optional except `id` (required).
   ],
   "isActive": true,
   "displayOrder": 1,
-  "imageUrl": "https://example.com/images/home-office-kit.jpg"
+  "imageUrl": "https://example.com/images/home-office-kit.jpg",
+  "imageUrls": [
+    "https://example.com/images/home-office-kit.jpg",
+    "https://example.com/images/home-office-kit-contents.jpg"
+  ]
+}
+```
+
+### Example (Response)
+
+```json
+{
+  "id": "set_home_office_kit",
+  "createdAt": 1699900000000,
+  "updatedAt": 1699986400000,
+  "code": "HOME-OFFICE-KIT",
+  "name": "Home Office Starter Kit",
+  "description": "Everything you need to set up your home office",
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalProductSetId": "gid://shopify/Product/9001"
+    }
+  ],
+  "targetingMode": "EXPLICIT",
+  "pricingMode": "FIXED",
+  "fixedPrice": 299.99,
+  "items": [
+    { "productId": "desk_lamp_id", "productVariantId": "variant_black_id", "quantity": 1, "isRequired": true, "displayOrder": 1 },
+    { "productId": "keyboard_id", "productVariantId": null, "quantity": 1, "isRequired": true, "displayOrder": 2 }
+  ],
+  "selector": null,
+  "isActive": true,
+  "imageUrl": "https://example.com/images/home-office-kit.jpg",
+  "imageUrls": null,
+  "displayOrder": 1,
+  "metadata": { "promo": true },
+  "draft": { "state": "UPDATED" }
 }
 ```
 
@@ -129,10 +170,10 @@ Represents a product included in a product set with quantity and requirement spe
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | productId | string | Yes | - | Product ID included in set |
-| productVariantId | string | No | null | Specific variant ID included (if applicable) |
+| productVariantId | string \| null | No | - | Specific variant ID included; null or omitted allows any variant |
 | quantity | integer | Yes | - | Quantity of this product (positive) |
 | isRequired | boolean | No | true | Whether product is required in set |
-| displayOrder | integer | No | null | Display order inside the set |
+| displayOrder | integer | No | - | Display order inside the set (lower first) |
 
 ### Validation Rules
 
@@ -165,9 +206,9 @@ Defines criteria for dynamically selecting products to include in a set.
 | productIdsAny | array | No | [] | Any matching catalog product IDs (max 5000) |
 | productIdsAll | array | No | [] | All required catalog product IDs (max 5000) |
 | allProducts | boolean | No | false | Include all catalog products |
-| quantityExact | integer | No | null | Require exact matched quantity |
-| quantityMin | integer | No | null | Require minimum matched quantity |
-| quantityMax | integer | No | null | Cap maximum matched quantity |
+| quantityExact | integer | No | - | Require exact matched quantity (positive) |
+| quantityMin | integer | No | - | Require minimum matched quantity (non-negative) |
+| quantityMax | integer | No | - | Cap maximum matched quantity (positive) |
 
 ### Validation Rules
 
@@ -205,40 +246,18 @@ Defines criteria for dynamically selecting products to include in a set.
 
 ---
 
-## Display Schemas
+## Catalog Draft State
 
-### ProductSetItemDisplay
+Product sets may carry a pending change from a working draft. Responses expose only its state:
 
-Extended item schema with resolved product data.
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| state | enum | Yes | `CREATED` (created in the draft, not live until published), `UPDATED` (live; the draft holds pending content), `DELETED` (live; publishing deletes it) |
 
-| Field | Type | Description |
-|-------|------|-------------|
-| (all ProductSetItem fields) | - | Inherited from ProductSetItem |
-| product | object | Resolved BusinessProduct snapshot (optional) |
+`draft` is read-only, `null` or absent when the set has no pending change, and is never accepted on create or update.
 
-### ProductSetDisplay
-
-Extended set schema with resolved items and computed pricing.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| (all ProductSet fields except items) | - | Inherited from ProductSet |
-| items | array | ProductSetItemDisplay array with resolved data |
-| resolvedPrice | number | Computed display price for the set (nullable) |
-
-### Resolved Price Calculation
-
-For `SUM_OF_ITEMS` pricing mode:
-```javascript
-resolvedPrice = items.reduce((sum, item) => {
-  const price = item.product?.price ?? 0;
-  return sum + (price * item.quantity);
-}, 0);
-```
-
-For `FIXED` pricing mode:
-```javascript
-resolvedPrice = fixedPrice;
+```json
+{ "draft": { "state": "CREATED" } }
 ```
 
 ---
@@ -249,63 +268,50 @@ resolvedPrice = fixedPrice;
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| channelId | string | Yes | Platform identifier (e.g., "shopify", "amazon") |
-| externalProductSetId | string | Yes | Set ID in external platform |
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID |
+| businessIntegrationProvider | enum | Yes | Provider, e.g. `SHOPIFY`, `ETSY`, `SQUARE`, `ZOHO_COMMERCE`, `LIGHTSPEED`, `OTHER` |
+| externalProductSetId | string | Yes | Set ID in the external platform |
 
 ### Example
 
 ```json
 {
   "channelMappings": [
-    { "channelId": "shopify", "externalProductSetId": "bundle_12345" },
-    { "channelId": "amazon", "externalProductSetId": "kit_B00ABC123" }
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalProductSetId": "bundle_12345"
+    },
+    {
+      "businessIntegrationConfigurationId": "bic_etsy_shop",
+      "businessIntegrationProvider": "ETSY",
+      "externalProductSetId": "listing_987654"
+    }
   ]
 }
 ```
 
 ---
 
-## Query Options
+## Filters
 
-### Filters
+`ProductSetFilters` - filter options for listing product sets.
 
 | Field | Type | Description |
 |-------|------|-------------|
 | search | string | Text search across name/description |
-| productRevisionId | string | Filter by product revision |
 | locationId | string | Filter by location |
 | code | string | Filter by internal code |
 | targetingMode | enum | Filter by targeting mode (EXPLICIT/SELECTOR) |
 | isActive | boolean | Filter by active status |
 | pricingMode | enum | Filter by pricing mode (FIXED/SUM_OF_ITEMS) |
 
-### Sorting
-
-**Fields:** `name`, `createdAt`, `displayOrder`
-
-**Directions:** `asc`, `desc`
-
-### Pagination
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| page | integer | Yes | Page number (1-indexed) |
-| pageSize | integer | Yes | Items per page |
-
-### Example Query
+### Example
 
 ```json
 {
-  "page": 1,
-  "pageSize": 20,
-  "filters": {
-    "isActive": true,
-    "pricingMode": "FIXED"
-  },
-  "sorting": {
-    "field": "displayOrder",
-    "direction": "asc"
-  }
+  "isActive": true,
+  "pricingMode": "FIXED"
 }
 ```
 

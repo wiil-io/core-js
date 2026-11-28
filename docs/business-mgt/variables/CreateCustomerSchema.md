@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,8 @@
 const CreateCustomerSchema: ZodObject<CreateCustomer>;
 ```
 
-Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:82](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/customer-management/customer.schema.ts#L82)
+Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:191](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/customer-management/customer.schema.ts#L191)
 
 Schema for creating a new customer.
-Omits auto-generated fields and channelId (set by system).
+Omits auto-generated fields and the server-managed verification,
+anonymization, and resolution state.

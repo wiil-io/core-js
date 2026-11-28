@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,15 +10,8 @@
 const DeploymentChannelUpdateRequestSchema: ZodObject<DeploymentChannelUpdate>;
 ```
 
-Defined in: [src/core/service-configuration/interaction-channels.schema.ts:361](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/interaction-channels.schema.ts#L361)
+Defined in: [src/core/service-configuration/interaction-channels.schema.ts:411](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/interaction-channels.schema.ts#L411)
 
-Zod schema for updating deployment channel.
+Zod schema for updating an existing deployment channel.
 
-Supports partial updates to existing deployment channels. All fields are optional except id.
-
-## Remarks
-
-**Architecture Context:**
-- **Purpose**: Enables modification of channel settings without recreating the deployment
-- **Validation**: Partial validation ensures only provided fields are validated
-- **Usage**: Used by API endpoints for channel updates
+All fields except `id` are optional; only the supplied fields are changed.

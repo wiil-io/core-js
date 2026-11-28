@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -8,18 +8,20 @@
 
 ```ts
 type ServiceCategoryChannelMapping = {
-  channelId: string;
   externalCategoryId: string;
+  businessIntegrationConfigurationId: string;
+  businessIntegrationProvider: BusinessIntegrationProvider;
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:220](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/business-service-config.schema.ts#L220)
+Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:240](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/business-service-config.schema.ts#L240)
 
-Per-channel service category ID mapping.
+Per-integration external service category ID mapping.
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:70](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/business-service-config.schema.ts#L70) |
-| <a id="externalcategoryid"></a> `externalCategoryId` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:71](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/business-service-config.schema.ts#L71) |
+| <a id="externalcategoryid"></a> `externalCategoryId` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:90](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/business-service-config.schema.ts#L90) |
+| <a id="businessintegrationconfigurationid"></a> `businessIntegrationConfigurationId` | `string` | [src/core/type-definitions/business-definitions.ts:39](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L39) |
+| <a id="businessintegrationprovider"></a> `businessIntegrationProvider` | [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md) | [src/core/type-definitions/business-definitions.ts:40](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L40) |

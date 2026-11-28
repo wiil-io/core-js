@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,4 +10,15 @@
 const BusinessPhoneNumberPurchaseRequestSchema: ZodObject<BusinessPhoneNumberPurchaseRequest>;
 ```
 
-Defined in: [src/core/service-configuration/phone-number.schema.ts:187](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L187)
+Defined in: [src/core/service-configuration/phone-number.schema.ts:159](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L159)
+
+Zod schema for a business phone number purchase request.
+
+## Example
+
+```typescript
+const request: BusinessPhoneNumberPurchaseRequest = {
+  phoneNumber: '+12125551234',
+  friendlyName: 'Main Support Line'
+};
+```

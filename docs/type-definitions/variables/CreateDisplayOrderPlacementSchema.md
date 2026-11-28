@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,6 +10,6 @@
 const CreateDisplayOrderPlacementSchema: ZodObject<CreateDisplayOrderPlacement>;
 ```
 
-Defined in: [src/core/type-definitions/display-order.ts:103](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L103)
+Defined in: [src/core/type-definitions/display-order.ts:76](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L76)
 
 Create display order placement schema for create-time positioning.

@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../base.schema";
 import { BusinessSupportServices } from "../type-definitions/account-definitions";
+import { withoutUpdateDefaults } from "../utils/update-schema.utils";
+import { KnowledgeSourceSchema } from "./knowledge.schema";
 
 /**
  * @fileoverview Instruction configuration schema definitions.
@@ -36,7 +38,7 @@ import { BusinessSupportServices } from "../type-definitions/account-definitions
  * @property {string} id - Unique identifier for the instruction configuration
  * @property {string} instructionName - System-readable name, typically auto-generated based on role (e.g., 'customer-support-agent')
  * @property {string} role - The role or persona the agent should adopt (e.g., 'Customer Support Specialist', 'Sales Representative')
- * @property {string} introductionMessage - Initial greeting message presented to users when starting a conversation
+ * @property {string} [introductionMessage] - Initial greeting message presented to users when starting a conversation
  * @property {string} instructions - Detailed instructions that guide agent behavior, responses, conversation flow, and decision-making processes
  * @property {string} guardrails - Safety and behavioral constraints the agent must follow, including compliance rules, forbidden topics, and ethical guidelines
  * @property {string[]} [requiredSkills] - Specific skills or capabilities required for this instruction set (e.g., 'appointment_booking', 'order_management')
@@ -44,10 +46,13 @@ import { BusinessSupportServices } from "../type-definitions/account-definitions
  * @property {string} [serviceId] - ID of the service this instruction configuration is associated with for organizational purposes
  * @property {BusinessSupportServices[]} [supportedServices=[]] - Platform business services (tools) enabled for this agent, such as appointment management or order processing
  * @property {string[]} [tools] - Tool identifiers the agent can use with this instruction set for extended capabilities
- * @property {boolean} [isTemplate=false] - Whether this is a reusable template for creating other instruction configurations
- * @property {boolean} isPrimary - Whether this is the primary system instruction configuration template used as a baseline
+ * @property {boolean} [isTemplate=false] - Whether this is a reusable template for creating other instruction configurations (fixed at creation)
+ * @property {boolean} isPrimary - Whether this is the primary system instruction configuration template used as a baseline (fixed at creation)
  * @property {Record<string, any>} [metadata] - Additional metadata for the instruction configuration, such as version info or custom attributes
  * @property {string[]} [knowledgeSourceIds=[]] - Array of IDs referencing knowledge sources that provide context and information for this instruction set
+ * @property {KnowledgeSource[]} [knowledgeSources=[]] - Read-only. Hydrated knowledge sources referenced by knowledgeSourceIds
+ * @property {number} activeDeployments - Read-only. Number of active deployments using this instruction configuration (default: 0)
+ * @property {boolean|null} [isSystemManaged] - Read-only. Whether this instruction configuration is managed by the platform
  * @property {number} [createdAt] - Unix timestamp (milliseconds) when the configuration was created
  * @property {number} [updatedAt] - Unix timestamp (milliseconds) when the configuration was last updated
  *
@@ -62,6 +67,8 @@ import { BusinessSupportServices } from "../type-definitions/account-definitions
  *   guardrails: 'Never share sensitive customer data...',
  *   supportedServices: [BusinessSupportServices.APPOINTMENT_MANAGEMENT],
  *   knowledgeSourceIds: ['789*'],
+ *   knowledgeSources: [],
+ *   activeDeployments: 2,
  *   isTemplate: false,
  *   isPrimary: false,
  *   createdAt: Date.now(),
@@ -72,7 +79,7 @@ import { BusinessSupportServices } from "../type-definitions/account-definitions
 export const InstructionConfigurationSchema = BaseModelSchema.safeExtend({
     instructionName: z.string().describe("System-readable name for the instruction configuration, typically auto-generated based on the role (e.g., 'customer-support-agent', 'sales-representative')"),
     role: z.string().describe("The role or persona the agent should adopt during conversations (e.g., 'Customer Support Specialist', 'Sales Representative', 'Technical Advisor')"),
-    introductionMessage: z.string().describe("Initial greeting message presented to users when starting a conversation with the agent"),
+    introductionMessage: z.string().optional().describe("Initial greeting message presented to users when starting a conversation with the agent"),
     instructions: z.string().describe("Detailed instructions that fundamentally define how the agent operates, including behavioral guidelines, conversation flow, response patterns, and decision-making processes"),
     guardrails: z.string().describe("Safety and behavioral constraints the agent must strictly follow, including compliance rules, forbidden topics, ethical guidelines, and escalation criteria"),
     requiredSkills: z.array(z.string()).optional().describe("Specific skills or capabilities required for this instruction set (e.g., 'appointment_booking', 'order_management', 'technical_troubleshooting')"),
@@ -80,10 +87,13 @@ export const InstructionConfigurationSchema = BaseModelSchema.safeExtend({
     serviceId: z.string().optional().describe("ID of the parent service this instruction configuration is associated with for organizational and access control purposes"),
     supportedServices: z.array(z.enum(BusinessSupportServices)).optional().default([]).describe("Array of platform business services (tools) enabled for this agent, such as appointment management, order processing, or payment handling"),
     tools: z.array(z.string()).optional().describe("Array of tool identifiers the agent can use with this instruction set for extended capabilities and integrations"),
-    isTemplate: z.boolean().optional().default(false).describe("Whether this instruction configuration is a reusable template that can be used as a baseline for creating other instruction configurations"),
-    isPrimary: z.boolean().default(false).describe("Whether this is the primary system instruction configuration template used as the default baseline for new instruction configurations"),
+    isTemplate: z.boolean().optional().default(false).describe("Whether this instruction configuration is a reusable template that can be used as a baseline for creating other instruction configurations. Set at creation; not changeable by update"),
+    isPrimary: z.boolean().default(false).describe("Whether this is the primary system instruction configuration template used as the default baseline for new instruction configurations. Set at creation; not changeable by update"),
     metadata: z.record(z.string(), z.any()).optional().describe("Additional metadata for the instruction configuration, such as version information, tags, custom attributes, or categorization data"),
     knowledgeSourceIds: z.array(z.string()).optional().default([]).describe("Array of IDs referencing knowledge sources that provide contextual information, documentation, and domain knowledge for this instruction set (1:N relationship with Knowledge Sources)"),
+    knowledgeSources: z.array(KnowledgeSourceSchema).optional().default([]).describe("Read-only. Complete knowledge source records referenced by knowledgeSourceIds, hydrated by the platform"),
+    activeDeployments: z.number().default(0).describe("Read-only. Number of active deployments currently using this instruction configuration"),
+    isSystemManaged: z.boolean().nullable().optional().describe("Read-only. Whether this instruction configuration is managed by the platform rather than the organization"),
 });
 
 /**
@@ -97,11 +107,8 @@ export type InstructionConfiguration = z.infer<typeof InstructionConfigurationSc
 /**
  * Zod schema for creating a new instruction configuration.
  *
- * Omits auto-generated fields (id, timestamps) that are populated by the system.
- *
- * @remarks
- * This schema enforces required fields for instruction creation while excluding
- * fields that are automatically generated by the system.
+ * Omits auto-generated fields (id, timestamps) and the read-only fields (knowledgeSources,
+ * activeDeployments, isSystemManaged) that are populated by the system.
  *
  * @example
  * ```typescript
@@ -122,6 +129,9 @@ export const CreateInstructionConfigurationSchema = InstructionConfigurationSche
     id: true,
     createdAt: true,
     updatedAt: true,
+    knowledgeSources: true,
+    activeDeployments: true,
+    isSystemManaged: true,
 });
 
 /**
@@ -130,17 +140,18 @@ export const CreateInstructionConfigurationSchema = InstructionConfigurationSche
  * Represents the payload required to create a new instruction configuration,
  * excluding system-generated fields.
  */
-export type CreateInstructionConfiguration = z.infer<typeof CreateInstructionConfigurationSchema>;
+export type CreateInstructionConfiguration = z.input<typeof CreateInstructionConfigurationSchema>;
 
 /**
  * Zod schema for updating an existing instruction configuration.
  *
- * All fields from CreateInstructionConfigurationSchema are optional (partial),
+ * All fields from CreateInstructionConfigurationSchema are optional (partial) and keep no defaults,
  * with the id field required to identify the configuration to update.
  *
  * @remarks
  * Supports partial updates - only include the fields you want to modify.
- * The id field is mandatory to specify which instruction configuration to update.
+ * `isTemplate` and `isPrimary` are fixed at creation and cannot be updated.
+ * `supportedServices` and `knowledgeSourceIds` also accept null.
  *
  * @example
  * ```typescript
@@ -151,13 +162,34 @@ export type CreateInstructionConfiguration = z.infer<typeof CreateInstructionCon
  * };
  * ```
  */
-export const UpdateInstructionConfigurationSchema = CreateInstructionConfigurationSchema.partial().safeExtend({
-    id: z.string(),
-});
+export const UpdateInstructionConfigurationSchema = withoutUpdateDefaults(CreateInstructionConfigurationSchema.omit({
+    isTemplate: true,
+    isPrimary: true,
+    supportedServices: true,
+    knowledgeSourceIds: true,
+}).partial().safeExtend({
+    id: z.string().describe("Unique identifier of the instruction configuration to update"),
+    supportedServices: z.array(z.enum(BusinessSupportServices)).nullable().optional().describe("Array of platform business services (tools) enabled for this agent, such as appointment management, order processing, or payment handling"),
+    knowledgeSourceIds: z.array(z.string()).nullable().optional().describe("Array of IDs referencing knowledge sources that provide contextual information for this instruction set"),
+}));
 
 /**
  * Type definition for updating an existing instruction configuration.
  *
  * Represents a partial update payload with required id field.
  */
-export type UpdateInstructionConfiguration = z.infer<typeof UpdateInstructionConfigurationSchema>;
+export type UpdateInstructionConfiguration = z.input<typeof UpdateInstructionConfigurationSchema>;
+
+/**
+ * Zod schema for the lightweight instruction reference populated on deployment configurations.
+ */
+export const InstructionInfoSchema = z.object({
+    id: z.string().describe("Unique identifier of the instruction configuration"),
+    instructionName: z.string().describe("System-readable name of the instruction configuration"),
+    role: z.string().describe("The role or persona the agent adopts with this instruction set"),
+}).describe("Lightweight instruction configuration reference populated on deployment configurations");
+
+/**
+ * Type definition for the lightweight instruction reference.
+ */
+export type InstructionInfo = z.infer<typeof InstructionInfoSchema>;

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -13,11 +13,13 @@ type BusinessPhoneNumberPurchaseRequest = {
 };
 ```
 
-Defined in: [src/core/service-configuration/phone-number.schema.ts:192](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L192)
+Defined in: [src/core/service-configuration/phone-number.schema.ts:167](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L167)
+
+Type definition for a business phone number purchase request.
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="phonenumber"></a> `phoneNumber` | `string` | [src/core/service-configuration/phone-number.schema.ts:188](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L188) |
-| <a id="friendlyname"></a> `friendlyName?` | `string` | [src/core/service-configuration/phone-number.schema.ts:189](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L189) |
+| <a id="phonenumber"></a> `phoneNumber` | `string` | [src/core/service-configuration/phone-number.schema.ts:160](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L160) |
+| <a id="friendlyname"></a> `friendlyName?` | `string` | [src/core/service-configuration/phone-number.schema.ts:161](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L161) |

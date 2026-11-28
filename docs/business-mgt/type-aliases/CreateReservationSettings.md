@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,53 +10,79 @@
 type CreateReservationSettings = {
   locationId?: string | null;
   table?:   | {
-     settingType: ReservationSettingType;
-     defaultDurationMinutes: number;
-     turnoverMinutes: number;
-     slotIntervalMinutes: number;
+     customerActivityPolicy?: {
+        creationLimits: {
+           maxCount: number;
+           windowMinutes: number;
+        }[];
+        maxOutstanding: number | null;
+     };
+     disableWebCatalog?: boolean;
+     settingType?:   | CAPACITY
+        | RESOURCE_SPECIFIC;
+     defaultDurationMinutes?: number;
+     turnoverMinutes?: number;
+     slotIntervalMinutes?: number;
      maxPartySize?: number | null;
-     advanceBookingDays: number;
+     advanceBookingDays?: number;
+     tableHoldMinutes?: number;
+     waitlistEnabled?: boolean;
    }
      | null;
   room?:   | {
-     checkInTime: string;
-     checkOutTime: string;
-     minStayNights: number;
+     customerActivityPolicy?: {
+        creationLimits: {
+           maxCount: number;
+           windowMinutes: number;
+        }[];
+        maxOutstanding: number | null;
+     };
+     disableWebCatalog?: boolean;
+     checkInTime?: string;
+     checkOutTime?: string;
+     minStayNights?: number;
      maxStayNights?: number | null;
-     advanceBookingDays: number;
+     advanceBookingDays?: number;
    }
      | null;
   rental?:   | {
-     tiers: {
-        id: string;
-        name: string;
-        durationMinutes: number;
-        sortOrder: number;
-     }[];
-     requireWaiver: boolean;
-     requireIdVerification: boolean;
+     lateFeePolicy?: {
+        enabled?: boolean;
+        graceMinutes?: number;
+        amount?: number;
+     };
+     customerActivityPolicy?: {
+        creationLimits: {
+           maxCount: number;
+           windowMinutes: number;
+        }[];
+        maxOutstanding: number | null;
+     };
+     disableWebCatalog?: boolean;
+     requireWaiver?: boolean;
+     requireIdVerification?: boolean;
      defaultDepositPercent?: number | null;
    }
      | null;
-  supportTableReservations: boolean;
-  supportRoomReservations: boolean;
-  supportRentalReservations: boolean;
+  supportTableReservations?: boolean;
+  supportRoomReservations?: boolean;
+  supportRentalReservations?: boolean;
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:146](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L146)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:286](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L286)
 
 Schema for creating reservation settings.
-Omits auto-generated fields.
+Omits auto-generated fields and the read-only catalog external master.
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L106) |
-| <a id="table"></a> `table?` | \| \{ `settingType`: [`ReservationSettingType`](../../type-definitions/enumerations/ReservationSettingType.md); `defaultDurationMinutes`: `number`; `turnoverMinutes`: `number`; `slotIntervalMinutes`: `number`; `maxPartySize?`: `number` \| `null`; `advanceBookingDays`: `number`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:107](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L107) |
-| <a id="room"></a> `room?` | \| \{ `checkInTime`: `string`; `checkOutTime`: `string`; `minStayNights`: `number`; `maxStayNights?`: `number` \| `null`; `advanceBookingDays`: `number`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:108](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L108) |
-| <a id="rental"></a> `rental?` | \| \{ `tiers`: \{ `id`: `string`; `name`: `string`; `durationMinutes`: `number`; `sortOrder`: `number`; \}[]; `requireWaiver`: `boolean`; `requireIdVerification`: `boolean`; `defaultDepositPercent?`: `number` \| `null`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:109](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L109) |
-| <a id="supporttablereservations"></a> `supportTableReservations` | `boolean` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:110](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L110) |
-| <a id="supportroomreservations"></a> `supportRoomReservations` | `boolean` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:111](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L111) |
-| <a id="supportrentalreservations"></a> `supportRentalReservations` | `boolean` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:112](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L112) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:237](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L237) |
+| <a id="table"></a> `table?` | \| \{ `customerActivityPolicy?`: \{ `creationLimits`: \{ `maxCount`: `number`; `windowMinutes`: `number`; \}[]; `maxOutstanding`: `number` \| `null`; \}; `disableWebCatalog?`: `boolean`; `settingType?`: \| [`CAPACITY`](../../type-definitions/enumerations/ReservationSettingType.md#capacity) \| [`RESOURCE_SPECIFIC`](../../type-definitions/enumerations/ReservationSettingType.md#resource_specific); `defaultDurationMinutes?`: `number`; `turnoverMinutes?`: `number`; `slotIntervalMinutes?`: `number`; `maxPartySize?`: `number` \| `null`; `advanceBookingDays?`: `number`; `tableHoldMinutes?`: `number`; `waitlistEnabled?`: `boolean`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:238](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L238) |
+| <a id="room"></a> `room?` | \| \{ `customerActivityPolicy?`: \{ `creationLimits`: \{ `maxCount`: `number`; `windowMinutes`: `number`; \}[]; `maxOutstanding`: `number` \| `null`; \}; `disableWebCatalog?`: `boolean`; `checkInTime?`: `string`; `checkOutTime?`: `string`; `minStayNights?`: `number`; `maxStayNights?`: `number` \| `null`; `advanceBookingDays?`: `number`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:239](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L239) |
+| <a id="rental"></a> `rental?` | \| \{ `lateFeePolicy?`: \{ `enabled?`: `boolean`; `graceMinutes?`: `number`; `amount?`: `number`; \}; `customerActivityPolicy?`: \{ `creationLimits`: \{ `maxCount`: `number`; `windowMinutes`: `number`; \}[]; `maxOutstanding`: `number` \| `null`; \}; `disableWebCatalog?`: `boolean`; `requireWaiver?`: `boolean`; `requireIdVerification?`: `boolean`; `defaultDepositPercent?`: `number` \| `null`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:240](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L240) |
+| <a id="supporttablereservations"></a> `supportTableReservations?` | `boolean` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:241](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L241) |
+| <a id="supportroomreservations"></a> `supportRoomReservations?` | `boolean` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:242](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L242) |
+| <a id="supportrentalreservations"></a> `supportRentalReservations?` | `boolean` | [src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts:243](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-settings.schema.ts#L243) |

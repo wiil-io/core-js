@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -13,39 +13,54 @@ type BusinessMenuItem = {
   updatedAt?: number;
   name: string;
   description?: string | null;
-  price: number;
+  imageUrl?: string | null;
+  modifierGroupIds: string[];
+  taxRuleIds?: string[] | null;
   categoryId: string;
-  category?: {
+  category?:   | {
      id: string;
      createdAt?: number;
      updatedAt?: number;
      name: string;
-     description?: string | null;
-     displayOrder?: number;
      channelMappings?:   | {
-        channelId: string;
         externalCategoryId: string;
+        businessIntegrationConfigurationId: string;
+        businessIntegrationProvider: BusinessIntegrationProvider;
       }[]
         | null;
-  };
-  ingredients?: string[];
-  allergens?: string[];
-  nutritionalInfo?: {
-     calories?: number;
-     protein?: number;
-     carbs?: number;
-     fat?: number;
-  };
+     description?: string | null;
+     displayOrder?: number | null;
+     isDefault: boolean;
+     draft?:   | {
+        state: CatalogItemDraftState;
+      }
+        | null;
+   }
+     | null;
+  ingredients?: string[] | null;
+  allergens?: string[] | null;
+  dietaryTags?: string[] | null;
+  isAlcoholic: boolean | null;
+  requiresAmount: boolean;
+  nutritionalInfo?:   | {
+     calories?: number | null;
+     protein?: number | null;
+     carbs?: number | null;
+     fat?: number | null;
+   }
+     | null;
   isAvailable: boolean;
   preparationTime?: number | null;
   isActive: boolean;
-  displayOrder?: number;
+  trackStock: boolean;
   channelMappings?:   | {
-     channelId: string;
      externalMenuItemId: string;
      externalCategoryId?: string | null;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
    }[]
      | null;
+  displayOrder?: number | null;
   dayParts?:   | {
      name: string;
      startTime: string;
@@ -56,46 +71,48 @@ type BusinessMenuItem = {
   orderCount?: number | null;
   recentOrderCount?: number | null;
   lastOrderedAt?: number | null;
+  metadata?: Record<string, any> | null;
+  draft?:   | {
+     state: CatalogItemDraftState;
+   }
+     | null;
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu-config.schema.ts:189](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L189)
+Defined in: [src/core/business-mgt/menu-management/menu-config.schema.ts:231](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L231)
 
 Business menu item schema.
-Individual menu items available for ordering.
+Individual menu items available for ordering. Prices are set on the item's variants.
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L8) |
-| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L9) |
-| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L10) |
-| <a id="name"></a> `name` | `string` | [src/core/business-mgt/menu-management/menu-config.schema.ts:95](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L95) |
-| <a id="description"></a> `description?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:96](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L96) |
-| <a id="price"></a> `price` | `number` | [src/core/business-mgt/menu-management/menu-config.schema.ts:99](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L99) |
-| <a id="categoryid"></a> `categoryId` | `string` | [src/core/business-mgt/menu-management/menu-config.schema.ts:100](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L100) |
-| <a id="category"></a> `category?` | \{ `id`: `string`; `createdAt?`: `number`; `updatedAt?`: `number`; `name`: `string`; `description?`: `string` \| `null`; `displayOrder?`: `number`; `channelMappings?`: \| \{ `channelId`: `string`; `externalCategoryId`: `string`; \}[] \| `null`; \} | [src/core/business-mgt/menu-management/menu-config.schema.ts:101](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L101) |
-| `category.id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L8) |
-| `category.createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L9) |
-| `category.updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L10) |
-| `category.name` | `string` | [src/core/business-mgt/menu-management/menu-config.schema.ts:61](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L61) |
-| `category.description?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:62](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L62) |
-| `category.displayOrder?` | `number` | [src/core/business-mgt/menu-management/menu-config.schema.ts:63](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L63) |
-| `category.channelMappings?` | \| \{ `channelId`: `string`; `externalCategoryId`: `string`; \}[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:64](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L64) |
-| <a id="ingredients"></a> `ingredients?` | `string`[] | [src/core/business-mgt/menu-management/menu-config.schema.ts:102](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L102) |
-| <a id="allergens"></a> `allergens?` | `string`[] | [src/core/business-mgt/menu-management/menu-config.schema.ts:103](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L103) |
-| <a id="nutritionalinfo"></a> `nutritionalInfo?` | \{ `calories?`: `number`; `protein?`: `number`; `carbs?`: `number`; `fat?`: `number`; \} | [src/core/business-mgt/menu-management/menu-config.schema.ts:104](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L104) |
-| `nutritionalInfo.calories?` | `number` | [src/core/business-mgt/menu-management/menu-config.schema.ts:105](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L105) |
-| `nutritionalInfo.protein?` | `number` | [src/core/business-mgt/menu-management/menu-config.schema.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L106) |
-| `nutritionalInfo.carbs?` | `number` | [src/core/business-mgt/menu-management/menu-config.schema.ts:107](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L107) |
-| `nutritionalInfo.fat?` | `number` | [src/core/business-mgt/menu-management/menu-config.schema.ts:108](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L108) |
-| <a id="isavailable"></a> `isAvailable` | `boolean` | [src/core/business-mgt/menu-management/menu-config.schema.ts:112](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L112) |
-| <a id="preparationtime"></a> `preparationTime?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:113](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L113) |
-| <a id="isactive"></a> `isActive` | `boolean` | [src/core/business-mgt/menu-management/menu-config.schema.ts:116](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L116) |
-| <a id="displayorder"></a> `displayOrder?` | `number` | [src/core/business-mgt/menu-management/menu-config.schema.ts:117](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L117) |
-| <a id="channelmappings"></a> `channelMappings?` | \| \{ `channelId`: `string`; `externalMenuItemId`: `string`; `externalCategoryId?`: `string` \| `null`; \}[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:118](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L118) |
-| <a id="dayparts"></a> `dayParts?` | \| \{ `name`: `string`; `startTime`: `string`; `endTime`: `string`; `daysOfWeek?`: `string`[]; \}[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:121](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L121) |
-| <a id="ordercount"></a> `orderCount?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:124](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L124) |
-| <a id="recentordercount"></a> `recentOrderCount?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:125](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L125) |
-| <a id="lastorderedat"></a> `lastOrderedAt?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:126](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-config.schema.ts#L126) |
+| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L8) |
+| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L9) |
+| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L10) |
+| <a id="name"></a> `name` | `string` | [src/core/business-mgt/menu-management/menu-config.schema.ts:114](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L114) |
+| <a id="description"></a> `description?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:115](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L115) |
+| <a id="imageurl"></a> `imageUrl?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:116](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L116) |
+| <a id="modifiergroupids"></a> `modifierGroupIds` | `string`[] | [src/core/business-mgt/menu-management/menu-config.schema.ts:118](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L118) |
+| <a id="taxruleids"></a> `taxRuleIds?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:119](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L119) |
+| <a id="categoryid"></a> `categoryId` | `string` | [src/core/business-mgt/menu-management/menu-config.schema.ts:120](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L120) |
+| <a id="category"></a> `category?` | \| \{ `id`: `string`; `createdAt?`: `number`; `updatedAt?`: `number`; `name`: `string`; `channelMappings?`: \| \{ `externalCategoryId`: `string`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null`; `description?`: `string` \| `null`; `displayOrder?`: `number` \| `null`; `isDefault`: `boolean`; `draft?`: \| \{ `state`: [`CatalogItemDraftState`](../../type-definitions/enumerations/CatalogItemDraftState.md); \} \| `null`; \} \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:121](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L121) |
+| <a id="ingredients"></a> `ingredients?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:122](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L122) |
+| <a id="allergens"></a> `allergens?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:123](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L123) |
+| <a id="dietarytags"></a> `dietaryTags?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:124](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L124) |
+| <a id="isalcoholic"></a> `isAlcoholic` | `boolean` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:125](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L125) |
+| <a id="requiresamount"></a> `requiresAmount` | `boolean` | [src/core/business-mgt/menu-management/menu-config.schema.ts:126](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L126) |
+| <a id="nutritionalinfo"></a> `nutritionalInfo?` | \| \{ `calories?`: `number` \| `null`; `protein?`: `number` \| `null`; `carbs?`: `number` \| `null`; `fat?`: `number` \| `null`; \} \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:127](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L127) |
+| <a id="isavailable"></a> `isAvailable` | `boolean` | [src/core/business-mgt/menu-management/menu-config.schema.ts:135](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L135) |
+| <a id="preparationtime"></a> `preparationTime?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:136](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L136) |
+| <a id="isactive"></a> `isActive` | `boolean` | [src/core/business-mgt/menu-management/menu-config.schema.ts:139](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L139) |
+| <a id="trackstock"></a> `trackStock` | `boolean` | [src/core/business-mgt/menu-management/menu-config.schema.ts:140](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L140) |
+| <a id="channelmappings"></a> `channelMappings?` | \| \{ `externalMenuItemId`: `string`; `externalCategoryId?`: `string` \| `null`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:141](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L141) |
+| <a id="displayorder"></a> `displayOrder?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:142](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L142) |
+| <a id="dayparts"></a> `dayParts?` | \| \{ `name`: `string`; `startTime`: `string`; `endTime`: `string`; `daysOfWeek?`: `string`[]; \}[] \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:145](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L145) |
+| <a id="ordercount"></a> `orderCount?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:148](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L148) |
+| <a id="recentordercount"></a> `recentOrderCount?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:149](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L149) |
+| <a id="lastorderedat"></a> `lastOrderedAt?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:150](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L150) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:152](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L152) |
+| <a id="draft"></a> `draft?` | \| \{ `state`: [`CatalogItemDraftState`](../../type-definitions/enumerations/CatalogItemDraftState.md); \} \| `null` | [src/core/business-mgt/menu-management/menu-config.schema.ts:153](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-config.schema.ts#L153) |

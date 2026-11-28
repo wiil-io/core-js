@@ -1,5 +1,6 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Appointment Additional Info schema for storing dynamic field values.
@@ -9,12 +10,12 @@ import { BaseModelSchema } from "../../base.schema";
  *
  * ```
  * Organization Level (AppointmentFieldConfigSchema)
- *         │
- *         ▼ inherits via appointmentFieldConfigId
+ *         â”‚
+ *         â–¼ inherits via appointmentFieldConfigId
  * Service Level (ServiceAppointmentFieldConfigSchema)
- *         │
- *         ▼ stores values
- * Appointment Level (AppointmentAdditionalInfoSchema) ← THIS SCHEMA
+ *         â”‚
+ *         â–¼ stores values
+ * Appointment Level (AppointmentAdditionalInfoSchema) â† THIS SCHEMA
  * ```
  *
  * Stores the actual captured field values for a specific appointment instance.
@@ -77,57 +78,19 @@ export const CreateAppointmentAdditionalInfoSchema = AppointmentAdditionalInfoSc
  * Schema for updating appointment additional info.
  * All fields optional except id (required).
  */
-export const UpdateAppointmentAdditionalInfoSchema = CreateAppointmentAdditionalInfoSchema.partial().safeExtend({
+export const UpdateAppointmentAdditionalInfoSchema = withoutUpdateDefaults(CreateAppointmentAdditionalInfoSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the AppointmentAdditionalInfo to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type AppointmentAdditionalInfo = z.infer<typeof AppointmentAdditionalInfoSchema>;
-export type CreateAppointmentAdditionalInfo = z.infer<typeof CreateAppointmentAdditionalInfoSchema>;
-export type UpdateAppointmentAdditionalInfo = z.infer<typeof UpdateAppointmentAdditionalInfoSchema>;
+export type CreateAppointmentAdditionalInfo = z.input<typeof CreateAppointmentAdditionalInfoSchema>;
+export type UpdateAppointmentAdditionalInfo = z.input<typeof UpdateAppointmentAdditionalInfoSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
 // ============================================================================
 
-/**
- * Appointment additional info filter options.
- * @interface AppointmentAdditionalInfoFilters
- */
-export interface AppointmentAdditionalInfoFilters {
-    /** Filter by business service ID */
-    businessServiceId?: string;
-    /** Filter by appointment ID */
-    appointmentId?: string;
-    /** Filter by customer ID */
-    customerId?: string;
-}
-
-/**
- * Appointment additional info sorting options.
- * @interface AppointmentAdditionalInfoSorting
- */
-export interface AppointmentAdditionalInfoSorting {
-    /** Field to sort by */
-    field: "createdAt" | "updatedAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Appointment additional info query options.
- * @interface AppointmentAdditionalInfoQueryOptions
- */
-export interface AppointmentAdditionalInfoQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: AppointmentAdditionalInfoFilters;
-    /** Optional sorting */
-    sorting?: AppointmentAdditionalInfoSorting;
-}

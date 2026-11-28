@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -15,7 +15,7 @@ type RentalReAssignment = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:203](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L203)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:340](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L340)
 
 Schema for reassigning a rental reservation to a different rental instance.
 
@@ -23,7 +23,7 @@ Schema for reassigning a rental reservation to a different rental instance.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="reservationid"></a> `reservationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:186](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L186) |
-| <a id="torentalinstanceid"></a> `toRentalInstanceId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:187](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L187) |
-| <a id="fromrentalinstanceid"></a> `fromRentalInstanceId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:188](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L188) |
-| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:189](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L189) |
+| <a id="reservationid"></a> `reservationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:320](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L320) |
+| <a id="torentalinstanceid"></a> `toRentalInstanceId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:321](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L321) |
+| <a id="fromrentalinstanceid"></a> `fromRentalInstanceId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:322](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L322) |
+| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:323](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L323) |

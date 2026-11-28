@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,13 +10,7 @@
 const UpdatePropertyInquirySchema: ZodObject<UpdatePropertyInquiry>;
 ```
 
-Defined in: [src/core/business-mgt/property-management/property-inquiry.schema.ts:123](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/property-management/property-inquiry.schema.ts#L123)
+Defined in: [src/core/business-mgt/property-management/property-inquiry.schema.ts:122](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/property-management/property-inquiry.schema.ts#L122)
 
 Schema for updating an existing property inquiry.
-
-## Remarks
-
-Fields that carry a `.default()` on the base schema are re-declared here as plain
-`.optional()` (without defaults). In Zod, `.partial()` does not strip defaults, so a
-partial update would otherwise inject those defaults (e.g., `status`, `source`) on
-`.parse()` and submit values the caller never set.
+All fields optional except id (required); omitted fields are left unchanged.

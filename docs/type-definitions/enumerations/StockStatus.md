@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,13 +6,13 @@
 
 # Enumeration: StockStatus
 
-Defined in: [src/core/type-definitions/business-definitions.ts:166](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L166)
+Defined in: [src/core/type-definitions/business-definitions.ts:212](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L212)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="in_stock"></a> `IN_STOCK` | `"in_stock"` | [src/core/type-definitions/business-definitions.ts:167](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L167) |
-| <a id="low_stock"></a> `LOW_STOCK` | `"low_stock"` | [src/core/type-definitions/business-definitions.ts:168](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L168) |
-| <a id="out_of_stock"></a> `OUT_OF_STOCK` | `"out_of_stock"` | [src/core/type-definitions/business-definitions.ts:169](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L169) |
-| <a id="discontinued"></a> `DISCONTINUED` | `"discontinued"` | [src/core/type-definitions/business-definitions.ts:170](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L170) |
+| <a id="in_stock"></a> `IN_STOCK` | `"in_stock"` | [src/core/type-definitions/business-definitions.ts:213](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L213) |
+| <a id="low_stock"></a> `LOW_STOCK` | `"low_stock"` | [src/core/type-definitions/business-definitions.ts:214](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L214) |
+| <a id="out_of_stock"></a> `OUT_OF_STOCK` | `"out_of_stock"` | [src/core/type-definitions/business-definitions.ts:215](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L215) |
+| <a id="discontinued"></a> `DISCONTINUED` | `"discontinued"` | [src/core/type-definitions/business-definitions.ts:216](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L216) |

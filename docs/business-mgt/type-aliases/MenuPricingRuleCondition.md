@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -8,35 +8,27 @@
 
 ```ts
 type MenuPricingRuleCondition = {
-  channel: PricingChannel;
-  minOrderAmount?: number | null;
-  maxOrderAmount?: number | null;
-  customerGroupIds?: string[] | null;
-  dayOfWeek?: number[] | null;
-  timeStart?: string | null;
-  timeEnd?: string | null;
   menuSetId: string;
-  menuItemIds?: string[] | null;
-  categoryIds?: string[] | null;
+  daysOfWeek: number[];
+  startMinute?: number;
+  endMinute?: number;
+  customerSegmentIds?: string[];
+  channel: PricingChannel;
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:130](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L130)
+Defined in: [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:105](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L105)
 
 Menu pricing rule condition schema.
-Menu-specific conditions for pricing rule application.
+Shared schedule, segment, and channel conditions plus the menu set whose members are eligible.
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="channel"></a> `channel` | [`PricingChannel`](../../type-definitions/enumerations/PricingChannel.md) | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:32](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L32) |
-| <a id="minorderamount"></a> `minOrderAmount?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:33](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L33) |
-| <a id="maxorderamount"></a> `maxOrderAmount?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:34](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L34) |
-| <a id="customergroupids"></a> `customerGroupIds?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:35](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L35) |
-| <a id="dayofweek"></a> `dayOfWeek?` | `number`[] \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:36](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L36) |
-| <a id="timestart"></a> `timeStart?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:37](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L37) |
-| <a id="timeend"></a> `timeEnd?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:38](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L38) |
-| <a id="menusetid"></a> `menuSetId` | `string` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:51](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L51) |
-| <a id="menuitemids"></a> `menuItemIds?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:52](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L52) |
-| <a id="categoryids"></a> `categoryIds?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:53](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L53) |
+| <a id="menusetid"></a> `menuSetId` | `string` | [src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts:32](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-pricing-rule.schema.ts#L32) |
+| <a id="daysofweek"></a> `daysOfWeek` | `number`[] | [src/core/business-mgt/pricing-rule.shared.schema.ts:52](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L52) |
+| <a id="startminute"></a> `startMinute?` | `number` | [src/core/business-mgt/pricing-rule.shared.schema.ts:53](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L53) |
+| <a id="endminute"></a> `endMinute?` | `number` | [src/core/business-mgt/pricing-rule.shared.schema.ts:54](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L54) |
+| <a id="customersegmentids"></a> `customerSegmentIds?` | `string`[] | [src/core/business-mgt/pricing-rule.shared.schema.ts:55](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L55) |
+| <a id="channel"></a> `channel` | [`PricingChannel`](../../type-definitions/enumerations/PricingChannel.md) | [src/core/business-mgt/pricing-rule.shared.schema.ts:56](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L56) |

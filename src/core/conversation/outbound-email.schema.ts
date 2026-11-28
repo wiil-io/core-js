@@ -1,14 +1,38 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../base.schema";
 import { EmailStatus } from "../type-definitions";
+import { withoutUpdateDefaults } from "../utils/update-schema.utils";
 
 /**
- * @fileoverview Outbound email request and delivery tracking schema definitions.
+ * @fileoverview Outbound email request schema definitions.
  * @module conversation/outbound-email
  *
  * Email requests represent outbound email communications sent through the platform.
- * Supports scheduling, templates, attachments, and delivery tracking with retry logic.
+ * Supports scheduling, templates, attachments, and delivery status tracking with retry logic.
  */
+
+// ============================================================================
+// EMAIL RECORD TYPE
+// ============================================================================
+
+/**
+ * Business purpose of an email.
+ *
+ * Email requests created through the API are always `merchant_request`; the other values
+ * identify emails the platform sends or receives on the organization's behalf.
+ *
+ * @enum {string}
+ */
+export enum EmailRecordType {
+    /** Notification sent to the merchant by the platform */
+    MERCHANT_NOTIFICATION = "merchant_notification",
+    /** Notification sent to one of the merchant's customers by the platform */
+    CUSTOMER_NOTIFICATION = "customer_notification",
+    /** Email requested by the merchant (API or console) */
+    MERCHANT_REQUEST = "merchant_request",
+    /** Email received by the organization */
+    INBOUND = "inbound",
+}
 
 // ============================================================================
 // EMAIL RECIPIENT SCHEMA
@@ -17,12 +41,14 @@ import { EmailStatus } from "../type-definitions";
 /**
  * Email recipient schema (embedded in EmailRequestSchema).
  *
+ * Strict: unknown keys are rejected.
+ *
  * @see EmailRequestSchema - Uses this for recipient arrays
  */
 export const EmailRecipientSchema = z.object({
-    email: z.string().email("Must be a valid email address").describe("Email address of the recipient in standard format (e.g., 'user@example.com'). Must be a valid, deliverable email address."),
-    name: z.string().optional().describe("Optional display name for the recipient shown in email clients (e.g., 'John Smith'). When provided, email displays as 'John Smith <user@example.com>'."),
-});
+    email: z.email("Must be a valid email address").describe("Email address of the recipient in standard format (e.g., 'user@example.com'). Must be a valid, deliverable email address."),
+    name: z.string().trim().min(1).optional().describe("Optional display name for the recipient shown in email clients (e.g., 'John Smith'). Trimmed; must not be blank when provided. When provided, email displays as 'John Smith <user@example.com>'."),
+}).strict();
 
 export type EmailRecipient = z.infer<typeof EmailRecipientSchema>;
 
@@ -51,23 +77,29 @@ export type EmailAttachment = z.infer<typeof EmailAttachmentSchema>;
  * Email request schema.
  *
  * @typedef {Object} EmailRequest
+ * @property {EmailRecordType} emailRecordType - Business purpose of the email (read-only, default: merchant_request)
  * @property {string} [emailConfigurationId] - Email configuration for sender settings. May be provided or system falls back to default platform email
  * @property {string} [configuredEmailAddress] - Configured sender email address. May be provided or system falls back to default platform email
  * @property {string} [templateId] - Pre-defined template ID for structured content
- * @property {Array} to - Primary recipients (required, at least one)
- * @property {Array} [cc] - Carbon copy recipients
- * @property {Array} [bcc] - Blind carbon copy recipients
- * @property {string} [replyTo] - Reply-to email address
+ * @property {EmailRecipient[]} to - Primary recipients (required, at least one)
+ * @property {EmailRecipient[] | null} [cc] - Carbon copy recipients
+ * @property {EmailRecipient[] | null} [bcc] - Blind carbon copy recipients
+ * @property {string | null} [replyTo] - Reply-to email address
  * @property {string} subject - Email subject line
  * @property {string} bodyHtml - HTML content of the email body
  * @property {string} [bodyText] - Plain text alternative content
  * @property {Object} [variables] - Template variable substitutions
- * @property {Array} [attachments] - File attachments
+ * @property {EmailAttachment[] | null} [attachments] - File attachments
  * @property {number} [scheduledAt] - Unix timestamp for scheduled delivery
- * @property {string} [serviceConversationConfigId] - Linked conversation record
+ * @property {string | null} [serviceConversationConfigId] - Linked conversation record
+ * @property {EmailStatus} status - Current delivery status (default: pending)
+ * @property {number} [maxRetries] - Maximum retry attempts (0-5)
+ * @property {number} retryCount - Retry attempts made so far (system-managed, default: 0)
+ * @property {number} [retryDelayMinutes] - Delay between retries in minutes
  * @property {Object} [metadata] - Additional custom metadata
  */
 export const EmailRequestSchema = BaseModelSchema.safeExtend({
+    emailRecordType: z.enum(EmailRecordType).default(EmailRecordType.MERCHANT_REQUEST).describe("Business purpose of the email (merchant_request, merchant_notification, customer_notification, inbound). Read-only: requests created through the API are always merchant_request."),
     emailConfigurationId: z.string().optional().describe("Email configuration ID for sender settings, API credentials, and domain authentication (references EmailConfiguration). May be provided or system falls back to default platform email."),
     configuredEmailAddress: z.string().optional().describe("Configured sender email address for this request. May be provided or system falls back to default platform email."),
     templateId: z.string().optional().describe("Pre-defined email template ID for structured content with variable placeholders (references EmailTemplate). Template content merged with variables field."),
@@ -90,11 +122,11 @@ export const EmailRequestSchema = BaseModelSchema.safeExtend({
     serviceConversationConfigId: z.string().nullable().optional().describe("Linked conversation record ID for email thread tracking and conversation history aggregation (references ServiceConversationConfig). Enables email conversation threading."),
 
     // Status
-    status: z.enum(EmailStatus).default(EmailStatus.QUEUED).describe("Current delivery status of the email request (queued, sent, delivered, bounced, failed, complained)."),
+    status: z.enum(EmailStatus).default(EmailStatus.PENDING).describe("Current delivery status of the email request (pending, scheduled, in_progress, queued, sent, received, delivered, opened, clicked, bounced, failed, complained, cancelled)."),
 
     // Retry configuration
     maxRetries: z.number().int().min(0).max(5).optional().describe("Maximum number of retry attempts if email delivery fails (0-5). Set to 0 to disable retries."),
-    retryCount: z.number().int().min(0).max(5).default(0).describe("Current count of retry attempts made for this email request."),
+    retryCount: z.number().int().min(0).max(5).default(0).describe("Number of retry attempts made so far for this email request. System-managed; not accepted on create or update."),
     retryDelayMinutes: z.number().int().positive().optional().describe("Delay in minutes between retry attempts for failed deliveries."),
 
     // Extensibility
@@ -107,78 +139,31 @@ export const EmailRequestSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new email request.
- * Omits auto-generated fields.
+ * Omits auto-generated fields and the system-managed `emailRecordType` and retry counter.
  */
 export const CreateEmailRequestSchema = EmailRequestSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    emailRecordType: true,
+    retryCount: true,
 });
 
 /**
  * Schema for updating an existing email request.
  * All fields optional except id (required).
  */
-export const UpdateEmailRequestSchema = CreateEmailRequestSchema.partial().safeExtend({
+export const UpdateEmailRequestSchema = withoutUpdateDefaults(CreateEmailRequestSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the EmailRequest to update"),
-});
-
-// ============================================================================
-// EMAIL RECORD SCHEMA (DELIVERY TRACKING)
-// ============================================================================
-
-/**
- * Email record schema for tracking delivery status.
- *
- * Records individual delivery events and status updates from email providers.
- * Links to the original EmailRequest and tracks provider-specific message IDs.
- *
- * @typedef {Object} EmailRecord
- * @property {string} emailRequestId - Reference to the original email request
- * @property {string} providerMessageId - Provider-specific message ID
- * @property {EmailStatus} status - Current delivery status
- * @property {number} [sentAt] - Timestamp when email was sent
- * @property {number} [deliveredAt] - Timestamp when email was delivered
- * @property {number} [bouncedAt] - Timestamp when email bounced
- * @property {string} [errorCode] - Provider error code if failed
- * @property {string} [errorMessage] - Provider error message if failed
- * @property {Object} [metadata] - Additional provider metadata
- */
-export const EmailRecordSchema = BaseModelSchema.safeExtend({
-    emailRequestId: z.string().describe("Reference to the original EmailRequest this record tracks"),
-    providerMessageId: z.string().describe("Provider-specific message ID from the email service (SendGrid, SES, etc.)"),
-    status: z.enum(EmailStatus).describe("Current delivery status from provider webhooks"),
-    sentAt: z.number().optional().describe("Unix timestamp when email was sent to provider"),
-    deliveredAt: z.number().optional().describe("Unix timestamp when email was confirmed delivered"),
-    bouncedAt: z.number().optional().describe("Unix timestamp when email bounced"),
-    errorCode: z.string().optional().describe("Provider-specific error code if delivery failed"),
-    errorMessage: z.string().optional().describe("Provider error message describing failure reason"),
-    metadata: z.record(z.string(), z.any()).optional().describe("Additional provider-specific metadata from webhooks"),
-});
-
-// ============================================================================
-// EMAIL REQUEST RESULT SCHEMA
-// ============================================================================
-
-/**
- * Email request result schema.
- * Response payload after submitting an email request.
- */
-export const EmailRequestResultSchema = z.object({
-    success: z.boolean().optional().default(false).describe("Whether the email request was successful"),
-    request: EmailRequestSchema.optional().nullable().describe("Original email request details"),
-    error_message: z.string().optional().nullable().describe("Error message if the request failed"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type EmailRequest = z.infer<typeof EmailRequestSchema>;
-export type CreateEmailRequest = z.infer<typeof CreateEmailRequestSchema>;
-export type UpdateEmailRequest = z.infer<typeof UpdateEmailRequestSchema>;
-export type EmailRecord = z.infer<typeof EmailRecordSchema>;
-export type EmailRequestResult = z.infer<typeof EmailRequestResultSchema>;
+export type CreateEmailRequest = z.input<typeof CreateEmailRequestSchema>;
+export type UpdateEmailRequest = z.input<typeof UpdateEmailRequestSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -191,6 +176,8 @@ export type EmailRequestResult = z.infer<typeof EmailRequestResultSchema>;
 export interface EmailRequestFilters {
     /** Text search across subject */
     search?: string;
+    /** Filter by business purpose of the email */
+    emailRecordType?: EmailRecordType;
     /** Filter by email configuration ID */
     emailConfigurationId?: string;
     /** Filter by configured email address */
@@ -203,73 +190,4 @@ export interface EmailRequestFilters {
     serviceConversationConfigId?: string;
     /** Filter by scheduled date range */
     scheduledAtRange?: { from?: number; to?: number };
-}
-
-/**
- * Email request sorting options.
- * @interface EmailRequestSorting
- */
-export interface EmailRequestSorting {
-    /** Field to sort by */
-    field: "createdAt" | "scheduledAt" | "status" | "subject" | "retryCount";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Email request query options.
- * @interface EmailRequestQueryOptions
- */
-export interface EmailRequestQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: EmailRequestFilters;
-    /** Optional sorting */
-    sorting?: EmailRequestSorting;
-}
-
-/**
- * Email record filter options.
- * @interface EmailRecordFilters
- */
-export interface EmailRecordFilters {
-    /** Filter by email request ID */
-    emailRequestId?: string;
-    /** Filter by provider message ID */
-    providerMessageId?: string;
-    /** Filter by delivery status */
-    status?: EmailStatus;
-    /** Filter by sent date range */
-    sentAtRange?: { from?: number; to?: number };
-    /** Filter by delivered date range */
-    deliveredAtRange?: { from?: number; to?: number };
-}
-
-/**
- * Email record sorting options.
- * @interface EmailRecordSorting
- */
-export interface EmailRecordSorting {
-    /** Field to sort by */
-    field: "createdAt" | "status" | "sentAt" | "deliveredAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Email record query options.
- * @interface EmailRecordQueryOptions
- */
-export interface EmailRecordQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: EmailRecordFilters;
-    /** Optional sorting */
-    sorting?: EmailRecordSorting;
 }

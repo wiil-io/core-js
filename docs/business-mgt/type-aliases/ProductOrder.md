@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -11,6 +11,10 @@ type ProductOrder = {
   id: string;
   createdAt?: number;
   updatedAt?: number;
+  creationOrigin?:   | WIIL
+     | EXTERNAL
+     | UNKNOWN;
+  paymentLinkRequested: boolean;
   locationId?: string | null;
   channelId?: string | null;
   terminalId: string | null;
@@ -19,25 +23,52 @@ type ProductOrder = {
   status: OrderStatus;
   items: {
      productId: string;
-     variantId?: string | null;
+     variantId: string;
+     productSetId?: string | null;
      itemName: string;
-     sku?: string | null;
+     sku: string | null;
      quantity: number;
      unitPrice: number;
      totalPrice: number;
-     selectedVariant?: string;
-     warrantyInfo?: string | null;
+     requiresAmount: boolean;
+     priceEntryId: string | null;
+     warrantyInfo: string | null;
      status: OrderStatus;
-     notes?: string | null;
+     notes: string | null;
+     metadata?: Record<string, any> | null;
      id: string;
      productOrderId: string;
   }[];
+  priceListId: string | null;
   customerId: string;
+  customer?:   | {
+     customerId?: string;
+     name: string;
+     phone?: string;
+     email?: string;
+     address?: {
+        street: string;
+        street2?: string | null;
+        city: string;
+        state: string;
+        postalCode: string;
+        country: string;
+        deliveryInstructions?: string;
+        coordinates?:   | {
+           latitude: number;
+           longitude: number;
+         }
+           | null;
+     };
+   }
+     | null;
   pricing: {
      subtotalBeforeTax?: number;
      subtotal: number;
      appliedPricingRules: {
         pricingRuleId?: string;
+        discountRuleId?: string;
+        code?: string;
         externalPricingRuleId?: string;
         name: string;
         applyLevel: PricingRuleApplyLevel;
@@ -52,6 +83,7 @@ type ProductOrder = {
      subtotalAfterPricingRules?: number;
      appliedDiscounts: {
         discountRuleId?: string;
+        customerGroupId?: string;
         externalDiscountId?: string;
         name: string;
         code?: string;
@@ -60,6 +92,11 @@ type ProductOrder = {
         value: number;
         discountableAmount: number;
         discountAmount: number;
+        lineIndex?: number;
+        quantity?: number;
+        productId?: string;
+        menuItemId?: string;
+        variantId?: string;
         isStacked: boolean;
      }[];
      totalDiscountAmount: number;
@@ -67,6 +104,11 @@ type ProductOrder = {
      appliedTaxes: {
         taxRuleId?: string;
         externalTaxId?: string;
+        productId?: string;
+        menuItemId?: string;
+        businessServiceId?: string;
+        resourceId?: string;
+        variantId?: string;
         name: string;
         scope: TaxScope;
         rateType: TaxRateType;
@@ -84,49 +126,74 @@ type ProductOrder = {
      total: number;
      currency: string;
   };
+  commercialTerms?:   | {
+     customerGroupId: string | null;
+     paymentTerms: PaymentTerms;
+     paymentDueAt: number;
+     currency: string;
+     creditLimit: number | null;
+     shippingAmountBeforeWaiver: number;
+   }
+     | null;
   paymentStatus: PaymentStatus;
-  paymentMethod?: string;
-  paymentReference?: string;
-  billingAddress?: {
+  paymentMethod: string | null;
+  paymentReference: string | null;
+  amountPaid?: number | null;
+  billingAddress?:   | {
      street: string;
-     street2?: string;
+     street2?: string | null;
      city: string;
      state: string;
      postalCode: string;
      country: string;
      deliveryInstructions?: string;
-  };
+     coordinates?:   | {
+        latitude: number;
+        longitude: number;
+      }
+        | null;
+   }
+     | null;
   orderDate: number;
-  requestedDeliveryDate?: number;
-  shippedDate?: number;
-  shippingAddress?: {
+  requestedDeliveryDate: number | null;
+  shippedDate: number | null;
+  shippingAddress?:   | {
      street: string;
-     street2?: string;
+     street2?: string | null;
      city: string;
      state: string;
      postalCode: string;
      country: string;
      deliveryInstructions?: string;
-  };
-  deliveredDate?: number;
-  shippingMethod?: string;
-  trackingNumber?: string;
-  shippingCarrier?: string;
+     coordinates?:   | {
+        latitude: number;
+        longitude: number;
+      }
+        | null;
+   }
+     | null;
+  shippingAddressId?: string | null;
+  deliveredDate: number | null;
+  shippingMethod: string | null;
+  trackingNumber: string | null;
+  shippingCarrier: string | null;
+  shippingQuoteId: string | null;
   externalRef?:   | {
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
      externalId: string;
-     source: string;
      url?: string | null;
      syncedAt?: number | null;
    }
      | null;
-  source: string;
-  cancelReason?: string | null;
-  notes?: string | null;
-  serviceConversationConfigId?: string | null;
+  cancelReason: string | null;
+  notes: string | null;
+  serviceConversationConfigId: string | null;
+  metadata?: Record<string, any> | null;
 };
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-order.schema.ts:177](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L177)
+Defined in: [src/core/business-mgt/product-management/product-order.schema.ts:266](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L266)
 
 Product order schema - for retail/product sales.
 
@@ -134,63 +201,57 @@ Product order schema - for retail/product sales.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L8) |
-| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L9) |
-| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L10) |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:88](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L88) |
-| <a id="channelid"></a> `channelId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:89](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L89) |
-| <a id="terminalid"></a> `terminalId` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:90](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L90) |
-| <a id="operatorid"></a> `operatorId` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:91](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L91) |
-| <a id="ordernumber"></a> `orderNumber` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:92](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L92) |
-| <a id="status"></a> `status` | [`OrderStatus`](../../type-definitions/enumerations/OrderStatus.md) | [src/core/business-mgt/product-management/product-order.schema.ts:93](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L93) |
-| <a id="items"></a> `items` | \{ `productId`: `string`; `variantId?`: `string` \| `null`; `itemName`: `string`; `sku?`: `string` \| `null`; `quantity`: `number`; `unitPrice`: `number`; `totalPrice`: `number`; `selectedVariant?`: `string`; `warrantyInfo?`: `string` \| `null`; `status`: [`OrderStatus`](../../type-definitions/enumerations/OrderStatus.md); `notes?`: `string` \| `null`; `id`: `string`; `productOrderId`: `string`; \}[] | [src/core/business-mgt/product-management/product-order.schema.ts:94](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L94) |
-| <a id="customerid"></a> `customerId` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:95](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L95) |
-| <a id="pricing"></a> `pricing` | \{ `subtotalBeforeTax?`: `number`; `subtotal`: `number`; `appliedPricingRules`: \{ `pricingRuleId?`: `string`; `externalPricingRuleId?`: `string`; `name`: `string`; `applyLevel`: [`PricingRuleApplyLevel`](../../type-definitions/enumerations/PricingRuleApplyLevel.md); `adjustmentType`: [`PricingRuleAdjustmentType`](../../type-definitions/enumerations/PricingRuleAdjustmentType.md); `adjustmentValue`: `number`; `baseAmount`: `number`; `adjustedAmount`: `number`; `deltaAmount`: `number`; `appliedAt?`: `number`; \}[]; `totalPricingAdjustmentAmount`: `number`; `subtotalAfterPricingRules?`: `number`; `appliedDiscounts`: \{ `discountRuleId?`: `string`; `externalDiscountId?`: `string`; `name`: `string`; `code?`: `string`; `scope`: [`DiscountScope`](../../type-definitions/enumerations/DiscountScope.md); `type`: [`DiscountType`](../../type-definitions/enumerations/DiscountType.md); `value`: `number`; `discountableAmount`: `number`; `discountAmount`: `number`; `isStacked`: `boolean`; \}[]; `totalDiscountAmount`: `number`; `subtotalAfterDiscount?`: `number`; `appliedTaxes`: \{ `taxRuleId?`: `string`; `externalTaxId?`: `string`; `name`: `string`; `scope`: [`TaxScope`](../../type-definitions/enumerations/TaxScope.md); `rateType`: [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md); `rateValue`: `number`; `taxableAmount`: `number`; `taxAmount`: `number`; `isInclusive`: `boolean`; \}[]; `totalTaxAmount`: `number`; `tax`: `number`; `tip`: `number`; `shippingAmount`: `number`; `discount`: `number`; `subtotalAfterTax?`: `number`; `total`: `number`; `currency`: `string`; \} | [src/core/business-mgt/product-management/product-order.schema.ts:96](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L96) |
-| `pricing.subtotalBeforeTax?` | `number` | [src/core/business-mgt/order.schema.ts:176](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L176) |
-| `pricing.subtotal` | `number` | [src/core/business-mgt/order.schema.ts:177](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L177) |
-| `pricing.appliedPricingRules` | \{ `pricingRuleId?`: `string`; `externalPricingRuleId?`: `string`; `name`: `string`; `applyLevel`: [`PricingRuleApplyLevel`](../../type-definitions/enumerations/PricingRuleApplyLevel.md); `adjustmentType`: [`PricingRuleAdjustmentType`](../../type-definitions/enumerations/PricingRuleAdjustmentType.md); `adjustmentValue`: `number`; `baseAmount`: `number`; `adjustedAmount`: `number`; `deltaAmount`: `number`; `appliedAt?`: `number`; \}[] | [src/core/business-mgt/order.schema.ts:178](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L178) |
-| `pricing.totalPricingAdjustmentAmount` | `number` | [src/core/business-mgt/order.schema.ts:179](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L179) |
-| `pricing.subtotalAfterPricingRules?` | `number` | [src/core/business-mgt/order.schema.ts:180](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L180) |
-| `pricing.appliedDiscounts` | \{ `discountRuleId?`: `string`; `externalDiscountId?`: `string`; `name`: `string`; `code?`: `string`; `scope`: [`DiscountScope`](../../type-definitions/enumerations/DiscountScope.md); `type`: [`DiscountType`](../../type-definitions/enumerations/DiscountType.md); `value`: `number`; `discountableAmount`: `number`; `discountAmount`: `number`; `isStacked`: `boolean`; \}[] | [src/core/business-mgt/order.schema.ts:181](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L181) |
-| `pricing.totalDiscountAmount` | `number` | [src/core/business-mgt/order.schema.ts:182](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L182) |
-| `pricing.subtotalAfterDiscount?` | `number` | [src/core/business-mgt/order.schema.ts:183](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L183) |
-| `pricing.appliedTaxes` | \{ `taxRuleId?`: `string`; `externalTaxId?`: `string`; `name`: `string`; `scope`: [`TaxScope`](../../type-definitions/enumerations/TaxScope.md); `rateType`: [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md); `rateValue`: `number`; `taxableAmount`: `number`; `taxAmount`: `number`; `isInclusive`: `boolean`; \}[] | [src/core/business-mgt/order.schema.ts:184](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L184) |
-| `pricing.totalTaxAmount` | `number` | [src/core/business-mgt/order.schema.ts:185](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L185) |
-| `pricing.tax` | `number` | [src/core/business-mgt/order.schema.ts:186](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L186) |
-| `pricing.tip` | `number` | [src/core/business-mgt/order.schema.ts:187](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L187) |
-| `pricing.shippingAmount` | `number` | [src/core/business-mgt/order.schema.ts:188](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L188) |
-| `pricing.discount` | `number` | [src/core/business-mgt/order.schema.ts:189](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L189) |
-| `pricing.subtotalAfterTax?` | `number` | [src/core/business-mgt/order.schema.ts:190](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L190) |
-| `pricing.total` | `number` | [src/core/business-mgt/order.schema.ts:191](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L191) |
-| `pricing.currency` | `string` | [src/core/business-mgt/order.schema.ts:192](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L192) |
-| <a id="paymentstatus"></a> `paymentStatus` | [`PaymentStatus`](../../type-definitions/enumerations/PaymentStatus.md) | [src/core/business-mgt/product-management/product-order.schema.ts:99](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L99) |
-| <a id="paymentmethod"></a> `paymentMethod?` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:100](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L100) |
-| <a id="paymentreference"></a> `paymentReference?` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:101](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L101) |
-| <a id="billingaddress"></a> `billingAddress?` | \{ `street`: `string`; `street2?`: `string`; `city`: `string`; `state`: `string`; `postalCode`: `string`; `country`: `string`; `deliveryInstructions?`: `string`; \} | [src/core/business-mgt/product-management/product-order.schema.ts:102](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L102) |
-| `billingAddress.street` | `string` | [src/core/base.schema.ts:18](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L18) |
-| `billingAddress.street2?` | `string` | [src/core/base.schema.ts:19](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L19) |
-| `billingAddress.city` | `string` | [src/core/base.schema.ts:20](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L20) |
-| `billingAddress.state` | `string` | [src/core/base.schema.ts:21](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L21) |
-| `billingAddress.postalCode` | `string` | [src/core/base.schema.ts:22](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L22) |
-| `billingAddress.country` | `string` | [src/core/base.schema.ts:23](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L23) |
-| `billingAddress.deliveryInstructions?` | `string` | [src/core/business-mgt/order.schema.ts:29](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L29) |
-| <a id="orderdate"></a> `orderDate` | `number` | [src/core/business-mgt/product-management/product-order.schema.ts:105](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L105) |
-| <a id="requesteddeliverydate"></a> `requestedDeliveryDate?` | `number` | [src/core/business-mgt/product-management/product-order.schema.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L106) |
-| <a id="shippeddate"></a> `shippedDate?` | `number` | [src/core/business-mgt/product-management/product-order.schema.ts:107](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L107) |
-| <a id="shippingaddress"></a> `shippingAddress?` | \{ `street`: `string`; `street2?`: `string`; `city`: `string`; `state`: `string`; `postalCode`: `string`; `country`: `string`; `deliveryInstructions?`: `string`; \} | [src/core/business-mgt/product-management/product-order.schema.ts:108](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L108) |
-| `shippingAddress.street` | `string` | [src/core/base.schema.ts:18](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L18) |
-| `shippingAddress.street2?` | `string` | [src/core/base.schema.ts:19](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L19) |
-| `shippingAddress.city` | `string` | [src/core/base.schema.ts:20](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L20) |
-| `shippingAddress.state` | `string` | [src/core/base.schema.ts:21](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L21) |
-| `shippingAddress.postalCode` | `string` | [src/core/base.schema.ts:22](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L22) |
-| `shippingAddress.country` | `string` | [src/core/base.schema.ts:23](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L23) |
-| `shippingAddress.deliveryInstructions?` | `string` | [src/core/business-mgt/order.schema.ts:29](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L29) |
-| <a id="delivereddate"></a> `deliveredDate?` | `number` | [src/core/business-mgt/product-management/product-order.schema.ts:109](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L109) |
-| <a id="shippingmethod"></a> `shippingMethod?` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:112](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L112) |
-| <a id="trackingnumber"></a> `trackingNumber?` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:113](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L113) |
-| <a id="shippingcarrier"></a> `shippingCarrier?` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:114](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L114) |
-| <a id="externalref"></a> `externalRef?` | \| \{ `externalId`: `string`; `source`: `string`; `url?`: `string` \| `null`; `syncedAt?`: `number` \| `null`; \} \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:117](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L117) |
-| <a id="source"></a> `source` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:118](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L118) |
-| <a id="cancelreason"></a> `cancelReason?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:119](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L119) |
-| <a id="notes"></a> `notes?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:120](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L120) |
-| <a id="serviceconversationconfigid"></a> `serviceConversationConfigId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:121](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L121) |
+| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L8) |
+| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L9) |
+| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L10) |
+| <a id="creationorigin"></a> `creationOrigin?` | \| [`WIIL`](../../type-definitions/enumerations/CatalogTransactionCreationOrigin.md#wiil) \| [`EXTERNAL`](../../type-definitions/enumerations/CatalogTransactionCreationOrigin.md#external) \| [`UNKNOWN`](../../type-definitions/enumerations/CatalogTransactionCreationOrigin.md#unknown) | [src/core/business-mgt/product-management/product-order.schema.ts:150](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L150) |
+| <a id="paymentlinkrequested"></a> `paymentLinkRequested` | `boolean` | [src/core/business-mgt/product-management/product-order.schema.ts:151](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L151) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:152](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L152) |
+| <a id="channelid"></a> `channelId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:153](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L153) |
+| <a id="terminalid"></a> `terminalId` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:154](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L154) |
+| <a id="operatorid"></a> `operatorId` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:155](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L155) |
+| <a id="ordernumber"></a> `orderNumber` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:156](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L156) |
+| <a id="status"></a> `status` | [`OrderStatus`](../../type-definitions/enumerations/OrderStatus.md) | [src/core/business-mgt/product-management/product-order.schema.ts:157](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L157) |
+| <a id="items"></a> `items` | \{ `productId`: `string`; `variantId`: `string`; `productSetId?`: `string` \| `null`; `itemName`: `string`; `sku`: `string` \| `null`; `quantity`: `number`; `unitPrice`: `number`; `totalPrice`: `number`; `requiresAmount`: `boolean`; `priceEntryId`: `string` \| `null`; `warrantyInfo`: `string` \| `null`; `status`: [`OrderStatus`](../../type-definitions/enumerations/OrderStatus.md); `notes`: `string` \| `null`; `metadata?`: `Record`\<`string`, `any`\> \| `null`; `id`: `string`; `productOrderId`: `string`; \}[] | [src/core/business-mgt/product-management/product-order.schema.ts:158](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L158) |
+| <a id="pricelistid"></a> `priceListId` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:161](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L161) |
+| <a id="customerid"></a> `customerId` | `string` | [src/core/business-mgt/product-management/product-order.schema.ts:163](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L163) |
+| <a id="customer"></a> `customer?` | \| \{ `customerId?`: `string`; `name`: `string`; `phone?`: `string`; `email?`: `string`; `address?`: \{ `street`: `string`; `street2?`: `string` \| `null`; `city`: `string`; `state`: `string`; `postalCode`: `string`; `country`: `string`; `deliveryInstructions?`: `string`; `coordinates?`: \| \{ `latitude`: `number`; `longitude`: `number`; \} \| `null`; \}; \} \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:164](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L164) |
+| <a id="pricing"></a> `pricing` | \{ `subtotalBeforeTax?`: `number`; `subtotal`: `number`; `appliedPricingRules`: \{ `pricingRuleId?`: `string`; `discountRuleId?`: `string`; `code?`: `string`; `externalPricingRuleId?`: `string`; `name`: `string`; `applyLevel`: [`PricingRuleApplyLevel`](../../type-definitions/enumerations/PricingRuleApplyLevel.md); `adjustmentType`: [`PricingRuleAdjustmentType`](../../type-definitions/enumerations/PricingRuleAdjustmentType.md); `adjustmentValue`: `number`; `baseAmount`: `number`; `adjustedAmount`: `number`; `deltaAmount`: `number`; `appliedAt?`: `number`; \}[]; `totalPricingAdjustmentAmount`: `number`; `subtotalAfterPricingRules?`: `number`; `appliedDiscounts`: \{ `discountRuleId?`: `string`; `customerGroupId?`: `string`; `externalDiscountId?`: `string`; `name`: `string`; `code?`: `string`; `scope`: [`DiscountScope`](../../type-definitions/enumerations/DiscountScope.md); `type`: [`DiscountType`](../../type-definitions/enumerations/DiscountType.md); `value`: `number`; `discountableAmount`: `number`; `discountAmount`: `number`; `lineIndex?`: `number`; `quantity?`: `number`; `productId?`: `string`; `menuItemId?`: `string`; `variantId?`: `string`; `isStacked`: `boolean`; \}[]; `totalDiscountAmount`: `number`; `subtotalAfterDiscount?`: `number`; `appliedTaxes`: \{ `taxRuleId?`: `string`; `externalTaxId?`: `string`; `productId?`: `string`; `menuItemId?`: `string`; `businessServiceId?`: `string`; `resourceId?`: `string`; `variantId?`: `string`; `name`: `string`; `scope`: [`TaxScope`](../../type-definitions/enumerations/TaxScope.md); `rateType`: [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md); `rateValue`: `number`; `taxableAmount`: `number`; `taxAmount`: `number`; `isInclusive`: `boolean`; \}[]; `totalTaxAmount`: `number`; `tax`: `number`; `tip`: `number`; `shippingAmount`: `number`; `discount`: `number`; `subtotalAfterTax?`: `number`; `total`: `number`; `currency`: `string`; \} | [src/core/business-mgt/product-management/product-order.schema.ts:165](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L165) |
+| `pricing.subtotalBeforeTax?` | `number` | [src/core/business-mgt/order.schema.ts:205](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L205) |
+| `pricing.subtotal` | `number` | [src/core/business-mgt/order.schema.ts:206](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L206) |
+| `pricing.appliedPricingRules` | \{ `pricingRuleId?`: `string`; `discountRuleId?`: `string`; `code?`: `string`; `externalPricingRuleId?`: `string`; `name`: `string`; `applyLevel`: [`PricingRuleApplyLevel`](../../type-definitions/enumerations/PricingRuleApplyLevel.md); `adjustmentType`: [`PricingRuleAdjustmentType`](../../type-definitions/enumerations/PricingRuleAdjustmentType.md); `adjustmentValue`: `number`; `baseAmount`: `number`; `adjustedAmount`: `number`; `deltaAmount`: `number`; `appliedAt?`: `number`; \}[] | [src/core/business-mgt/order.schema.ts:207](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L207) |
+| `pricing.totalPricingAdjustmentAmount` | `number` | [src/core/business-mgt/order.schema.ts:208](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L208) |
+| `pricing.subtotalAfterPricingRules?` | `number` | [src/core/business-mgt/order.schema.ts:209](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L209) |
+| `pricing.appliedDiscounts` | \{ `discountRuleId?`: `string`; `customerGroupId?`: `string`; `externalDiscountId?`: `string`; `name`: `string`; `code?`: `string`; `scope`: [`DiscountScope`](../../type-definitions/enumerations/DiscountScope.md); `type`: [`DiscountType`](../../type-definitions/enumerations/DiscountType.md); `value`: `number`; `discountableAmount`: `number`; `discountAmount`: `number`; `lineIndex?`: `number`; `quantity?`: `number`; `productId?`: `string`; `menuItemId?`: `string`; `variantId?`: `string`; `isStacked`: `boolean`; \}[] | [src/core/business-mgt/order.schema.ts:210](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L210) |
+| `pricing.totalDiscountAmount` | `number` | [src/core/business-mgt/order.schema.ts:211](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L211) |
+| `pricing.subtotalAfterDiscount?` | `number` | [src/core/business-mgt/order.schema.ts:212](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L212) |
+| `pricing.appliedTaxes` | \{ `taxRuleId?`: `string`; `externalTaxId?`: `string`; `productId?`: `string`; `menuItemId?`: `string`; `businessServiceId?`: `string`; `resourceId?`: `string`; `variantId?`: `string`; `name`: `string`; `scope`: [`TaxScope`](../../type-definitions/enumerations/TaxScope.md); `rateType`: [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md); `rateValue`: `number`; `taxableAmount`: `number`; `taxAmount`: `number`; `isInclusive`: `boolean`; \}[] | [src/core/business-mgt/order.schema.ts:213](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L213) |
+| `pricing.totalTaxAmount` | `number` | [src/core/business-mgt/order.schema.ts:214](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L214) |
+| `pricing.tax` | `number` | [src/core/business-mgt/order.schema.ts:215](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L215) |
+| `pricing.tip` | `number` | [src/core/business-mgt/order.schema.ts:216](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L216) |
+| `pricing.shippingAmount` | `number` | [src/core/business-mgt/order.schema.ts:217](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L217) |
+| `pricing.discount` | `number` | [src/core/business-mgt/order.schema.ts:218](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L218) |
+| `pricing.subtotalAfterTax?` | `number` | [src/core/business-mgt/order.schema.ts:219](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L219) |
+| `pricing.total` | `number` | [src/core/business-mgt/order.schema.ts:220](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L220) |
+| `pricing.currency` | `string` | [src/core/business-mgt/order.schema.ts:221](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L221) |
+| <a id="commercialterms"></a> `commercialTerms?` | \| \{ `customerGroupId`: `string` \| `null`; `paymentTerms`: [`PaymentTerms`](../enumerations/PaymentTerms.md); `paymentDueAt`: `number`; `currency`: `string`; `creditLimit`: `number` \| `null`; `shippingAmountBeforeWaiver`: `number`; \} \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:166](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L166) |
+| <a id="paymentstatus"></a> `paymentStatus` | [`PaymentStatus`](../../type-definitions/enumerations/PaymentStatus.md) | [src/core/business-mgt/product-management/product-order.schema.ts:169](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L169) |
+| <a id="paymentmethod"></a> `paymentMethod` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:170](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L170) |
+| <a id="paymentreference"></a> `paymentReference` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:171](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L171) |
+| <a id="amountpaid"></a> `amountPaid?` | `number` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:172](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L172) |
+| <a id="billingaddress"></a> `billingAddress?` | \| \{ `street`: `string`; `street2?`: `string` \| `null`; `city`: `string`; `state`: `string`; `postalCode`: `string`; `country`: `string`; `deliveryInstructions?`: `string`; `coordinates?`: \| \{ `latitude`: `number`; `longitude`: `number`; \} \| `null`; \} \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:173](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L173) |
+| <a id="orderdate"></a> `orderDate` | `number` | [src/core/business-mgt/product-management/product-order.schema.ts:176](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L176) |
+| <a id="requesteddeliverydate"></a> `requestedDeliveryDate` | `number` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:177](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L177) |
+| <a id="shippeddate"></a> `shippedDate` | `number` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:178](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L178) |
+| <a id="shippingaddress"></a> `shippingAddress?` | \| \{ `street`: `string`; `street2?`: `string` \| `null`; `city`: `string`; `state`: `string`; `postalCode`: `string`; `country`: `string`; `deliveryInstructions?`: `string`; `coordinates?`: \| \{ `latitude`: `number`; `longitude`: `number`; \} \| `null`; \} \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:179](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L179) |
+| <a id="shippingaddressid"></a> `shippingAddressId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:180](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L180) |
+| <a id="delivereddate"></a> `deliveredDate` | `number` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:181](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L181) |
+| <a id="shippingmethod"></a> `shippingMethod` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:184](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L184) |
+| <a id="trackingnumber"></a> `trackingNumber` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:185](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L185) |
+| <a id="shippingcarrier"></a> `shippingCarrier` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:186](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L186) |
+| <a id="shippingquoteid"></a> `shippingQuoteId` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:187](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L187) |
+| <a id="externalref"></a> `externalRef?` | \| \{ `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); `externalId`: `string`; `url?`: `string` \| `null`; `syncedAt?`: `number` \| `null`; \} \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:190](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L190) |
+| <a id="cancelreason"></a> `cancelReason` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:191](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L191) |
+| <a id="notes"></a> `notes` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:192](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L192) |
+| <a id="serviceconversationconfigid"></a> `serviceConversationConfigId` | `string` \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:193](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L193) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/business-mgt/product-management/product-order.schema.ts:194](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L194) |

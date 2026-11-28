@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -8,19 +8,18 @@
 
 ```ts
 type UpdateResourceCategory = {
-  resourceRevisionId?: string | null;
   locationId?: string | null;
   name?: string;
   description?: string | null;
   channelMappings?:   | {
-     channelId: string;
      externalCategoryId: string;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
    }[]
      | null;
   resourceType?:   | TABLE
      | ROOM
      | RENTAL
-     | RENTALS
      | RESOURCE
      | null;
   displayOrder?: number | null;
@@ -42,7 +41,7 @@ type UpdateResourceCategory = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:90](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L90)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:101](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L101)
 
 Schema for updating an existing resource category.
 All fields optional except id.
@@ -51,18 +50,17 @@ All fields optional except id.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="resourcerevisionid"></a> `resourceRevisionId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:48](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L48) |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:49](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L49) |
-| <a id="name"></a> `name?` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:50](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L50) |
-| <a id="description"></a> `description?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:51](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L51) |
-| <a id="channelmappings"></a> `channelMappings?` | \| \{ `channelId`: `string`; `externalCategoryId`: `string`; \}[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:52](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L52) |
-| <a id="resourcetype"></a> `resourceType?` | \| [`TABLE`](../../type-definitions/enumerations/ResourceType.md#table) \| [`ROOM`](../../type-definitions/enumerations/ResourceType.md#room) \| [`RENTAL`](../../type-definitions/enumerations/ResourceType.md#rental) \| [`RENTALS`](../../type-definitions/enumerations/ResourceType.md#rentals) \| [`RESOURCE`](../../type-definitions/enumerations/ResourceType.md#resource) \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:53](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L53) |
-| <a id="displayorder"></a> `displayOrder?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:54](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L54) |
-| <a id="isactive"></a> `isActive?` | `boolean` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:55](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L55) |
-| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:56](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L56) |
-| <a id="placement"></a> `placement?` | \{ `placementIntent`: \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \}; `anchorItemId?`: `string` \| `null`; `absoluteIndex?`: `number` \| `null`; \} | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:72](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L72) |
-| `placement.placementIntent` | \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \} | `DisplayOrderPositionIntentSchema` | [src/core/type-definitions/display-order.ts:104](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L104) |
-| `placement.placementIntent.mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | - | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L24) |
-| `placement.anchorItemId?` | `string` \| `null` | - | [src/core/type-definitions/display-order.ts:105](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L105) |
-| `placement.absoluteIndex?` | `number` \| `null` | - | [src/core/type-definitions/display-order.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L106) |
-| <a id="id"></a> `id` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:80](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L80) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:41](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L41) |
+| <a id="name"></a> `name?` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:42](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L42) |
+| <a id="description"></a> `description?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:43](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L43) |
+| <a id="channelmappings"></a> `channelMappings?` | \| \{ `externalCategoryId`: `string`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:44](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L44) |
+| <a id="resourcetype"></a> `resourceType?` | \| [`TABLE`](../../type-definitions/enumerations/ResourceType.md#table) \| [`ROOM`](../../type-definitions/enumerations/ResourceType.md#room) \| [`RENTAL`](../../type-definitions/enumerations/ResourceType.md#rental) \| [`RESOURCE`](../../type-definitions/enumerations/ResourceType.md#resource) \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:45](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L45) |
+| <a id="displayorder"></a> `displayOrder?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:46](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L46) |
+| <a id="isactive"></a> `isActive?` | `boolean` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:47](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L47) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:48](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L48) |
+| <a id="placement"></a> `placement?` | \{ `placementIntent`: \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \}; `anchorItemId?`: `string` \| `null`; `absoluteIndex?`: `number` \| `null`; \} | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:83](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L83) |
+| `placement.placementIntent` | \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \} | `DisplayOrderPositionIntentSchema` | [src/core/type-definitions/display-order.ts:77](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L77) |
+| `placement.placementIntent.mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | - | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L24) |
+| `placement.anchorItemId?` | `string` \| `null` | - | [src/core/type-definitions/display-order.ts:78](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L78) |
+| `placement.absoluteIndex?` | `number` \| `null` | - | [src/core/type-definitions/display-order.ts:79](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L79) |
+| <a id="id"></a> `id` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts:91](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource-category.schema.ts#L91) |

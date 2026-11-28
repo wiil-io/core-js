@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type RoomRatePerNight = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:118](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L118)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:140](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L140)
 
 Room rate per night schema.
 Captures the nightly rate snapshot for a room reservation.
@@ -22,5 +22,5 @@ Captures the nightly rate snapshot for a room reservation.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="date"></a> `date` | `string` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:23](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L23) |
-| <a id="amount"></a> `amount` | `number` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:24](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L24) |
+| <a id="date"></a> `date` | `string` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:30](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L30) |
+| <a id="amount"></a> `amount` | `number` | [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:31](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L31) |

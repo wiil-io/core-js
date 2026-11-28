@@ -74,7 +74,13 @@ export enum BusinessSupportServices {
   MENU_ORDER_MANAGEMENT = 'menu_order_management',
   /** E-commerce product order management functionality */
   PRODUCT_ORDER_MANAGEMENT = 'product_order_management',
-  /** Table and venue reservation management functionality */
+  /** Table reservation management functionality */
+  TABLE_RESERVATION_MANAGEMENT = 'table_reservation_management',
+  /** Room reservation management functionality */
+  ROOM_RESERVATION_MANAGEMENT = 'room_reservation_management',
+  /** Rental reservation management functionality */
+  RENTAL_RESERVATION_MANAGEMENT = 'rental_reservation_management',
+  /** Combined reservation management functionality; still carried by existing organizations */
   RESERVATION_MANAGEMENT = 'reservation_management',
   /** Property listing and rental management functionality */
   PROPERTY_MANAGEMENT = 'property_management',

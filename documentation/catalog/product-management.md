@@ -10,6 +10,7 @@ This document provides a high-level overview of the Product Management system. F
 4. [Schema Relationships](#schema-relationships)
 5. [External Integrations](#external-integrations)
 6. [Best Practices](#best-practices)
+7. [Quick Reference](#quick-reference)
 
 ---
 
@@ -18,13 +19,14 @@ This document provides a high-level overview of the Product Management system. F
 The Product Management system provides a flexible, scalable solution for managing retail products and inventory. It supports:
 
 - **Multi-location products** with location-specific configurations
-- **External platform integrations** (Shopify, Amazon, etc.) via channel mappings
-- **Variant-based inventory** with axis-driven configurations (Size, Color, Material)
-- **Attribute definitions** with organization-level product attributes and category bindings
+- **External platform integrations** (Shopify, Square, Etsy, etc.) via business integration channel mappings
+- **Variant-based inventory** with axis-driven configurations (Size, Color, Material); SKU, barcode, stock, weight, and dimensions live on variants
+- **Attribute bindings and values** linking categories and products to attribute definitions
 - **Product sets/bundles** with flexible pricing modes
 - **Pricing rules** for promotions and conditional discounts
-- **Order management** with multi-channel support and shipping tracking
-- **Version control** through revision IDs
+- **Order management** with variant-level line items, price lists, and shipping tracking
+- **Working-draft state** exposed on catalog items through the read-only `draft` field
+- **Free-form metadata** on categories, products, variants, sets, pricing rules, and orders
 - **Ordering analytics** with order counts and activity tracking
 - **Hierarchical categories** with parent-child relationships and inherited settings
 
@@ -42,19 +44,15 @@ The Product Management system provides a flexible, scalable solution for managin
 │  │   Category   │    │     Product      │    │     Variant      │  │
 │  └──────────────┘    └──────────────────┘    └──────────────────┘  │
 │         │                    │                        │             │
-│         │                    │                        │             │
 │         ▼                    ▼                        ▼             │
 │  ┌──────────────┐    ┌──────────────────┐    ┌──────────────────┐  │
-│  │  Attribute   │    │  Product Axis    │    │  Variant Channel │  │
-│  │   Bindings   │    │    Bindings      │    │    Mappings      │  │
+│  │  Attribute   │    │    Attribute     │    │   Variant Axes   │  │
+│  │   Bindings   │    │     Values       │    │  (Size, Color)   │  │
 │  └──────────────┘    └──────────────────┘    └──────────────────┘  │
-│         │                    │                                      │
-│         ▼                    ▼                                      │
-│  ┌──────────────┐    ┌──────────────────┐                          │
-│  │ AttributeDef │    │   Variant Axes   │                          │
-│  │ (Voltage,    │    │   (Size, Color)  │                          │
-│  │  Warranty)   │    └──────────────────┘                          │
-│  └──────────────┘                                                   │
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │      Channel Mappings (category, product, variant, axis)      │  │
+│  └──────────────────────────────────────────────────────────────┘  │
 │                                                                      │
 │  ┌──────────────┐    ┌──────────────────┐    ┌──────────────────┐  │
 │  │ Product Sets │    │  Pricing Rules   │    │  Product Orders  │  │
@@ -72,29 +70,30 @@ The Product Management system is organized into distinct domain aggregates, each
 
 ### [Product Items](./product-order-management/product-items.md)
 
-Core product structure including categories, products, variants, and attribute definitions.
+Core product structure: categories, products, attribute bindings and values, and channel mappings.
 
 | Schema | Description |
 |--------|-------------|
-| AttributeDef | Organization-level attribute definitions (Voltage, Warranty) |
-| CategoryAttributeBinding | Links categories to attributes with settings |
+| CategoryAttributeBinding | Links categories to attribute definitions with required/display order settings |
 | ProductAttributeValue | Product-level attribute values |
-| ProductCategory | Hierarchical groupings with attribute bindings |
-| BusinessProduct | Individual products with pricing, attributes, and details |
-| ProductVariant | SKU-level variations with axis value selections |
-| ProductCatalog | Category with its product items |
-| BusinessProductCatalog | Full product catalog array |
+| ProductCategory | Hierarchical groupings with attribute bindings, default axes, and business rules |
+| ProductCategoryChannelMapping | Per-integration external category ID |
+| BusinessProduct | Products with pricing, classification, inventory settings, shipping, and tax details |
+| ProductAxisBindingInput | Variant axis bound to a product at creation, with its display order |
+| ProductChannelMapping | Per-integration external product ID (and optional external category ID) |
 
 **Key Features:**
 
 - Hierarchical category organization with parent-child relationships
-- Organization-level attribute definitions (string, number, boolean, enum, date, url)
 - Category-to-attribute bindings with required/display order settings
-- Inventory tracking with stock quantities and reorder points
-- Channel mappings for categories and products (Shopify, Amazon, etc.)
-- Physical attributes (weight, dimensions, shipping class)
+- Product create requires `categoryId` and at least one variant, optionally binds variant axes through `axisBindings`, and returns a ProductDisplay
+- `requiresAmount` products whose amount is entered at the time of sale (price stays 0; the merchant confirms the amount on each order)
+- Product-level inventory settings (`trackInventory`, `reorderPoint`, `leadTime`, `supplierId`); stock quantities live on variants
+- Channel mappings for categories and products
+- Shipping class and HS code on products; weight and dimensions on variants
 - Ordering analytics (orderCount, recentOrderCount, lastOrderedAt)
 - Tax rules and margin targets
+- `metadata` and read-only `draft` state
 
 ---
 
@@ -104,36 +103,37 @@ Axis-driven variant system for complex product configurations.
 
 | Schema | Description |
 |--------|-------------|
-| VariantAxis | Organization-level axis definitions (Size, Color, Material) |
+| VariantAxis | Shared axis definitions (Size, Color, Material) |
 | VariantAxisValue | Individual values within an axis (Small, Medium, Large) |
-| ProductVariant | SKU-level variants with axis value selections |
-| ProductAxisBinding | Links products to applicable axes |
+| VariantAxisChannelMapping | Per-integration external axis ID |
+| ProductVariant | SKU-level variants with axis value selections, identifiers, inventory, and physical attributes |
+| ProductVariantDimensions | Variant length, width, height, and unit |
+| ProductVariantChannelMapping | Per-integration external variant, product, and inventory item IDs |
 
 **Key Features:**
 - Multiple axis types (swatch, text, image, numeric)
 - Per-axis value definitions with display order
-- Product-to-axis bindings with display ordering
-- Override-capable fields (price, inventory, dimensions)
+- Variants select axis values through an `axisValues` map (axis ID → value ID)
+- Variant-level SKU, barcode, stock, weight, and dimensions; variant price falls back to the product's base price
 - Ordering analytics per variant
+- Channel mappings and read-only `draft` state on axes and variants
 
 ---
 
 ### [Product Catalog](./product-order-management/product-catalog.md)
 
-Read-optimized display schemas for rendering complete product catalogs.
+Read-optimized display schemas for rendering products with their variants.
 
 | Schema | Description |
 |--------|-------------|
-| ProductVariantDisplay | Extended variant with stock status |
-| ProductDisplay | Extended product with variants and price range |
-| ProductCatalogDisplay | Category with its complete product list |
-| BusinessProductCatalogDisplay | Full product catalog |
+| ProductVariantDisplay | ProductVariant with resolved stock status |
+| ProductDisplay | BusinessProduct with variants, price range, and variant-selection flag |
 
 **Key Features:**
 - Denormalized structure for fast rendering
 - Pre-computed price ranges
-- Stock status resolution
-- Category-organized products
+- Stock status resolution (in_stock, low_stock, out_of_stock, discontinued)
+- Returned by product creation
 
 ---
 
@@ -143,15 +143,17 @@ Bundled products (kits, packages, deals).
 
 | Schema | Description |
 |--------|-------------|
-| ProductSet | Bundle configuration with pricing mode |
+| ProductSet | Bundle configuration with pricing and targeting modes |
 | ProductSetItem | Products included in a set |
 | ProductSetSelector | Dynamic product matching criteria |
+| ProductSetChannelMapping | Per-integration external product set ID |
 
 **Key Features:**
 - Fixed or sum-of-items pricing
 - Explicit or selector-based targeting
 - Variant-level specificity
 - Optional and required items
+- `metadata` and read-only `draft` state
 
 ---
 
@@ -161,15 +163,23 @@ Order management for retail/product sales.
 
 | Schema | Description |
 |--------|-------------|
-| ProductOrder | Complete order with items and fulfillment |
-| ProductOrderItem | Order line items with variants |
-| ProductOrderItemBase | Item schema for order creation |
+| ProductOrder | Complete order with items, pricing, payment, and fulfillment |
+| ProductOrderItem | Order line item with `id` and `productOrderId` |
+| ProductOrderItemBase | Line item fields without IDs, including the read-only `requiresAmount` snapshot |
+| CreateProductOrderItem | Line item schema clients send on create and for new items on update |
+| ProductOrderCommercialTerms | Read-only commercial terms resolved by the server when the order is placed |
 
 **Key Features:**
-- Multi-channel orders (web, marketplace, wholesale)
+- Every line item references a product variant (`variantId` is required)
+- Optional `paymentLinkRequested` on create to send the customer a payment link
+- Read-only `creationOrigin`, `commercialTerms`, `amountPaid`, `shippingQuoteId`, and per-item `requiresAmount`
+- Location, channel, terminal, and operator attribution
+- Price list (`priceListId`) and per-item price entry tracking
+- Read-only resolved `customer` details, plus saved `shippingAddressId` references
+- Payment status tracking, including `not_required`
 - Shipping and delivery tracking
-- Inventory integration
-- External platform synchronization
+- External reference to the originating business integration
+- `metadata` on orders and items
 
 ---
 
@@ -179,14 +189,15 @@ Conditional pricing and promotions.
 
 | Schema | Description |
 |--------|-------------|
-| ProductPricingRule | Pricing rule with conditions and discount |
+| ProductPricingRule | Pricing rule with condition and discount reference |
 | ProductPricingRuleCondition | Matching criteria for rule application |
 
 **Key Features:**
-- Time-based promotions
+- Time-based promotions (effective dates, days of week, time of day)
 - Channel-specific pricing
-- Customer group targeting
+- Customer segment targeting
 - Product set integration
+- `metadata` and read-only `draft` state
 
 ---
 
@@ -197,104 +208,97 @@ Conditional pricing and promotions.
 │                           SCHEMA RELATIONSHIPS                               │
 └─────────────────────────────────────────────────────────────────────────────┘
 
- ┌──────────────────┐                    ┌──────────────────┐
- │  AttributeDef    │                    │ VariantAxis      │
- │  (organization)  │                    │ (organization)   │
- └────────┬─────────┘                    └────────┬─────────┘
-          │                                       │
-          │ bound via                             │ bound via
-          ▼                                       ▼
- ┌────────────────────┐               ┌──────────────────┐
- │CategoryAttribute   │               │ProductAxisBinding│
- │    Binding         │               └────────┬─────────┘
- └────────┬───────────┘                        │
-          │                              ┌─────┴─────┐
-          │                              │           │
-          ▼                              ▼           │
-        ┌─────────────────┐                         │
-        │ ProductCategory │ ◀───────────────────────┤
-        │  - parentId     │                         │
-        │  - channelMappings                        │
-        │  - attributeBindings                      │
-        └────────┬────────┘                         │
-                 │ 1:N                              │
-                 ▼                                  │
-        ┌─────────────────┐                         │
-        │BusinessProduct  │◀────────────────────────┘
-        │  - attributes   │
+ ┌────────────────────┐                     ┌──────────────────┐
+ │CategoryAttribute   │                     │   VariantAxis    │
+ │    Binding         │                     │  (values[])      │
+ └────────┬───────────┘                     └────────┬─────────┘
+          │ attributeBindings[]                      │
+          ▼                                          │ defaultAxisIds[]
+        ┌─────────────────┐                          │
+        │ ProductCategory │ ◀────────────────────────┤
+        │  - parentId     │                          │
+        │  - channelMappings                         │
+        └────────┬────────┘                          │
+                 │ 1:N (categoryId)                  │
+                 ▼                                   │
+        ┌─────────────────┐                          │
+        │BusinessProduct  │                          │
+        │  - attributes   │                          │
+        │  - channelMappings                         │
+        └────────┬────────┘                          │
+                 │ 1:N (productId), at least one     │
+                 ▼                                   │
+        ┌─────────────────┐   axisValues             │
+        │ ProductVariant  │ ◀────────────────────────┘
+        │  - sku, stock   │   (axisId → valueId)
         │  - channelMappings
         └────────┬────────┘
                  │
-    ┌────────────┼────────────┐
-    │ 1:N        │            │
-    ▼            │            │
-┌─────────────────┐           │
-│ ProductVariant  │           │
-│                 │           │
-│ - axisValues    │           │
-│   (map of       │           │
-│    axisId →     │           │
-│    valueId)     │           │
-└─────────────────┘           │
-                              │
-                              │
-┌─────────────────┐           │
-│   ProductSet    │───────────┘
-│   (items[])     │
-└────────┬────────┘
-         │
-         │ references
-         │     ┌─────────────────┐
-         │     │ ProductDisplay  │
-         │     │   (Catalog)     │
-         │     └─────────────────┘
-         │
-         ▼
-┌─────────────────┐           ┌─────────────────┐
-│ProductPricingRule│          │  ProductOrder   │
-│  (condition)    │           │   (items[])     │
-└─────────────────┘           └─────────────────┘
+     ┌───────────┼──────────────────────┐
+     │           │                      │
+     ▼           ▼                      ▼
+┌──────────┐ ┌─────────────────┐ ┌─────────────────┐
+│ProductSet│ │ ProductDisplay  │ │  ProductOrder   │
+│ (items[])│ │ (variants[])    │ │ (items[] with   │
+└────┬─────┘ └─────────────────┘ │  variantId)     │
+     │                           └─────────────────┘
+     │ condition.productSetId
+     ▼
+┌──────────────────┐
+│ProductPricingRule│
+└──────────────────┘
 ```
 
 ---
 
 ## External Integrations
 
-The system supports integration with external platforms via channel mappings:
+The system integrates with external platforms through channel mappings. Every mapping identifies the integration with:
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID |
+| businessIntegrationProvider | enum | Yes | `BusinessIntegrationProvider` value (e.g., `SHOPIFY`, `SQUARE`, `ETSY`) |
+
+plus the entity's external ID fields.
 
 ### Supported Patterns
 
-| Entity | Channel Mapping Field |
-|--------|----------------------|
-| ProductCategory | channelMappings (externalCategoryId) |
-| BusinessProduct | channelMappings (externalProductId, externalCategoryId) |
-| ProductVariant | channelMappings (externalVariantId) |
-| ProductSet | channelMappings (externalProductSetId) |
-| ProductPricingRule | channelMappings (externalPricingRuleId) |
+| Entity | Channel Mapping Field | External ID Fields |
+|--------|----------------------|--------------------|
+| ProductCategory | channelMappings | externalCategoryId |
+| BusinessProduct | channelMappings | externalProductId, externalCategoryId (optional, nullable) |
+| VariantAxis | channelMappings | externalAxisId |
+| ProductVariant | channelMappings | externalVariantId, externalProductId (optional, nullable), externalInventoryItemId (optional, nullable) |
+| ProductSet | channelMappings | externalProductSetId |
+| ProductPricingRule | channelMappings | externalPricingRuleId |
 
 ### Channel Mapping Flow
 
 ```
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
+┌─────────────────┐     ┌──────────────────┐     ┌──────────────────┐
 │ Internal Product│────▶│ Channel Mappings │────▶│ External Platform│
-│     System      │     │   (per entity)   │     │ (Shopify, Amazon)│
-└─────────────────┘     └──────────────────┘     └─────────────────┘
+│     System      │     │   (per entity)   │     │ (Shopify, Square)│
+└─────────────────┘     └──────────────────┘     └──────────────────┘
 ```
 
 ### External Reference (Orders)
 
-For orders synced from external platforms:
+For orders imported or synced from a business integration:
 
 ```json
 {
   "externalRef": {
+    "businessIntegrationConfigurationId": "bic_shopify_main",
+    "businessIntegrationProvider": "SHOPIFY",
     "externalId": "shopify_order_12345",
-    "source": "shopify",
     "url": "https://shop.myshopify.com/admin/orders/12345",
     "syncedAt": 1699900000
   }
 }
 ```
+
+`url` and `syncedAt` are optional and nullable.
 
 ---
 
@@ -302,17 +306,17 @@ For orders synced from external platforms:
 
 ### Product Structure
 
-1. **Always create at least one variant** - Even single-option products should have a variant for consistent ordering flow and SKU tracking.
+1. **Create products with their variants** - Every product requires at least one variant, even single-option products, for a consistent ordering flow and SKU tracking.
 
-2. **Define axes at organization level** - Share axis definitions across products for consistent variant configurations.
+2. **Define axes once and reuse them** - Share axis definitions across products for consistent variant configurations.
 
-3. **Set explicit display orders** - Ensures consistent product presentation across platforms.
+3. **Set explicit display orders** - Use `displayOrder` or create-time `placement` for consistent product presentation across platforms.
 
 4. **Use descriptive axis value labels** - Include relevant details (e.g., "Small (S)" instead of just "Small").
 
 ### Variants
 
-5. **Use axis bindings** - Link products to relevant axes rather than duplicating axis definitions.
+5. **Keep SKU-level data on variants** - Set SKU, barcode, stock, weight, and dimensions per variant; leave variant `price` unset to use the product's base price.
 
 6. **Set one variant as default** - Ensures predictable UI behavior when displaying products.
 
@@ -322,15 +326,15 @@ For orders synced from external platforms:
 
 8. **Capture item names at order time** - Preserves accuracy even if products are renamed later.
 
-9. **Track external references** - Essential for multi-platform order reconciliation.
+9. **Reference the exact variant** - Every order item carries `variantId` so inventory and pricing resolve to the right SKU.
 
-10. **Use appropriate order sources** - Determines workflow and attribution tracking.
+10. **Track external references** - Essential for multi-platform order reconciliation.
 
 ### Pricing Rules
 
 11. **Use effective dates for scheduled promotions** - Enables set-and-forget campaign management.
 
-12. **Set appropriate priorities** - Higher priority rules take precedence when multiple rules match.
+12. **Scope rules deliberately** - Combine product set, schedule, channel, and customer segment conditions so rules apply only where intended.
 
 13. **Test rule combinations** - Ensure rules don't conflict or stack unexpectedly.
 
@@ -342,22 +346,29 @@ For orders synced from external platforms:
 
 | Enum | Values |
 |------|--------|
-| AttributeDefType | string, number, boolean, enum, date, url |
 | BarcodeFormat | UPC_A, UPC_E, EAN_13, EAN_8, CODE_128, CODE_39, ITF_14, QR |
+| BusinessIntegrationProvider | SQUARE, TOAST, CLOVER, HUBSPOT, HIGHLEVEL, SALESFORCE, SHOPIFY, ETSY, ZOHO, ZOHO_BOOKINGS, ZOHO_COMMERCE, LIGHTSPEED, MEWS, CLOUDBEDS, STRIPE, OPENTABLE, UBER_EATS, WOLT, BOLT_FOOD, DOORDASH, ZEN_PLANNER, QUICKBOOKS_ONLINE, XERO, OTHER |
+| CatalogItemDraftState | CREATED, UPDATED, DELETED |
 | CategoryLocationScope | inherited, local |
-| OrderStatus | pending, confirmed, preparing, ready, out_for_delivery, completed, cancelled, returned |
-| PaymentStatus | pending, paid, partial, failed, refunded |
+| OrderStatus | pending, confirmed, preparing, ready, shipped, out_for_delivery, completed, cancelled, returned |
+| PaymentStatus | not_required, pending, paid, partial, failed, refunded |
+| CatalogTransactionCreationOrigin | WIIL, EXTERNAL, UNKNOWN |
+| PaymentTerms | immediate, net_7, net_15, net_30, net_45, net_60, net_90, custom |
 | ProductSetPricingMode | FIXED, SUM_OF_ITEMS |
 | ProductSetTargetingMode | EXPLICIT, SELECTOR |
 | PricingChannel | ALL, DIRECT, ONLINE, PHONE, WALK_IN |
 | VariantAxisType | swatch, text, image, numeric |
-| StockStatus | in_stock, low_stock, out_of_stock |
-| InventoryUnit | EACH, CASE, PACK, BOX, PALLET, etc. |
+| StockStatus | in_stock, low_stock, out_of_stock, discontinued |
+| InventoryUnit | each, pack, box, case, dozen, pair, gram, lbs, kg, ml, l, m, cm, rl, set, other |
 
-### Common Query Patterns
+### Filter Interfaces
 
-All domains support pagination with:
-- `page` (integer) - Page number
-- `pageSize` (integer) - Items per page
-- `filters` (object) - Domain-specific filters
-- `sorting` (object) - Field and direction
+core-js exports filter interfaces only; it does not define pagination or sorting types for these domains.
+
+| Interface | Documented In |
+|-----------|---------------|
+| ProductCategoryFilters | [Product Items](./product-order-management/product-items.md#query-filters) |
+| VariantAxisFilters | [Product Variants & Axes](./product-order-management/product-variants.md#query-filters) |
+| ProductSetFilters | [Product Sets](./product-order-management/product-sets.md) |
+| ProductPricingRuleFilters | [Product Pricing Rules](./product-order-management/product-pricing-rules.md) |
+| ProductOrderFilters | [Product Orders](./product-order-management/product-orders.md) |

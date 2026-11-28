@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,16 +10,23 @@
 const WebChannelSchema: ZodObject<WebChannelType>;
 ```
 
-Defined in: [src/core/service-configuration/interaction-channels.schema.ts:164](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/interaction-channels.schema.ts#L164)
+Defined in: [src/core/service-configuration/interaction-channels.schema.ts:210](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/interaction-channels.schema.ts#L210)
 
-Zod schema for web-based deployment channel.
+Zod schema for a web (chat widget) deployment channel.
 
-Defines a browser-based chat widget channel for website integration. Provides real-time
-messaging with rich media support through WebSocket connections.
+## Example
 
-## Remarks
-
-**Architecture Context:**
-- **Channel Type**: Web (Chat Widget)
-- **Integration**: Websites, web apps, customer portals, help centers
-- **Features**: Embeddable widget, WebSocket real-time communication, rich media, session persistence
+```typescript
+const webChannel: WebChannelType = {
+  id: '456*',
+  channelIdentifier: 'https://example.com',
+  deploymentType: DeploymentType.WEB,
+  recordingEnabled: true,
+  isSystemChannel: false,
+  configuration: {
+    communicationType: OttCommunicationType.UNIFIED,
+    customCssUrl: null,
+    widgetConfiguration: { position: 'right', theme: 'light', customTheme: {} }
+  }
+};
+```

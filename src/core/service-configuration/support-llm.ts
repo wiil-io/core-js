@@ -23,7 +23,7 @@ import { LanguageSchema, VoiceSchema } from "./voice-language.schema";
  * **Architecture Context:**
  * - **Used By**: Agent Configuration (modelId reference)
  * - **Purpose**: Central registry of supported LLM models with their capabilities
- * - **Model Types**: TEXT (text-only), VOICE (speech), MULTI_MODE (combined), etc.
+ * - **Model Types** (`type`): 'sts', 'tts', 'stt', 'transcribe', 'text', 'multi_mode'
  * - **Providers**: OpenAI, Anthropic, Google, ElevenLabs, and other LLM proprietors
  *
  * **Model Lifecycle:**
@@ -36,11 +36,11 @@ import { LanguageSchema, VoiceSchema } from "./voice-language.schema";
  *
  * @typedef {Object} WIILSupportModelProperties
  * @property {string} modelId - WIIL Platform unique model identifier used in Agent Configuration references (e.g., 'YUSI21217J1', 'EYUW&*EU@H$#')
- * @property {SupportedProprietor} proprietor - Model proprietor/provider organization (OPENAI, ANTHROPIC, GOOGLE, ELEVENLABS, etc.)
+ * @property {SupportedProprietor} proprietor - Model proprietor/provider organization ('OpenAI', 'Anthropic', 'Google', 'ElevenLabs', etc.)
  * @property {string} name - Human-readable name of the model for display in UI (e.g., 'GPT-4 Turbo', 'Claude 3 Sonnet', 'ElevenLabs Multilingual v2')
- * @property {string} [provider_model_id] - Original model ID from the provider's system (e.g., 'gpt-4-1106-preview' for OpenAI, 'claude-3-sonnet-20240229' for Anthropic)
+ * @property {string} provider_model_id -Original model ID from the provider's system (e.g., 'gpt-4-1106-preview' for OpenAI, 'claude-3-sonnet-20240229' for Anthropic)
  * @property {string} description - Description of the model's capabilities, use cases, strengths, and limitations for selection guidance
- * @property {LLMType} type - Type of LLM functionality (TEXT for text generation, VOICE for TTS, MULTI_MODE for combined text/voice, etc.)
+ * @property {LLMType} type - Type of LLM functionality ('sts', 'tts', 'stt', 'transcribe', 'text' or 'multi_mode')
  * @property {boolean} discontinued - Whether this model has been discontinued and is only available for legacy support (default: false)
  * @property {Voice[] | null} [supportedVoices] - Array of voice configurations supported by this model (populated for TTS/voice models, null for text-only models)
  * @property {Language[] | null} [supportLanguages] - Array of languages supported by this model for processing and generation (null if language-agnostic)
@@ -64,11 +64,11 @@ import { LanguageSchema, VoiceSchema } from "./voice-language.schema";
  */
 export const WiilSupportModelSchema = z.object({
     modelId: z.string().describe("WIIL Platform unique model identifier (NOT the provider's model ID) used in Agent Configuration references (e.g., 'YUSI21217J1', 'EYUW&*EU@H$#')"),
-    proprietor: z.enum(SupportedProprietor).describe("Model proprietor/provider organization that developed and maintains the model (OPENAI, ANTHROPIC, GOOGLE, ELEVENLABS, SIGNALWIRE, etc.)"),
+    proprietor: z.enum(SupportedProprietor).describe("Model proprietor/provider organization that developed and maintains the model: 'OpenAI', 'Google', 'Anthropic', 'Groq', 'xAI', 'Deepgram', 'ElevenLabs', 'DeepSeek', 'Cartesia', 'Microsoft', 'Soniox', 'Qwen' or 'Custom Model'"),
     name: z.string().describe("Human-readable name of the model for display in administrative interfaces and model selection UI (e.g., 'GPT-4 Turbo', 'Claude 3 Sonnet')"),
-    provider_model_id: z.string().optional().describe("Original model identifier from the provider's system (e.g., 'gpt-4-1106-preview' for OpenAI, 'claude-3-sonnet-20240229' for Anthropic, used for API calls to the provider)"),
+    provider_model_id: z.string().describe("Original model identifier from the provider's system (e.g., 'gpt-4-1106-preview' for OpenAI, 'claude-3-sonnet-20240229' for Anthropic, used for API calls to the provider)"),
     description: z.string().describe("Comprehensive description of the model's capabilities, recommended use cases, strengths, limitations, and selection guidance for administrators"),
-    type: z.enum(LLMType).describe("Type of LLM functionality provided by this model (TEXT for text generation, VOICE for speech synthesis, STT for speech recognition, MULTI_MODE for combined capabilities)"),
+    type: z.enum(LLMType).describe("Type of LLM functionality provided by this model: 'sts' (speech-to-speech), 'tts' (text-to-speech), 'stt' (speech-to-text), 'transcribe', 'text' (text processing) or 'multi_mode' (combined text and voice)"),
     discontinued: z.boolean().optional().default(false).describe("Whether this model has been discontinued by the provider and is only available for legacy support of existing deployments (not recommended for new deployments)"),
     supportedVoices: z.array(VoiceSchema).optional().nullable().describe("Array of voice configurations supported by this model (populated for TTS and voice models with available voice options, null for text-only models)"),
     supportLanguages: z.array(LanguageSchema).optional().nullable().describe("Array of languages supported by this model for processing, generation, and understanding (null if model is language-agnostic or supports all languages)"),

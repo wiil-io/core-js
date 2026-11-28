@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -20,11 +20,13 @@ type DynamicBaseAgentSetup = {
   textKnowledgeSource?:   | {
      name?: string | null;
      content: string;
-     metadata?: Record<string, any>;
    }
      | null;
   language: string;
   voice?: string;
+  isCustomVoice: boolean;
+  enableAutomaticLanguageSwitch?: boolean | null;
+  supportLanguages?: string[] | null;
   providerType?:   | OPENAI
      | GOOGLE
      | ANTHROPIC
@@ -34,12 +36,16 @@ type DynamicBaseAgentSetup = {
      | ELEVENLABS
      | DEEPSEEK
      | CARTESIA
+     | MICROSOFT
+     | SONIOX
+     | QWEN
+     | CUSTOM_MODEL
      | null;
   providerModelId?: string | null;
 };
 ```
 
-Defined in: [src/core/service-configuration/base-agent-setup.ts:126](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L126)
+Defined in: [src/core/service-configuration/base-agent-setup.ts:147](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L147)
 
 Base agent setup schema.
 
@@ -47,13 +53,16 @@ Base agent setup schema.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="assistantname"></a> `assistantName` | `string` | [src/core/service-configuration/base-agent-setup.ts:41](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L41) |
-| <a id="instructionconfigurationid"></a> `instructionConfigurationId?` | `string` | [src/core/service-configuration/base-agent-setup.ts:42](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L42) |
-| <a id="role_template_identifier"></a> `role_template_identifier?` | \| [`CUSTOMER_SUPPORT_GENERAL`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#customer_support_general) \| [`TECHNICAL_SUPPORT_SPECIALIST`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#technical_support_specialist) \| [`SALES_REPRESENTATIVE`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#sales_representative) \| [`ONBOARDING_SPECIALIST`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#onboarding_specialist) \| [`BILLING_SUPPORT_SPECIALIST`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#billing_support_specialist) | [src/core/service-configuration/base-agent-setup.ts:43](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L43) |
-| <a id="capabilities"></a> `capabilities` | [`BusinessSupportServices`](../../type-definitions/enumerations/BusinessSupportServices.md)[] | [src/core/service-configuration/base-agent-setup.ts:44](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L44) |
-| <a id="knowledgesourceids"></a> `knowledgeSourceIds?` | `string`[] | [src/core/service-configuration/base-agent-setup.ts:45](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L45) |
-| <a id="textknowledgesource"></a> `textKnowledgeSource?` | \| \{ `name?`: `string` \| `null`; `content`: `string`; `metadata?`: `Record`\<`string`, `any`\>; \} \| `null` | [src/core/service-configuration/base-agent-setup.ts:46](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L46) |
-| <a id="language"></a> `language` | `string` | [src/core/service-configuration/base-agent-setup.ts:47](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L47) |
-| <a id="voice"></a> `voice?` | `string` | [src/core/service-configuration/base-agent-setup.ts:48](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L48) |
-| <a id="providertype"></a> `providerType?` | \| [`OPENAI`](../../type-definitions/enumerations/SupportedProprietor.md#openai) \| [`GOOGLE`](../../type-definitions/enumerations/SupportedProprietor.md#google) \| [`ANTHROPIC`](../../type-definitions/enumerations/SupportedProprietor.md#anthropic) \| [`GROQ`](../../type-definitions/enumerations/SupportedProprietor.md#groq) \| [`XAI`](../../type-definitions/enumerations/SupportedProprietor.md#xai) \| [`DEEPGRAM`](../../type-definitions/enumerations/SupportedProprietor.md#deepgram) \| [`ELEVENLABS`](../../type-definitions/enumerations/SupportedProprietor.md#elevenlabs) \| [`DEEPSEEK`](../../type-definitions/enumerations/SupportedProprietor.md#deepseek) \| [`CARTESIA`](../../type-definitions/enumerations/SupportedProprietor.md#cartesia) \| `null` | [src/core/service-configuration/base-agent-setup.ts:49](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L49) |
-| <a id="providermodelid"></a> `providerModelId?` | `string` \| `null` | [src/core/service-configuration/base-agent-setup.ts:50](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/base-agent-setup.ts#L50) |
+| <a id="assistantname"></a> `assistantName` | `string` | [src/core/service-configuration/base-agent-setup.ts:39](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L39) |
+| <a id="instructionconfigurationid"></a> `instructionConfigurationId?` | `string` | [src/core/service-configuration/base-agent-setup.ts:40](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L40) |
+| <a id="role_template_identifier"></a> `role_template_identifier?` | \| [`CUSTOMER_SUPPORT_GENERAL`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#customer_support_general) \| [`TECHNICAL_SUPPORT_SPECIALIST`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#technical_support_specialist) \| [`SALES_REPRESENTATIVE`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#sales_representative) \| [`ONBOARDING_SPECIALIST`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#onboarding_specialist) \| [`BILLING_SUPPORT_SPECIALIST`](../../type-definitions/enumerations/AgentRoleTemplateIdentifier.md#billing_support_specialist) | [src/core/service-configuration/base-agent-setup.ts:41](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L41) |
+| <a id="capabilities"></a> `capabilities` | [`BusinessSupportServices`](../../type-definitions/enumerations/BusinessSupportServices.md)[] | [src/core/service-configuration/base-agent-setup.ts:42](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L42) |
+| <a id="knowledgesourceids"></a> `knowledgeSourceIds?` | `string`[] | [src/core/service-configuration/base-agent-setup.ts:43](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L43) |
+| <a id="textknowledgesource"></a> `textKnowledgeSource?` | \| \{ `name?`: `string` \| `null`; `content`: `string`; \} \| `null` | [src/core/service-configuration/base-agent-setup.ts:44](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L44) |
+| <a id="language"></a> `language` | `string` | [src/core/service-configuration/base-agent-setup.ts:45](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L45) |
+| <a id="voice"></a> `voice?` | `string` | [src/core/service-configuration/base-agent-setup.ts:46](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L46) |
+| <a id="iscustomvoice"></a> `isCustomVoice` | `boolean` | [src/core/service-configuration/base-agent-setup.ts:47](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L47) |
+| <a id="enableautomaticlanguageswitch"></a> `enableAutomaticLanguageSwitch?` | `boolean` \| `null` | [src/core/service-configuration/base-agent-setup.ts:48](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L48) |
+| <a id="supportlanguages"></a> `supportLanguages?` | `string`[] \| `null` | [src/core/service-configuration/base-agent-setup.ts:49](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L49) |
+| <a id="providertype"></a> `providerType?` | \| [`OPENAI`](../../type-definitions/enumerations/SupportedProprietor.md#openai) \| [`GOOGLE`](../../type-definitions/enumerations/SupportedProprietor.md#google) \| [`ANTHROPIC`](../../type-definitions/enumerations/SupportedProprietor.md#anthropic) \| [`GROQ`](../../type-definitions/enumerations/SupportedProprietor.md#groq) \| [`XAI`](../../type-definitions/enumerations/SupportedProprietor.md#xai) \| [`DEEPGRAM`](../../type-definitions/enumerations/SupportedProprietor.md#deepgram) \| [`ELEVENLABS`](../../type-definitions/enumerations/SupportedProprietor.md#elevenlabs) \| [`DEEPSEEK`](../../type-definitions/enumerations/SupportedProprietor.md#deepseek) \| [`CARTESIA`](../../type-definitions/enumerations/SupportedProprietor.md#cartesia) \| [`MICROSOFT`](../../type-definitions/enumerations/SupportedProprietor.md#microsoft) \| [`SONIOX`](../../type-definitions/enumerations/SupportedProprietor.md#soniox) \| [`QWEN`](../../type-definitions/enumerations/SupportedProprietor.md#qwen) \| [`CUSTOM_MODEL`](../../type-definitions/enumerations/SupportedProprietor.md#custom_model) \| `null` | [src/core/service-configuration/base-agent-setup.ts:50](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L50) |
+| <a id="providermodelid"></a> `providerModelId?` | `string` \| `null` | [src/core/service-configuration/base-agent-setup.ts:51](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/base-agent-setup.ts#L51) |

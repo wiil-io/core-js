@@ -20,10 +20,10 @@ The Service Configuration system is the foundational architecture for managing A
 - **Agent Configuration** - Core behavior, capabilities, and LLM model selection
 - **Instruction Configuration** - Behavioral guidelines, prompts, and conversation patterns
 - **Deployment Configuration** - Central composition bringing together agents, instructions, and channels
-- **Deployment Channels** - Multi-channel access (phone, SMS, web, mobile)
+- **Deployment Channels** - Multi-channel access (phone, SMS, web, mobile app, social messaging, email)
 - **Knowledge Sources** - Domain knowledge and contextual information for agents
-- **Provisioning Chains** - Voice processing pipelines (STT → Agent → TTS)
-- **Telephony Management** - Phone numbers, configurations, and call transfer
+- **Provisioning Chains** - Voice processing pipelines (STT → Agent → TTS), read-only through the public API
+- **Telephony Management** - Phone numbers, configurations, and purchases
 
 ---
 
@@ -89,10 +89,11 @@ Defines the core behavior, capabilities, and personality of AI agents.
 |-----------|---------|
 | modelId | LLM model from Wiil Support Registry |
 | name | Agent's personal name (e.g., "Sarah") |
-| defaultFunctionState | Operational mode (TEXT, VOICE, MULTI_MODE) |
+| defaultFunctionState | Operational mode (`sts`, `tts`, `stt`, `transcribe`, `text`, `multi_mode`) |
 | instructionConfigurationId | Reference to behavioral guidelines |
-| assistantType | Channel specialization (GENERAL, WEB, PHONE) |
-| call_transfer_config | Call transfer rules for phone deployments |
+| assistantType | Channel specialization (`general`, `web`, `phone`, `email`) |
+| supportLanguages | Languages the agent supports |
+| call_transfer_config | Read-only handover destinations for live call transfer |
 
 **Documentation:** [agent-config.md](agent-config.md)
 
@@ -107,7 +108,7 @@ The heart of agent behavior - contains prompts, guidelines, and conversation pat
 | instructions | Detailed behavioral guidelines |
 | guardrails | Safety and compliance constraints |
 | supportedServices | Enabled business tools |
-| knowledgeSourceIds | Referenced knowledge bases |
+| knowledgeSourceIds | Referenced knowledge bases (hydrated as `knowledgeSources` on reads) |
 
 **Documentation:** [agent-config.md](agent-config.md)
 
@@ -121,8 +122,8 @@ Central composition entity bringing together all components.
 | deploymentChannelId | Communication channel (1:1) |
 | agentConfigurationId | Agent behavior reference |
 | instructionConfigurationId | Behavioral guidelines |
-| provisioningType | DIRECT or CHAINED processing |
-| deploymentStatus | PENDING, ACTIVE, SUSPENDED, FAILED |
+| provisioningType | `direct` or `chained` processing |
+| deploymentStatus | `pending`, `active`, `paused`, `archived` |
 
 **Documentation:** [deployment-config.md](deployment-config.md)
 
@@ -132,10 +133,12 @@ Communication channels through which deployments are accessible.
 
 | Channel Type | Use Case |
 |--------------|----------|
-| CALLS | Voice telephony (inbound/outbound) |
-| SMS | Text messaging |
-| WEB | Browser chat widget |
-| MOBILE | Native iOS/Android apps |
+| `calls` | Voice telephony (inbound/outbound) |
+| `sms` | Text messaging |
+| `web` | Browser chat widget |
+| `mobile-app` | Native iOS/Android apps |
+| `social-messaging` | WhatsApp, Telegram, Messenger, Instagram DM |
+| `email` | Email |
 
 **Documentation:** [deployment-config.md](deployment-config.md)
 
@@ -145,17 +148,17 @@ Domain knowledge and contextual information for agents.
 
 | Source Type | Description |
 |-------------|-------------|
-| DOCUMENT | PDF, Word, text files |
-| URL | Single web page |
-| BUSINESS_WEBSITE | Full site crawl |
-| CORPUS | Document collections |
-| BATCH_DOCUMENT | Multiple files |
+| `document` | PDF, Word, text files |
+| `url` | Single web page |
+| `business_website` | Full site crawl |
+| `corpus` | Raw text content |
+| `batch_document` | Multiple files |
 
 **Documentation:** [knowledge-provisioning.md](knowledge-provisioning.md)
 
 ### 6. Provisioning Chains
 
-Voice processing pipelines for CHAINED deployments.
+Voice processing pipelines for `chained` deployments. Read-only through the public API.
 
 | Stage | Purpose |
 |-------|---------|
@@ -243,7 +246,7 @@ The Service Configuration uses a layered approach:
 User → Web Channel → Deployment → Agent → Response → User
 ```
 
-- provisioningType: DIRECT
+- provisioningType: `direct`
 - No voice processing needed
 - Text-based interaction
 
@@ -253,7 +256,7 @@ User → Web Channel → Deployment → Agent → Response → User
 User Speech → STT → Text → Agent → Text → TTS → Agent Speech
 ```
 
-- provisioningType: CHAINED
+- provisioningType: `chained`
 - Requires ProvisioningConfigChain
 - Full voice processing pipeline
 

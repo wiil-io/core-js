@@ -6,10 +6,9 @@ export enum DeploymentType {
     SMS = 'sms',
     WEB = 'web',
     MOBILE = 'mobile-app',
-    WHATSAPP = 'whatsapp',
+    SOCIAL_MESSAGING = 'social-messaging',
     EMAIL = 'email',
 }
-
 
 export enum DeploymentStatus {
     PENDING = 'pending',
@@ -24,16 +23,7 @@ export enum ProviderType {
     TELNYX = 'telnyx',
     MESSAGEBIRD = 'messagebird',
     SNS = 'sns',
-}
-
-export enum EmailProviderType {
-    GOOGLE = 'google',
-    OUTLOOK = 'outlook',
-    SENDGRID = 'sendgrid',
-    SES = 'ses',
-    MAILGUN = 'mailgun',
-    POSTMARK = 'postmark',
-    SMTP = 'smtp',
+    CUSTOM = 'custom',
 }
 
 export enum PhonePurchaseStatus {
@@ -50,19 +40,18 @@ export enum PhoneStatus {
     CALL_ACTIVE = 'CALL_ACTIVE', //used in Call channel
 }
 
-
 export enum PhoneNumberType {
     LOCAL = 'local',
     TOLL_FREE = 'toll-free',
+    SHORT_CODE = 'short-code',
+    ALPHANUMERIC = 'alphanumeric',
 }
-
 
 export enum MobilePlatform {
     IOS = 'ios',
     ANDROID = 'android',
     // WEB = 'web',
 }
-
 
 // Communication types enum
 export enum OttCommunicationType {
@@ -71,12 +60,10 @@ export enum OttCommunicationType {
     UNIFIED = 'unified'
 }
 
-
 export enum DeploymentProvisioningType {
     DIRECT = 'direct',
     CHAINED = 'chained',
 }
-
 
 export enum AssistantType {
     PHONE = "phone",
@@ -96,7 +83,6 @@ export enum LLMType {
     MULTI_MODE = 'multi_mode'
 }
 
-
 export enum SupportedProprietor {
     OPENAI = 'OpenAI',
     GOOGLE = 'Google',
@@ -107,28 +93,11 @@ export enum SupportedProprietor {
     ELEVENLABS = 'ElevenLabs',
     DEEPSEEK = 'DeepSeek',
     CARTESIA = 'Cartesia',
+    MICROSOFT = 'Microsoft',
+    SONIOX = 'Soniox',
+    QWEN = 'Qwen',
+    CUSTOM_MODEL = 'Custom Model',
 }
-
-export enum SupportedLLMKit {
-    OPEN_AI = 'openai-kit',
-    GOOGLE = 'google-kit',
-    ANTHROPIC = 'anthropic-kit',
-    GROQ = 'groq-kit',
-    XAI = 'xai-kit',
-    DEEPGRAM = 'deepgram-kit',
-    ELEVENLABS = 'elevenlabs-kit',
-    DEEPSEEK = 'deepseek-kit',
-    CARTESIA = 'cartesia-kit',
-}
-
-export enum LLMRequestType {
-    TEXT = "text",
-    AUDIO = "audio",
-    IMAGE = "image",
-    VIDEO = "video",
-    MULTIMODAL = "multimodal"
-}
-
 
 export enum AgentRoleTemplateIdentifier {
     CUSTOMER_SUPPORT_GENERAL = 'customer-support-general',
@@ -137,7 +106,6 @@ export enum AgentRoleTemplateIdentifier {
     ONBOARDING_SPECIALIST = 'onboarding-specialist',
     BILLING_SUPPORT_SPECIALIST = 'billing-support-specialist'
 }
-
 
 export const AgentCapabilities = BusinessSupportServices;
 export type AgentCapabilities = BusinessSupportServices;

@@ -12,7 +12,7 @@ This module provides a flexible runtime schema definition system for capturing a
 │  - Reusable across multiple services                        │
 └─────────────────────────────────────────────────────────────┘
                             │
-                            │ inherits via appointmentFieldConfigId
+                            │ inherits via inheritedFieldKeys
                             ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                     Service Level                            │
@@ -29,7 +29,7 @@ This module provides a flexible runtime schema definition system for capturing a
 │                    Appointment Level                         │
 │  AppointmentAdditionalInfoSchema                            │
 │  - Stores actual field values per appointment               │
-│  - Links to organization, appointment, and customer         │
+│  - Links to service, appointment, and customer              │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -37,8 +37,8 @@ This module provides a flexible runtime schema definition system for capturing a
 
 | File | Purpose |
 |------|---------|
-| `core/dynamic-fields/field-types.ts` | Field type enum (text, number, date, etc.) |
-| `core/dynamic-fields/field-definition.schema.ts` | Reusable field building blocks |
+| `type-definitions/dynamic-fields/field-types.ts` | Field type enum (text, number, date, etc.) |
+| `type-definitions/dynamic-fields/field-definition.schema.ts` | Reusable field building blocks |
 | `appointment-field-config.schema.ts` | Organization-level field configuration |
 | `business-service-config.schema.ts` | Service-level field configuration (embedded) |
 | `appointment-additional-info.schema.ts` | Stores field values per appointment |
@@ -135,8 +135,7 @@ Fields can be organized into logical groups/sections using the `groupKey` proper
 
 ```typescript
 const orgFieldConfig: CreateAppointmentFieldConfig = {
-    organizationId: "org_123",
-    name: "Medical Intake Form",
+    supportService: BusinessSupportServices.APPOINTMENT_MANAGEMENT,
     groups: [
         {
             groupKey: "contact",
@@ -164,7 +163,10 @@ const orgFieldConfig: CreateAppointmentFieldConfig = {
             label: "Do you have any allergies?",
             groupKey: "medical"
         }
-    ]
+    ],
+    reuseDetails: false,
+    ensureEmail: true,
+    ensurePhone: true
 };
 ```
 
@@ -174,11 +176,11 @@ const orgFieldConfig: CreateAppointmentFieldConfig = {
 
 ```typescript
 const orgFieldConfig: CreateAppointmentFieldConfig = {
-    organizationId: "org_123",
-    name: "Standard Customer Info",
-    description: "Common fields for all appointment types",
-    isDefault: true,
+    supportService: BusinessSupportServices.APPOINTMENT_MANAGEMENT,
     reuseDetails: true,
+    ensureEmail: true,
+    ensurePhone: false,
+    groups: [],
     fields: [
         {
             fieldKey: "allergies",
@@ -202,12 +204,10 @@ const orgFieldConfig: CreateAppointmentFieldConfig = {
 
 ```typescript
 const businessService: CreateBusinessService = {
-    organizationId: "org_123",
     name: "Spa Treatment",
     duration: 60,
-    price: 100,
+    basePrice: 100,
     requiredDatafieldConfig: {
-        appointmentFieldConfigId: "config_123", // Reference to org config
         inheritedFieldKeys: ["allergies", "emergency_contact"],
         fieldOverrides: [
             {
@@ -237,7 +237,7 @@ const businessService: CreateBusinessService = {
 
 ```typescript
 const appointmentInfo: CreateAppointmentAdditionalInfo = {
-    organizationId: "org_123",
+    businessServiceId: "svc_spa_treatment",
     appointmentId: "appt_456",
     customerId: "cust_789",
     data: {
@@ -250,11 +250,14 @@ const appointmentInfo: CreateAppointmentAdditionalInfo = {
 
 ## Flags
 
-### `isDefault`
-When `true` on `AppointmentFieldConfigSchema`, indicates this is the default field configuration for the organization.
-
 ### `reuseDetails`
 When `true`, indicates that the field configuration or captured data can be reused across appointments for the same customer, avoiding redundant data entry.
 
+### `ensureEmail` / `ensurePhone`
+When `true` on `AppointmentFieldConfigSchema`, an email or phone field is always collected.
+
+### `supportService`
+Optional `BusinessSupportServices` scope on `AppointmentFieldConfigSchema` (for example `appointment_management` or `table_reservation_management`) that the field library applies to.
+
 ### `isActive`
-Controls whether the field configuration is currently active and should be used for new appointments.
+Controls whether the service-level field configuration (or an individual field) is currently active and should be used for new appointments.

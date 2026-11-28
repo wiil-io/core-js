@@ -1,30 +1,87 @@
 import z from "zod";
 
 /**
- * External reference schema for synchronization with external systems.
+ * External business platform a record is integrated with.
+ *
+ * @enum {string}
  */
-export const ExternalRefSchema = z.object({
+export enum BusinessIntegrationProvider {
+    SQUARE = "SQUARE",
+    TOAST = "TOAST",
+    CLOVER = "CLOVER",
+    HUBSPOT = "HUBSPOT",
+    HIGHLEVEL = "HIGHLEVEL",
+    SALESFORCE = "SALESFORCE",
+    SHOPIFY = "SHOPIFY",
+    ETSY = "ETSY",
+    ZOHO = "ZOHO",
+    ZOHO_BOOKINGS = "ZOHO_BOOKINGS",
+    ZOHO_COMMERCE = "ZOHO_COMMERCE",
+    LIGHTSPEED = "LIGHTSPEED",
+    MEWS = "MEWS",
+    CLOUDBEDS = "CLOUDBEDS",
+    STRIPE = "STRIPE",
+    OPENTABLE = "OPENTABLE",
+    UBER_EATS = "UBER_EATS",
+    WOLT = "WOLT",
+    BOLT_FOOD = "BOLT_FOOD",
+    DOORDASH = "DOORDASH",
+    ZEN_PLANNER = "ZEN_PLANNER",
+    QUICKBOOKS_ONLINE = "QUICKBOOKS_ONLINE",
+    XERO = "XERO",
+    OTHER = "OTHER",
+}
+
+/**
+ * Business integration identity shared by every external entity mapping.
+ */
+export const BusinessIntegrationChannelMappingBaseSchema = z.object({
+    businessIntegrationConfigurationId: z.string().describe("Business integration configuration ID for this mapping"),
+    businessIntegrationProvider: z.enum(BusinessIntegrationProvider).describe("Business integration provider for this mapping"),
+}).describe("Business integration identity fields for external entity mappings");
+
+export type BusinessIntegrationChannelMappingBase = z.infer<typeof BusinessIntegrationChannelMappingBaseSchema>;
+
+/**
+ * External reference schema for records synchronized with or imported from an external system.
+ */
+export const ExternalRefSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
     externalId: z.string().describe("Record ID in external system"),
-    source: z.string().describe("External platform identifier (e.g., doordash, uber-eats, opentable, resy)"),
     url: z.url().nullable().optional().describe("Direct link to record in external system"),
     syncedAt: z.number().nullable().optional().describe("Last sync timestamp"),
 }).describe("External system reference for imported/synced records");
 
 export type ExternalRef = z.infer<typeof ExternalRefSchema>;
 
-export enum BusinessServiceType {
-    MENU = 'menu',           // Restaurant/food
-    SERVICE = 'service',     // Professional services
-    PRODUCT = 'product',     // Retail items
-    APPOINTMENT = 'appointment', // Bookable services
-    //   SUBSCRIPTION = 'subscription' // Recurring services
+/**
+ * Pending change a working draft holds on a catalog item.
+ *
+ * @enum {string}
+ */
+export enum CatalogItemDraftState {
+    /** The item was created in the draft and is not live until the draft is published. */
+    CREATED = "CREATED",
+    /** The item is live; the draft holds its pending content. */
+    UPDATED = "UPDATED",
+    /** The item is live; publishing the draft deletes it. */
+    DELETED = "DELETED",
 }
 
+/**
+ * Public view of a catalog item's pending draft change: its state only.
+ */
+export const CatalogItemDraftStatusSchema = z.object({
+    state: z.enum(CatalogItemDraftState).describe("What publishing the draft does to the item"),
+}).describe("Pending change of the working draft; absent when the item has none");
+
+export type CatalogItemDraftStatus = z.infer<typeof CatalogItemDraftStatusSchema>;
 
 export enum CalendarProvider {
   GOOGLE = 'google',
   OUTLOOK = 'outlook',
-  CALENDLY = 'calendly'
+  CALENDLY = 'calendly',
+  YANDEX = 'yandex',
+  CUSTOM = 'custom',
 }
  
 /**
@@ -37,7 +94,6 @@ export enum ResourceType {
     TABLE = "table",
     ROOM = "room",
     RENTAL = "rental",
-    RENTALS = "rentals",
     RESOURCE = "resource",
 }
 
@@ -61,13 +117,15 @@ export enum ReservationSettingType {
 export enum ReservationStatus {
     PENDING = "pending",
     CONFIRMED = "confirmed",
+    ARRIVED = "arrived",
     SEATED = "seated",
-    CHECKED_IN = "checked_in",
+    FINISHING = "finishing",
     COMPLETED = "completed",
-    CANCELLED = "cancelled",
     NO_SHOW = "no_show",
+    CANCELLED = "cancelled",
+    /** A table party waiting for a table: no table held, no payment taken. Seated or cleared by the host. */
+    WAITLISTED = "waitlisted",
 }
-
 
 export enum AppointmentStatus {
     PENDING = 'pending',
@@ -88,27 +146,13 @@ export enum ServiceProviderTimeOffStatus {
     REJECTED = "rejected",
 }
 
-export enum ReservationSlotStatus {
-    AVAILABLE = "available",
-    BOOKED = "booked",
-    BLOCKED = "blocked",
-    MAINTENANCE = "maintenance"
-}
-
-export enum RecurrenceType {
-    NONE = "none",
-    DAILY = "daily",
-    WEEKLY = "weekly",
-    MONTHLY = "monthly"
-}
-
-
-
 export enum OrderStatus {
     PENDING = 'pending',
     CONFIRMED = 'confirmed',
     PREPARING = 'preparing',
     READY = 'ready',
+    /** Parcel label bought and tracking assigned; with the carrier for delivery. */
+    SHIPPED = 'shipped',
     OUT_FOR_DELIVERY = 'out_for_delivery',
     COMPLETED = 'completed',
     CANCELLED = 'cancelled',
@@ -116,6 +160,7 @@ export enum OrderStatus {
 }
 
 export enum PaymentStatus {
+    NOT_REQUIRED = 'not_required',
     PENDING = 'pending',
     PAID = 'paid',
     PARTIAL = 'partial',
@@ -123,19 +168,27 @@ export enum PaymentStatus {
     REFUNDED = 'refunded'
 }
 
-
 export enum MenuOrderType {
     DINE_IN = 'dine_in',
     TAKEOUT = 'takeout',
-    DELIVERY = 'delivery'
+    DELIVERY = 'delivery',
+    /** Ordered from a hotel room and taken to it. */
+    ROOM_SERVICE = 'room_service'
 };
 
-
-export enum ProductOrderType {
-    PICKUP = 'pickup',
-    DELIVERY = 'delivery',
-    SHIPPING = 'shipping'
+/**
+ * Where an order, appointment or reservation was created. Server-owned and read-only.
+ *
+ * @enum {string}
+ */
+export enum CatalogTransactionCreationOrigin {
+    WIIL = "WIIL",
+    EXTERNAL = "EXTERNAL",
+    UNKNOWN = "UNKNOWN",
 }
+
+export const CatalogTransactionCreationOriginSchema = z.enum(CatalogTransactionCreationOrigin)
+    .describe("Where the transaction was created (server-owned, read-only)");
 
 export enum InventoryUnit {
     EACH = 'each',               // Single item
@@ -156,78 +209,12 @@ export enum InventoryUnit {
     OTHER = 'other'              // Catch-all for anything else
 }
 
-export enum StockAdjustmentType {
-    ADDITION = 'addition',
-    SUBTRACTION = 'subtraction',
-    ADJUSTMENT = 'adjustment'
-}
-
-
 export enum StockStatus {
     IN_STOCK = 'in_stock',
     LOW_STOCK = 'low_stock',
     OUT_OF_STOCK = 'out_of_stock',
     DISCONTINUED = 'discontinued'
 }
-
-export enum RestockStatus {
-    NEEDED = 'needed',            // Needs to be ordered
-    ORDERED = 'ordered',          // Order placed with supplier
-    RECEIVED = 'received',        // Stock received and added
-    CANCELLED = 'cancelled'       // Restock order cancelled
-}
-
-export enum BusinessServiceDocumentTypes {
-    CUSTOMERS = 'customers',
-    MENU_CATALOG = 'menu_catalog',
-    PRODUCT_CATALOG = 'product_catalog',
-    SERVICE_CATALOG = 'service_catalog',
-    RESOURCE_CATALOG = 'resource_catalog',
-    INVENTORY_CATALOG = 'inventory_catalog',
-    SUPPLIER = 'suppliers'
-}
-
-
-export enum BusinessDocumentTypes {
-    CSV = 'text/csv',
-    XLS = 'application/vnd.ms-excel',
-    XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    TXT = 'text/plain',
-    JSON = 'application/json',
-    PDF = 'application/pdf',
-    DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    PPTX = 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-    PPT = 'application/vnd.ms-powerpoint',
-    HTML = 'text/html',
-    MD = 'text/markdown',
-    RTF = 'application/rtf',
-    JPEG = 'image/jpeg',
-    PNG = 'image/png'
-}
-
-
-export const DAYS_OF_WEEK = [
-    { id: 0, name: 'Sunday', short: 'Sun' },
-    { id: 1, name: 'Monday', short: 'Mon' },
-    { id: 2, name: 'Tuesday', short: 'Tue' },
-    { id: 3, name: 'Wednesday', short: 'Wed' },
-    { id: 4, name: 'Thursday', short: 'Thu' },
-    { id: 5, name: 'Friday', short: 'Fri' },
-    { id: 6, name: 'Saturday', short: 'Sat' },
-]
-
-export const TIMEZONES = [
-    'UTC',
-    'America/New_York',
-    'America/Chicago',
-    'America/Denver',
-    'America/Los_Angeles',
-    'Europe/London',
-    'Europe/Paris',
-    'Asia/Tokyo',
-    'Asia/Shanghai',
-    'Australia/Sydney',
-]
 
 // ============================================================================
 // SHARED TIME AND SCHEDULE SCHEMAS
@@ -291,11 +278,6 @@ export type SimpleWeeklySchedule = z.infer<typeof SimpleWeeklyScheduleSchema>;
 export type WeeklySchedule = z.infer<typeof WeeklyScheduleSchema>;
 
 // Customer-related enums
-export enum CallPriority {
-    HIGH = 'high',
-    MEDIUM = 'medium',
-    LOW = 'low'
-}
 
 export enum PreferredContactMethod {
     EMAIL = 'email',
@@ -309,8 +291,6 @@ export enum BestTimeToCall {
     EVENING = 'evening',
     ANYTIME = 'anytime'
 }
-
-
 
 // Property Management Enums
 export enum PropertyType {
@@ -367,22 +347,6 @@ export enum RentalPeriod {
     YEARLY = 'yearly'
 }
 
-export enum PropertyPurchaseStatus {
-    INQUIRY = 'inquiry',
-    OFFER_MADE = 'offer_made',
-    UNDER_CONTRACT = 'under_contract',
-    COMPLETED = 'completed',
-    CANCELLED = 'cancelled'
-}
-
-export enum PropertyLeaseStatus {
-    PENDING = 'pending',
-    ACTIVE = 'active',
-    RENEWED = 'renewed',
-    TERMINATED = 'terminated',
-    EXPIRED = 'expired'
-}
-
 export enum DepositStatus {
     PENDING = 'pending',
     PAID = 'paid',
@@ -418,6 +382,8 @@ export enum TaxRateType {
 }
 
 export enum TaxCatalogScope {
+    ROOM = "ROOM",
+    RENTAL = "RENTAL",
     ALL = "ALL",
     MENU = "MENU",
     PRODUCT = "PRODUCT",
@@ -439,6 +405,8 @@ export enum DiscountType {
 }
 
 export enum DiscountCatalogScope {
+    ROOM = "ROOM",
+    RENTAL = "RENTAL",
     ALL = "ALL",
     MENU = "MENU",
     PRODUCT = "PRODUCT",

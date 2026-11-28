@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,17 +10,13 @@
 const UpdateAgentConfigurationSchema: ZodObject<UpdateAgentConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/agent-config.schema.ts:163](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/agent-config.schema.ts#L163)
+Defined in: [src/core/service-configuration/agent-config.schema.ts:171](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/agent-config.schema.ts#L171)
 
 Zod schema for updating an existing agent configuration.
 
-All fields from CreateAgentConfigurationSchema are optional (partial),
-with the id field required to identify the configuration to update.
-
-## Remarks
-
-Supports partial updates - only include the fields you want to modify.
-The id field is mandatory to specify which agent configuration to update.
+All fields from CreateAgentConfigurationSchema are optional (partial) and keep no defaults,
+with the id field required to identify the configuration to update. `assistantType` is fixed at
+creation and cannot be updated.
 
 ## Example
 

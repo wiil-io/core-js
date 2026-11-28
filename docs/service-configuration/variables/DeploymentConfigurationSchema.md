@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const DeploymentConfigurationSchema: ZodObject<DeploymentConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/deployment-config.schema.ts:80](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/deployment-config.schema.ts#L80)
+Defined in: [src/core/service-configuration/deployment-config.schema.ts:87](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/deployment-config.schema.ts#L87)
 
 Zod schema for deployment configuration validation.
 
@@ -22,21 +22,20 @@ entity that operators interact with when setting up new agent deployments.
 
 **Architecture Context:**
 - **Central Entity**: Primary composition point for all deployment components
-- **Managed By**: Service Configuration (administrative oversight)
 - **Uses**: Agent Configuration (N:1), Instruction Configuration (N:1)
-- **Associated With**: Project (N:1 for organizational grouping)
+- **Associated With**: Project (N:1 for organizational grouping), optionally a business location
 - **Has**: Deployment Channel (1:1 - each deployment exposes through exactly one channel)
 - **Pattern**: Multi-channel deployments require separate Deployment Configurations per channel
 
 **Provisioning Types:**
-- **DIRECT**: Agent processes interactions directly without additional chains
-- **CHAINED**: Uses provisioning chain (STT → Agent → TTS) for voice processing
+- **direct**: Agent processes interactions directly without additional chains
+- **chained**: Uses a provisioning chain (STT â†’ Agent â†’ TTS) for voice processing
 
-**Deployment Lifecycle:**
-- **PENDING**: Created but not yet activated
-- **ACTIVE**: Operational and accepting interactions
-- **SUSPENDED**: Temporarily paused
-- **FAILED**: Deployment encountered errors
+**Deployment Lifecycle (`deploymentStatus`):**
+- **pending**: Created but not yet activated
+- **active**: Operational and accepting interactions
+- **paused**: Temporarily paused
+- **archived**: Retired
 
 ## Example
 
@@ -44,6 +43,7 @@ entity that operators interact with when setting up new agent deployments.
 const deployment: DeploymentConfiguration = {
   id: '123*',
   projectId: '456*',
+  locationId: null,
   deploymentChannelId: 'abc*',
   deploymentName: 'Production Customer Support',
   agentConfigurationId: 'def*',
@@ -51,6 +51,8 @@ const deployment: DeploymentConfiguration = {
   deploymentStatus: DeploymentStatus.ACTIVE,
   provisioningType: DeploymentProvisioningType.DIRECT,
   isActive: true,
+  widgetFaqs: ['faq_hours', 'faq_booking'],
+  supportDataCatalog: false,
   createdAt: Date.now(),
   updatedAt: Date.now()
 };

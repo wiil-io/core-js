@@ -1,13 +1,14 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../base.schema";
-import { SmsStatus } from "../type-definitions";
+import { CallRequestStatus } from "../type-definitions";
+import { withoutUpdateDefaults } from "../utils/update-schema.utils";
 
 /**
  * @fileoverview Outbound SMS request schema definitions.
  * @module conversation/outbound-sms
  *
  * SMS requests represent outbound text message communications sent through the platform.
- * Supports scheduling, templates, delivery tracking, and retry logic for failed deliveries.
+ * Supports scheduling, templates, request lifecycle tracking, and retry logic for failed deliveries.
  */
 
 // ============================================================================
@@ -17,20 +18,24 @@ import { SmsStatus } from "../type-definitions";
 /**
  * SMS request schema.
  *
+ * @remarks
+ * `status` tracks the request lifecycle with the same values as outbound call requests
+ * (`CallRequestStatus`): pending, scheduled, in_progress, completed, failed, cancelled.
+ *
  * @typedef {Object} SmsRequest
- * @property {string} [phoneConfigurationId] - Phone configuration for sender number
+ * @property {string | null} [phoneConfigurationId] - Phone configuration for sender number
  * @property {string} to - Recipient phone number in E.164 format
- * @property {string} [from] - Sender phone number in E.164 format
+ * @property {string | null} [from] - Sender phone number in E.164 format
  * @property {string} body - Text content of the SMS message
- * @property {string} [templateId] - Pre-defined template ID for structured content
- * @property {Object} [variables] - Template variable substitutions
+ * @property {string | null} [templateId] - Pre-defined template ID for structured content
+ * @property {Object | null} [variables] - Template variable substitutions
  * @property {number} [scheduledAt] - Unix timestamp for scheduled delivery
- * @property {SmsStatus} status - Current delivery status
- * @property {string} [serviceConversationConfigId] - Linked conversation record
+ * @property {CallRequestStatus} status - Current request lifecycle status (default: pending)
+ * @property {string | null} [serviceConversationConfigId] - Linked conversation record
  * @property {number} [maxRetries] - Maximum retry attempts (0-5)
- * @property {number} retryCount - Current retry attempt count
+ * @property {number} retryCount - Retry attempts made so far (system-managed, default: 0)
  * @property {number} [retryDelayMinutes] - Delay between retries in minutes
- * @property {Object} [metadata] - Additional custom metadata
+ * @property {Object | null} [metadata] - Additional custom metadata
  */
 export const SmsRequestSchema = BaseModelSchema.safeExtend({
     phoneConfigurationId: z.string().nullable().optional().describe("Phone configuration ID for sender number settings and carrier routing (references PhoneConfiguration). When omitted, uses organization default SMS-enabled number."),
@@ -47,11 +52,11 @@ export const SmsRequestSchema = BaseModelSchema.safeExtend({
     serviceConversationConfigId: z.string().nullable().optional().describe("Linked conversation record ID for SMS thread tracking and conversation history aggregation (references ServiceConversationConfig). Enables SMS conversation threading."),
 
     // Status
-    status: z.enum(SmsStatus).default(SmsStatus.QUEUED).describe("Current delivery status of the SMS request (queued, sent, delivered, failed, undelivered)."),
+    status: z.enum(CallRequestStatus).default(CallRequestStatus.PENDING).describe("Current lifecycle status of the SMS request (pending, scheduled, in_progress, completed, failed, cancelled)."),
 
     // Retry configuration
     maxRetries: z.number().int().min(0).max(5).optional().describe("Maximum number of retry attempts if SMS delivery fails (0-5). Set to 0 to disable retries."),
-    retryCount: z.number().int().min(0).max(5).default(0).describe("Current count of retry attempts made for this SMS request."),
+    retryCount: z.number().int().min(0).max(5).default(0).describe("Number of retry attempts made so far for this SMS request. System-managed; not accepted on create or update."),
     retryDelayMinutes: z.number().int().positive().optional().describe("Delay in minutes between retry attempts for failed deliveries."),
 
     // Extensibility
@@ -64,44 +69,30 @@ export const SmsRequestSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new SMS request.
- * Omits auto-generated fields.
+ * Omits auto-generated fields and the system-managed retry counter.
  */
 export const CreateSmsRequestSchema = SmsRequestSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    retryCount: true,
 });
 
 /**
  * Schema for updating an existing SMS request.
  * All fields optional except id (required).
  */
-export const UpdateSmsRequestSchema = CreateSmsRequestSchema.partial().safeExtend({
+export const UpdateSmsRequestSchema = withoutUpdateDefaults(CreateSmsRequestSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the SmsRequest to update"),
-});
-
-// ============================================================================
-// SMS REQUEST RESULT SCHEMA
-// ============================================================================
-
-/**
- * SMS request result schema.
- * Response payload after submitting an SMS request.
- */
-export const SmsRequestResultSchema = z.object({
-    success: z.boolean().optional().default(false).describe("Whether the SMS request was successful"),
-    request: SmsRequestSchema.optional().nullable().describe("Original SMS request details"),
-    error_message: z.string().optional().nullable().describe("Error message if the request failed"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type SmsRequest = z.infer<typeof SmsRequestSchema>;
-export type CreateSmsRequest = z.infer<typeof CreateSmsRequestSchema>;
-export type UpdateSmsRequest = z.infer<typeof UpdateSmsRequestSchema>;
-export type SmsRequestResult = z.infer<typeof SmsRequestResultSchema>;
+export type CreateSmsRequest = z.input<typeof CreateSmsRequestSchema>;
+export type UpdateSmsRequest = z.input<typeof UpdateSmsRequestSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -122,36 +113,10 @@ export interface SmsRequestFilters {
     from?: string;
     /** Filter by template ID */
     templateId?: string;
-    /** Filter by delivery status */
-    status?: SmsStatus;
+    /** Filter by request lifecycle status */
+    status?: CallRequestStatus;
     /** Filter by linked conversation ID */
     serviceConversationConfigId?: string;
     /** Filter by scheduled date range */
     scheduledAtRange?: { from?: number; to?: number };
-}
-
-/**
- * SMS request sorting options.
- * @interface SmsRequestSorting
- */
-export interface SmsRequestSorting {
-    /** Field to sort by */
-    field: "createdAt" | "scheduledAt" | "status" | "retryCount";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * SMS request query options.
- * @interface SmsRequestQueryOptions
- */
-export interface SmsRequestQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: SmsRequestFilters;
-    /** Optional sorting */
-    sorting?: SmsRequestSorting;
 }

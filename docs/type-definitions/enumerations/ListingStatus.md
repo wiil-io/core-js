@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,15 +6,15 @@
 
 # Enumeration: ListingStatus
 
-Defined in: [src/core/type-definitions/business-definitions.ts:346](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L346)
+Defined in: [src/core/type-definitions/business-definitions.ts:326](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L326)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="draft"></a> `DRAFT` | `"draft"` | [src/core/type-definitions/business-definitions.ts:347](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L347) |
-| <a id="active"></a> `ACTIVE` | `"active"` | [src/core/type-definitions/business-definitions.ts:348](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L348) |
-| <a id="under_offer"></a> `UNDER_OFFER` | `"under_offer"` | [src/core/type-definitions/business-definitions.ts:349](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L349) |
-| <a id="sold"></a> `SOLD` | `"sold"` | [src/core/type-definitions/business-definitions.ts:350](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L350) |
-| <a id="leased"></a> `LEASED` | `"leased"` | [src/core/type-definitions/business-definitions.ts:351](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L351) |
-| <a id="withdrawn"></a> `WITHDRAWN` | `"withdrawn"` | [src/core/type-definitions/business-definitions.ts:352](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L352) |
+| <a id="draft"></a> `DRAFT` | `"draft"` | [src/core/type-definitions/business-definitions.ts:327](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L327) |
+| <a id="active"></a> `ACTIVE` | `"active"` | [src/core/type-definitions/business-definitions.ts:328](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L328) |
+| <a id="under_offer"></a> `UNDER_OFFER` | `"under_offer"` | [src/core/type-definitions/business-definitions.ts:329](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L329) |
+| <a id="sold"></a> `SOLD` | `"sold"` | [src/core/type-definitions/business-definitions.ts:330](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L330) |
+| <a id="leased"></a> `LEASED` | `"leased"` | [src/core/type-definitions/business-definitions.ts:331](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L331) |
+| <a id="withdrawn"></a> `WITHDRAWN` | `"withdrawn"` | [src/core/type-definitions/business-definitions.ts:332](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L332) |

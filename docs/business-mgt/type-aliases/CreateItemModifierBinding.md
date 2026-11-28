@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -8,47 +8,61 @@
 
 ```ts
 type CreateItemModifierBinding = {
-  modifierRevisionId?: string | null;
   locationId?: string | null;
-  menuItemId?: string | null;
-  menuItemVariantId?: string | null;
-  menuSetId?: string | null;
+  menuItemId?: string;
+  menuItemVariantId?: string;
+  menuSetId?: string;
   modifierGroupId: string;
-  isRequiredOverride?: boolean | null;
-  minSelectionOverride?: number | null;
-  maxSelectionOverride?: number | null;
-  excludedOptionIds?: string[] | null;
-  optionOverrides?:   | {
+  isRequiredOverride?: boolean;
+  minSelectionOverride?: number;
+  maxSelectionOverride?: number;
+  excludedOptionIds?: string[];
+  optionOverrides?: {
      modifierOptionId: string;
-     priceDeltaOverride?: number | null;
-     isDefaultOverride?: boolean | null;
-     displayOrderOverride?: number | null;
-   }[]
-     | null;
-  displayOrder: number;
-  isActive: boolean;
+     priceDeltaOverride?: number;
+     isDefaultOverride?: boolean;
+     displayOrderOverride?: number;
+  }[];
+  displayOrder?: number;
+  isActive?: boolean;
+  placement?: {
+     placementIntent: {
+        mode:   | "BEGINNING"
+           | "END"
+           | "KEEP_CURRENT"
+           | "BEFORE_ITEM"
+           | "AFTER_ITEM"
+           | "ABSOLUTE_INDEX";
+     };
+     anchorItemId?: string | null;
+     absoluteIndex?: number | null;
+  };
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:386](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L386)
+Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:406](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L406)
 
 Schema for creating a new item modifier binding.
-Omits auto-generated fields.
+Omits auto-generated and read-only fields; accepts an optional create-time placement.
 
 ## Type Declaration
 
-| Name | Type | Defined in |
-| ------ | ------ | ------ |
-| <a id="modifierrevisionid"></a> `modifierRevisionId?` | `string` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:161](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L161) |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:162](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L162) |
-| <a id="menuitemid"></a> `menuItemId?` | `string` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:163](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L163) |
-| <a id="menuitemvariantid"></a> `menuItemVariantId?` | `string` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:164](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L164) |
-| <a id="menusetid"></a> `menuSetId?` | `string` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:165](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L165) |
-| <a id="modifiergroupid"></a> `modifierGroupId` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:166](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L166) |
-| <a id="isrequiredoverride"></a> `isRequiredOverride?` | `boolean` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:167](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L167) |
-| <a id="minselectionoverride"></a> `minSelectionOverride?` | `number` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:168](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L168) |
-| <a id="maxselectionoverride"></a> `maxSelectionOverride?` | `number` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:169](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L169) |
-| <a id="excludedoptionids"></a> `excludedOptionIds?` | `string`[] \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:170](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L170) |
-| <a id="optionoverrides"></a> `optionOverrides?` | \| \{ `modifierOptionId`: `string`; `priceDeltaOverride?`: `number` \| `null`; `isDefaultOverride?`: `boolean` \| `null`; `displayOrderOverride?`: `number` \| `null`; \}[] \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:171](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L171) |
-| <a id="displayorder"></a> `displayOrder` | `number` | [src/core/business-mgt/menu-management/modifier.schema.ts:172](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L172) |
-| <a id="isactive"></a> `isActive` | `boolean` | [src/core/business-mgt/menu-management/modifier.schema.ts:173](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L173) |
+| Name | Type | Default value | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:169](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L169) |
+| <a id="menuitemid"></a> `menuItemId?` | `string` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:170](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L170) |
+| <a id="menuitemvariantid"></a> `menuItemVariantId?` | `string` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:171](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L171) |
+| <a id="menusetid"></a> `menuSetId?` | `string` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:172](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L172) |
+| <a id="modifiergroupid"></a> `modifierGroupId` | `string` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:173](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L173) |
+| <a id="isrequiredoverride"></a> `isRequiredOverride?` | `boolean` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:174](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L174) |
+| <a id="minselectionoverride"></a> `minSelectionOverride?` | `number` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:175](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L175) |
+| <a id="maxselectionoverride"></a> `maxSelectionOverride?` | `number` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:176](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L176) |
+| <a id="excludedoptionids"></a> `excludedOptionIds?` | `string`[] | - | [src/core/business-mgt/menu-management/modifier.schema.ts:177](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L177) |
+| <a id="optionoverrides"></a> `optionOverrides?` | \{ `modifierOptionId`: `string`; `priceDeltaOverride?`: `number`; `isDefaultOverride?`: `boolean`; `displayOrderOverride?`: `number`; \}[] | - | [src/core/business-mgt/menu-management/modifier.schema.ts:178](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L178) |
+| <a id="displayorder"></a> `displayOrder?` | `number` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:179](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L179) |
+| <a id="isactive"></a> `isActive?` | `boolean` | - | [src/core/business-mgt/menu-management/modifier.schema.ts:180](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L180) |
+| <a id="placement"></a> `placement?` | \{ `placementIntent`: \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \}; `anchorItemId?`: `string` \| `null`; `absoluteIndex?`: `number` \| `null`; \} | - | [src/core/business-mgt/menu-management/modifier.schema.ts:362](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L362) |
+| `placement.placementIntent` | \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \} | `DisplayOrderPositionIntentSchema` | [src/core/type-definitions/display-order.ts:77](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L77) |
+| `placement.placementIntent.mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | - | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L24) |
+| `placement.anchorItemId?` | `string` \| `null` | - | [src/core/type-definitions/display-order.ts:78](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L78) |
+| `placement.absoluteIndex?` | `number` \| `null` | - | [src/core/type-definitions/display-order.ts:79](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L79) |

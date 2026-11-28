@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const MenuItemDaypartSchema: ZodObject<MenuItemDaypart>;
 ```
 
-Defined in: [src/core/business-mgt/order.schema.ts:217](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L217)
+Defined in: [src/core/business-mgt/order.schema.ts:246](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L246)
 
 Menu item daypart schema.
 Defines time-based availability windows for menu items.

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,32 +10,6 @@
 const DeploymentConfigurationResultSchema: ZodObject<DeploymentConfigurationResult>;
 ```
 
-Defined in: [src/core/service-configuration/deployment-config.schema.ts:256](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/deployment-config.schema.ts#L256)
+Defined in: [src/core/service-configuration/deployment-config.schema.ts:220](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/deployment-config.schema.ts#L220)
 
-Zod schema for deployment configuration result (lightweight version).
-
-Omits populated relation fields (channel, project, agent, instruction) to provide
-a lighter payload suitable for list views and search results.
-
-## Remarks
-
-Use this schema when returning deployment configurations in lists or search results
-where full relation details are not needed.
-
-## Example
-
-```typescript
-const deploymentResult: DeploymentConfigurationResult = {
-  id: '123*',
-  projectId: '456*',
-  deploymentChannelId: 'abc*',
-  deploymentName: 'Customer Support',
-  agentConfigurationId: 'def*',
-  instructionConfigurationId: 'ghi*',
-  deploymentStatus: DeploymentStatus.ACTIVE,
-  provisioningType: DeploymentProvisioningType.DIRECT,
-  isActive: true,
-  createdAt: Date.now(),
-  updatedAt: Date.now()
-};
-```
+Zod schema for the deployment configuration API response (without populated relations).

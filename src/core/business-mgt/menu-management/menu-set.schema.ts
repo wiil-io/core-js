@@ -1,6 +1,7 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
-import { BusinessMenuItemSchema } from "./menu-config.schema";
+import { BusinessIntegrationChannelMappingBaseSchema, CatalogItemDraftStatusSchema } from "../../type-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Menu set schema definitions for bundled menu items.
@@ -42,14 +43,14 @@ export enum MenuSetTargetingMode {
 
 /**
  * Menu set channel mapping schema.
- * Maps menu sets to external platform identifiers.
+ * Maps a menu set to its ID on an external platform integration.
  *
  * @typedef {Object} MenuSetChannelMapping
- * @property {string} channelId - Channel identifier (e.g., doordash, uber-eats)
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
  * @property {string} externalMenuSetId - External menu set ID for synchronization
  */
-export const MenuSetChannelMappingSchema = z.object({
-    channelId: z.string().describe("Channel ID (e.g., doordash, uber-eats)"),
+export const MenuSetChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
     externalMenuSetId: z.string().describe("External menu set ID for this specific channel"),
 }).describe("Per-channel external menu set ID mapping");
 
@@ -133,7 +134,7 @@ export const MenuSetSelectorSchema = z.object({
             message: "quantityMax must be greater than or equal to quantityMin",
         });
     }
-});
+}).describe("Selector criteria for dynamically resolving menu-set membership");
 
 // ============================================================================
 // MENU SET SCHEMA
@@ -144,8 +145,6 @@ export const MenuSetSelectorSchema = z.object({
  * Bundled menu items (combos, deals, meal sets).
  *
  * @typedef {Object} MenuSet
- * @property {string} [locationId] - Location ID for location-specific menu sets
- * @property {string} [menuRevisionId] - Menu revision ID for version-scoped data
  * @property {string} [code] - Stable internal code for integration matching
  * @property {string} name - Menu set name
  * @property {string} [description] - Menu set description
@@ -159,23 +158,25 @@ export const MenuSetSelectorSchema = z.object({
  * @property {string} [imageUrl] - Public image URL for the menu set
  * @property {string[]} [imageUrls] - Public image URLs for the menu set
  * @property {number} [displayOrder] - Display order in catalog
+ * @property {Object} [metadata] - Additional menu set-specific metadata
+ * @property {CatalogItemDraftStatus} [draft] - Pending change of the working draft (read-only)
  */
 export const MenuSetSchema = BaseModelSchema.safeExtend({
-    locationId: z.string().nullable().optional().describe("Location ID for location-specific menu sets"),
-    menuRevisionId: z.string().nullable().optional().describe("Optional menu revision ID for version-scoped data"),
     code: z.string().min(1).nullable().optional().describe("Stable internal code for idempotent integration matching"),
     name: z.string().min(1, "Menu set name is required").describe("Menu set name"),
     description: z.string().nullable().optional().describe("Menu set description"),
     channelMappings: z.array(MenuSetChannelMappingSchema).nullable().optional().describe("Per-channel menu set ID mappings"),
-    targetingMode: z.enum(MenuSetTargetingMode).default(MenuSetTargetingMode.EXPLICIT).describe("How this set selects its members"),
-    pricingMode: z.enum(MenuSetPricingMode).default(MenuSetPricingMode.SUM_OF_ITEMS).describe("How set pricing is resolved"),
+    targetingMode: z.enum(MenuSetTargetingMode).default(MenuSetTargetingMode.EXPLICIT).describe("How this set selects its members. Defaults to EXPLICIT."),
+    pricingMode: z.enum(MenuSetPricingMode).default(MenuSetPricingMode.SUM_OF_ITEMS).describe("How set pricing is resolved. Defaults to SUM_OF_ITEMS."),
     fixedPrice: z.number().nonnegative().nullable().optional().describe("Set price when pricing mode is FIXED"),
     items: z.array(MenuSetItemSchema).nullable().optional().describe("Explicit menu members for EXPLICIT targeting"),
     selector: MenuSetSelectorSchema.nullable().optional().describe("Selector definition for SELECTOR targeting"),
-    isActive: z.boolean().default(true).describe("Whether this menu set is active"),
-    imageUrl: z.string().nullable().optional().describe("Public image URL for the menu set"),
-    imageUrls: z.array(z.string()).nullable().optional().describe("Public image URLs for the menu set"),
+    isActive: z.boolean().default(true).describe("Whether this menu set is active. Defaults to true."),
+    imageUrl: z.url().nullable().optional().describe("Public image URL for the menu set"),
+    imageUrls: z.array(z.url()).nullable().optional().describe("Public image URLs for the menu set"),
     displayOrder: z.number().int().nullable().optional().describe("Display order in catalog"),
+    metadata: z.record(z.string(), z.any()).nullable().optional().describe("Additional metadata for menu set-specific extensions and integrations"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the set has none. Read-only."),
 }).superRefine((data, ctx) => {
     if (data.pricingMode === MenuSetPricingMode.FIXED && (data.fixedPrice === undefined || data.fixedPrice === null)) {
         ctx.addIssue({
@@ -253,21 +254,22 @@ export const MenuSetSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new menu set.
- * Omits auto-generated fields.
+ * Omits auto-generated and read-only fields.
  */
 export const CreateMenuSetSchema = MenuSetSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    draft: true,
 });
 
 /**
  * Schema for updating an existing menu set.
- * All fields optional except id (required).
+ * All fields optional except id; omitted fields are left unchanged.
  */
-export const UpdateMenuSetSchema = CreateMenuSetSchema.partial().safeExtend({
-    id: z.string(),
-});
+export const UpdateMenuSetSchema = withoutUpdateDefaults(CreateMenuSetSchema.partial().safeExtend({
+    id: z.string().describe("ID of the menu set to update"),
+}));
 
 // ============================================================================
 // TYPE EXPORTS
@@ -277,95 +279,5 @@ export type MenuSetItem = z.infer<typeof MenuSetItemSchema>;
 export type MenuSetChannelMapping = z.infer<typeof MenuSetChannelMappingSchema>;
 export type MenuSetSelector = z.infer<typeof MenuSetSelectorSchema>;
 export type MenuSet = z.infer<typeof MenuSetSchema>;
-export type CreateMenuSet = z.infer<typeof CreateMenuSetSchema>;
-export type UpdateMenuSet = z.infer<typeof UpdateMenuSetSchema>;
-
-// ============================================================================
-// VIEW SCHEMAS
-// ============================================================================
-
-/**
- * Menu set item view schema.
- * Read-optimized view with resolved menu item.
- *
- * @typedef {Object} MenuSetItemView
- * @property {string} menuItemId - Menu item ID
- * @property {string} menuItemVariantId - Menu item variant ID
- * @property {number} quantity - Quantity in set
- * @property {boolean} isRequired - Whether required
- * @property {number} [displayOrder] - Display order
- * @property {BusinessMenuItem} [menuItem] - Resolved menu item snapshot
- */
-export const MenuSetItemViewSchema = MenuSetItemSchema.safeExtend({
-    menuItem: BusinessMenuItemSchema.nullable().optional().describe("Resolved menu item snapshot"),
-});
-
-/**
- * Menu set view schema.
- * Read-optimized view with resolved items and pricing.
- *
- * @typedef {Object} MenuSetView
- * @property {MenuSetItemView[]} [items] - Resolved menu set items
- * @property {number} [resolvedPrice] - Computed display price for the set
- */
-export const MenuSetViewSchema = MenuSetSchema.omit({
-    items: true,
-}).safeExtend({
-    items: z.array(MenuSetItemViewSchema).nullable().optional(),
-    resolvedPrice: z.number().nonnegative().nullable().optional().describe("Computed display price for the set"),
-});
-
-export type MenuSetItemView = z.infer<typeof MenuSetItemViewSchema>;
-export type MenuSetView = z.infer<typeof MenuSetViewSchema>;
-
-// ============================================================================
-// QUERY OPTIONS
-// ============================================================================
-
-/**
- * Menu set filter options.
- * @interface MenuSetFilters
- */
-export interface MenuSetFilters {
-    /** Text search across name/description */
-    search?: string;
-    /** Filter by location ID */
-    locationId?: string;
-    /** Filter by menu revision ID */
-    menuRevisionId?: string;
-    /** Filter by internal code */
-    code?: string;
-    /** Filter by targeting mode */
-    targetingMode?: MenuSetTargetingMode;
-    /** Filter by active status */
-    isActive?: boolean;
-    /** Filter by pricing mode */
-    pricingMode?: MenuSetPricingMode;
-}
-
-/**
- * Menu set sorting options.
- * @interface MenuSetSorting
- */
-export interface MenuSetSorting {
-    /** Field to sort by */
-    field: "name" | "createdAt" | "displayOrder";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Menu set query options.
- * @interface MenuSetQueryOptions
- */
-export interface MenuSetQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: MenuSetFilters;
-    /** Optional sorting */
-    sorting?: MenuSetSorting;
-}
-
+export type CreateMenuSet = z.input<typeof CreateMenuSetSchema>;
+export type UpdateMenuSet = z.input<typeof UpdateMenuSetSchema>;

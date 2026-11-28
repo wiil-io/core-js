@@ -20,18 +20,6 @@ export enum ServiceDepositStrategy {
     PERCENTAGE = "PERCENTAGE",
 }
 
-/**
- * Reservation type options.
- *
- * @enum {string}
- */
-export enum ReservationType {
-    Table = "TABLE",
-    Room = "ROOM",
-    Rental = "RENTAL",
-    Other = "OTHER",
-}
-
 // ============================================================================
 // SERVICE BOOKING RULES SCHEMA
 // ============================================================================
@@ -55,7 +43,7 @@ export const ServiceBookingRulesSchema = z.object({
     maxDaysOut: z.number().int().positive().default(30).describe("Max days in advance this can be booked"),
     minNoticeHours: z.number().int().nonnegative().default(0).describe("Minimum booking notice in hours"),
     lateCancelHours: z.number().int().nonnegative().default(24).describe("Late cancellation threshold in hours"),
-});
+}).describe("Online booking eligibility, notice, horizon, consultation, and cancellation rules");
 
 // ============================================================================
 // TYPE EXPORTS

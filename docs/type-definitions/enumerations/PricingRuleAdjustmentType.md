@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,12 +6,12 @@
 
 # Enumeration: PricingRuleAdjustmentType
 
-Defined in: [src/core/type-definitions/business-definitions.ts:455](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L455)
+Defined in: [src/core/type-definitions/business-definitions.ts:423](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L423)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="percentage"></a> `PERCENTAGE` | `"PERCENTAGE"` | [src/core/type-definitions/business-definitions.ts:456](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L456) |
-| <a id="fixed"></a> `FIXED` | `"FIXED"` | [src/core/type-definitions/business-definitions.ts:457](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L457) |
-| <a id="override"></a> `OVERRIDE` | `"OVERRIDE"` | [src/core/type-definitions/business-definitions.ts:458](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L458) |
+| <a id="percentage"></a> `PERCENTAGE` | `"PERCENTAGE"` | [src/core/type-definitions/business-definitions.ts:424](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L424) |
+| <a id="fixed"></a> `FIXED` | `"FIXED"` | [src/core/type-definitions/business-definitions.ts:425](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L425) |
+| <a id="override"></a> `OVERRIDE` | `"OVERRIDE"` | [src/core/type-definitions/business-definitions.ts:426](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L426) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateTableReservationSchema: ZodObject<CreateTableReservation>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:61](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L61)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:82](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L82)
 
 Schema for creating a new table reservation.
-Omits auto-generated fields.
+Omits auto-generated and server-managed fields (creation origin, payment status, seated tab).

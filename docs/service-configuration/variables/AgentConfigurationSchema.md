@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const AgentConfigurationSchema: ZodObject<AgentConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/agent-config.schema.ts:78](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/agent-config.schema.ts#L78)
+Defined in: [src/core/service-configuration/agent-config.schema.ts:82](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/agent-config.schema.ts#L82)
 
 Zod schema for Agent Configuration validation.
 
@@ -28,10 +28,9 @@ Configurations can share the same Instruction Configuration for consistent behav
 - **References**: Wiil Support Model Registry (via modelId)
 - **Reusability**: Designed to be reused across multiple deployments with different channels
 
-**Configuration Layers:**
-- **Agent Configuration**: Defines capabilities, model, and operational mode
-- **Instruction Configuration**: Defines behavioral guidelines and conversation flow
-- Together they create a complete agent persona
+**Call transfer:** `call_transfer_config` is read-only. It lists the handover destinations the
+agent is wired to, resolved from the agent's handover policy assignments, and is never accepted
+on create or update.
 
 ## Example
 
@@ -42,14 +41,14 @@ const agentConfig: AgentConfiguration = {
   name: 'Sarah',
   defaultFunctionState: LLMType.MULTI_MODE,
   usesWiilSupportModel: true,
+  isDefault: false,
+  useCustomModel: false,
   instructionConfigurationId: '456*',
   assistantType: AssistantType.PHONE,
+  enableAutomaticLanguageSwitch: true,
+  supportLanguages: ['en-US', 'es-US'],
   call_transfer_config: [
-    {
-      transfer_number: '+15551234567',
-      transfer_type: 'warm',
-      transfer_conditions: ['billing support', 'escalate']
-    }
+    { bridgeId: 'bridge_sales_desk', destinationType: HandoverDestinationType.HUMAN_UNIT }
   ],
   metadata: { department: 'support' },
   createdAt: Date.now(),

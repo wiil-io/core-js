@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -8,19 +8,21 @@
 
 ```ts
 type ResourceChannelMapping = {
-  channelId: string;
   externalResourceId: string;
+  businessIntegrationConfigurationId: string;
+  businessIntegrationProvider: BusinessIntegrationProvider;
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:388](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L388)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:501](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L501)
 
 Resource channel mapping schema.
-Maps a reservation resource to an external platform resource ID.
+Maps a reservation resource to its ID in a connected business integration.
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="channelid"></a> `channelId` | `string` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:26](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L26) |
-| <a id="externalresourceid"></a> `externalResourceId` | `string` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:27](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L27) |
+| <a id="externalresourceid"></a> `externalResourceId` | `string` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:33](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L33) |
+| <a id="businessintegrationconfigurationid"></a> `businessIntegrationConfigurationId` | `string` | [src/core/type-definitions/business-definitions.ts:39](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L39) |
+| <a id="businessintegrationprovider"></a> `businessIntegrationProvider` | [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md) | [src/core/type-definitions/business-definitions.ts:40](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L40) |

@@ -14,8 +14,11 @@
     "dist/**/*"
   ],
   "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prebuild": "npm run clean",
     "build": "tsc",
     "watch": "tsc --watch",
+    "test": "vitest run",
     "docs": "typedoc",
     "docs:watch": "typedoc --watch",
     "tag:bash": "bash ./scripts/tag-script.sh",
@@ -35,7 +38,8 @@
     "typedoc": "^0.28.14",
     "typedoc-plugin-markdown": "^4.9.0",
     "typedoc-plugin-zod": "^1.4.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.11"
   },
   "dependencies": {
     "zod": "4.1.12"

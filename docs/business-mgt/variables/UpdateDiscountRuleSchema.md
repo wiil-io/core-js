@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,9 @@
 const UpdateDiscountRuleSchema: ZodObject<UpdateDiscountRule>;
 ```
 
-Defined in: [src/core/business-mgt/discount-rule.schema.ts:103](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/discount-rule.schema.ts#L103)
+Defined in: [src/core/business-mgt/discount-rule.schema.ts:124](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/discount-rule.schema.ts#L124)
 
 Schema for updating an existing discount rule.
-All fields optional except id.
+All fields optional except id. Fields that carry a default on create
+(scope, type, currency, catalogScope, firstOrderOnly, isStackable, priority,
+isActive) accept a value but not null. Display placement is set on create only.

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: EmailRequestFilters
 
-Defined in: [src/core/conversation/outbound-email.schema.ts:191](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L191)
+Defined in: [src/core/conversation/outbound-email.schema.ts:176](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L176)
 
 Email request filter options.
  EmailRequestFilters
@@ -15,12 +15,13 @@ Email request filter options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="search"></a> `search?` | `string` | Text search across subject | [src/core/conversation/outbound-email.schema.ts:193](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L193) |
-| <a id="emailconfigurationid"></a> `emailConfigurationId?` | `string` | Filter by email configuration ID | [src/core/conversation/outbound-email.schema.ts:195](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L195) |
-| <a id="configuredemailaddress"></a> `configuredEmailAddress?` | `string` | Filter by configured email address | [src/core/conversation/outbound-email.schema.ts:197](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L197) |
-| <a id="templateid"></a> `templateId?` | `string` | Filter by template ID | [src/core/conversation/outbound-email.schema.ts:199](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L199) |
-| <a id="status"></a> `status?` | [`EmailStatus`](../../type-definitions/enumerations/EmailStatus.md) | Filter by delivery status | [src/core/conversation/outbound-email.schema.ts:201](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L201) |
-| <a id="serviceconversationconfigid"></a> `serviceConversationConfigId?` | `string` | Filter by linked conversation ID | [src/core/conversation/outbound-email.schema.ts:203](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L203) |
-| <a id="scheduledatrange"></a> `scheduledAtRange?` | \{ `from?`: `number`; `to?`: `number`; \} | Filter by scheduled date range | [src/core/conversation/outbound-email.schema.ts:205](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L205) |
-| `scheduledAtRange.from?` | `number` | - | [src/core/conversation/outbound-email.schema.ts:205](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L205) |
-| `scheduledAtRange.to?` | `number` | - | [src/core/conversation/outbound-email.schema.ts:205](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-email.schema.ts#L205) |
+| <a id="search"></a> `search?` | `string` | Text search across subject | [src/core/conversation/outbound-email.schema.ts:178](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L178) |
+| <a id="emailrecordtype"></a> `emailRecordType?` | [`EmailRecordType`](../enumerations/EmailRecordType.md) | Filter by business purpose of the email | [src/core/conversation/outbound-email.schema.ts:180](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L180) |
+| <a id="emailconfigurationid"></a> `emailConfigurationId?` | `string` | Filter by email configuration ID | [src/core/conversation/outbound-email.schema.ts:182](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L182) |
+| <a id="configuredemailaddress"></a> `configuredEmailAddress?` | `string` | Filter by configured email address | [src/core/conversation/outbound-email.schema.ts:184](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L184) |
+| <a id="templateid"></a> `templateId?` | `string` | Filter by template ID | [src/core/conversation/outbound-email.schema.ts:186](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L186) |
+| <a id="status"></a> `status?` | [`EmailStatus`](../../type-definitions/enumerations/EmailStatus.md) | Filter by delivery status | [src/core/conversation/outbound-email.schema.ts:188](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L188) |
+| <a id="serviceconversationconfigid"></a> `serviceConversationConfigId?` | `string` | Filter by linked conversation ID | [src/core/conversation/outbound-email.schema.ts:190](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L190) |
+| <a id="scheduledatrange"></a> `scheduledAtRange?` | \{ `from?`: `number`; `to?`: `number`; \} | Filter by scheduled date range | [src/core/conversation/outbound-email.schema.ts:192](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L192) |
+| `scheduledAtRange.from?` | `number` | - | [src/core/conversation/outbound-email.schema.ts:192](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L192) |
+| `scheduledAtRange.to?` | `number` | - | [src/core/conversation/outbound-email.schema.ts:192](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L192) |

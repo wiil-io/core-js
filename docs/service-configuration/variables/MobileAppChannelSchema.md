@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,17 +10,6 @@
 const MobileAppChannelSchema: ZodObject<MobileAppChannelType>;
 ```
 
-Defined in: [src/core/service-configuration/interaction-channels.schema.ts:183](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/interaction-channels.schema.ts#L183)
+Defined in: [src/core/service-configuration/interaction-channels.schema.ts:220](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/interaction-channels.schema.ts#L220)
 
-Zod schema for mobile app deployment channel.
-
-Defines a native mobile application channel for iOS and Android apps. Enables SDK-based
-integration with platform-specific UI components and capabilities.
-
-## Remarks
-
-**Architecture Context:**
-- **Channel Type**: Mobile (Native App)
-- **Integration**: iOS apps, Android apps, cross-platform frameworks (React Native, Flutter)
-- **Features**: SDK integration, deep linking, platform-specific UI, push notifications
-- **Status**: Coming soon - currently in development
+Zod schema for a mobile app deployment channel.

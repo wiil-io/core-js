@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -8,7 +8,6 @@
 
 ```ts
 type CreateProductVariant = {
-  productRevisionId?: string | null;
   productId: string;
   axisValues: Record<string, string>;
   sku?: string | null;
@@ -43,49 +42,52 @@ type CreateProductVariant = {
      length: number;
      width: number;
      height: number;
-     unit: "cm" | "inches";
+     unit?: "cm" | "inches";
    }
      | null;
   imageId?: string | null;
   imageIds?: string[] | null;
   channelMappings?:   | {
-     channelId: string;
      externalVariantId: string;
      externalProductId?: string | null;
+     externalInventoryItemId?: string | null;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
    }[]
      | null;
-  isActive: boolean;
-  isDefault: boolean;
+  isActive?: boolean;
+  isDefault?: boolean;
+  metadata?: Record<string, any> | null;
 };
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-variant.schema.ts:147](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L147)
+Defined in: [src/core/business-mgt/product-management/product-variant.schema.ts:164](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L164)
 
 Schema for creating a new product variant.
-Omits auto-generated fields and analytics (view model only).
+Omits auto-generated fields, draft status, and analytics (read model only).
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="productrevisionid"></a> `productRevisionId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:70](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L70) |
-| <a id="productid"></a> `productId` | `string` | [src/core/business-mgt/product-management/product-variant.schema.ts:71](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L71) |
-| <a id="axisvalues"></a> `axisValues` | `Record`\<`string`, `string`\> | [src/core/business-mgt/product-management/product-variant.schema.ts:74](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L74) |
-| <a id="sku"></a> `sku?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:77](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L77) |
-| <a id="barcode"></a> `barcode?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:78](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L78) |
-| <a id="partnumber"></a> `partNumber?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:79](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L79) |
-| <a id="globaltradeitemnumber"></a> `globalTradeItemNumber?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:80](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L80) |
-| <a id="price"></a> `price?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:81](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L81) |
-| <a id="cost"></a> `cost?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:82](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L82) |
-| <a id="compareatprice"></a> `compareAtPrice?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:83](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L83) |
-| <a id="stockquantity"></a> `stockQuantity?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:86](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L86) |
-| <a id="lowstockthreshold"></a> `lowStockThreshold?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:87](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L87) |
-| <a id="unitdefinitionid"></a> `unitDefinitionId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:88](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L88) |
-| <a id="inventoryunit"></a> `inventoryUnit?` | \| [`EACH`](../../type-definitions/enumerations/InventoryUnit.md#each) \| [`PACK`](../../type-definitions/enumerations/InventoryUnit.md#pack) \| [`BOX`](../../type-definitions/enumerations/InventoryUnit.md#box) \| [`CASE`](../../type-definitions/enumerations/InventoryUnit.md#case) \| [`DOZEN`](../../type-definitions/enumerations/InventoryUnit.md#dozen) \| [`PAIR`](../../type-definitions/enumerations/InventoryUnit.md#pair) \| [`GRAM`](../../type-definitions/enumerations/InventoryUnit.md#gram) \| [`POUNDS`](../../type-definitions/enumerations/InventoryUnit.md#pounds) \| [`KILOGRAM`](../../type-definitions/enumerations/InventoryUnit.md#kilogram) \| [`MILLILITER`](../../type-definitions/enumerations/InventoryUnit.md#milliliter) \| [`LITER`](../../type-definitions/enumerations/InventoryUnit.md#liter) \| [`METER`](../../type-definitions/enumerations/InventoryUnit.md#meter) \| [`CENTIMETER`](../../type-definitions/enumerations/InventoryUnit.md#centimeter) \| [`ROLL`](../../type-definitions/enumerations/InventoryUnit.md#roll) \| [`SET`](../../type-definitions/enumerations/InventoryUnit.md#set) \| [`OTHER`](../../type-definitions/enumerations/InventoryUnit.md#other) \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:89](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L89) |
-| <a id="weight"></a> `weight?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:92](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L92) |
-| <a id="dimensions"></a> `dimensions?` | \| \{ `length`: `number`; `width`: `number`; `height`: `number`; `unit`: `"cm"` \| `"inches"`; \} \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:93](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L93) |
-| <a id="imageid"></a> `imageId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:101](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L101) |
-| <a id="imageids"></a> `imageIds?` | `string`[] \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:102](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L102) |
-| <a id="channelmappings"></a> `channelMappings?` | \| \{ `channelId`: `string`; `externalVariantId`: `string`; `externalProductId?`: `string` \| `null`; \}[] \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:103](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L103) |
-| <a id="isactive"></a> `isActive` | `boolean` | [src/core/business-mgt/product-management/product-variant.schema.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L106) |
-| <a id="isdefault"></a> `isDefault` | `boolean` | [src/core/business-mgt/product-management/product-variant.schema.ts:107](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-variant.schema.ts#L107) |
+| <a id="productid"></a> `productId` | `string` | [src/core/business-mgt/product-management/product-variant.schema.ts:88](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L88) |
+| <a id="axisvalues"></a> `axisValues` | `Record`\<`string`, `string`\> | [src/core/business-mgt/product-management/product-variant.schema.ts:91](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L91) |
+| <a id="sku"></a> `sku?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:94](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L94) |
+| <a id="barcode"></a> `barcode?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:95](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L95) |
+| <a id="partnumber"></a> `partNumber?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:96](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L96) |
+| <a id="globaltradeitemnumber"></a> `globalTradeItemNumber?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:97](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L97) |
+| <a id="price"></a> `price?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:98](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L98) |
+| <a id="cost"></a> `cost?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:99](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L99) |
+| <a id="compareatprice"></a> `compareAtPrice?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:100](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L100) |
+| <a id="stockquantity"></a> `stockQuantity?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:103](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L103) |
+| <a id="lowstockthreshold"></a> `lowStockThreshold?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:104](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L104) |
+| <a id="unitdefinitionid"></a> `unitDefinitionId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:105](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L105) |
+| <a id="inventoryunit"></a> `inventoryUnit?` | \| [`EACH`](../../type-definitions/enumerations/InventoryUnit.md#each) \| [`PACK`](../../type-definitions/enumerations/InventoryUnit.md#pack) \| [`BOX`](../../type-definitions/enumerations/InventoryUnit.md#box) \| [`CASE`](../../type-definitions/enumerations/InventoryUnit.md#case) \| [`DOZEN`](../../type-definitions/enumerations/InventoryUnit.md#dozen) \| [`PAIR`](../../type-definitions/enumerations/InventoryUnit.md#pair) \| [`GRAM`](../../type-definitions/enumerations/InventoryUnit.md#gram) \| [`POUNDS`](../../type-definitions/enumerations/InventoryUnit.md#pounds) \| [`KILOGRAM`](../../type-definitions/enumerations/InventoryUnit.md#kilogram) \| [`MILLILITER`](../../type-definitions/enumerations/InventoryUnit.md#milliliter) \| [`LITER`](../../type-definitions/enumerations/InventoryUnit.md#liter) \| [`METER`](../../type-definitions/enumerations/InventoryUnit.md#meter) \| [`CENTIMETER`](../../type-definitions/enumerations/InventoryUnit.md#centimeter) \| [`ROLL`](../../type-definitions/enumerations/InventoryUnit.md#roll) \| [`SET`](../../type-definitions/enumerations/InventoryUnit.md#set) \| [`OTHER`](../../type-definitions/enumerations/InventoryUnit.md#other) \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:106](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L106) |
+| <a id="weight"></a> `weight?` | `number` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:109](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L109) |
+| <a id="dimensions"></a> `dimensions?` | \| \{ `length`: `number`; `width`: `number`; `height`: `number`; `unit?`: `"cm"` \| `"inches"`; \} \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:110](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L110) |
+| <a id="imageid"></a> `imageId?` | `string` \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:113](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L113) |
+| <a id="imageids"></a> `imageIds?` | `string`[] \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:114](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L114) |
+| <a id="channelmappings"></a> `channelMappings?` | \| \{ `externalVariantId`: `string`; `externalProductId?`: `string` \| `null`; `externalInventoryItemId?`: `string` \| `null`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:115](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L115) |
+| <a id="isactive"></a> `isActive?` | `boolean` | [src/core/business-mgt/product-management/product-variant.schema.ts:118](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L118) |
+| <a id="isdefault"></a> `isDefault?` | `boolean` | [src/core/business-mgt/product-management/product-variant.schema.ts:119](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L119) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/business-mgt/product-management/product-variant.schema.ts:126](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-variant.schema.ts#L126) |

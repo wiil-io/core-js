@@ -70,9 +70,9 @@ export const CreateFloorPlanDefinitionSchema = CreateFloorPlanSchema.extend({
     }
 });
 
-export type CreateFloorPlanTablePlacementInput = z.infer<typeof CreateFloorPlanTablePlacementInputSchema>;
-export type CreateFloorPlanSectionInput = z.infer<typeof CreateFloorPlanSectionInputSchema>;
-export type CreateFloorPlanDefinition = z.infer<typeof CreateFloorPlanDefinitionSchema>;
+export type CreateFloorPlanTablePlacementInput = z.input<typeof CreateFloorPlanTablePlacementInputSchema>;
+export type CreateFloorPlanSectionInput = z.input<typeof CreateFloorPlanSectionInputSchema>;
+export type CreateFloorPlanDefinition = z.input<typeof CreateFloorPlanDefinitionSchema>;
 
 // === FloorPlanDefinition: Graph response with nested sections and tables ===
 

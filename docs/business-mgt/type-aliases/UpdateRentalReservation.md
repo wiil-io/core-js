@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -15,75 +15,182 @@ type UpdateRentalReservation = {
   startAt?: number;
   endAt?: number;
   actualReturnAt?: number | null;
-  tierId?: string;
+  pricingOptionId?: string | null;
+  status?:   | UPCOMING
+     | PICKUP_SOON
+     | OUT
+     | RETURNED
+     | OVERDUE
+     | CANCELLED;
   payment?: {
      rentalCharge: number;
      securityDeposit: number;
      depositStatus: DepositStatus;
   };
+  pricing?: {
+     subtotalBeforeTax?: number;
+     subtotal: number;
+     appliedPricingRules?: {
+        pricingRuleId?: string;
+        discountRuleId?: string;
+        code?: string;
+        externalPricingRuleId?: string;
+        name: string;
+        applyLevel?:   | ITEM
+           | ORDER;
+        adjustmentType: PricingRuleAdjustmentType;
+        adjustmentValue: number;
+        baseAmount: number;
+        adjustedAmount: number;
+        deltaAmount: number;
+        appliedAt?: number;
+     }[];
+     totalPricingAdjustmentAmount?: number;
+     subtotalAfterPricingRules?: number;
+     appliedDiscounts?: {
+        discountRuleId?: string;
+        customerGroupId?: string;
+        externalDiscountId?: string;
+        name: string;
+        code?: string;
+        scope?:   | ORDER
+           | ITEM
+           | SHIPPING
+           | SET;
+        type: DiscountType;
+        value: number;
+        discountableAmount: number;
+        discountAmount: number;
+        lineIndex?: number;
+        quantity?: number;
+        productId?: string;
+        menuItemId?: string;
+        variantId?: string;
+        isStacked?: boolean;
+     }[];
+     totalDiscountAmount?: number;
+     subtotalAfterDiscount?: number;
+     appliedTaxes?: {
+        taxRuleId?: string;
+        externalTaxId?: string;
+        productId?: string;
+        menuItemId?: string;
+        businessServiceId?: string;
+        resourceId?: string;
+        variantId?: string;
+        name: string;
+        scope?:   | ORDER
+           | ITEM
+           | SERVICE
+           | DELIVERY;
+        rateType: TaxRateType;
+        rateValue: number;
+        taxableAmount: number;
+        taxAmount: number;
+        isInclusive?: boolean;
+     }[];
+     totalTaxAmount?: number;
+     tax?: number;
+     tip?: number;
+     shippingAmount?: number;
+     discount?: number;
+     subtotalAfterTax?: number;
+     total: number;
+     currency?: string;
+  };
   checklistCompletions?: {
      itemId: string;
-     completed: boolean;
+     completed?: boolean;
      completedAt?: number | null;
      completedBy?: string | null;
   }[];
   waiver?:   | {
      waiverId: string;
      signedAt?: number | null;
-     status: "required" | "signed" | "waived";
+     status?: "required" | "signed" | "waived";
    }
      | null;
   idVerification?:   | {
      verificationId: string;
      provider?: string | null;
      verifiedAt?: number | null;
-     status: "rejected" | "required" | "verified";
+     status?: "required" | "rejected" | "verified";
    }
      | null;
   notes?: string | null;
   externalRef?:   | {
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
      externalId: string;
-     source: string;
      url?: string | null;
      syncedAt?: number | null;
    }
      | null;
+  metadata?: Record<string, any> | null;
+  pricingSnapshot?:   | {
+     kind: "hourly";
+     durationMinutes: number;
+     pricePerHour: number;
+     quantityHours: number;
+     rentalCharge: number;
+   }
+     | {
+     kind: "fixed";
+     optionId: string;
+     optionName: string;
+     durationMinutes: number;
+     rentalCharge: number;
+   };
   id: string;
-  status?:   | UPCOMING
-     | PICKUP_SOON
-     | OUT
-     | RETURNED
-     | OVERDUE
-     | CANCELLED
-     | null;
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:202](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L202)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:339](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L339)
 
 Schema for updating an existing rental reservation.
-All fields optional except id.
+All fields optional except id; omitted fields are left unchanged.
+A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted.
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:122](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L122) |
-| <a id="channelid"></a> `channelId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:123](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L123) |
-| <a id="customerid"></a> `customerId?` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:124](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L124) |
-| <a id="resourceid"></a> `resourceId?` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:125](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L125) |
-| <a id="startat"></a> `startAt?` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:126](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L126) |
-| <a id="endat"></a> `endAt?` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:127](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L127) |
-| <a id="actualreturnat"></a> `actualReturnAt?` | `number` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:128](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L128) |
-| <a id="tierid"></a> `tierId?` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:129](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L129) |
-| <a id="payment"></a> `payment?` | \{ `rentalCharge`: `number`; `securityDeposit`: `number`; `depositStatus`: [`DepositStatus`](../../type-definitions/enumerations/DepositStatus.md); \} | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:131](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L131) |
-| `payment.rentalCharge` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:42](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L42) |
-| `payment.securityDeposit` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:43](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L43) |
-| `payment.depositStatus` | [`DepositStatus`](../../type-definitions/enumerations/DepositStatus.md) | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:44](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L44) |
-| <a id="checklistcompletions"></a> `checklistCompletions?` | \{ `itemId`: `string`; `completed`: `boolean`; `completedAt?`: `number` \| `null`; `completedBy?`: `string` \| `null`; \}[] | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:132](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L132) |
-| <a id="waiver"></a> `waiver?` | \| \{ `waiverId`: `string`; `signedAt?`: `number` \| `null`; `status`: `"required"` \| `"signed"` \| `"waived"`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:133](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L133) |
-| <a id="idverification"></a> `idVerification?` | \| \{ `verificationId`: `string`; `provider?`: `string` \| `null`; `verifiedAt?`: `number` \| `null`; `status`: `"rejected"` \| `"required"` \| `"verified"`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:134](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L134) |
-| <a id="notes"></a> `notes?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:135](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L135) |
-| <a id="externalref"></a> `externalRef?` | \| \{ `externalId`: `string`; `source`: `string`; `url?`: `string` \| `null`; `syncedAt?`: `number` \| `null`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:136](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L136) |
-| <a id="id"></a> `id` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:173](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L173) |
-| <a id="status"></a> `status?` | \| [`UPCOMING`](../enumerations/RentalReservationStatus.md#upcoming) \| [`PICKUP_SOON`](../enumerations/RentalReservationStatus.md#pickup_soon) \| [`OUT`](../enumerations/RentalReservationStatus.md#out) \| [`RETURNED`](../enumerations/RentalReservationStatus.md#returned) \| [`OVERDUE`](../enumerations/RentalReservationStatus.md#overdue) \| [`CANCELLED`](../enumerations/RentalReservationStatus.md#cancelled) \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:175](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L175) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:255](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L255) |
+| <a id="channelid"></a> `channelId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:256](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L256) |
+| <a id="customerid"></a> `customerId?` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:257](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L257) |
+| <a id="resourceid"></a> `resourceId?` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:258](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L258) |
+| <a id="startat"></a> `startAt?` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:259](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L259) |
+| <a id="endat"></a> `endAt?` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:260](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L260) |
+| <a id="actualreturnat"></a> `actualReturnAt?` | `number` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:261](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L261) |
+| <a id="pricingoptionid"></a> `pricingOptionId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:262](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L262) |
+| <a id="status"></a> `status?` | \| [`UPCOMING`](../enumerations/RentalReservationStatus.md#upcoming) \| [`PICKUP_SOON`](../enumerations/RentalReservationStatus.md#pickup_soon) \| [`OUT`](../enumerations/RentalReservationStatus.md#out) \| [`RETURNED`](../enumerations/RentalReservationStatus.md#returned) \| [`OVERDUE`](../enumerations/RentalReservationStatus.md#overdue) \| [`CANCELLED`](../enumerations/RentalReservationStatus.md#cancelled) | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:264](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L264) |
+| <a id="payment"></a> `payment?` | \{ `rentalCharge`: `number`; `securityDeposit`: `number`; `depositStatus`: [`DepositStatus`](../../type-definitions/enumerations/DepositStatus.md); \} | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:265](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L265) |
+| `payment.rentalCharge` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:102](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L102) |
+| `payment.securityDeposit` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:103](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L103) |
+| `payment.depositStatus` | [`DepositStatus`](../../type-definitions/enumerations/DepositStatus.md) | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:104](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L104) |
+| <a id="pricing"></a> `pricing?` | \{ `subtotalBeforeTax?`: `number`; `subtotal`: `number`; `appliedPricingRules?`: \{ `pricingRuleId?`: `string`; `discountRuleId?`: `string`; `code?`: `string`; `externalPricingRuleId?`: `string`; `name`: `string`; `applyLevel?`: \| [`ITEM`](../../type-definitions/enumerations/PricingRuleApplyLevel.md#item) \| [`ORDER`](../../type-definitions/enumerations/PricingRuleApplyLevel.md#order); `adjustmentType`: [`PricingRuleAdjustmentType`](../../type-definitions/enumerations/PricingRuleAdjustmentType.md); `adjustmentValue`: `number`; `baseAmount`: `number`; `adjustedAmount`: `number`; `deltaAmount`: `number`; `appliedAt?`: `number`; \}[]; `totalPricingAdjustmentAmount?`: `number`; `subtotalAfterPricingRules?`: `number`; `appliedDiscounts?`: \{ `discountRuleId?`: `string`; `customerGroupId?`: `string`; `externalDiscountId?`: `string`; `name`: `string`; `code?`: `string`; `scope?`: \| [`ORDER`](../../type-definitions/enumerations/DiscountScope.md#order) \| [`ITEM`](../../type-definitions/enumerations/DiscountScope.md#item) \| [`SHIPPING`](../../type-definitions/enumerations/DiscountScope.md#shipping) \| [`SET`](../../type-definitions/enumerations/DiscountScope.md#set); `type`: [`DiscountType`](../../type-definitions/enumerations/DiscountType.md); `value`: `number`; `discountableAmount`: `number`; `discountAmount`: `number`; `lineIndex?`: `number`; `quantity?`: `number`; `productId?`: `string`; `menuItemId?`: `string`; `variantId?`: `string`; `isStacked?`: `boolean`; \}[]; `totalDiscountAmount?`: `number`; `subtotalAfterDiscount?`: `number`; `appliedTaxes?`: \{ `taxRuleId?`: `string`; `externalTaxId?`: `string`; `productId?`: `string`; `menuItemId?`: `string`; `businessServiceId?`: `string`; `resourceId?`: `string`; `variantId?`: `string`; `name`: `string`; `scope?`: \| [`ORDER`](../../type-definitions/enumerations/TaxScope.md#order) \| [`ITEM`](../../type-definitions/enumerations/TaxScope.md#item) \| [`SERVICE`](../../type-definitions/enumerations/TaxScope.md#service) \| [`DELIVERY`](../../type-definitions/enumerations/TaxScope.md#delivery); `rateType`: [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md); `rateValue`: `number`; `taxableAmount`: `number`; `taxAmount`: `number`; `isInclusive?`: `boolean`; \}[]; `totalTaxAmount?`: `number`; `tax?`: `number`; `tip?`: `number`; `shippingAmount?`: `number`; `discount?`: `number`; `subtotalAfterTax?`: `number`; `total`: `number`; `currency?`: `string`; \} | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:266](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L266) |
+| `pricing.subtotalBeforeTax?` | `number` | [src/core/business-mgt/order.schema.ts:205](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L205) |
+| `pricing.subtotal` | `number` | [src/core/business-mgt/order.schema.ts:206](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L206) |
+| `pricing.appliedPricingRules?` | \{ `pricingRuleId?`: `string`; `discountRuleId?`: `string`; `code?`: `string`; `externalPricingRuleId?`: `string`; `name`: `string`; `applyLevel?`: \| [`ITEM`](../../type-definitions/enumerations/PricingRuleApplyLevel.md#item) \| [`ORDER`](../../type-definitions/enumerations/PricingRuleApplyLevel.md#order); `adjustmentType`: [`PricingRuleAdjustmentType`](../../type-definitions/enumerations/PricingRuleAdjustmentType.md); `adjustmentValue`: `number`; `baseAmount`: `number`; `adjustedAmount`: `number`; `deltaAmount`: `number`; `appliedAt?`: `number`; \}[] | [src/core/business-mgt/order.schema.ts:207](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L207) |
+| `pricing.totalPricingAdjustmentAmount?` | `number` | [src/core/business-mgt/order.schema.ts:208](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L208) |
+| `pricing.subtotalAfterPricingRules?` | `number` | [src/core/business-mgt/order.schema.ts:209](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L209) |
+| `pricing.appliedDiscounts?` | \{ `discountRuleId?`: `string`; `customerGroupId?`: `string`; `externalDiscountId?`: `string`; `name`: `string`; `code?`: `string`; `scope?`: \| [`ORDER`](../../type-definitions/enumerations/DiscountScope.md#order) \| [`ITEM`](../../type-definitions/enumerations/DiscountScope.md#item) \| [`SHIPPING`](../../type-definitions/enumerations/DiscountScope.md#shipping) \| [`SET`](../../type-definitions/enumerations/DiscountScope.md#set); `type`: [`DiscountType`](../../type-definitions/enumerations/DiscountType.md); `value`: `number`; `discountableAmount`: `number`; `discountAmount`: `number`; `lineIndex?`: `number`; `quantity?`: `number`; `productId?`: `string`; `menuItemId?`: `string`; `variantId?`: `string`; `isStacked?`: `boolean`; \}[] | [src/core/business-mgt/order.schema.ts:210](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L210) |
+| `pricing.totalDiscountAmount?` | `number` | [src/core/business-mgt/order.schema.ts:211](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L211) |
+| `pricing.subtotalAfterDiscount?` | `number` | [src/core/business-mgt/order.schema.ts:212](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L212) |
+| `pricing.appliedTaxes?` | \{ `taxRuleId?`: `string`; `externalTaxId?`: `string`; `productId?`: `string`; `menuItemId?`: `string`; `businessServiceId?`: `string`; `resourceId?`: `string`; `variantId?`: `string`; `name`: `string`; `scope?`: \| [`ORDER`](../../type-definitions/enumerations/TaxScope.md#order) \| [`ITEM`](../../type-definitions/enumerations/TaxScope.md#item) \| [`SERVICE`](../../type-definitions/enumerations/TaxScope.md#service) \| [`DELIVERY`](../../type-definitions/enumerations/TaxScope.md#delivery); `rateType`: [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md); `rateValue`: `number`; `taxableAmount`: `number`; `taxAmount`: `number`; `isInclusive?`: `boolean`; \}[] | [src/core/business-mgt/order.schema.ts:213](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L213) |
+| `pricing.totalTaxAmount?` | `number` | [src/core/business-mgt/order.schema.ts:214](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L214) |
+| `pricing.tax?` | `number` | [src/core/business-mgt/order.schema.ts:215](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L215) |
+| `pricing.tip?` | `number` | [src/core/business-mgt/order.schema.ts:216](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L216) |
+| `pricing.shippingAmount?` | `number` | [src/core/business-mgt/order.schema.ts:217](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L217) |
+| `pricing.discount?` | `number` | [src/core/business-mgt/order.schema.ts:218](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L218) |
+| `pricing.subtotalAfterTax?` | `number` | [src/core/business-mgt/order.schema.ts:219](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L219) |
+| `pricing.total` | `number` | [src/core/business-mgt/order.schema.ts:220](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L220) |
+| `pricing.currency?` | `string` | [src/core/business-mgt/order.schema.ts:221](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L221) |
+| <a id="checklistcompletions"></a> `checklistCompletions?` | \{ `itemId`: `string`; `completed?`: `boolean`; `completedAt?`: `number` \| `null`; `completedBy?`: `string` \| `null`; \}[] | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:269](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L269) |
+| <a id="waiver"></a> `waiver?` | \| \{ `waiverId`: `string`; `signedAt?`: `number` \| `null`; `status?`: `"required"` \| `"signed"` \| `"waived"`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:270](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L270) |
+| <a id="idverification"></a> `idVerification?` | \| \{ `verificationId`: `string`; `provider?`: `string` \| `null`; `verifiedAt?`: `number` \| `null`; `status?`: `"required"` \| `"rejected"` \| `"verified"`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:271](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L271) |
+| <a id="notes"></a> `notes?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:272](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L272) |
+| <a id="externalref"></a> `externalRef?` | \| \{ `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); `externalId`: `string`; `url?`: `string` \| `null`; `syncedAt?`: `number` \| `null`; \} \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:273](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L273) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:274](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L274) |
+| <a id="pricingsnapshot"></a> `pricingSnapshot?` | \| \{ `kind`: `"hourly"`; `durationMinutes`: `number`; `pricePerHour`: `number`; `quantityHours`: `number`; `rentalCharge`: `number`; \} \| \{ `kind`: `"fixed"`; `optionId`: `string`; `optionName`: `string`; `durationMinutes`: `number`; `rentalCharge`: `number`; \} | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:293](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L293) |
+| <a id="id"></a> `id` | `string` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:309](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L309) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,18 +6,22 @@
 
 # Enumeration: SupportedProprietor
 
-Defined in: [src/core/type-definitions/service-config.definitions.ts:100](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L100)
+Defined in: [src/core/type-definitions/service-config.definitions.ts:86](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L86)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="openai"></a> `OPENAI` | `"OpenAI"` | [src/core/type-definitions/service-config.definitions.ts:101](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L101) |
-| <a id="google"></a> `GOOGLE` | `"Google"` | [src/core/type-definitions/service-config.definitions.ts:102](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L102) |
-| <a id="anthropic"></a> `ANTHROPIC` | `"Anthropic"` | [src/core/type-definitions/service-config.definitions.ts:103](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L103) |
-| <a id="groq"></a> `GROQ` | `"Groq"` | [src/core/type-definitions/service-config.definitions.ts:104](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L104) |
-| <a id="xai"></a> `XAI` | `"xAI"` | [src/core/type-definitions/service-config.definitions.ts:105](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L105) |
-| <a id="deepgram"></a> `DEEPGRAM` | `"Deepgram"` | [src/core/type-definitions/service-config.definitions.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L106) |
-| <a id="elevenlabs"></a> `ELEVENLABS` | `"ElevenLabs"` | [src/core/type-definitions/service-config.definitions.ts:107](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L107) |
-| <a id="deepseek"></a> `DEEPSEEK` | `"DeepSeek"` | [src/core/type-definitions/service-config.definitions.ts:108](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L108) |
-| <a id="cartesia"></a> `CARTESIA` | `"Cartesia"` | [src/core/type-definitions/service-config.definitions.ts:109](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L109) |
+| <a id="openai"></a> `OPENAI` | `"OpenAI"` | [src/core/type-definitions/service-config.definitions.ts:87](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L87) |
+| <a id="google"></a> `GOOGLE` | `"Google"` | [src/core/type-definitions/service-config.definitions.ts:88](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L88) |
+| <a id="anthropic"></a> `ANTHROPIC` | `"Anthropic"` | [src/core/type-definitions/service-config.definitions.ts:89](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L89) |
+| <a id="groq"></a> `GROQ` | `"Groq"` | [src/core/type-definitions/service-config.definitions.ts:90](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L90) |
+| <a id="xai"></a> `XAI` | `"xAI"` | [src/core/type-definitions/service-config.definitions.ts:91](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L91) |
+| <a id="deepgram"></a> `DEEPGRAM` | `"Deepgram"` | [src/core/type-definitions/service-config.definitions.ts:92](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L92) |
+| <a id="elevenlabs"></a> `ELEVENLABS` | `"ElevenLabs"` | [src/core/type-definitions/service-config.definitions.ts:93](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L93) |
+| <a id="deepseek"></a> `DEEPSEEK` | `"DeepSeek"` | [src/core/type-definitions/service-config.definitions.ts:94](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L94) |
+| <a id="cartesia"></a> `CARTESIA` | `"Cartesia"` | [src/core/type-definitions/service-config.definitions.ts:95](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L95) |
+| <a id="microsoft"></a> `MICROSOFT` | `"Microsoft"` | [src/core/type-definitions/service-config.definitions.ts:96](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L96) |
+| <a id="soniox"></a> `SONIOX` | `"Soniox"` | [src/core/type-definitions/service-config.definitions.ts:97](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L97) |
+| <a id="qwen"></a> `QWEN` | `"Qwen"` | [src/core/type-definitions/service-config.definitions.ts:98](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L98) |
+| <a id="custom_model"></a> `CUSTOM_MODEL` | `"Custom Model"` | [src/core/type-definitions/service-config.definitions.ts:99](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L99) |

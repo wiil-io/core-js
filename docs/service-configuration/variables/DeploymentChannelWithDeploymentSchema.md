@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -7,19 +7,12 @@
 # Variable: DeploymentChannelWithDeploymentSchema
 
 ```ts
-const DeploymentChannelWithDeploymentSchema: ZodObject<DeploymentChannelInfo>;
+const DeploymentChannelWithDeploymentSchema: ZodIntersection<DeploymentChannelInfo>;
 ```
 
-Defined in: [src/core/service-configuration/interaction-channels.schema.ts:455](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/interaction-channels.schema.ts#L455)
+Defined in: [src/core/service-configuration/interaction-channels.schema.ts:458](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/interaction-channels.schema.ts#L458)
 
-Zod schema for deployment channel with deployment information.
+Zod schema for deployment channel with associated deployment information.
 
-Extended view that includes both the channel configuration and its associated deployment details.
-This schema is typically used for detailed views where the complete deployment context is needed.
-
-## Remarks
-
-**Architecture Context:**
-- **Purpose**: Provides complete deployment context in a single response
-- **Usage**: Used for detail views and administrative interfaces
-- **Relationship**: Combines DeploymentChannel with its associated Deployment Configuration
+Extended view of a deployment channel that includes its associated deployment configuration
+details. Used on phone configurations (voiceChannel, smsChannel).

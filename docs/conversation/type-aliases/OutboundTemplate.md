@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -23,7 +23,7 @@ type OutboundTemplate =
      defaultValue?: string | null;
   }[];
   tags: string[];
-  metadata?: Record<string, unknown> | null;
+  metadata?: Record<string, unknown>;
   channel: EMAIL;
   subjectTemplate: string;
   bodyHtmlTemplate: string;
@@ -45,7 +45,7 @@ type OutboundTemplate =
      defaultValue?: string | null;
   }[];
   tags: string[];
-  metadata?: Record<string, unknown> | null;
+  metadata?: Record<string, unknown>;
   channel: SMS;
   bodyTemplate: string;
 }
@@ -64,12 +64,12 @@ type OutboundTemplate =
      defaultValue?: string | null;
   }[];
   tags: string[];
-  metadata?: Record<string, unknown> | null;
+  metadata?: Record<string, unknown>;
   channel: WHATSAPP;
   bodyTemplate: string;
 };
 ```
 
-Defined in: [src/core/conversation/outbound-template.schema.ts:185](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-template.schema.ts#L185)
+Defined in: [src/core/conversation/outbound-template.schema.ts:186](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-template.schema.ts#L186)
 
 Union schema for all template types.

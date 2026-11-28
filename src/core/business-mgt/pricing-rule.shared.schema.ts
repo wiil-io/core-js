@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { PricingChannel, PricingRuleAdjustmentType, PricingRuleApplyLevel } from "../type-definitions";
+import {
+    BusinessIntegrationChannelMappingBaseSchema,
+    PricingChannel,
+    PricingRuleAdjustmentType,
+    PricingRuleApplyLevel,
+} from "../type-definitions";
 
 /**
  * @fileoverview Shared pricing rule schema definitions used across menu and product pricing.
@@ -18,11 +23,11 @@ export { PricingChannel, PricingRuleAdjustmentType, PricingRuleApplyLevel };
  * Maps pricing rules to external platform pricing rule IDs.
  *
  * @typedef {Object} PricingRuleChannelMapping
- * @property {string} channelId - Channel identifier
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
  * @property {string} externalPricingRuleId - External pricing rule ID
  */
-export const PricingRuleChannelMappingSchema = z.object({
-    channelId: z.string().describe("Channel ID (e.g., doordash, uber-eats)"),
+export const PricingRuleChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
     externalPricingRuleId: z.string().describe("External pricing rule ID for this specific channel"),
 }).describe("Per-channel external pricing rule ID mapping");
 

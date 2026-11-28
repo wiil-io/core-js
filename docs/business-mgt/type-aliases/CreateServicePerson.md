@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -16,13 +16,30 @@ type CreateServicePerson = {
   skills?: string[] | null;
   commissionPercent?: number | null;
   scheduleId?: string | null;
-  bookableOnline: boolean;
-  bookableByStaff: boolean;
-  isActive: boolean;
+  workingHours?:   | Record<string, {
+     isOpen: boolean;
+     startTime: string;
+     endTime: string;
+     breakTimes?: {
+        start: string;
+        end: string;
+     }[];
+   }>
+     | null;
+  bookableOnline?: boolean;
+  bookableByStaff?: boolean;
+  isActive?: boolean;
+  showInCatalog?: boolean | null;
+  channelMappings?:   | {
+     externalServicePersonId: string;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
+   }[]
+     | null;
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/service-person.schema.ts:73](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L73)
+Defined in: [src/core/business-mgt/service-management/service-person.schema.ts:93](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L93)
 
 Schema for creating a new service person.
 Omits auto-generated fields.
@@ -31,14 +48,17 @@ Omits auto-generated fields.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:33](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L33) |
-| <a id="useraccountid"></a> `userAccountId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:34](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L34) |
-| <a id="name"></a> `name` | `string` | [src/core/business-mgt/service-management/service-person.schema.ts:35](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L35) |
-| <a id="avatar"></a> `avatar?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:36](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L36) |
-| <a id="description"></a> `description?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:37](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L37) |
-| <a id="skills"></a> `skills?` | `string`[] \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:38](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L38) |
-| <a id="commissionpercent"></a> `commissionPercent?` | `number` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:39](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L39) |
-| <a id="scheduleid"></a> `scheduleId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:40](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L40) |
-| <a id="bookableonline"></a> `bookableOnline` | `boolean` | [src/core/business-mgt/service-management/service-person.schema.ts:41](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L41) |
-| <a id="bookablebystaff"></a> `bookableByStaff` | `boolean` | [src/core/business-mgt/service-management/service-person.schema.ts:42](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L42) |
-| <a id="isactive"></a> `isActive` | `boolean` | [src/core/business-mgt/service-management/service-person.schema.ts:43](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-person.schema.ts#L43) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:49](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L49) |
+| <a id="useraccountid"></a> `userAccountId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:50](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L50) |
+| <a id="name"></a> `name` | `string` | [src/core/business-mgt/service-management/service-person.schema.ts:51](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L51) |
+| <a id="avatar"></a> `avatar?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:52](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L52) |
+| <a id="description"></a> `description?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:53](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L53) |
+| <a id="skills"></a> `skills?` | `string`[] \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:54](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L54) |
+| <a id="commissionpercent"></a> `commissionPercent?` | `number` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:55](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L55) |
+| <a id="scheduleid"></a> `scheduleId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:56](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L56) |
+| <a id="workinghours"></a> `workingHours?` | \| `Record`\<`string`, \{ `isOpen`: `boolean`; `startTime`: `string`; `endTime`: `string`; `breakTimes?`: \{ `start`: `string`; `end`: `string`; \}[]; \}\> \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:57](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L57) |
+| <a id="bookableonline"></a> `bookableOnline?` | `boolean` | [src/core/business-mgt/service-management/service-person.schema.ts:58](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L58) |
+| <a id="bookablebystaff"></a> `bookableByStaff?` | `boolean` | [src/core/business-mgt/service-management/service-person.schema.ts:59](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L59) |
+| <a id="isactive"></a> `isActive?` | `boolean` | [src/core/business-mgt/service-management/service-person.schema.ts:60](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L60) |
+| <a id="showincatalog"></a> `showInCatalog?` | `boolean` \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:61](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L61) |
+| <a id="channelmappings"></a> `channelMappings?` | \| \{ `externalServicePersonId`: `string`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | [src/core/business-mgt/service-management/service-person.schema.ts:62](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-person.schema.ts#L62) |

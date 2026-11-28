@@ -1,12 +1,35 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../base.schema";
 import { CreateDisplayOrderPlacementSchema } from "../type-definitions/display-order";
-import { DiscountCatalogScope, DiscountScope, DiscountType } from "../type-definitions";
+import {
+    BusinessIntegrationChannelMappingBaseSchema,
+    DiscountCatalogScope,
+    DiscountScope,
+    DiscountType,
+} from "../type-definitions";
+import { withoutUpdateDefaults } from "../utils/update-schema.utils";
 
 /**
  * @fileoverview Discount rule schema definitions for order pricing.
  * @module business-mgt/discount-rule
  */
+
+// ============================================================================
+// CHANNEL MAPPING SCHEMA
+// ============================================================================
+
+/**
+ * Discount rule channel mapping schema.
+ * Maps discount rules to external platform discount IDs.
+ *
+ * @typedef {Object} DiscountRuleChannelMapping
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
+ * @property {string} externalDiscountId - Discount ID in external platform
+ */
+export const DiscountRuleChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
+    externalDiscountId: z.string().describe("External discount rule ID for this specific channel"),
+}).describe("Per-channel external discount rule ID mapping");
 
 // ============================================================================
 // DISCOUNT RULE SCHEMA
@@ -20,12 +43,12 @@ import { DiscountCatalogScope, DiscountScope, DiscountType } from "../type-defin
  * @property {string} [locationId] - Business location where this discount applies
  * @property {string} name - Discount display name
  * @property {string} [code] - Discount code for promo codes
- * @property {DiscountScope} scope - Discount scope (order, item, category)
+ * @property {DiscountScope} scope - Discount scope (order, item, shipping, set)
  * @property {DiscountType} type - Discount type (percentage, fixed)
  * @property {number} value - Discount value (percentage or fixed amount)
  * @property {string} currency - Currency code for fixed discounts
- * @property {DiscountCatalogScope} catalogScope - Catalog scope for item-level discounts
- * @property {string} [externalDiscountId] - External system discount ID
+ * @property {DiscountCatalogScope} catalogScope - Catalog family eligible for the discount
+ * @property {string} [externalDiscountId] - Legacy external system discount ID
  * @property {number} [minSubtotal] - Minimum order subtotal required
  * @property {string} [customerSegment] - Target customer segment
  * @property {boolean} firstOrderOnly - Whether discount is for first orders only
@@ -36,27 +59,29 @@ import { DiscountCatalogScope, DiscountScope, DiscountType } from "../type-defin
  * @property {number} [effectiveFrom] - Start timestamp for discount validity
  * @property {number} [effectiveTo] - End timestamp for discount validity
  * @property {boolean} isActive - Whether discount is currently active
+ * @property {Array} [channelMappings] - Per-channel external discount ID mappings
  */
 export const DiscountRuleSchema = BaseModelSchema.safeExtend({
-    locationId: z.string().nullable().optional(),
-    name: z.string().min(1).max(100),
-    code: z.string().optional(),
-    scope: z.enum(DiscountScope).default(DiscountScope.ORDER),
-    type: z.enum(DiscountType).default(DiscountType.PERCENTAGE),
-    value: z.number().nonnegative(),
-    currency: z.string().length(3).default("USD"),
-    catalogScope: z.enum(DiscountCatalogScope).default(DiscountCatalogScope.ALL),
-    externalDiscountId: z.string().optional(),
-    minSubtotal: z.number().nonnegative().nullable().optional(),
-    customerSegment: z.string().optional(),
-    firstOrderOnly: z.boolean().default(false),
-    maxUses: z.number().int().positive().nullable().optional(),
-    maxUsesPerCustomer: z.number().int().positive().nullable().optional(),
-    isStackable: z.boolean().default(true),
-    priority: z.number().int().nonnegative().default(0),
-    effectiveFrom: z.number().int().nonnegative().nullable().optional(),
-    effectiveTo: z.number().int().nonnegative().nullable().optional(),
-    isActive: z.boolean().default(true),
+    locationId: z.string().nullable().optional().describe("Optional location restriction; null applies across the organization"),
+    name: z.string().min(1).max(100).describe("Merchant-readable discount rule name"),
+    code: z.string().optional().describe("Optional customer- or merchant-entered discount code"),
+    scope: z.enum(DiscountScope).default(DiscountScope.ORDER).describe("Transaction component to which the discount applies"),
+    type: z.enum(DiscountType).default(DiscountType.PERCENTAGE).describe("Whether value is a percentage or fixed monetary amount"),
+    value: z.number().nonnegative().describe("Non-negative discount value; percentage values cannot exceed 100"),
+    currency: z.string().length(3).default("USD").describe("ISO 4217 currency code used for fixed discounts"),
+    catalogScope: z.enum(DiscountCatalogScope).default(DiscountCatalogScope.ALL).describe("Catalog family eligible for this discount"),
+    externalDiscountId: z.string().nullable().optional().describe("Legacy external discount identifier managed by integrations"),
+    minSubtotal: z.number().nonnegative().nullable().optional().describe("Minimum qualifying subtotal; null means no minimum"),
+    customerSegment: z.string().nullable().optional().describe("Optional customer segment required to qualify"),
+    firstOrderOnly: z.boolean().default(false).describe("Whether only a customer's first order qualifies"),
+    maxUses: z.number().int().positive().nullable().optional().describe("Optional organization-wide usage limit"),
+    maxUsesPerCustomer: z.number().int().positive().nullable().optional().describe("Optional usage limit per customer"),
+    isStackable: z.boolean().default(true).describe("Whether this discount may combine with other discounts"),
+    priority: z.number().int().nonnegative().default(0).describe("Evaluation priority; lower values are evaluated first"),
+    effectiveFrom: z.number().int().nonnegative().nullable().optional().describe("Optional inclusive start timestamp in Unix milliseconds"),
+    effectiveTo: z.number().int().nonnegative().nullable().optional().describe("Optional inclusive end timestamp in Unix milliseconds"),
+    isActive: z.boolean().default(true).describe("Whether the rule is eligible for evaluation"),
+    channelMappings: z.array(DiscountRuleChannelMappingSchema).nullable().optional().describe("External discount rule ID mappings per integration channel"),
 }).superRefine((data, ctx) => {
     if (data.type === DiscountType.PERCENTAGE && data.value > 100) {
         ctx.addIssue({
@@ -65,13 +90,7 @@ export const DiscountRuleSchema = BaseModelSchema.safeExtend({
             message: "value cannot exceed 100 for percentage discounts",
         });
     }
-    if (
-        data.effectiveFrom !== null &&
-        data.effectiveFrom !== undefined &&
-        data.effectiveTo !== null &&
-        data.effectiveTo !== undefined &&
-        data.effectiveTo < data.effectiveFrom
-    ) {
+    if (data.effectiveFrom != null && data.effectiveTo != null && data.effectiveTo < data.effectiveFrom) {
         ctx.addIssue({
             code: "custom",
             path: ["effectiveTo"],
@@ -93,32 +112,29 @@ export const CreateDiscountRuleSchema = DiscountRuleSchema.omit({
     createdAt: true,
     updatedAt: true,
 }).safeExtend({
-    placement: CreateDisplayOrderPlacementSchema.optional(),
+    placement: CreateDisplayOrderPlacementSchema.optional().describe("Optional placement for display ordering"),
 });
 
 /**
  * Schema for updating an existing discount rule.
- * All fields optional except id.
+ * All fields optional except id. Fields that carry a default on create
+ * (scope, type, currency, catalogScope, firstOrderOnly, isStackable, priority,
+ * isActive) accept a value but not null. Display placement is set on create only.
  */
-export const UpdateDiscountRuleSchema = CreateDiscountRuleSchema.partial().extend({
+export const UpdateDiscountRuleSchema = withoutUpdateDefaults(CreateDiscountRuleSchema.omit({
+    placement: true,
+}).partial().safeExtend({
     id: z.string().describe("Unique identifier of the discount rule to update"),
-    scope: z.enum(DiscountScope).nullable().optional(),
-    type: z.enum(DiscountType).nullable().optional(),
-    currency: z.string().length(3).nullable().optional(),
-    catalogScope: z.enum(DiscountCatalogScope).nullable().optional(),
-    firstOrderOnly: z.boolean().nullable().optional(),
-    isStackable: z.boolean().nullable().optional(),
-    priority: z.number().int().nonnegative().nullable().optional(),
-    isActive: z.boolean().nullable().optional(),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
+export type DiscountRuleChannelMapping = z.infer<typeof DiscountRuleChannelMappingSchema>;
 export type DiscountRule = z.infer<typeof DiscountRuleSchema>;
-export type CreateDiscountRule = z.infer<typeof CreateDiscountRuleSchema>;
-export type UpdateDiscountRule = z.infer<typeof UpdateDiscountRuleSchema>;
+export type CreateDiscountRule = z.input<typeof CreateDiscountRuleSchema>;
+export type UpdateDiscountRule = z.input<typeof UpdateDiscountRuleSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -146,30 +162,3 @@ export interface DiscountRuleFilters {
     /** Filter by active status */
     isActive?: boolean;
 }
-
-/**
- * Discount rule sorting options.
- * @interface DiscountRuleSorting
- */
-export interface DiscountRuleSorting {
-    /** Field to sort by */
-    field: "name" | "priority" | "value" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Discount rule query options.
- * @interface DiscountRuleQueryOptions
- */
-export interface DiscountRuleQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: DiscountRuleFilters;
-    /** Optional sorting */
-    sorting?: DiscountRuleSorting;
-}
-

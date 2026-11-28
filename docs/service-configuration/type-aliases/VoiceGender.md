@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -7,9 +7,9 @@
 # Type Alias: VoiceGender
 
 ```ts
-type VoiceGender = "neutral" | "male" | "female";
+type VoiceGender = "female" | "male" | "neutral";
 ```
 
-Defined in: [src/core/service-configuration/voice-language.schema.ts:28](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/voice-language.schema.ts#L28)
+Defined in: [src/core/service-configuration/voice-language.schema.ts:28](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/voice-language.schema.ts#L28)
 
 Type definition for voice gender.

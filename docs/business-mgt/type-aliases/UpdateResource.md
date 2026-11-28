@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -8,12 +8,10 @@
 
 ```ts
 type UpdateResource = {
-  resourceRevisionId?: string | null;
   locationId?: string | null;
   resourceType?:   | TABLE
      | ROOM
      | RENTAL
-     | RENTALS
      | RESOURCE;
   categoryId?: string | null;
   name?: string;
@@ -40,18 +38,39 @@ type UpdateResource = {
      | null;
   isAvailable?: boolean;
   channelMappings?:   | {
-     channelId: string;
      externalResourceId: string;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
    }[]
      | null;
   location?: string;
   amenities?: string[];
   pricing?:   | {
+     kind: "rentalHourly";
+     currency?: string | null;
+     pricePerHour: number;
+     minimumDurationMinutes: number;
+     maximumDurationMinutes?: number | null;
+     incrementMinutes: number;
+   }
+     | {
+     kind: "rentalFixed";
+     currency?: string | null;
+     options: {
+        id: string;
+        name: string;
+        durationMinutes: number;
+        price: number;
+        sortOrder: number;
+     }[];
+   }
+     | {
      kind: "none";
      holdPolicy?: string | null;
    }
      | {
      kind: "dayOfWeek";
+     currency?: string | null;
      rates: {
         mon: number;
         tue: number;
@@ -62,14 +81,6 @@ type UpdateResource = {
         sun: number;
      };
    }
-     | {
-     kind: "tiered";
-     tiers: {
-        from: number;
-        to?: number | null;
-        price: number;
-     }[];
-   }
      | null;
   turnoverMinutes?: number | null;
   attributes?:   | {
@@ -78,18 +89,20 @@ type UpdateResource = {
    }[]
      | null;
   bookingRules?:   | {
-     onlineEnabled: boolean;
-     existingOnly: boolean;
-     requiresConsult: boolean;
-     maxDaysOut: number;
-     minNoticeHours: number;
-     lateCancelHours: number;
+     onlineEnabled?: boolean;
+     existingOnly?: boolean;
+     requiresConsult?: boolean;
+     maxDaysOut?: number;
+     minNoticeHours?: number;
+     lateCancelHours?: number;
    }
      | null;
   depositStrategy?:   | NONE
      | FIXED
      | PERCENTAGE
      | null;
+  depositValue?: number | null;
+  taxRuleIds?: string[] | null;
   reservationDuration?: number | null;
   reservationDurationUnit?:   | MINUTES
      | HOURS
@@ -98,12 +111,11 @@ type UpdateResource = {
   checklistTemplate?: {
      id: string;
      label: string;
-     required: boolean;
-     phase: "pickup" | "both" | "return";
+     required?: boolean;
+     phase?: "both" | "pickup" | "return";
   }[];
-  applicableTierIds?: string[];
   displayOrder?: number | null;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, any> | null;
   placement?: {
      placementIntent: {
         mode:   | "BEGINNING"
@@ -116,60 +128,48 @@ type UpdateResource = {
      anchorItemId?: string | null;
      absoluteIndex?: number | null;
   };
-  instances?: {
-     resourceRevisionId?: string | null;
-     locationId?: string | null;
-     name?: string | null;
-     code?: string | null;
-     status: ResourceInstanceStatus;
-     isAvailable: boolean;
-     attributes?:   | {
-        key: string;
-        value: string;
-      }[]
-        | null;
-  }[];
   id: string;
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:391](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L391)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:504](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L504)
 
 Schema for updating an existing reservation resource.
-All fields optional except id. The create-time instance requirement is not enforced on update.
+All fields optional except id. Physical instances are managed through the resource instance
+schemas, so instances are neither created nor relinked by a resource update. The supplied
+capacity, pricing, and deposit fields are checked against each other and the supplied resource type.
 
 ## Type Declaration
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="resourcerevisionid"></a> `resourceRevisionId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:245](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L245) |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:246](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L246) |
-| <a id="resourcetype"></a> `resourceType?` | \| [`TABLE`](../../type-definitions/enumerations/ResourceType.md#table) \| [`ROOM`](../../type-definitions/enumerations/ResourceType.md#room) \| [`RENTAL`](../../type-definitions/enumerations/ResourceType.md#rental) \| [`RENTALS`](../../type-definitions/enumerations/ResourceType.md#rentals) \| [`RESOURCE`](../../type-definitions/enumerations/ResourceType.md#resource) | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:247](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L247) |
-| <a id="categoryid"></a> `categoryId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:248](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L248) |
-| <a id="name"></a> `name?` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:249](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L249) |
-| <a id="description"></a> `description?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:250](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L250) |
-| <a id="imageurls"></a> `imageUrls?` | `string`[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:251](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L251) |
-| <a id="capacity"></a> `capacity?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:252](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L252) |
-| <a id="capacityconfig"></a> `capacityConfig?` | \| \{ `kind`: `"range"`; `min`: `number`; `max`: `number`; \} \| \{ `kind`: `"occupancy"`; `standard`: `number`; `max`: `number`; `extraFee?`: `number` \| `null`; \} \| \{ `kind`: `"single"`; `value`: `number`; `weightLimit?`: `number` \| `null`; `skillLevel?`: `string` \| `null`; \} \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:253](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L253) |
-| <a id="isavailable"></a> `isAvailable?` | `boolean` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:254](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L254) |
-| <a id="channelmappings"></a> `channelMappings?` | \| \{ `channelId`: `string`; `externalResourceId`: `string`; \}[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:255](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L255) |
-| <a id="location"></a> `location?` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:256](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L256) |
-| <a id="amenities"></a> `amenities?` | `string`[] | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:257](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L257) |
-| <a id="pricing"></a> `pricing?` | \| \{ `kind`: `"none"`; `holdPolicy?`: `string` \| `null`; \} \| \{ `kind`: `"dayOfWeek"`; `rates`: \{ `mon`: `number`; `tue`: `number`; `wed`: `number`; `thu`: `number`; `fri`: `number`; `sat`: `number`; `sun`: `number`; \}; \} \| \{ `kind`: `"tiered"`; `tiers`: \{ `from`: `number`; `to?`: `number` \| `null`; `price`: `number`; \}[]; \} \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:259](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L259) |
-| <a id="turnoverminutes"></a> `turnoverMinutes?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:260](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L260) |
-| <a id="attributes"></a> `attributes?` | \| \{ `key`: `string`; `value`: `string`; \}[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:261](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L261) |
-| <a id="bookingrules"></a> `bookingRules?` | \| \{ `onlineEnabled`: `boolean`; `existingOnly`: `boolean`; `requiresConsult`: `boolean`; `maxDaysOut`: `number`; `minNoticeHours`: `number`; `lateCancelHours`: `number`; \} \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:262](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L262) |
-| <a id="depositstrategy"></a> `depositStrategy?` | \| [`NONE`](../enumerations/ServiceDepositStrategy.md#none) \| [`FIXED`](../enumerations/ServiceDepositStrategy.md#fixed) \| [`PERCENTAGE`](../enumerations/ServiceDepositStrategy.md#percentage) \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:263](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L263) |
-| <a id="reservationduration"></a> `reservationDuration?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:264](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L264) |
-| <a id="reservationdurationunit"></a> `reservationDurationUnit?` | \| [`MINUTES`](../../type-definitions/enumerations/ResourceReservationDurationUnit.md#minutes) \| [`HOURS`](../../type-definitions/enumerations/ResourceReservationDurationUnit.md#hours) \| [`NIGHTS`](../../type-definitions/enumerations/ResourceReservationDurationUnit.md#nights) \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:265](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L265) |
-| <a id="checklisttemplate"></a> `checklistTemplate?` | \{ `id`: `string`; `label`: `string`; `required`: `boolean`; `phase`: `"pickup"` \| `"both"` \| `"return"`; \}[] | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:266](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L266) |
-| <a id="applicabletierids"></a> `applicableTierIds?` | `string`[] | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:267](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L267) |
-| <a id="displayorder"></a> `displayOrder?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:268](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L268) |
-| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:269](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L269) |
-| <a id="placement"></a> `placement?` | \{ `placementIntent`: \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \}; `anchorItemId?`: `string` \| `null`; `absoluteIndex?`: `number` \| `null`; \} | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:355](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L355) |
-| `placement.placementIntent` | \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \} | `DisplayOrderPositionIntentSchema` | [src/core/type-definitions/display-order.ts:104](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L104) |
-| `placement.placementIntent.mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | - | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L24) |
-| `placement.anchorItemId?` | `string` \| `null` | - | [src/core/type-definitions/display-order.ts:105](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L105) |
-| `placement.absoluteIndex?` | `number` \| `null` | - | [src/core/type-definitions/display-order.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L106) |
-| <a id="instances"></a> `instances?` | \{ `resourceRevisionId?`: `string` \| `null`; `locationId?`: `string` \| `null`; `name?`: `string` \| `null`; `code?`: `string` \| `null`; `status`: [`ResourceInstanceStatus`](../enumerations/ResourceInstanceStatus.md); `isAvailable`: `boolean`; `attributes?`: \| \{ `key`: `string`; `value`: `string`; \}[] \| `null`; \}[] | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:356](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L356) |
-| <a id="id"></a> `id` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:381](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L381) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:302](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L302) |
+| <a id="resourcetype"></a> `resourceType?` | \| [`TABLE`](../../type-definitions/enumerations/ResourceType.md#table) \| [`ROOM`](../../type-definitions/enumerations/ResourceType.md#room) \| [`RENTAL`](../../type-definitions/enumerations/ResourceType.md#rental) \| [`RESOURCE`](../../type-definitions/enumerations/ResourceType.md#resource) | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:303](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L303) |
+| <a id="categoryid"></a> `categoryId?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:304](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L304) |
+| <a id="name"></a> `name?` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:305](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L305) |
+| <a id="description"></a> `description?` | `string` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:306](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L306) |
+| <a id="imageurls"></a> `imageUrls?` | `string`[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:307](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L307) |
+| <a id="capacity"></a> `capacity?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:308](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L308) |
+| <a id="capacityconfig"></a> `capacityConfig?` | \| \{ `kind`: `"range"`; `min`: `number`; `max`: `number`; \} \| \{ `kind`: `"occupancy"`; `standard`: `number`; `max`: `number`; `extraFee?`: `number` \| `null`; \} \| \{ `kind`: `"single"`; `value`: `number`; `weightLimit?`: `number` \| `null`; `skillLevel?`: `string` \| `null`; \} \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:309](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L309) |
+| <a id="isavailable"></a> `isAvailable?` | `boolean` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:310](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L310) |
+| <a id="channelmappings"></a> `channelMappings?` | \| \{ `externalResourceId`: `string`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:311](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L311) |
+| <a id="location"></a> `location?` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:312](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L312) |
+| <a id="amenities"></a> `amenities?` | `string`[] | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:313](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L313) |
+| <a id="pricing"></a> `pricing?` | \| \{ `kind`: `"rentalHourly"`; `currency?`: `string` \| `null`; `pricePerHour`: `number`; `minimumDurationMinutes`: `number`; `maximumDurationMinutes?`: `number` \| `null`; `incrementMinutes`: `number`; \} \| \{ `kind`: `"rentalFixed"`; `currency?`: `string` \| `null`; `options`: \{ `id`: `string`; `name`: `string`; `durationMinutes`: `number`; `price`: `number`; `sortOrder`: `number`; \}[]; \} \| \{ `kind`: `"none"`; `holdPolicy?`: `string` \| `null`; \} \| \{ `kind`: `"dayOfWeek"`; `currency?`: `string` \| `null`; `rates`: \{ `mon`: `number`; `tue`: `number`; `wed`: `number`; `thu`: `number`; `fri`: `number`; `sat`: `number`; `sun`: `number`; \}; \} \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:315](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L315) |
+| <a id="turnoverminutes"></a> `turnoverMinutes?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:316](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L316) |
+| <a id="attributes"></a> `attributes?` | \| \{ `key`: `string`; `value`: `string`; \}[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:317](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L317) |
+| <a id="bookingrules"></a> `bookingRules?` | \| \{ `onlineEnabled?`: `boolean`; `existingOnly?`: `boolean`; `requiresConsult?`: `boolean`; `maxDaysOut?`: `number`; `minNoticeHours?`: `number`; `lateCancelHours?`: `number`; \} \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:318](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L318) |
+| <a id="depositstrategy"></a> `depositStrategy?` | \| [`NONE`](../enumerations/ServiceDepositStrategy.md#none) \| [`FIXED`](../enumerations/ServiceDepositStrategy.md#fixed) \| [`PERCENTAGE`](../enumerations/ServiceDepositStrategy.md#percentage) \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:319](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L319) |
+| <a id="depositvalue"></a> `depositValue?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:320](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L320) |
+| <a id="taxruleids"></a> `taxRuleIds?` | `string`[] \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:321](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L321) |
+| <a id="reservationduration"></a> `reservationDuration?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:322](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L322) |
+| <a id="reservationdurationunit"></a> `reservationDurationUnit?` | \| [`MINUTES`](../../type-definitions/enumerations/ResourceReservationDurationUnit.md#minutes) \| [`HOURS`](../../type-definitions/enumerations/ResourceReservationDurationUnit.md#hours) \| [`NIGHTS`](../../type-definitions/enumerations/ResourceReservationDurationUnit.md#nights) \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:323](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L323) |
+| <a id="checklisttemplate"></a> `checklistTemplate?` | \{ `id`: `string`; `label`: `string`; `required?`: `boolean`; `phase?`: `"both"` \| `"pickup"` \| `"return"`; \}[] | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:324](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L324) |
+| <a id="displayorder"></a> `displayOrder?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:325](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L325) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:326](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L326) |
+| <a id="placement"></a> `placement?` | \{ `placementIntent`: \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \}; `anchorItemId?`: `string` \| `null`; `absoluteIndex?`: `number` \| `null`; \} | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:464](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L464) |
+| `placement.placementIntent` | \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \} | `DisplayOrderPositionIntentSchema` | [src/core/type-definitions/display-order.ts:77](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L77) |
+| `placement.placementIntent.mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | - | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L24) |
+| `placement.anchorItemId?` | `string` \| `null` | - | [src/core/type-definitions/display-order.ts:78](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L78) |
+| `placement.absoluteIndex?` | `number` \| `null` | - | [src/core/type-definitions/display-order.ts:79](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L79) |
+| <a id="id"></a> `id` | `string` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:494](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L494) |

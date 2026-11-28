@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,16 +10,6 @@
 const SmsChannelSchema: ZodObject<SmsChannelType>;
 ```
 
-Defined in: [src/core/service-configuration/interaction-channels.schema.ts:146](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/interaction-channels.schema.ts#L146)
+Defined in: [src/core/service-configuration/interaction-channels.schema.ts:185](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/interaction-channels.schema.ts#L185)
 
-Zod schema for SMS-based deployment channel.
-
-Defines an SMS messaging channel for text-based communication. Uses the same telephony
-infrastructure as voice calls but optimized for asynchronous text messaging.
-
-## Remarks
-
-**Architecture Context:**
-- **Channel Type**: Phone (SMS Messaging)
-- **Integration**: SMS gateways, telephony providers
-- **Features**: Asynchronous messaging, message history, multimedia support (MMS)
+Zod schema for an SMS deployment channel.

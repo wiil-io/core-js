@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,30 +10,23 @@
 const CreateChainDeploymentConfigurationSchema: ZodObject<CreateChainDeploymentConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/deployment-config.schema.ts:173](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/deployment-config.schema.ts#L173)
+Defined in: [src/core/service-configuration/deployment-config.schema.ts:169](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/deployment-config.schema.ts#L169)
 
-Zod schema for creating a chained deployment configuration.
+Zod schema for creating a chained (STT â†’ Agent â†’ TTS) deployment configuration.
 
-Similar to CreateDeploymentConfigurationSchema but requires a provisioningConfigChainId
-and sets provisioningType to CHAINED by default.
-
-## Remarks
-
-Use this schema when creating deployments that are part of a provisioning chain.
-The provisioningConfigChainId is required to link this deployment to the chain.
+Requires a provisioning chain and the initial 'pending' status; provisioning type defaults
+to 'chained'.
 
 ## Example
 
 ```typescript
-const chainedDeployment: CreateChainDeploymentConfiguration = {
+const chainDeployment: CreateChainDeploymentConfiguration = {
   projectId: '456*',
   deploymentChannelId: 'abc*',
-  deploymentName: 'Multi-Step Support Flow',
   agentConfigurationId: 'def*',
   instructionConfigurationId: 'ghi*',
-  provisioningConfigChainId: 'xyz*',
-  isActive: false,
+  provisioningConfigChainId: 'chain_789',
   deploymentStatus: DeploymentStatus.PENDING,
-  provisioningType: DeploymentProvisioningType.CHAINED
+  isActive: false
 };
 ```

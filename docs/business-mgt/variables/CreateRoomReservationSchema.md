@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateRoomReservationSchema: ZodObject<CreateRoomReservation>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:84](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L84)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-room.schema.ts:104](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-room.schema.ts#L104)
 
 Schema for creating a new room reservation.
-Omits auto-generated fields.
+Omits auto-generated and server-managed fields (creation origin, payment status, amount paid).

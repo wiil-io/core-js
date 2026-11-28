@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../../base.schema";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Floor plan section and table placement schema definitions.
@@ -98,7 +99,7 @@ export type SectionGeometry = z.infer<typeof SectionGeometrySchema>;
  * @property {number} [rotation] - Optional rotation in degrees
  * @property {number} minParty - Minimum supported party size
  * @property {number} maxParty - Maximum supported party size
- * @property {string[]} combinableWith - Table IDs that can be combined with this table
+ * @property {string[]} combinableWith - Placement IDs of tables that can be combined with this table
  * @property {string} [serverSectionId] - Optional server section assignment
  */
 export const TablePlacementSchema = BaseModelSchema.safeExtend({
@@ -113,7 +114,7 @@ export const TablePlacementSchema = BaseModelSchema.safeExtend({
     rotation: z.number().nullable().optional().describe("Optional table rotation in degrees."),
     minParty: z.number().int().positive().describe("Minimum party size supported by this table."),
     maxParty: z.number().int().positive().describe("Maximum party size supported by this table."),
-    combinableWith: z.array(z.string()).default([]).describe("Table resource IDs that can be combined with this table."),
+    combinableWith: z.array(z.string()).default([]).describe("Placement IDs (TablePlacement.id) of tables that can be combined with this table. Must not include this placement's own id."),
     serverSectionId: z.string().nullable().optional().describe("Optional server section assignment for operations."),
 }).superRefine((data, ctx) => {
     if (data.maxParty < data.minParty) {
@@ -124,31 +125,13 @@ export const TablePlacementSchema = BaseModelSchema.safeExtend({
         });
     }
 
-    if (data.combinableWith.includes(data.tableResourceId)) {
+    if (data.combinableWith.includes(data.id)) {
         ctx.addIssue({
             code: "custom",
             path: ["combinableWith"],
             message: "combinableWith cannot include the table itself",
         });
     }
-});
-
-/**
- * Schema for creating a new table placement.
- * Omits auto-generated fields.
- */
-export const CreateTablePlacementSchema = TablePlacementSchema.omit({
-    id: true,
-    createdAt: true,
-    updatedAt: true,
-});
-
-/**
- * Schema for updating an existing table placement.
- * All fields optional except id.
- */
-export const UpdateTablePlacementSchema = CreateTablePlacementSchema.partial().safeExtend({
-    id: z.string().describe("Unique identifier of the table placement to update."),
 });
 
 // ============================================================================
@@ -196,60 +179,16 @@ export const CreateSectionSchema = SectionSchema.omit({
  * Schema for updating an existing floor plan section.
  * All fields optional except id.
  */
-export const UpdateSectionSchema = CreateSectionSchema.partial().safeExtend({
+export const UpdateSectionSchema = withoutUpdateDefaults(CreateSectionSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the floor plan section to update."),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type TablePlacement = z.infer<typeof TablePlacementSchema>;
-export type CreateTablePlacement = z.infer<typeof CreateTablePlacementSchema>;
-export type UpdateTablePlacement = z.infer<typeof UpdateTablePlacementSchema>;
+
 export type Section = z.infer<typeof SectionSchema>;
-export type CreateSection = z.infer<typeof CreateSectionSchema>;
-export type UpdateSection = z.infer<typeof UpdateSectionSchema>;
-
-// ============================================================================
-// QUERY OPTIONS
-// ============================================================================
-
-/**
- * Floor plan section filter options.
- * @interface SectionFilters
- */
-export interface SectionFilters {
-    /** Filter by business location ID */
-    locationId?: string;
-    /** Filter by active status */
-    isActive?: boolean;
-}
-
-/**
- * Floor plan section query options.
- * @interface SectionQueryOptions
- */
-export interface SectionQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: SectionFilters;
-}
-
-/**
- * Table placement with context schema.
- * Returns a table placement together with its containing section.
- *
- * @typedef {Object} TablePlacementWithContext
- * @property {TablePlacement} placement - Table placement
- * @property {Section} section - Containing floor plan section
- */
-export const TablePlacementWithContextSchema = z.object({
-    placement: TablePlacementSchema,
-    section: SectionSchema,
-}).describe("Table placement with containing floor plan section context");
-
-export type TablePlacementWithContext = z.infer<typeof TablePlacementWithContextSchema>;
+export type CreateSection = z.input<typeof CreateSectionSchema>;
+export type UpdateSection = z.input<typeof UpdateSectionSchema>;

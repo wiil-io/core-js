@@ -99,28 +99,3 @@ export interface TableAssignmentFilters {
     locationId?: string;
 }
 
-/**
- * Table assignment sorting options.
- * @interface TableAssignmentSorting
- */
-export interface TableAssignmentSorting {
-    /** Field to sort by */
-    field: "assignedAt" | "releasedAt" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Table assignment query options.
- * @interface TableAssignmentQueryOptions
- */
-export interface TableAssignmentQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: TableAssignmentFilters;
-    /** Optional sorting */
-    sorting?: TableAssignmentSorting;
-}

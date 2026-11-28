@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -9,6 +9,7 @@
 ```ts
 const ResourcePricingDayOfWeekSchema: ZodObject<{
   kind: ZodLiteral<"dayOfWeek">;
+  currency: ZodOptional<ZodNullable<ZodString>>;
   rates: ZodObject<{
      mon: ZodNumber;
      tue: ZodNumber;
@@ -21,7 +22,7 @@ const ResourcePricingDayOfWeekSchema: ZodObject<{
 }, $strip>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:120](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L120)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:134](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L134)
 
 Day-of-week pricing strategy schema.
-Used for nightly or daily resources with weekday-specific rates.
+Used by room resources with weekday-specific nightly rates.

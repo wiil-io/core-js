@@ -1,6 +1,11 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
-import { VariantAxisType } from "../../type-definitions";
+import {
+    BusinessIntegrationChannelMappingBaseSchema,
+    CatalogItemDraftStatusSchema,
+    VariantAxisType,
+} from "../../type-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Variant axis schema definitions for product variant configuration.
@@ -36,6 +41,23 @@ export const VariantAxisValueSchema = z.object({
 }).describe("Single selectable value within a variant axis");
 
 // ============================================================================
+// VARIANT AXIS CHANNEL MAPPING SCHEMA
+// ============================================================================
+
+/**
+ * Variant axis channel mapping schema.
+ * Maps variant axes to external platform identifiers.
+ *
+ * @typedef {Object} VariantAxisChannelMapping
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
+ * @property {string} externalAxisId - Axis ID in external platform
+ */
+export const VariantAxisChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
+    externalAxisId: z.string().describe("External axis ID for this specific channel"),
+}).describe("Per-channel external variant axis ID mapping");
+
+// ============================================================================
 // VARIANT AXIS SCHEMA
 // ============================================================================
 
@@ -48,12 +70,16 @@ export const VariantAxisValueSchema = z.object({
  * @property {VariantAxisType} type - Axis rendering type
  * @property {Array} values - Available values for this axis
  * @property {boolean} isActive - Whether axis is active
+ * @property {Array} [channelMappings] - Per-channel external axis ID mappings
+ * @property {Object} [draft] - Pending working-draft change, if any
  */
 export const VariantAxisSchema = BaseModelSchema.safeExtend({
     name: z.string().min(1).describe("Axis name displayed to customers (e.g., 'Size', 'Color', 'Material'). Used in variant selection UI."),
     type: z.enum(VariantAxisType).describe("Rendering type determining how values are displayed (SWATCH for colors, TEXT for labels, IMAGE for visuals, NUMERIC for sizes)."),
     values: z.array(VariantAxisValueSchema).min(1).describe("Available values for this axis. Minimum one value required."),
     isActive: z.boolean().default(true).describe("Whether this axis is active and available for product binding. Defaults to true."),
+    channelMappings: z.array(VariantAxisChannelMappingSchema).nullable().optional().describe("External axis ID mappings per integration channel"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the axis has none"),
 }).describe("Variant axis defining a product variation dimension");
 
 // ============================================================================
@@ -62,54 +88,32 @@ export const VariantAxisSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new variant axis.
- * Omits auto-generated fields.
+ * Omits auto-generated fields and draft status.
  */
 export const CreateVariantAxisSchema = VariantAxisSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    draft: true,
 });
 
 /**
  * Schema for updating an existing variant axis.
  * All fields optional except id (required).
  */
-export const UpdateVariantAxisSchema = CreateVariantAxisSchema.partial().safeExtend({
+export const UpdateVariantAxisSchema = withoutUpdateDefaults(CreateVariantAxisSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the VariantAxis to update"),
-});
-
-// ============================================================================
-// DISPLAY SCHEMAS
-// ============================================================================
-
-/**
- * Variant axis display schema.
- * Optimized schema for UI rendering with display order.
- *
- * @typedef {Object} VariantAxisDisplay
- * @property {string} id - Axis ID
- * @property {string} name - Axis name
- * @property {VariantAxisType} type - Axis rendering type
- * @property {Array} values - Axis values
- * @property {number} displayOrder - Display order for this axis
- */
-export const VariantAxisDisplaySchema = z.object({
-    id: z.string().describe("Unique identifier for the variant axis"),
-    name: z.string().describe("Axis name for display"),
-    type: z.enum(VariantAxisType).describe("Axis rendering type"),
-    values: z.array(VariantAxisValueSchema).describe("Available values for selection"),
-    displayOrder: z.number().int().default(0).describe("Display order when showing multiple axes. Lower numbers appear first."),
-}).describe("Variant axis optimized for UI display");
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type VariantAxisValue = z.infer<typeof VariantAxisValueSchema>;
+export type VariantAxisChannelMapping = z.infer<typeof VariantAxisChannelMappingSchema>;
 export type VariantAxis = z.infer<typeof VariantAxisSchema>;
-export type CreateVariantAxis = z.infer<typeof CreateVariantAxisSchema>;
-export type UpdateVariantAxis = z.infer<typeof UpdateVariantAxisSchema>;
-export type VariantAxisDisplay = z.infer<typeof VariantAxisDisplaySchema>;
+export type CreateVariantAxis = z.input<typeof CreateVariantAxisSchema>;
+export type UpdateVariantAxis = z.input<typeof UpdateVariantAxisSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -128,28 +132,3 @@ export interface VariantAxisFilters {
     isActive?: boolean;
 }
 
-/**
- * Variant axis sorting options.
- * @interface VariantAxisSorting
- */
-export interface VariantAxisSorting {
-    /** Field to sort by */
-    field: "name" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Variant axis query options.
- * @interface VariantAxisQueryOptions
- */
-export interface VariantAxisQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: VariantAxisFilters;
-    /** Optional sorting */
-    sorting?: VariantAxisSorting;
-}

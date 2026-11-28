@@ -4,6 +4,7 @@ import {
     ServiceProviderTimeOffType,
     ServiceProviderTimeOffStatus,
 } from "../../type-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Service Provider Time Off schema definitions.
@@ -39,8 +40,8 @@ export const ServiceProviderTimeOffRecurrenceSchema = z.object({
  * @typedef {Object} ServiceProviderTimeOff
  * @property {string} providerId - Provider ID (ServicePerson ID)
  * @property {string} type - Time-off type (recurring or specific)
- * @property {number} startDate - Start date/time as Unix epoch seconds
- * @property {number} endDate - End date/time as Unix epoch seconds
+ * @property {number} startDate - Start date/time as Unix timestamp
+ * @property {number} endDate - End date/time as Unix timestamp
  * @property {string} [reason] - Optional reason for time off
  * @property {string} status - Approval status
  * @property {Object} [recurrence] - Recurrence rule for recurring time off
@@ -48,8 +49,8 @@ export const ServiceProviderTimeOffRecurrenceSchema = z.object({
 export const ServiceProviderTimeOffSchema = BaseModelSchema.safeExtend({
     providerId: z.string().describe("Provider ID (ServicePerson ID)"),
     type: z.enum(ServiceProviderTimeOffType).describe("Time-off type (recurring or specific)"),
-    startDate: z.number().int().positive().describe("Start date/time as Unix epoch seconds"),
-    endDate: z.number().int().positive().describe("End date/time as Unix epoch seconds"),
+    startDate: z.number().describe("Start date/time as Unix timestamp"),
+    endDate: z.number().describe("End date/time as Unix timestamp"),
     reason: z.string().nullable().optional().describe("Optional reason for time off"),
     status: z.enum(ServiceProviderTimeOffStatus).default(ServiceProviderTimeOffStatus.PENDING).describe("Approval status"),
     recurrence: ServiceProviderTimeOffRecurrenceSchema.nullable().optional().describe("Recurrence rule for recurring time off"),
@@ -97,9 +98,9 @@ export const CreateServiceProviderTimeOffSchema = ServiceProviderTimeOffSchema.o
  * Schema for updating an existing service provider time off record.
  * All fields optional except id (required).
  */
-export const UpdateServiceProviderTimeOffSchema = CreateServiceProviderTimeOffSchema.partial().safeExtend({
+export const UpdateServiceProviderTimeOffSchema = withoutUpdateDefaults(CreateServiceProviderTimeOffSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the ServiceProviderTimeOff to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
@@ -107,8 +108,8 @@ export const UpdateServiceProviderTimeOffSchema = CreateServiceProviderTimeOffSc
 
 export type ServiceProviderTimeOffRecurrence = z.infer<typeof ServiceProviderTimeOffRecurrenceSchema>;
 export type ServiceProviderTimeOff = z.infer<typeof ServiceProviderTimeOffSchema>;
-export type CreateServiceProviderTimeOff = z.infer<typeof CreateServiceProviderTimeOffSchema>;
-export type UpdateServiceProviderTimeOff = z.infer<typeof UpdateServiceProviderTimeOffSchema>;
+export type CreateServiceProviderTimeOff = z.input<typeof CreateServiceProviderTimeOffSchema>;
+export type UpdateServiceProviderTimeOff = z.input<typeof UpdateServiceProviderTimeOffSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -131,28 +132,3 @@ export interface ServiceProviderTimeOffFilters {
     toDate?: number;
 }
 
-/**
- * Service provider time off sorting options.
- * @interface ServiceProviderTimeOffSorting
- */
-export interface ServiceProviderTimeOffSorting {
-    /** Field to sort by */
-    field: "startDate" | "endDate" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Service provider time off query options.
- * @interface ServiceProviderTimeOffQueryOptions
- */
-export interface ServiceProviderTimeOffQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: ServiceProviderTimeOffFilters;
-    /** Optional sorting */
-    sorting?: ServiceProviderTimeOffSorting;
-}

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateServicePricingRuleSchema: ZodObject<CreateServicePricingRule>;
 ```
 
-Defined in: [src/core/business-mgt/service-management/service-pricing-rule.schema.ts:114](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/service-management/service-pricing-rule.schema.ts#L114)
+Defined in: [src/core/business-mgt/service-management/service-pricing-rule.schema.ts:118](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/service-management/service-pricing-rule.schema.ts#L118)
 
 Schema for creating a new service pricing rule.
-Omits auto-generated fields, includes optional placement for ordering.
+Omits auto-generated and server-managed fields, includes optional placement for ordering.

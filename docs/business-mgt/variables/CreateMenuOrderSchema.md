@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateMenuOrderSchema: ZodObject<CreateMenuOrder>;
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:160](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L160)
+Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:244](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L244)
 
 Schema for creating a new menu order.
-Omits auto-generated fields and uses base items without IDs.
+Omits auto-generated and server-set fields and uses base items without IDs or server-set line fields.

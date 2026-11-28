@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,17 +10,13 @@
 const CreateDeploymentConfigurationSchema: ZodObject<CreateDeploymentConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/deployment-config.schema.ts:128](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/deployment-config.schema.ts#L128)
+Defined in: [src/core/service-configuration/deployment-config.schema.ts:132](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/deployment-config.schema.ts#L132)
 
 Zod schema for creating a new deployment configuration.
 
-Omits auto-generated fields and populated relations. Sets deployment to PENDING status
-with DIRECT provisioning by default.
-
-## Remarks
-
-This schema enforces required fields for deployment creation while excluding
-fields that are automatically generated or populated by the system.
+Omits auto-generated fields, populated relations, read-only fields and the status/provisioning
+fields set by the platform. New deployments start in the 'pending' status with 'direct'
+provisioning.
 
 ## Example
 
@@ -28,11 +24,10 @@ fields that are automatically generated or populated by the system.
 const newDeployment: CreateDeploymentConfiguration = {
   projectId: '456*',
   deploymentChannelId: 'abc*',
-  deploymentName: 'Customer Support Line',
+  deploymentName: 'Website Support',
   agentConfigurationId: 'def*',
   instructionConfigurationId: 'ghi*',
-  isActive: false,
-  deploymentStatus: DeploymentStatus.PENDING,
-  provisioningType: DeploymentProvisioningType.DIRECT
+  isActive: true,
+  supportDataCatalog: false
 };
 ```

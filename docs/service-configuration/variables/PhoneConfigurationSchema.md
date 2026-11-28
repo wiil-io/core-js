@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const PhoneConfigurationSchema: ZodObject<PhoneConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/phone-config.schema.ts:83](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-config.schema.ts#L83)
+Defined in: [src/core/service-configuration/phone-config.schema.ts:87](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-config.schema.ts#L87)
 
 Zod schema for Phone Configuration validation.
 
@@ -26,12 +26,11 @@ and SMS through separate channel associations.
 - **Dual Channel Support**: One phone number can have both voice and SMS channels
 - **Providers**: SignalWire, Twilio, and other SIP/VoIP providers
 
-**Phone Number Lifecycle:**
-- **PENDING**: Purchase initiated, awaiting provisioning
-- **ACTIVE**: Operational and ready for deployments
-- **INACTIVE**: Purchased but not yet activated
-- **SUSPENDED**: Temporarily disabled
-- **RELEASED**: Disconnected and returned to provider
+**Phone Number Status (`status`):**
+- **ACTIVE**: Used by both a call and an SMS channel
+- **CALL_ACTIVE**: Used by a call channel
+- **SMS_ACTIVE**: Used by an SMS channel
+- **INACTIVE**: Not attached to any channel
 
 ## Example
 

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,28 +10,26 @@
 const BusinessLocationSchema: ZodObject<BusinessLocation>;
 ```
 
-Defined in: [src/core/business-mgt/business-location.schema.ts:120](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/business-location.schema.ts#L120)
+Defined in: [src/core/business-mgt/business-location.schema.ts:318](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/business-location.schema.ts#L318)
 
 Zod schema for Business Location validation.
 
 A Business Location is a physical or operational site belonging to an organization.
-It captures the operating context for that site — contact details, weekly operating
-hours, mailing address, geographic coordinates, and lifecycle status — and is
-referenced by downstream business-management resources.
+It captures the operating context for that site â€” contact details, weekly operating
+hours, address, geographic coordinates, active state, and per-location settings.
 
 ## Remarks
 
 **Architecture Context:**
 - **Extends**: BaseModelSchema (inherits `id`, `createdAt`, `updatedAt`)
-- **Composes**: AddressSchema (mailing address), [WeeklyScheduleSchema](../../type-definitions/variables/WeeklyScheduleSchema.md)
-  (operating hours), [GeoCoordinatesSchema](GeoCoordinatesSchema.md) (map placement)
-- **Lifecycle**: Governed by [BusinessLocationStatus](../enumerations/BusinessLocationStatus.md); `status` is the single
-  source of truth for active state (there is no separate `isActive` flag)
+- **Composes**: BusinessAddressSchema (address with country-based postal code policy),
+  [WeeklyScheduleSchema](../../type-definitions/variables/WeeklyScheduleSchema.md) (operating hours), [GeoCoordinatesSchema](GeoCoordinatesSchema.md) (map placement)
 
 **Field Notes:**
-- `businessHours` is required — every location must declare a weekly schedule
-- Geographic filters require `coordinates` to be populated in order to match
-- `externalLocationId` links the record to an external system when synced or imported
+- `businessHours` is required â€” every location must declare a weekly schedule
+- `isActive` is the location's operational state
+- `isVerified`, `verifiedAt`, `verificationProvider`, `verificationReferenceId`, and `verificationExpiresAt` are set by the platform's physical-location verification (read-only)
+- Each settings section, when set, replaces the organization's section for this location; null or absent inherits it
 
 ## Example
 
@@ -40,8 +38,9 @@ const location: BusinessLocation = {
   id: 'loc_downtown',
   name: 'Downtown Branch',
   code: 'DTWN',
-  status: BusinessLocationStatus.ACTIVE,
   isPrimary: true,
+  isActive: true,
+  isVerified: false,
   timezone: 'America/New_York',
   businessHours: {
     '1': { isOpen: true, startTime: '09:00', endTime: '17:00' },

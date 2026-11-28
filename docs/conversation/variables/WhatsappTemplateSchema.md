@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const WhatsappTemplateSchema: ZodObject<WhatsappTemplate>;
 ```
 
-Defined in: [src/core/conversation/outbound-template.schema.ts:108](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-template.schema.ts#L108)
+Defined in: [src/core/conversation/outbound-template.schema.ts:109](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-template.schema.ts#L109)
 
 WhatsApp template schema.
 Template for WhatsApp messages.

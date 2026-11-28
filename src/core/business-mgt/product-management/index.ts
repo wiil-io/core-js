@@ -5,7 +5,6 @@
 
 export * from './product-config.schema';
 export * from './product-variant.schema';
-export * from './product-axis-binding.schema';
 export * from './product-variant-axis.schema';
 export * from './product-display.schema';
 export * from './product-set.schema';

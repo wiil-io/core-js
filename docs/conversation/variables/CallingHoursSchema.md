@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CallingHoursSchema: ZodObject<CallingHours>;
 ```
 
-Defined in: [src/core/conversation/outbound-call.schema.ts:37](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/conversation/outbound-call.schema.ts#L37)
+Defined in: [src/core/conversation/outbound-call.schema.ts:38](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-call.schema.ts#L38)
 
 Calling hours configuration for outbound calls.
 
@@ -18,11 +18,11 @@ This schema represents the **Time Window** configuration:
 
 ```
 Call Request
-     │
-     ▼ restricted by
-Calling Hours ← THIS SCHEMA
-     │
-     ▼ queued until
+     â”‚
+     â–¼ restricted by
+Calling Hours â† THIS SCHEMA
+     â”‚
+     â–¼ queued until
 Next Available Window
 ```
 

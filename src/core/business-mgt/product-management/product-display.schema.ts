@@ -1,6 +1,5 @@
 import z from "zod";
-import { BusinessProductSchema, ProductCategorySchema } from "./product-config.schema";
-// Note: ProductSetDisplaySchema available from ./product-set.schema if needed
+import { BusinessProductSchema } from "./product-config.schema";
 import { ProductVariantSchema } from "./product-variant.schema";
 import { StockStatus } from "../../type-definitions";
 
@@ -9,7 +8,8 @@ import { StockStatus } from "../../type-definitions";
  * @module business-mgt/product-display
  *
  * These schemas are read-optimized and denormalized for efficient UI rendering.
- * They include resolved data like stock status and computed price ranges.
+ * They include resolved data like stock status and computed price ranges, and
+ * are the public projection of the upstream product view.
  */
 
 // ============================================================================
@@ -22,10 +22,10 @@ import { StockStatus } from "../../type-definitions";
  * Extends base variant with computed stock status for UI rendering.
  *
  * @typedef {Object} ProductVariantDisplay
- * @property {string} stockStatus - Resolved stock status (in_stock, low_stock, out_of_stock)
+ * @property {string} stockStatus - Resolved stock status (in_stock, low_stock, out_of_stock, discontinued)
  */
-export const ProductVariantDisplaySchema = ProductVariantSchema.extend({
-    stockStatus: z.enum(StockStatus).describe("Resolved stock status based on inventory tracking settings and current stock quantity. Used for UI indicators (in_stock, low_stock, out_of_stock)."),
+export const ProductVariantDisplaySchema = ProductVariantSchema.safeExtend({
+    stockStatus: z.enum(StockStatus).describe("Resolved stock status based on inventory tracking settings and current stock quantity. Used for UI indicators (in_stock, low_stock, out_of_stock, discontinued)."),
 }).describe("Product variant with resolved stock status for catalog display");
 
 // ============================================================================
@@ -39,7 +39,7 @@ export const ProductVariantDisplaySchema = ProductVariantSchema.extend({
  *
  * @typedef {Object} ProductDisplay
  * @property {Array} variants - Product variants with stock status
- * @property {Object} priceRange - Min/max price across all variants
+ * @property {Object} [priceRange] - Min/max price across all variants
  * @property {boolean} isVariantSelectable - Whether product uses variant selection
  */
 export const ProductDisplaySchema = BusinessProductSchema.safeExtend({
@@ -52,42 +52,8 @@ export const ProductDisplaySchema = BusinessProductSchema.safeExtend({
 }).describe("Product with variants and computed price range for catalog display");
 
 // ============================================================================
-// PRODUCT CATALOG DISPLAY SCHEMA
-// Category with its products for catalog rendering
-// ============================================================================
-
-/**
- * Product catalog display schema.
- * Represents a category with its complete list of products for catalog rendering.
- *
- * @typedef {Object} ProductCatalogDisplay
- * @property {Object} productCategory - The product category
- * @property {Array} items - Products in this category with variants
- */
-export const ProductCatalogDisplaySchema = z.object({
-    productCategory: ProductCategorySchema.describe("Product category containing these items"),
-    items: z.array(ProductDisplaySchema).describe("Products in this category with variants and computed price ranges"),
-}).describe("Product category with its products for catalog display");
-
-// ============================================================================
-// BUSINESS PRODUCT CATALOG DISPLAY SCHEMA
-// Complete catalog organized by categories
-// ============================================================================
-
-/**
- * Business product catalog display schema.
- * Complete product catalog organized by categories for full catalog rendering.
- *
- * @typedef {Array} BusinessProductCatalogDisplay
- */
-export const BusinessProductCatalogDisplaySchema = z.array(ProductCatalogDisplaySchema).describe("Complete business product catalog organized by categories for display");
-
-// ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type ProductVariantDisplay = z.infer<typeof ProductVariantDisplaySchema>;
 export type ProductDisplay = z.infer<typeof ProductDisplaySchema>;
-export type ProductCatalogDisplay = z.infer<typeof ProductCatalogDisplaySchema>;
-export type BusinessProductCatalogDisplay = z.infer<typeof BusinessProductCatalogDisplaySchema>;
-

@@ -20,7 +20,7 @@ Voice and Language configurations define the speech processing capabilities:
 
 - **Voice** - Synthetic voice options for Text-to-Speech (TTS)
 - **Language** - Supported languages for Speech-to-Text (STT) and TTS
-- **WiilSupportModel** - Registry of supported LLM models from various providers
+- **WiilSupportModel** - Registry of supported models from various providers
 
 These configurations are referenced by Agent Configurations and Provisioning Chains.
 
@@ -152,32 +152,32 @@ Represents a language supported for speech processing.
 
 ## WiilSupportModel
 
-Registry entry for supported LLM models from various providers.
+Registry entry for supported models from various providers. Returned by the support-models endpoints; read-only.
 
 ### Fields
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | modelId | string | Yes | - | Wiil Platform unique model identifier |
-| proprietor | enum | Yes | - | Model provider (OPENAI, ANTHROPIC, etc.) |
+| proprietor | SupportedProprietor | Yes | - | Model provider |
 | name | string | Yes | - | Human-readable model name |
-| provider_model_id | string | No | - | Original provider's model ID |
+| provider_model_id | string | Yes | - | Original provider's model ID |
 | description | string | Yes | - | Model capabilities description |
-| type | enum | Yes | - | LLM type (TEXT, VOICE, STT, TTS, MULTI_MODE) |
+| type | LLMType | Yes | - | Primary model type |
 | discontinued | boolean | No | false | Whether model is discontinued |
-| supportedVoices | array | No | - | Available voices (for TTS models) |
-| supportLanguages | array | No | - | Supported languages |
+| supportedVoices | Voice[] \| null | No | - | Available voices (for voice models) |
+| supportLanguages | Language[] \| null | No | - | Supported languages |
 
 ### Example (Text Model)
 
 ```json
 {
   "modelId": "YUSI21217J1",
-  "proprietor": "OPENAI",
+  "proprietor": "OpenAI",
   "name": "GPT-4 Turbo",
   "provider_model_id": "gpt-4-1106-preview",
   "description": "Latest GPT-4 model with improved performance, longer context window (128k tokens), and enhanced instruction following. Recommended for complex reasoning and detailed responses.",
-  "type": "TEXT",
+  "type": "text",
   "discontinued": false,
   "supportedVoices": null,
   "supportLanguages": [
@@ -202,11 +202,11 @@ Registry entry for supported LLM models from various providers.
 ```json
 {
   "modelId": "ELEVEN_MULTI_V2",
-  "proprietor": "ELEVENLABS",
+  "proprietor": "ElevenLabs",
   "name": "ElevenLabs Multilingual v2",
   "provider_model_id": "eleven_multilingual_v2",
   "description": "High-quality multilingual text-to-speech model with natural prosody and emotional range. Supports 28+ languages with consistent voice quality.",
-  "type": "TTS",
+  "type": "tts",
   "discontinued": false,
   "supportedVoices": [
     {
@@ -248,11 +248,11 @@ Registry entry for supported LLM models from various providers.
 ```json
 {
   "modelId": "WHISPER_V3",
-  "proprietor": "OPENAI",
+  "proprietor": "OpenAI",
   "name": "Whisper v3",
   "provider_model_id": "whisper-1",
   "description": "State-of-the-art speech recognition model with excellent accuracy across accents and background noise. Supports automatic language detection.",
-  "type": "STT",
+  "type": "stt",
   "discontinued": false,
   "supportedVoices": null,
   "supportLanguages": [
@@ -277,11 +277,11 @@ Registry entry for supported LLM models from various providers.
 ```json
 {
   "modelId": "GPT4_REALTIME",
-  "proprietor": "OPENAI",
+  "proprietor": "OpenAI",
   "name": "GPT-4 Realtime",
   "provider_model_id": "gpt-4o-realtime-preview",
   "description": "Real-time conversational AI with native speech-to-speech capabilities. Combines understanding, reasoning, and speech generation in a single model for natural voice interactions.",
-  "type": "MULTI_MODE",
+  "type": "multi_mode",
   "discontinued": false,
   "supportedVoices": [
     {
@@ -320,23 +320,30 @@ Registry entry for supported LLM models from various providers.
 
 | Value | Description |
 |-------|-------------|
-| TEXT | Text generation only |
-| VOICE | Speech processing |
-| STT | Speech-to-text only |
-| TTS | Text-to-speech only |
-| MULTI_MODE | Combined text and speech |
+| `sts` | Speech-to-speech |
+| `tts` | Text-to-speech |
+| `stt` | Speech-to-text |
+| `transcribe` | Transcription |
+| `text` | Text processing |
+| `multi_mode` | Combined text and speech |
 
 ### SupportedProprietor
 
 | Value | Description |
 |-------|-------------|
-| OPENAI | OpenAI (GPT models, Whisper) |
-| ANTHROPIC | Anthropic (Claude models) |
-| GOOGLE | Google (Gemini, PaLM) |
-| ELEVENLABS | ElevenLabs (TTS voices) |
-| SIGNALWIRE | SignalWire (telephony) |
-| DEEPGRAM | Deepgram (STT) |
-| AZURE | Microsoft Azure (various) |
+| `OpenAI` | OpenAI |
+| `Google` | Google |
+| `Anthropic` | Anthropic |
+| `Groq` | Groq |
+| `xAI` | xAI |
+| `Deepgram` | Deepgram |
+| `ElevenLabs` | ElevenLabs |
+| `DeepSeek` | DeepSeek |
+| `Cartesia` | Cartesia |
+| `Microsoft` | Microsoft |
+| `Soniox` | Soniox |
+| `Qwen` | Qwen |
+| `Custom Model` | Custom model |
 
 ---
 
@@ -351,8 +358,8 @@ Registry entry for supported LLM models from various providers.
 │   │                   WIIL SUPPORT MODEL                      │      │
 │   │                                                           │      │
 │   │   modelId: YUSI21217J1                                   │      │
-│   │   proprietor: OPENAI                                     │      │
-│   │   type: MULTI_MODE                                       │      │
+│   │   proprietor: OpenAI                                     │      │
+│   │   type: multi_mode                                       │      │
 │   │                                                           │      │
 │   │   ┌─────────────────┐     ┌─────────────────┐           │      │
 │   │   │ supportedVoices │     │supportLanguages │           │      │
@@ -430,7 +437,7 @@ Registry entry for supported LLM models from various providers.
 
 ### Model Selection
 
-9. **Use appropriate model types** - Match LLMType to your use case (TEXT for chat, MULTI_MODE for voice).
+9. **Use appropriate model types** - Match LLMType to your use case (`text` for chat, `multi_mode` or `sts` for voice).
 
 10. **Check discontinued status** - Avoid discontinued models for new deployments.
 
@@ -454,10 +461,10 @@ Registry entry for supported LLM models from various providers.
 
 | Use Case | LLMType | Example Models |
 |----------|---------|----------------|
-| Text chat | TEXT | GPT-4, Claude 3 |
-| Voice calls | MULTI_MODE | GPT-4 Realtime |
-| Speech recognition | STT | Whisper, Deepgram Nova |
-| Speech synthesis | TTS | ElevenLabs, Azure Neural |
+| Text chat | `text` | GPT-4, Claude |
+| Voice calls | `multi_mode` / `sts` | GPT-4o Realtime |
+| Speech recognition | `stt` | Whisper, Deepgram Nova |
+| Speech synthesis | `tts` | ElevenLabs, Cartesia |
 
 ### Common Language Codes
 

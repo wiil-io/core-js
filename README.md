@@ -23,14 +23,13 @@ under `src/core`; the public API examples and resource guides live under
 
 | Area | Purpose |
 | --- | --- |
-| `account` | Organizations, projects, and supported business verticals |
-| `assistant-setups` | Assistant setup definitions |
+| `account` | Organizations and projects |
 | `business-mgt` | Business catalog, customer, order, booking, reservation, and pricing resources |
-| `conversation` | Conversation configs, messages, translation, outbound calls, email, SMS, and templates |
+| `conversation` | Outbound calls, emails, SMS, and message templates |
 | `service-configuration` | Agent, instruction, deployment, channel, voice, telephony, knowledge, and dynamic setup schemas |
-| `type-definitions` | Shared enums, dynamic field definitions, and reusable type primitives |
-| `validators` | Shared validation helpers |
-| `base.schema.ts` | Base model, address, phone number, and language code schemas |
+| `type-definitions` | Shared enums, integration mappings, dynamic field definitions, and reusable type primitives |
+| `base.schema.ts` | Base model, address, country code, and phone number schemas |
+| `business-address.schema.ts` | Business address with country-specific postal code rules |
 
 The root package exports `src/core` and `src/request`.
 
@@ -73,7 +72,7 @@ not TypeScript implementation snippets.
 | Reservation management | `documentation/catalog/reservation-management/*.md` |
 | Service appointments | `documentation/catalog/service-appointment-management/*.md` |
 | Service configuration | `documentation/service-configuration/*.md` |
-| Conversation and communication | `documentation/service-conversation.md`, `documentation/communication-request.md`, `documentation/translation-*.md` |
+| Outbound communication | `documentation/communication-request.md` |
 | Shared pricing resources | `documentation/tax-rule.md`, `documentation/discount-rule.md` |
 
 ## Runtime JSON Payloads
@@ -85,7 +84,7 @@ and provide SDK type inference.
 {
   "name": "Downtown Branch",
   "code": "DTWN",
-  "status": "ACTIVE",
+  "isActive": true,
   "isPrimary": true,
   "timezone": "America/New_York",
   "businessHours": {
@@ -114,7 +113,7 @@ import { BusinessLocationSchema, type BusinessLocation } from "wiil-core-js";
 const result = BusinessLocationSchema.safeParse({
   id: "loc_downtown",
   name: "Downtown Branch",
-  status: "ACTIVE",
+  isActive: true,
   isPrimary: true,
   businessHours: {
     "1": {
@@ -135,7 +134,9 @@ if (result.success) {
 - Complete resource schemas generally extend `BaseModelSchema`, which provides
   `id`, `createdAt`, and `updatedAt`.
 - Create schemas omit system-managed fields.
-- Update schemas are partial create schemas with a required `id`.
+- Update schemas are partial create schemas with a required `id`. They never
+  apply defaults: an omitted field stays absent, so a partial update leaves the
+  stored value untouched.
 - Public documentation examples use JSON request and response payloads.
 - Type definitions should be read from the source schemas rather than assumed.
 
@@ -153,10 +154,10 @@ Build the package:
 npm run build
 ```
 
-Generate API reference documentation:
+Run the tests:
 
 ```bash
-npm run docs
+npm test
 ```
 
 There is no application server required for this package. It is a schema and
@@ -170,5 +171,4 @@ src/
   core/                     Public schema definitions
   request/                  Request and pagination utility models
 documentation/              Public JSON examples and resource guides
-docs/                       Generated TypeDoc output
 ```

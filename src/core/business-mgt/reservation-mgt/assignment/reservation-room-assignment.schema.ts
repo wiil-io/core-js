@@ -99,28 +99,3 @@ export interface RoomAssignmentFilters {
     locationId?: string;
 }
 
-/**
- * Room assignment sorting options.
- * @interface RoomAssignmentSorting
- */
-export interface RoomAssignmentSorting {
-    /** Field to sort by */
-    field: "assignedAt" | "releasedAt" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Room assignment query options.
- * @interface RoomAssignmentQueryOptions
- */
-export interface RoomAssignmentQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: RoomAssignmentFilters;
-    /** Optional sorting */
-    sorting?: RoomAssignmentSorting;
-}

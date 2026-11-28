@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,16 +10,29 @@
 const DeploymentChannelRequestSchema: ZodObject<DeploymentChannelRequest>;
 ```
 
-Defined in: [src/core/service-configuration/interaction-channels.schema.ts:251](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/interaction-channels.schema.ts#L251)
+Defined in: [src/core/service-configuration/interaction-channels.schema.ts:316](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/interaction-channels.schema.ts#L316)
 
 Zod schema for deployment channel creation request.
 
-Flexible schema that validates channel configuration based on deployment type.
-Uses runtime validation to ensure channel-specific requirements are met.
+Validates `channelIdentifier` and `configuration` against the requirements of the
+`deploymentType`:
+- `calls` / `sms`: E.164 phone number; PhoneChannelConfig
+- `web`: website URL; WebChannelConfig
+- `mobile-app`: app identifier; MobileAppChannelConfig
+- `social-messaging`: provider channel identifier; SocialMessagingChannelConfig
+- `email`: email address; EmailChannelConfig
 
-## Remarks
+## Example
 
-**Architecture Context:**
-- **Purpose**: Validates incoming requests to create new deployment channels
-- **Validation**: Type-specific validation ensures correct configuration for each channel type
-- **Usage**: Used by API endpoints for channel creation
+```typescript
+const request: CreateDeploymentChannel = {
+  deploymentType: DeploymentType.WEB,
+  channelName: 'Website Chat',
+  recordingEnabled: true,
+  channelIdentifier: 'https://example.com',
+  configuration: {
+    communicationType: 'unified',
+    widgetConfiguration: { position: 'right', theme: 'light' }
+  }
+};
+```

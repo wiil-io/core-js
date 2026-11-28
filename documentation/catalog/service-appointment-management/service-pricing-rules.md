@@ -19,7 +19,7 @@ Service pricing rules enable dynamic pricing adjustments based on various condit
 - **Time-based promotions** - Happy hour, seasonal discounts
 - **Channel-specific pricing** - Different prices for online vs walk-in
 - **Service targeting** - Discounts on specific services or all services
-- **Priority ordering** - Control which rules take precedence
+- **Priority ordering** - Control the order in which rules are evaluated
 - **Stackable rules** - Combine multiple discounts or make them exclusive
 
 ---
@@ -35,8 +35,8 @@ Defines a pricing rule for service-based pricing adjustments.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "locationId": { "type": ["string", "null"] },
     "name": { "type": "string", "minLength": 1, "maxLength": 120 },
     "applyLevel": { "type": "string", "enum": ["ITEM", "ORDER"], "default": "ORDER" },
@@ -47,19 +47,28 @@ Defines a pricing rule for service-based pricing adjustments.
       "items": {
         "type": "object",
         "properties": {
-          "channelId": { "type": "string" },
+          "businessIntegrationConfigurationId": { "type": "string" },
+          "businessIntegrationProvider": { "type": "string" },
           "externalPricingRuleId": { "type": "string" }
         },
-        "required": ["channelId", "externalPricingRuleId"]
+        "required": ["businessIntegrationConfigurationId", "businessIntegrationProvider", "externalPricingRuleId"]
       }
     },
     "condition": { "$ref": "#/$defs/ServicePricingRuleCondition" },
     "action": { "$ref": "#/$defs/PricingRuleAction" },
-    "effectiveFrom": { "type": "integer", "minimum": 0 },
-    "effectiveTo": { "type": "integer", "minimum": 0 },
-    "isActive": { "type": "boolean", "default": true }
+    "effectiveFrom": { "type": ["integer", "null"], "minimum": 0 },
+    "effectiveTo": { "type": ["integer", "null"], "minimum": 0 },
+    "isActive": { "type": "boolean", "default": true },
+    "draft": {
+      "type": ["object", "null"],
+      "properties": {
+        "state": { "type": "string", "enum": ["CREATED", "UPDATED", "DELETED"] }
+      },
+      "required": ["state"],
+      "readOnly": true
+    }
   },
-  "required": ["id", "name", "action"]
+  "required": ["id", "name", "applyLevel", "isStackable", "priority", "condition", "action", "isActive"]
 }
 ```
 
@@ -70,15 +79,28 @@ Defines a pricing rule for service-based pricing adjustments.
 | `id` | string | Yes | Unique identifier |
 | `locationId` | string \| null | No | Location scope. Null = all locations |
 | `name` | string | Yes | Rule display name (1-120 chars) |
-| `applyLevel` | enum | Yes | Apply at ORDER or LINE level (default: ORDER) |
+| `applyLevel` | enum | Yes | Apply per service `ITEM` or to the `ORDER` (default: ORDER) |
 | `isStackable` | boolean | Yes | Can combine with other rules (default: true) |
-| `priority` | number | Yes | Priority (higher = applied first, default: 0) |
-| `channelMappings` | array | No | External channel ID mappings |
-| `condition` | object | Yes | Matching conditions |
+| `priority` | number | Yes | Evaluation priority; **lower values are evaluated first** (default: 0) |
+| `channelMappings` | PricingRuleChannelMapping[] \| null | No | External pricing rule ID per business integration |
+| `condition` | object | Yes | Matching conditions (defaults to all channels, no service selectors) |
 | `action` | object | Yes | Pricing adjustment action |
-| `effectiveFrom` | number | No | Start timestamp (Unix) |
-| `effectiveTo` | number | No | End timestamp (Unix) |
+| `effectiveFrom` | number \| null | No | Inclusive UTC start timestamp in Unix **seconds** |
+| `effectiveTo` | number \| null | No | Inclusive UTC end timestamp in Unix **seconds** |
 | `isActive` | boolean | Yes | Whether rule is active (default: true) |
+| `draft` | object \| null | No | Pending catalog working-draft change: `{ "state": "CREATED" \| "UPDATED" \| "DELETED" }`. Read-only; absent when none |
+| `createdAt` | number | No | Creation timestamp |
+| `updatedAt` | number | No | Last update timestamp |
+
+Create requests accept every field except `id`, `createdAt`, `updatedAt`, and `draft`, plus an optional `placement` for display ordering. Update requests change only the supplied fields.
+
+### PricingRuleChannelMapping
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `businessIntegrationConfigurationId` | string | Yes | Business integration configuration ID for this mapping |
+| `businessIntegrationProvider` | enum | Yes | Business integration provider (e.g., `SQUARE`) |
+| `externalPricingRuleId` | string | Yes | Pricing rule ID in the external system |
 
 ### Enums
 
@@ -109,7 +131,7 @@ Defines a pricing rule for service-based pricing adjustments.
 ### Validation Rules
 
 - If `adjustmentType` is PERCENTAGE, `adjustmentValue` cannot exceed 100
-- `effectiveTo` must be >= `effectiveFrom` if both are provided
+- `effectiveTo` must be >= `effectiveFrom` when both are set (null means unbounded)
 
 ### Example
 
@@ -120,7 +142,7 @@ Defines a pricing rule for service-based pricing adjustments.
   "name": "Happy Hour - 20% Off All Services",
   "applyLevel": "ORDER",
   "isStackable": false,
-  "priority": 10,
+  "priority": 0,
   "channelMappings": null,
   "condition": {
     "allServices": true,
@@ -137,8 +159,9 @@ Defines a pricing rule for service-based pricing adjustments.
     "currency": "USD"
   },
   "effectiveFrom": 1704067200,
-  "effectiveTo": 1735689600,
+  "effectiveTo": null,
   "isActive": true,
+  "draft": null,
   "createdAt": 1699900000,
   "updatedAt": 1699900000
 }
@@ -177,10 +200,10 @@ Extends common pricing conditions with service-specific targeting.
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `allServices` | boolean | Yes | Apply to all services (default: false) |
+| `allServices` | boolean | Yes | Every service is eligible; cannot be combined with service ID selectors (default: false) |
 | `serviceIdsAny` | string[] | Yes | Match if ANY of these services (default: []) |
 | `serviceIdsAll` | string[] | Yes | Match only if ALL these services present (default: []) |
-| `daysOfWeek` | number[] | No | Days of week (0=Sunday, 6=Saturday) |
+| `daysOfWeek` | number[] | Yes | Days of week (0=Sunday, 6=Saturday; default: [] = every day) |
 | `startMinute` | number | No | Start minute of day (0-1439) |
 | `endMinute` | number | No | End minute of day (0-1439) |
 | `customerSegmentIds` | string[] | No | Target customer segment IDs |
@@ -208,12 +231,14 @@ Extends common pricing conditions with service-specific targeting.
 ### Validation Rules
 
 - Cannot combine `allServices: true` with `serviceIdsAny` or `serviceIdsAll`
+- `endMinute` must be >= `startMinute` when both are set
 - Use `serviceIdsAny` for "match any of these" logic
 - Use `serviceIdsAll` for "require all of these" logic (bundle discounts)
 
 ### Examples
 
 **All Services:**
+
 ```json
 {
   "allServices": true,
@@ -224,6 +249,7 @@ Extends common pricing conditions with service-specific targeting.
 ```
 
 **Specific Services (any match):**
+
 ```json
 {
   "allServices": false,
@@ -234,6 +260,7 @@ Extends common pricing conditions with service-specific targeting.
 ```
 
 **Bundle Discount (all required):**
+
 ```json
 {
   "allServices": false,
@@ -244,6 +271,7 @@ Extends common pricing conditions with service-specific targeting.
 ```
 
 **Time-Based (Weekday Happy Hour):**
+
 ```json
 {
   "allServices": true,
@@ -276,19 +304,6 @@ Extends common pricing conditions with service-specific targeting.
 }
 ```
 
-### ServicePricingRuleSorting
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "field": { "type": "string", "enum": ["name", "priority", "createdAt"] },
-    "direction": { "type": "string", "enum": ["asc", "desc"] }
-  },
-  "required": ["field", "direction"]
-}
-```
-
 ---
 
 ## Rule Evaluation
@@ -296,9 +311,9 @@ Extends common pricing conditions with service-specific targeting.
 ### Evaluation Order
 
 1. Filter rules by `isActive: true`
-2. Filter by `effectiveFrom` <= now <= `effectiveTo`
+2. Filter by `effectiveFrom` <= now <= `effectiveTo` (a null bound is open-ended)
 3. Filter by `locationId` match (or null for all locations)
-4. Sort by `priority` (descending - highest first)
+4. Sort by `priority` ascending - **lower values are evaluated first**
 5. Evaluate conditions in order
 6. For non-stackable rules, stop after first match
 7. For stackable rules, continue and combine discounts
@@ -306,47 +321,54 @@ Extends common pricing conditions with service-specific targeting.
 ### Apply Level Behavior
 
 **ORDER Level:**
+
 - Rule applies once to the entire appointment/order
 - Discount calculated on total price
 - Example: "20% off your entire visit"
 
-**LINE Level:**
-- Rule applies to each matching service line
-- Discount calculated per line item
+**ITEM Level:**
+
+- Rule applies to each matching service item
+- Discount calculated per item
 - Example: "$5 off each haircut"
 
 ### Stackability
 
 **Stackable Rules (`isStackable: true`):**
+
 - Multiple rules can apply simultaneously
 - Discounts are combined (typically additive)
 - Use for combinable promotions
 
 **Non-Stackable Rules (`isStackable: false`):**
-- Only one rule applies (highest priority wins)
+
+- Only one rule applies (the first match in priority order)
 - Prevents discount stacking abuse
 - Use for exclusive promotions
 
 ### Example Scenarios
 
 **Scenario 1: Happy Hour + Loyalty Discount**
-```
-Rule A: Happy Hour 20% (priority: 10, stackable: true)
+
+```text
+Rule A: Happy Hour 20% (priority: 0, stackable: true)
 Rule B: Loyalty 10% (priority: 5, stackable: true)
 
 Result: Both apply → 30% total discount
 ```
 
 **Scenario 2: Flash Sale vs Regular Discount**
-```
-Rule A: Flash Sale 50% (priority: 20, stackable: false)
-Rule B: Regular 15% (priority: 5, stackable: true)
 
-Result: Only Flash Sale applies → 50% discount
+```text
+Rule A: Flash Sale 50% (priority: 0, stackable: false)
+Rule B: Regular 15% (priority: 10, stackable: true)
+
+Result: Flash Sale is evaluated first and is exclusive → 50% discount
 ```
 
 **Scenario 3: Bundle Discount**
-```
+
+```text
 Rule: Haircut + Blowdry Bundle 25%
 Condition: serviceIdsAll: ["svc_haircut", "svc_blowdry"]
 

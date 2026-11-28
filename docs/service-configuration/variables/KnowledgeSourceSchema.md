@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const KnowledgeSourceSchema: ZodObject<KnowledgeSource>;
 ```
 
-Defined in: [src/core/service-configuration/knowledge.schema.ts:78](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/knowledge.schema.ts#L78)
+Defined in: [src/core/service-configuration/knowledge.schema.ts:78](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/knowledge.schema.ts#L78)
 
 Zod schema for Knowledge Source validation.
 
@@ -24,11 +24,11 @@ information, documentation, or business knowledge needed for their tasks.
 - **Relationship**: Referenced by Instruction Configurations via knowledgeSourceIds (1:N)
 - **Purpose**: Provides domain knowledge, documentation, and context for agent responses
 - **Storage Strategy**: Multi-tier storage (Firestore, Cloud Storage) with automatic optimization
-- **Processing Pipeline**: Raw content → Processing → Prepared content optimized for AI consumption
+- **Processing Pipeline**: Raw content â†’ Processing â†’ Prepared content optimized for AI consumption
 
 **Storage Tiers:**
-- **FIRESTORE**: Fast access for frequently used knowledge (stored in database)
-- **CLOUD_STORAGE**: Cost-effective for less frequently accessed content
+- **firestore**: Fast access for frequently used knowledge (stored in database)
+- **cloud_storage_standard** / **cloud_storage_coldline**: Cost-effective for less frequently accessed content
 - **Automatic Optimization**: Access patterns drive tier migration for cost efficiency
 
 ## Example

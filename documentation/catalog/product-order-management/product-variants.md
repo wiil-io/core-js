@@ -1,6 +1,6 @@
 # Product Variants & Axes Domain
 
-This document provides comprehensive documentation for the Product Variants domain, covering variant axes, axis values, product variants, and axis bindings.
+This document covers the Product Variants domain: variant axes, axis values, product variants, and their channel mappings.
 
 ## Table of Contents
 
@@ -8,11 +8,11 @@ This document provides comprehensive documentation for the Product Variants doma
 2. [VariantAxis](#variantaxis)
 3. [VariantAxisValue](#variantaxisvalue)
 4. [ProductVariant](#productvariant)
-5. [ProductAxisBinding](#productaxisbinding)
-6. [Channel Mappings](#channel-mappings)
-7. [Query Options](#query-options)
-8. [Relationships](#relationships)
-9. [Usage Examples](#usage-examples)
+5. [Channel Mappings](#channel-mappings)
+6. [Query Filters](#query-filters)
+7. [Relationships](#relationships)
+8. [Usage Examples](#usage-examples)
+9. [Best Practices](#best-practices)
 
 ---
 
@@ -20,36 +20,39 @@ This document provides comprehensive documentation for the Product Variants doma
 
 The Product Variants domain provides an axis-driven system for managing product variations:
 
-- **VariantAxis** - Organization-level axis definitions (e.g., Size, Color, Material)
+- **VariantAxis** - Axis definitions shared across products (e.g., Size, Color, Material)
 - **VariantAxisValue** - Individual values within an axis (e.g., Small, Medium, Large)
-- **ProductVariant** - SKU-level variants with axis value selections
-- **ProductAxisBinding** - Links products to applicable variant axes
+- **ProductVariant** - SKU-level variants with axis value selections, identifiers, inventory, and physical attributes
 
 ### Key Concepts
 
-**Axes are organization-wide:** Axes like "Size" or "Color" are defined once and reused across products. This ensures consistency in variant options across the catalog.
+**Axes are shared:** Axes like "Size" or "Color" are defined once and reused across products. This keeps variant options consistent across the catalog. A [category](./product-items.md#productcategory) can list suggested axes in `defaultAxisIds`.
 
-**Products bind to axes:** Each product specifies which axes apply to it via `ProductAxisBinding`. A T-shirt might use "Size" and "Color", while a laptop might use "Storage" and "RAM".
+**Variants combine axis values:** Each `ProductVariant` maps axis IDs to selected value IDs in `axisValues` (e.g., `{ "axis_size": "val_l", "axis_color": "val_red" }`) and represents a unique SKU.
 
-**Variants combine axis values:** Each `ProductVariant` specifies a combination of axis values (e.g., `{ size: "large", color: "red" }`) and represents a unique SKU.
+**Every product has at least one variant:** Products are created together with their variants (see [BusinessProduct](./product-items.md#businessproduct)), and SKU, barcode, stock, weight, and dimensions are set only on variants.
+
+**Draft state:** Variant axes and variants carry the read-only `draft` field described in [Catalog Draft State](./product-items.md#catalog-draft-state).
 
 ---
 
 ## VariantAxis
 
-Organization-level axis definition for product variants.
+Axis definition for product variants.
 
 ### Schema Definition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| name | string | Yes | - | Axis name (e.g., "Size", "Color", "Material") |
-| type | enum | Yes | - | Axis rendering type |
-| values | array | Yes | - | Available values for this axis (min 1) |
-| isActive | boolean | No | true | Whether this axis is active |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
+| name | string | Yes | - | Axis name (e.g., "Size", "Color", "Material"; min 1 character) |
+| type | [VariantAxisType](#axis-type-enum-variantaxistype) | Yes | - | Axis rendering type |
+| values | [VariantAxisValue](#variantaxisvalue)[] | Yes | - | Available values for this axis (min 1) |
+| isActive | boolean | No | true | Whether this axis is active and available for use |
+| channelMappings | [VariantAxisChannelMapping](#variantaxischannelmapping)[] \| null | No | - | Per-integration external axis ID mappings |
+| draft | [CatalogItemDraftStatus](./product-items.md#catalog-draft-state) \| null | No | - | Pending draft change state (read-only) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Axis Type Enum (VariantAxisType)
 
@@ -62,18 +65,19 @@ Organization-level axis definition for product variants.
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All create fields are optional; `id` is required. Omitted fields are left unchanged; no defaults are applied.
 
 ### Validation Rules
 
 | Rule | Error Message |
 |------|---------------|
-| name minimum length 1 | Required validation |
-| values minimum 1 item | "Available values for this axis" |
+| name minimum length 1 | Minimum length validation |
+| type is a VariantAxisType value | Invalid enum value |
+| values minimum 1 item | Minimum length validation |
 
 ### Example
 
@@ -88,7 +92,14 @@ All fields optional except `id` (required).
     { "id": "val_l", "label": "Large (L)", "sortOrder": 4 },
     { "id": "val_xl", "label": "Extra Large (XL)", "sortOrder": 5 }
   ],
-  "isActive": true
+  "isActive": true,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalAxisId": "opt_size"
+    }
+  ]
 }
 ```
 
@@ -102,12 +113,12 @@ Individual value within a variant axis.
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| id | string | Yes | - | Unique axis value ID |
-| label | string | Yes | - | Display label (e.g., "Small", "Red", "32GB") |
-| swatchColor | string | No | null | Hex color code for swatch type (e.g., "#FF0000") |
-| imageId | string | No | null | Image ID for image type |
-| numericValue | number | No | null | Numeric value for numeric type |
-| sortOrder | integer | No | 0 | Display order within axis |
+| id | string | Yes | - | Axis value ID, used in `ProductVariant.axisValues` |
+| label | string | Yes | - | Display label (e.g., "Small", "Red", "32GB"; min 1 character); should be unique within the axis |
+| swatchColor | string \| null | No | - | Hex color code for `swatch` axes (e.g., "#FF0000") |
+| imageId | string \| null | No | - | Image ID for `image` axes |
+| numericValue | number \| null | No | - | Numeric value for `numeric` axes |
+| sortOrder | integer | No | 0 | Display order within the axis (lower = first) |
 
 ### Example: Color Axis with Swatches
 
@@ -143,39 +154,40 @@ Individual value within a variant axis.
 
 ## ProductVariant
 
-SKU-level variant with axis value selections and override-capable fields.
+SKU-level variant with axis value selections. Identifiers, inventory, and physical attributes live on the variant; pricing can override the parent product.
 
 ### Schema Definition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| productRevisionId | string \| null | No | null | Optional product revision ID for version scoping |
 | productId | string | Yes | - | Parent product ID |
-| axisValues | object | Yes | - | Map of axisId to selected valueId |
-| sku | string | No | null | Stock Keeping Unit identifier (overrides parent) |
-| barcode | string | No | null | Product barcode (EAN-13, UPC-A, etc.) |
-| partNumber | string | No | null | Manufacturer part number |
-| globalTradeItemNumber | string | No | null | Global Trade Item Number (GTIN) |
-| price | number | No | null | Variant price (null = inherit from parent) |
-| cost | number | No | null | Variant cost |
-| compareAtPrice | number | No | null | Compare-at price for sale display |
-| stockQuantity | integer | No | null | Variant stock quantity |
-| lowStockThreshold | integer | No | null | Variant low stock threshold |
-| unitDefinitionId | string | No | null | Inventory unit definition reference |
-| inventoryUnit | enum | No | null | Inventory unit for this variant |
-| weight | number | No | null | Variant weight (overrides parent) |
-| dimensions | object | No | null | Variant dimensions (overrides parent) |
-| imageId | string | No | null | Primary variant image ID |
-| imageIds | array | No | null | Variant gallery image IDs |
-| channelMappings | array | No | null | Per-channel external variant ID mappings |
-| isActive | boolean | No | true | Whether variant is available for sale |
-| isDefault | boolean | No | false | Whether this is the default variant |
-| orderCount | integer | No | null | Total orders for this variant (all time) |
-| recentOrderCount | integer | No | null | Orders in the last 30 days |
-| lastOrderedAt | number | No | null | Unix timestamp of last order |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
+| axisValues | object (string → string) | Yes | - | Map of axis ID to selected value ID |
+| sku | string \| null | No | - | Stock Keeping Unit identifier |
+| barcode | string \| null | No | - | Barcode (EAN-13, UPC-A, etc.; format set by the product's `barcodeFormat`) |
+| partNumber | string \| null | No | - | Manufacturer part number |
+| globalTradeItemNumber | string \| null | No | - | Global Trade Item Number (GTIN) |
+| price | number \| null | No | - | Variant price (>= 0); when absent the product's base `price` applies |
+| cost | number \| null | No | - | Variant cost (>= 0) |
+| compareAtPrice | number \| null | No | - | Compare-at price for sale display (>= 0) |
+| stockQuantity | integer \| null | No | - | Variant stock quantity (>= 0) |
+| lowStockThreshold | integer \| null | No | - | Variant low stock threshold (>= 0) |
+| unitDefinitionId | string \| null | No | - | Inventory unit definition reference |
+| inventoryUnit | [InventoryUnit](#inventory-unit-enum) \| null | No | - | Inventory unit for this variant |
+| weight | number \| null | No | - | Weight for shipping calculations (> 0) |
+| dimensions | [ProductVariantDimensions](#dimensions-object-productvariantdimensions) \| null | No | - | Dimensions for shipping cost estimation |
+| imageId | string \| null | No | - | Primary variant image ID |
+| imageIds | string[] \| null | No | - | Variant gallery image IDs |
+| channelMappings | [ProductVariantChannelMapping](#productvariantchannelmapping)[] \| null | No | - | Per-integration external variant ID mappings |
+| isActive | boolean | No | true | Whether the variant is available for sale |
+| isDefault | boolean | No | false | Whether this is the default variant for the product |
+| orderCount | integer \| null | No | - | Total orders for this variant, all time (>= 0, read-only) |
+| recentOrderCount | integer \| null | No | - | Orders in the last 30 days (>= 0, read-only) |
+| lastOrderedAt | integer \| null | No | - | Unix timestamp of the last order (> 0, read-only) |
+| metadata | object \| null | No | - | Free-form key/value metadata |
+| draft | [CatalogItemDraftStatus](./product-items.md#catalog-draft-state) \| null | No | - | Pending draft change state (read-only) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Axis Values Object
 
@@ -184,60 +196,77 @@ The `axisValues` field is a map from axis ID to selected value ID:
 ```json
 {
   "axisValues": {
-    "axis_size": "val_large",
+    "axis_size": "val_l",
     "axis_color": "val_red"
   }
 }
 ```
 
-### Override Pattern
+### Dimensions Object (ProductVariantDimensions)
 
-Variant fields can override parent product values:
-- `null` value = inherit from parent product
-- Explicit value = use variant-specific value
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| length | number | Yes | - | Length (> 0) |
+| width | number | Yes | - | Width (> 0) |
+| height | number | Yes | - | Height (> 0) |
+| unit | enum | No | "inches" | Measurement unit: `inches` or `cm` |
 
-This enables:
-- Per-variant pricing (e.g., larger sizes cost more)
-- Per-variant inventory tracking (each SKU has its own stock)
-- Per-variant shipping attributes (weight/dimensions per size)
+### Pricing Override
+
+`price`, `cost`, and `compareAtPrice` exist on both the product and the variant. A variant without its own `price` (absent or `null`) uses the parent product's base `price`; set a variant `price` when it differs (e.g., larger sizes cost more).
+
+SKU, barcode, stock, weight, and dimensions have no product-level counterpart: they are set per variant only.
 
 ### Inventory Unit Enum
 
 | Value | Description |
 |-------|-------------|
-| EACH | Individual units |
-| CASE | Case of items |
-| PACK | Pack of items |
-| BOX | Box of items |
-| PALLET | Pallet of items |
-| ... | Additional units defined in InventoryUnit enum |
+| each | Single item |
+| pack | Small group/package (e.g., 6-pack) |
+| box | Boxed items |
+| case | Larger shipping case |
+| dozen | 12 items |
+| pair | Pair (shoes, gloves, etc.) |
+| gram | Gram |
+| lbs | Pounds |
+| kg | Kilogram |
+| ml | Milliliter |
+| l | Liter |
+| m | Meter |
+| cm | Centimeter |
+| rl | Roll |
+| set | Set |
+| other | Anything else |
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`, `orderCount`, `recentOrderCount`, `lastOrderedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`, `orderCount`, `recentOrderCount`, `lastOrderedAt`
+
+When variants are created together with their product (the `variants` array of the [BusinessProduct create schema](./product-items.md#businessproduct)), each entry also omits `productId`; the server assigns the parent link.
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All create fields are optional; `id` is required. Omitted fields are left unchanged; no defaults are applied.
 
 ### Validation Rules
 
 | Rule | Error Message |
 |------|---------------|
 | productId required | Required validation |
-| axisValues required | Required validation |
-| price >= 0 | Non-negative when provided |
-| cost >= 0 | Non-negative when provided |
-| compareAtPrice >= 0 | Non-negative when provided |
+| axisValues required (string-to-string map) | Required validation |
+| price, cost, compareAtPrice >= 0 | Non-negative when provided |
+| stockQuantity, lowStockThreshold are non-negative integers | Integer / non-negative when provided |
 | weight > 0 | Positive when provided |
+| dimensions length, width, height > 0 | Positive validation |
+| dimensions unit is `inches` or `cm` | Invalid enum value |
 
-### Example
+### Create Example
 
 ```json
 {
-  "productId": "product_tshirt_id",
+  "productId": "prod_tshirt",
   "axisValues": {
-    "axis_size": "val_large",
+    "axis_size": "val_l",
     "axis_color": "val_blue"
   },
   "sku": "TSHIRT-L-BLU",
@@ -247,51 +276,61 @@ All fields optional except `id` (required).
   "compareAtPrice": 34.99,
   "stockQuantity": 45,
   "lowStockThreshold": 10,
+  "inventoryUnit": "each",
   "weight": 0.35,
+  "dimensions": { "length": 30, "width": 20, "height": 2, "unit": "cm" },
   "imageId": "img_tshirt_blue_large",
   "isActive": true,
   "isDefault": false,
   "channelMappings": [
-    { "channelId": "shopify", "externalVariantId": "var_12345", "externalProductId": "prod_67890" }
-  ]
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalVariantId": "gid://shopify/ProductVariant/12345",
+      "externalProductId": "gid://shopify/Product/67890",
+      "externalInventoryItemId": "gid://shopify/InventoryItem/555"
+    }
+  ],
+  "metadata": { "color": "blue" }
 }
 ```
 
----
-
-## ProductAxisBinding
-
-Links a product to an applicable variant axis.
-
-### Schema Definition
-
-| Field | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| id | string | Yes | auto-generated | Unique identifier |
-| productRevisionId | string \| null | No | null | Optional product revision ID for version scoping |
-| productId | string | Yes | - | Product ID |
-| axisId | string | Yes | - | Variant axis ID |
-| displayOrder | integer | No | 0 | Display order for this axis on the product |
-| isActive | boolean | No | true | Whether this binding is active |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
-
-### Create Schema
-
-Omits: `id`, `createdAt`, `updatedAt`
-
-### Update Schema
-
-All fields optional except `id` (required).
-
-### Example
+### Response Example
 
 ```json
 {
-  "productId": "product_tshirt_id",
-  "axisId": "axis_size_id",
-  "displayOrder": 1,
-  "isActive": true
+  "id": "var_tshirt_l_blu",
+  "productId": "prod_tshirt",
+  "axisValues": { "axis_size": "val_l", "axis_color": "val_blue" },
+  "sku": "TSHIRT-L-BLU",
+  "barcode": "012345678901",
+  "price": 29.99,
+  "cost": 12.00,
+  "compareAtPrice": 34.99,
+  "stockQuantity": 45,
+  "lowStockThreshold": 10,
+  "inventoryUnit": "each",
+  "weight": 0.35,
+  "dimensions": { "length": 30, "width": 20, "height": 2, "unit": "cm" },
+  "imageId": "img_tshirt_blue_large",
+  "isActive": true,
+  "isDefault": false,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalVariantId": "gid://shopify/ProductVariant/12345",
+      "externalProductId": "gid://shopify/Product/67890",
+      "externalInventoryItemId": "gid://shopify/InventoryItem/555"
+    }
+  ],
+  "orderCount": 0,
+  "recentOrderCount": 0,
+  "lastOrderedAt": null,
+  "metadata": { "color": "blue" },
+  "draft": { "state": "CREATED" },
+  "createdAt": 1760000000000,
+  "updatedAt": 1760000000000
 }
 ```
 
@@ -299,13 +338,25 @@ All fields optional except `id` (required).
 
 ## Channel Mappings
 
-### Product Variant Channel Mapping
+Channel mappings link a record to its ID on a connected business integration. Every mapping carries `businessIntegrationConfigurationId` (string, required) and `businessIntegrationProvider` (`BusinessIntegrationProvider` enum, required, e.g. `SHOPIFY`, `SQUARE`, `ETSY`, `OTHER`), plus the entity-specific external IDs. Category and product mappings are documented in [Product Items](./product-items.md#channel-mappings).
+
+### VariantAxisChannelMapping
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| channelId | string | Yes | Platform identifier (e.g., "shopify", "amazon") |
-| externalVariantId | string | Yes | Variant ID in external platform |
-| externalProductId | string | No | Optional parent product ID in external platform |
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID |
+| businessIntegrationProvider | enum | Yes | Business integration provider |
+| externalAxisId | string | Yes | Axis (option) ID in the external platform |
+
+### ProductVariantChannelMapping
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID |
+| businessIntegrationProvider | enum | Yes | Business integration provider |
+| externalVariantId | string | Yes | Variant ID in the external platform |
+| externalProductId | string \| null | No | Parent product ID in the external platform |
+| externalInventoryItemId | string \| null | No | Inventory item ID in the external platform |
 
 ### Example
 
@@ -313,13 +364,17 @@ All fields optional except `id` (required).
 {
   "channelMappings": [
     {
-      "channelId": "shopify",
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
       "externalVariantId": "gid://shopify/ProductVariant/12345",
-      "externalProductId": "gid://shopify/Product/67890"
+      "externalProductId": "gid://shopify/Product/67890",
+      "externalInventoryItemId": "gid://shopify/InventoryItem/555"
     },
     {
-      "channelId": "amazon",
-      "externalVariantId": "ASIN_B0001234"
+      "businessIntegrationConfigurationId": "bic_square_pos",
+      "businessIntegrationProvider": "SQUARE",
+      "externalVariantId": "SQ_VAR_0001",
+      "externalProductId": null
     }
   ]
 }
@@ -327,40 +382,17 @@ All fields optional except `id` (required).
 
 ---
 
-## Query Options
+## Query Filters
 
-### VariantAxis Query Options
+core-js exports a filter interface for variant axes only. There is no filter interface for product variants in core-js.
 
-**Filters:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| search | string | Text search across name |
-| type | enum | Filter by axis type |
-| isActive | boolean | Filter by active status |
-
-**Sorting Fields:** `name`, `createdAt`
-
-### ProductVariant Query Options
-
-**Filters:**
+### VariantAxisFilters
 
 | Field | Type | Description |
 |-------|------|-------------|
-| productId | string | Filter by parent product |
-| axisValueId | string | Filter by specific axis value |
-| sku | string | Filter by SKU |
+| search | string | Text search across axis name |
+| type | [VariantAxisType](#axis-type-enum-variantaxistype) | Filter by axis type |
 | isActive | boolean | Filter by active status |
-| inStock | boolean | Filter by stock availability |
-
-**Sorting Fields:** `sku`, `price`, `stockQuantity`, `createdAt`
-
-**Pagination:**
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| page | integer | Yes | Page number |
-| pageSize | integer | Yes | Items per page |
 
 ---
 
@@ -372,7 +404,7 @@ All fields optional except `id` (required).
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │   ┌─────────────────┐                                                        │
-│   │   VariantAxis   │ (Organization-level, reusable across products)        │
+│   │   VariantAxis   │ (shared, reusable across products)                    │
 │   │                 │                                                        │
 │   │  - id           │                                                        │
 │   │  - name: "Size" │                                                        │
@@ -383,29 +415,24 @@ All fields optional except `id` (required).
 │   │    ├── M        │                                                        │
 │   │    ├── L        │                                                        │
 │   │    └── XL       │                                                        │
+│   │  - channelMappings[] ───▶ External Platforms                             │
 │   └────────┬────────┘                                                        │
 │            │                                                                  │
-│            │ bound via                                                        │
+│            │ referenced by axis ID / value ID                                 │
 │            ▼                                                                  │
-│   ┌─────────────────┐                                                        │
-│   │ProductAxisBinding│                                                        │
-│   │                 │                                                        │
-│   │  - productId ───────────▶ BusinessProduct                                │
-│   │  - axisId ──────────────▶ VariantAxis                                    │
-│   │  - displayOrder │                                                        │
-│   └─────────────────┘                                                        │
-│                                                                              │
 │   ┌─────────────────┐                                                        │
 │   │ ProductVariant  │ (SKU-level, unique axis value combination)             │
 │   │                 │                                                        │
-│   │  - productId ───────────▶ BusinessProduct                                │
+│   │  - productId ───────────▶ BusinessProduct (1:N, at least one)            │
 │   │  - axisValues: {│                                                        │
 │   │      axis_size: │──────────▶ VariantAxisValue (e.g., "L")                │
 │   │      axis_color:│──────────▶ VariantAxisValue (e.g., "Red")              │
 │   │    }            │                                                        │
-│   │  - sku          │                                                        │
-│   │  - price        │ (override or null to inherit)                          │
+│   │  - sku, barcode │                                                        │
+│   │  - price        │ (absent/null = product base price)                     │
 │   │  - stockQuantity│                                                        │
+│   │  - weight, dimensions                                                    │
+│   │  - channelMappings[] ───▶ External Platforms                             │
 │   └─────────────────┘                                                        │
 │                                                                              │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -445,31 +472,14 @@ All fields optional except `id` (required).
 }
 ```
 
-### Bind Axes to Product
-
-```json
-[
-  {
-    "productId": "product_polo_shirt_id",
-    "axisId": "axis_size_id",
-    "displayOrder": 1,
-    "isActive": true
-  },
-  {
-    "productId": "product_polo_shirt_id",
-    "axisId": "axis_color_id",
-    "displayOrder": 2,
-    "isActive": true
-  }
-]
-```
-
 ### Create Variants for Size × Color Combinations
 
+Each object below is a standalone variant create payload for an existing product:
+
 ```json
 [
   {
-    "productId": "product_polo_shirt_id",
+    "productId": "prod_polo_shirt",
     "axisValues": { "axis_size": "val_s", "axis_color": "val_black" },
     "sku": "POLO-S-BLK",
     "price": 39.99,
@@ -477,21 +487,21 @@ All fields optional except `id` (required).
     "isDefault": true
   },
   {
-    "productId": "product_polo_shirt_id",
+    "productId": "prod_polo_shirt",
     "axisValues": { "axis_size": "val_m", "axis_color": "val_black" },
     "sku": "POLO-M-BLK",
     "price": 39.99,
     "stockQuantity": 40
   },
   {
-    "productId": "product_polo_shirt_id",
+    "productId": "prod_polo_shirt",
     "axisValues": { "axis_size": "val_l", "axis_color": "val_black" },
     "sku": "POLO-L-BLK",
     "price": 42.99,
     "stockQuantity": 30
   },
   {
-    "productId": "product_polo_shirt_id",
+    "productId": "prod_polo_shirt",
     "axisValues": { "axis_size": "val_s", "axis_color": "val_navy" },
     "sku": "POLO-S-NAV",
     "price": 39.99,
@@ -500,21 +510,23 @@ All fields optional except `id` (required).
 ]
 ```
 
-### Query Variants by Product
+### Update Variant Stock
 
 ```json
 {
-  "page": 1,
-  "pageSize": 50,
-  "filters": {
-    "productId": "product_polo_shirt_id",
-    "isActive": true,
-    "inStock": true
-  },
-  "sorting": {
-    "field": "sku",
-    "direction": "asc"
-  }
+  "id": "var_polo_s_blk",
+  "stockQuantity": 5
+}
+```
+
+### Filter Active Swatch Axes
+
+A `VariantAxisFilters` value:
+
+```json
+{
+  "type": "swatch",
+  "isActive": true
 }
 ```
 
@@ -522,20 +534,20 @@ All fields optional except `id` (required).
 
 ## Best Practices
 
-1. **Define axes at organization level** - Create reusable axes like "Size" and "Color" once, then bind them to applicable products.
+1. **Define axes once and reuse them** - Create shared axes like "Size" and "Color" once, then reference them from variants' `axisValues` and categories' `defaultAxisIds`.
 
-2. **Use consistent value IDs** - Maintain stable value IDs across the organization for reliable axis-to-variant mappings.
+2. **Use consistent value IDs** - Keep axis value IDs stable so `axisValues` mappings remain valid.
 
 3. **Set sortOrder for values** - Ensure logical display order (e.g., XS → S → M → L → XL).
 
-4. **Use appropriate axis types** - Swatches for colors, text for sizes, numeric for storage/memory.
+4. **Use appropriate axis types** - `swatch` for colors, `text` for sizes, `numeric` for storage/memory, `image` for patterns.
 
-5. **Track inventory at variant level** - Each SKU (variant) should have its own `stockQuantity` for accurate fulfillment.
+5. **Track inventory at variant level** - Each variant carries its own `stockQuantity`; the product's `trackInventory` decides whether it is enforced.
 
 6. **Mark one variant as default** - Ensures predictable UI behavior when displaying products.
 
-7. **Use override pattern wisely** - Only set variant-level values when they differ from the parent product.
+7. **Only set variant prices that differ** - Leave `price` unset to use the product's base price.
 
-8. **Include SKU for every variant** - Essential for inventory tracking and order fulfillment.
+8. **Include a SKU for every variant** - Essential for inventory tracking and order fulfillment.
 
-9. **Maintain channel mappings** - Keep external platform IDs updated for accurate multi-channel synchronization.
+9. **Maintain channel mappings** - Keep external axis, variant, and inventory item IDs current for each business integration.

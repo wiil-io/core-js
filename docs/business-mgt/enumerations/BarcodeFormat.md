@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: BarcodeFormat
 
-Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:52](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L52)
+Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:43](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L43)
 
 Barcode format types.
 Supported barcode formats for product identifiers.
@@ -15,11 +15,11 @@ Supported barcode formats for product identifiers.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="upc_a"></a> `UPC_A` | `"UPC_A"` | [src/core/business-mgt/product-management/product-config.schema.ts:53](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L53) |
-| <a id="upc_e"></a> `UPC_E` | `"UPC_E"` | [src/core/business-mgt/product-management/product-config.schema.ts:54](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L54) |
-| <a id="ean_13"></a> `EAN_13` | `"EAN_13"` | [src/core/business-mgt/product-management/product-config.schema.ts:55](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L55) |
-| <a id="ean_8"></a> `EAN_8` | `"EAN_8"` | [src/core/business-mgt/product-management/product-config.schema.ts:56](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L56) |
-| <a id="code_128"></a> `CODE_128` | `"CODE_128"` | [src/core/business-mgt/product-management/product-config.schema.ts:57](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L57) |
-| <a id="code_39"></a> `CODE_39` | `"CODE_39"` | [src/core/business-mgt/product-management/product-config.schema.ts:58](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L58) |
-| <a id="itf_14"></a> `ITF_14` | `"ITF_14"` | [src/core/business-mgt/product-management/product-config.schema.ts:59](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L59) |
-| <a id="qr"></a> `QR` | `"QR"` | [src/core/business-mgt/product-management/product-config.schema.ts:60](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-config.schema.ts#L60) |
+| <a id="upc_a"></a> `UPC_A` | `"UPC_A"` | [src/core/business-mgt/product-management/product-config.schema.ts:44](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L44) |
+| <a id="upc_e"></a> `UPC_E` | `"UPC_E"` | [src/core/business-mgt/product-management/product-config.schema.ts:45](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L45) |
+| <a id="ean_13"></a> `EAN_13` | `"EAN_13"` | [src/core/business-mgt/product-management/product-config.schema.ts:46](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L46) |
+| <a id="ean_8"></a> `EAN_8` | `"EAN_8"` | [src/core/business-mgt/product-management/product-config.schema.ts:47](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L47) |
+| <a id="code_128"></a> `CODE_128` | `"CODE_128"` | [src/core/business-mgt/product-management/product-config.schema.ts:48](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L48) |
+| <a id="code_39"></a> `CODE_39` | `"CODE_39"` | [src/core/business-mgt/product-management/product-config.schema.ts:49](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L49) |
+| <a id="itf_14"></a> `ITF_14` | `"ITF_14"` | [src/core/business-mgt/product-management/product-config.schema.ts:50](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L50) |
+| <a id="qr"></a> `QR` | `"QR"` | [src/core/business-mgt/product-management/product-config.schema.ts:51](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-config.schema.ts#L51) |

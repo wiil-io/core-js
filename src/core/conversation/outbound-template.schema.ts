@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../base.schema";
 import { OutboundTemplateChannel } from "../type-definitions";
+import { withoutUpdateDefaults } from "../utils/update-schema.utils";
 
 /**
  * @fileoverview Outbound Template schema definitions for message templates.
@@ -57,7 +58,7 @@ export const OutboundTemplateBaseSchema = BaseModelSchema.safeExtend({
     description: z.string().nullable().optional().describe("Template description for documentation"),
     variables: z.array(TemplateVariableSchema).default([]).describe("Variable placeholders used in the template"),
     tags: z.array(z.string()).default([]).describe("Categorization tags for filtering and organization"),
-    metadata: z.record(z.string(), z.unknown()).nullable().optional().describe("Additional metadata for custom integrations"),
+    metadata: z.record(z.string(), z.unknown()).optional().describe("Additional metadata for custom integrations. Omit to leave unset; null is not accepted."),
 });
 
 // ============================================================================
@@ -81,7 +82,7 @@ export const EmailTemplateSchema = OutboundTemplateBaseSchema.omit({
     subjectTemplate: z.string().min(1).describe("Email subject line template with variable placeholders"),
     bodyHtmlTemplate: z.string().min(1).describe("HTML body template with variable placeholders"),
     bodyTextTemplate: z.string().nullable().optional().describe("Plain text body template for non-HTML clients"),
-    defaultReplyTo: z.email().nullable().optional().describe("Default reply-to email address"),
+    defaultReplyTo: z.string().nullable().optional().describe("Default reply-to email address applied to emails rendered from this template"),
 });
 
 /**
@@ -155,23 +156,23 @@ export const CreateWhatsappTemplateSchema = WhatsappTemplateSchema.omit({
 /**
  * Schema for updating an existing email template.
  */
-export const UpdateEmailTemplateSchema = CreateEmailTemplateSchema.partial().safeExtend({
+export const UpdateEmailTemplateSchema = withoutUpdateDefaults(CreateEmailTemplateSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the EmailTemplate to update"),
-});
+}));
 
 /**
  * Schema for updating an existing SMS template.
  */
-export const UpdateSmsTemplateSchema = CreateSmsTemplateSchema.partial().safeExtend({
+export const UpdateSmsTemplateSchema = withoutUpdateDefaults(CreateSmsTemplateSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the SmsTemplate to update"),
-});
+}));
 
 /**
  * Schema for updating an existing WhatsApp template.
  */
-export const UpdateWhatsappTemplateSchema = CreateWhatsappTemplateSchema.partial().safeExtend({
+export const UpdateWhatsappTemplateSchema = withoutUpdateDefaults(CreateWhatsappTemplateSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the WhatsappTemplate to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
@@ -183,12 +184,12 @@ export type EmailTemplate = z.infer<typeof EmailTemplateSchema>;
 export type SmsTemplate = z.infer<typeof SmsTemplateSchema>;
 export type WhatsappTemplate = z.infer<typeof WhatsappTemplateSchema>;
 export type OutboundTemplate = z.infer<typeof OutboundTemplateSchema>;
-export type CreateEmailTemplate = z.infer<typeof CreateEmailTemplateSchema>;
-export type CreateSmsTemplate = z.infer<typeof CreateSmsTemplateSchema>;
-export type CreateWhatsappTemplate = z.infer<typeof CreateWhatsappTemplateSchema>;
-export type UpdateEmailTemplate = z.infer<typeof UpdateEmailTemplateSchema>;
-export type UpdateSmsTemplate = z.infer<typeof UpdateSmsTemplateSchema>;
-export type UpdateWhatsappTemplate = z.infer<typeof UpdateWhatsappTemplateSchema>;
+export type CreateEmailTemplate = z.input<typeof CreateEmailTemplateSchema>;
+export type CreateSmsTemplate = z.input<typeof CreateSmsTemplateSchema>;
+export type CreateWhatsappTemplate = z.input<typeof CreateWhatsappTemplateSchema>;
+export type UpdateEmailTemplate = z.input<typeof UpdateEmailTemplateSchema>;
+export type UpdateSmsTemplate = z.input<typeof UpdateSmsTemplateSchema>;
+export type UpdateWhatsappTemplate = z.input<typeof UpdateWhatsappTemplateSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -209,28 +210,3 @@ export interface OutboundTemplateFilters {
     tags?: string[];
 }
 
-/**
- * Outbound template sorting options.
- * @interface OutboundTemplateSorting
- */
-export interface OutboundTemplateSorting {
-    /** Field to sort by */
-    field: "name" | "code" | "channel" | "createdAt" | "updatedAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Outbound template query options.
- * @interface OutboundTemplateQueryOptions
- */
-export interface OutboundTemplateQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: OutboundTemplateFilters;
-    /** Optional sorting */
-    sorting?: OutboundTemplateSorting;
-}

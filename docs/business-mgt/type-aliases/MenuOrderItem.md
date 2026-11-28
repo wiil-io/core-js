@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -23,10 +23,10 @@ type MenuOrderItem = {
    }[]
      | null;
   modifiers?:   | {
-     modifierGroupId?: string | null;
-     modifierOptionId?: string | null;
-     externalModifierGroupId?: string | null;
-     externalModifierOptionId?: string | null;
+     modifierGroupId?: string;
+     modifierOptionId?: string;
+     externalModifierGroupId?: string;
+     externalModifierOptionId?: string;
      groupName: string;
      optionName: string;
      quantity: number;
@@ -38,10 +38,12 @@ type MenuOrderItem = {
   notes: string | null;
   id: string;
   menuOrderId: string;
+  requiresAmount: boolean;
+  roundNumber?: number | null;
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:223](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L223)
+Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:317](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L317)
 
 Menu order item schema.
 Item with IDs (for existing items).
@@ -50,18 +52,20 @@ Item with IDs (for existing items).
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="menuitemid"></a> `menuItemId` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:38](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L38) |
-| <a id="variantid"></a> `variantId` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:39](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L39) |
-| <a id="menusetid"></a> `menuSetId?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:40](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L40) |
-| <a id="itemname"></a> `itemName` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:41](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L41) |
-| <a id="quantity"></a> `quantity` | `number` | [src/core/business-mgt/menu-management/menu.order.schema.ts:42](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L42) |
-| <a id="unitprice"></a> `unitPrice` | `number` | [src/core/business-mgt/menu-management/menu.order.schema.ts:43](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L43) |
-| <a id="totalprice"></a> `totalPrice` | `number` | [src/core/business-mgt/menu-management/menu.order.schema.ts:44](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L44) |
-| <a id="specialinstructions"></a> `specialInstructions` | `string` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:47](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L47) |
-| <a id="customizations"></a> `customizations` | \| \{ `name`: `string`; `value`: `string`; `additionalCost`: `number`; \}[] \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:48](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L48) |
-| <a id="modifiers"></a> `modifiers?` | \| \{ `modifierGroupId?`: `string` \| `null`; `modifierOptionId?`: `string` \| `null`; `externalModifierGroupId?`: `string` \| `null`; `externalModifierOptionId?`: `string` \| `null`; `groupName`: `string`; `optionName`: `string`; `quantity`: `number`; `priceDelta`: `number`; \}[] \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:53](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L53) |
-| <a id="status"></a> `status` | [`OrderStatus`](../../type-definitions/enumerations/OrderStatus.md) | [src/core/business-mgt/menu-management/menu.order.schema.ts:55](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L55) |
-| <a id="preparationtime"></a> `preparationTime` | `number` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:56](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L56) |
-| <a id="notes"></a> `notes` | `string` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:57](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L57) |
-| <a id="id"></a> `id` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:69](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L69) |
-| <a id="menuorderid"></a> `menuOrderId` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:70](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu.order.schema.ts#L70) |
+| <a id="menuitemid"></a> `menuItemId` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:89](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L89) |
+| <a id="variantid"></a> `variantId` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:90](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L90) |
+| <a id="menusetid"></a> `menuSetId?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:91](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L91) |
+| <a id="itemname"></a> `itemName` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:92](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L92) |
+| <a id="quantity"></a> `quantity` | `number` | [src/core/business-mgt/menu-management/menu.order.schema.ts:93](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L93) |
+| <a id="unitprice"></a> `unitPrice` | `number` | [src/core/business-mgt/menu-management/menu.order.schema.ts:94](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L94) |
+| <a id="totalprice"></a> `totalPrice` | `number` | [src/core/business-mgt/menu-management/menu.order.schema.ts:95](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L95) |
+| <a id="specialinstructions"></a> `specialInstructions` | `string` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:98](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L98) |
+| <a id="customizations"></a> `customizations` | \| \{ `name`: `string`; `value`: `string`; `additionalCost`: `number`; \}[] \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:99](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L99) |
+| <a id="modifiers"></a> `modifiers?` | \| \{ `modifierGroupId?`: `string`; `modifierOptionId?`: `string`; `externalModifierGroupId?`: `string`; `externalModifierOptionId?`: `string`; `groupName`: `string`; `optionName`: `string`; `quantity`: `number`; `priceDelta`: `number`; \}[] \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:104](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L104) |
+| <a id="status"></a> `status` | [`OrderStatus`](../../type-definitions/enumerations/OrderStatus.md) | [src/core/business-mgt/menu-management/menu.order.schema.ts:106](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L106) |
+| <a id="preparationtime"></a> `preparationTime` | `number` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:107](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L107) |
+| <a id="notes"></a> `notes` | `string` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:108](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L108) |
+| <a id="id"></a> `id` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:122](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L122) |
+| <a id="menuorderid"></a> `menuOrderId` | `string` | [src/core/business-mgt/menu-management/menu.order.schema.ts:123](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L123) |
+| <a id="requiresamount"></a> `requiresAmount` | `boolean` | [src/core/business-mgt/menu-management/menu.order.schema.ts:124](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L124) |
+| <a id="roundnumber"></a> `roundNumber?` | `number` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:125](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L125) |

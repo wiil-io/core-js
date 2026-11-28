@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -25,32 +25,36 @@ type TaxRule = {
   effectiveFrom?: number | null;
   effectiveTo?: number | null;
   isActive: boolean;
+  channelMappings?:   | {
+     externalTaxId: string;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
+   }[]
+     | null;
 };
 ```
 
-Defined in: [src/core/business-mgt/tax-rule.schema.ts:101](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L101)
-
-Tax rule schema.
-Defines tax configurations for orders including percentage and fixed amount taxes.
+Defined in: [src/core/business-mgt/tax-rule.schema.ts:136](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L136)
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L8) |
-| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L9) |
-| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/base.schema.ts#L10) |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/tax-rule.schema.ts:36](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L36) |
-| <a id="name"></a> `name` | `string` | [src/core/business-mgt/tax-rule.schema.ts:37](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L37) |
-| <a id="scope"></a> `scope` | [`TaxScope`](../../type-definitions/enumerations/TaxScope.md) | [src/core/business-mgt/tax-rule.schema.ts:38](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L38) |
-| <a id="ratetype"></a> `rateType` | [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md) | [src/core/business-mgt/tax-rule.schema.ts:39](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L39) |
-| <a id="ratevalue"></a> `rateValue` | `number` | [src/core/business-mgt/tax-rule.schema.ts:40](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L40) |
-| <a id="currency"></a> `currency` | `string` | [src/core/business-mgt/tax-rule.schema.ts:41](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L41) |
-| <a id="catalogscope"></a> `catalogScope` | [`TaxCatalogScope`](../../type-definitions/enumerations/TaxCatalogScope.md) | [src/core/business-mgt/tax-rule.schema.ts:42](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L42) |
-| <a id="externaltaxid"></a> `externalTaxId?` | `string` | [src/core/business-mgt/tax-rule.schema.ts:43](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L43) |
-| <a id="isinclusive"></a> `isInclusive` | `boolean` | [src/core/business-mgt/tax-rule.schema.ts:44](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L44) |
-| <a id="priority"></a> `priority` | `number` | [src/core/business-mgt/tax-rule.schema.ts:45](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L45) |
-| <a id="iscompound"></a> `isCompound` | `boolean` | [src/core/business-mgt/tax-rule.schema.ts:46](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L46) |
-| <a id="effectivefrom"></a> `effectiveFrom?` | `number` \| `null` | [src/core/business-mgt/tax-rule.schema.ts:47](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L47) |
-| <a id="effectiveto"></a> `effectiveTo?` | `number` \| `null` | [src/core/business-mgt/tax-rule.schema.ts:48](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L48) |
-| <a id="isactive"></a> `isActive` | `boolean` | [src/core/business-mgt/tax-rule.schema.ts:49](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/tax-rule.schema.ts#L49) |
+| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L8) |
+| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L9) |
+| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/base.schema.ts#L10) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | [src/core/business-mgt/tax-rule.schema.ts:60](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L60) |
+| <a id="name"></a> `name` | `string` | [src/core/business-mgt/tax-rule.schema.ts:61](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L61) |
+| <a id="scope"></a> `scope` | [`TaxScope`](../../type-definitions/enumerations/TaxScope.md) | [src/core/business-mgt/tax-rule.schema.ts:62](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L62) |
+| <a id="ratetype"></a> `rateType` | [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md) | [src/core/business-mgt/tax-rule.schema.ts:63](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L63) |
+| <a id="ratevalue"></a> `rateValue` | `number` | [src/core/business-mgt/tax-rule.schema.ts:64](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L64) |
+| <a id="currency"></a> `currency` | `string` | [src/core/business-mgt/tax-rule.schema.ts:65](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L65) |
+| <a id="catalogscope"></a> `catalogScope` | [`TaxCatalogScope`](../../type-definitions/enumerations/TaxCatalogScope.md) | [src/core/business-mgt/tax-rule.schema.ts:66](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L66) |
+| <a id="externaltaxid"></a> `externalTaxId?` | `string` | [src/core/business-mgt/tax-rule.schema.ts:67](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L67) |
+| <a id="isinclusive"></a> `isInclusive` | `boolean` | [src/core/business-mgt/tax-rule.schema.ts:68](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L68) |
+| <a id="priority"></a> `priority` | `number` | [src/core/business-mgt/tax-rule.schema.ts:69](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L69) |
+| <a id="iscompound"></a> `isCompound` | `boolean` | [src/core/business-mgt/tax-rule.schema.ts:70](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L70) |
+| <a id="effectivefrom"></a> `effectiveFrom?` | `number` \| `null` | [src/core/business-mgt/tax-rule.schema.ts:71](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L71) |
+| <a id="effectiveto"></a> `effectiveTo?` | `number` \| `null` | [src/core/business-mgt/tax-rule.schema.ts:72](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L72) |
+| <a id="isactive"></a> `isActive` | `boolean` | [src/core/business-mgt/tax-rule.schema.ts:73](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L73) |
+| <a id="channelmappings"></a> `channelMappings?` | \| \{ `externalTaxId`: `string`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | [src/core/business-mgt/tax-rule.schema.ts:74](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/tax-rule.schema.ts#L74) |

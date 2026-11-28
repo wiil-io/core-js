@@ -9,90 +9,6 @@
  */
 
 /**
- * Service conversation channel types.
- *
- * Identifies the communication channel used for a conversation,
- * enabling channel-specific handling and routing logic.
- *
- * @see ServiceConversationConfigSchema - Uses this for channel identification
- */
-export enum ServiceConversationType {
-    /** WebRTC or OTT voice call */
-    OTT_CALL = 'OTT_CALL',
-    /** WebRTC or OTT text chat */
-    OTT_CHAT = 'OTT_CHAT',
-    /** Traditional PSTN/SIP telephony call */
-    TELEPHONY_CALL = 'TELEPHONY_CALL',
-    /** SMS text messaging */
-    SMS = 'SMS',
-    /** Email communication */
-    EMAIL = 'EMAIL',
-    /** WhatsApp messaging */
-    WHATSAPP = 'WHATSAPP',
-    /** Telegram messaging */
-    TELEGRAM = 'TELEGRAM',
-}
-
-/**
- * Conversation lifecycle status.
- *
- * Tracks the current state of a conversation from initiation through
- * completion and post-processing (summarization).
- *
- * @remarks
- * **Status Flow:**
- * ```
- * PENDING → STARTED → ACTIVE → PAUSED → ACTIVE → ENDED → SUMMARIZED
- * ```
- *
- * @see ServiceConversationConfigSchema - Uses this for lifecycle tracking
- */
-export enum ConversationStatus {
-    /** Conversation created but not yet started */
-    PENDING = "pending",
-    /** Conversation initiated, awaiting participant connection */
-    STARTED = "started",
-    /** Conversation actively in progress with connected participants */
-    ACTIVE = "active",
-    /** Conversation temporarily paused (hold, transfer in progress) */
-    PAUSED = "paused",
-    /** Conversation ended, awaiting post-processing */
-    ENDED = "ended",
-    /** Initial AI summary generated for the conversation */
-    SUMMARIZED = "summarized",
-    /** Summary updated after additional processing or review */
-    UPDATED_SUMMARIZED = "updated_summarized"
-}
-
-/**
- * Translation direction for multilingual conversations.
- *
- * Configures whether real-time translation applies in one or both directions
- * during AI-assisted multilingual conversations.
- */
-export enum TranslationDirection {
-    /** Translate both participant's speech to each other's language */
-    BIDIRECTIONAL = "bidirectional",
-    /** Translate only one participant's speech (typically agent to customer) */
-    UNIDIRECTIONAL = "unidirectional",
-}
-
-/**
- * Conversation summary sentiment classification.
- *
- * AI-generated sentiment analysis result for conversation summaries,
- * used for analytics, routing, and follow-up prioritization.
- */
-export enum ConversationSummarySentiment {
-    /** Customer expressed satisfaction, issue resolved, or positive outcome */
-    POSITIVE = "positive",
-    /** Neutral interaction without strong positive or negative indicators */
-    NEUTRAL = "neutral",
-    /** Customer expressed frustration, issue unresolved, or negative outcome */
-    NEGATIVE = "negative",
-}
-
-/**
  * Call request status for outbound call lifecycle tracking.
  *
  * Tracks the progression of an outbound call request from creation
@@ -149,27 +65,43 @@ export enum ScheduleType {
  * @remarks
  * **Status Lifecycle:**
  * ```
- * QUEUED → SENT → DELIVERED
- *              ↘ BOUNCED
- *              ↘ COMPLAINED
- *       ↘ FAILED
+ * PENDING → SCHEDULED → IN_PROGRESS → QUEUED → SENT → DELIVERED → OPENED → CLICKED
+ *                                                  ↘ BOUNCED
+ *                                                  ↘ COMPLAINED
+ *                                          ↘ FAILED
+ *         ↘ CANCELLED
  * ```
+ * RECEIVED marks an inbound email.
  *
- * @see EmailRecordSchema - Uses this for delivery tracking
+ * @see EmailRequestSchema - Uses this for delivery tracking
  */
 export enum EmailStatus {
-    /** Email request created, awaiting sending */
+    /** Email request created, awaiting processing */
+    PENDING = 'pending',
+    /** Email scheduled for a future send time */
+    SCHEDULED = 'scheduled',
+    /** Email currently being processed for sending */
+    IN_PROGRESS = 'in_progress',
+    /** Email queued with the mail provider */
     QUEUED = 'queued',
     /** Email successfully submitted to mail provider */
     SENT = 'sent',
+    /** Inbound email received */
+    RECEIVED = 'received',
     /** Email confirmed delivered to recipient inbox */
     DELIVERED = 'delivered',
+    /** Recipient opened the email */
+    OPENED = 'opened',
+    /** Recipient clicked a link in the email */
+    CLICKED = 'clicked',
     /** Email bounced (hard or soft bounce from recipient server) */
     BOUNCED = 'bounced',
     /** Email failed to send due to technical error */
     FAILED = 'failed',
     /** Recipient marked email as spam (complaint received) */
     COMPLAINED = 'complained',
+    /** Email cancelled before sending */
+    CANCELLED = 'cancelled',
 }
 
 /**
@@ -217,17 +149,3 @@ export enum OutboundTemplateChannel {
     WHATSAPP = "WHATSAPP",
 }
 
-/**
- * Conversation direction for tracking inbound/outbound interactions.
- *
- * Identifies whether a conversation was initiated by the customer (inbound)
- * or by the business (outbound) for analytics, routing, and billing purposes.
- *
- * @see ServiceConversationConfigSchema - Uses this for direction tracking
- */
-export enum ConversationDirection {
-    /** Customer-initiated conversation (incoming call, received email, etc.) */
-    INBOUND = 'inbound',
-    /** Business-initiated conversation (outbound call, campaign, etc.) */
-    OUTBOUND = 'outbound',
-}

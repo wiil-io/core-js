@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,6 +10,11 @@
 type AppliedTax = {
   taxRuleId?: string;
   externalTaxId?: string;
+  productId?: string;
+  menuItemId?: string;
+  businessServiceId?: string;
+  resourceId?: string;
+  variantId?: string;
   name: string;
   scope: TaxScope;
   rateType: TaxRateType;
@@ -20,7 +25,7 @@ type AppliedTax = {
 };
 ```
 
-Defined in: [src/core/business-mgt/order.schema.ts:156](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L156)
+Defined in: [src/core/business-mgt/order.schema.ts:185](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L185)
 
 Applied tax schema.
 Captures a tax applied to an order with calculated amounts.
@@ -29,12 +34,17 @@ Captures a tax applied to an order with calculated amounts.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="taxruleid"></a> `taxRuleId?` | `string` | [src/core/business-mgt/order.schema.ts:145](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L145) |
-| <a id="externaltaxid"></a> `externalTaxId?` | `string` | [src/core/business-mgt/order.schema.ts:146](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L146) |
-| <a id="name"></a> `name` | `string` | [src/core/business-mgt/order.schema.ts:147](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L147) |
-| <a id="scope"></a> `scope` | [`TaxScope`](../../type-definitions/enumerations/TaxScope.md) | [src/core/business-mgt/order.schema.ts:148](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L148) |
-| <a id="ratetype"></a> `rateType` | [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md) | [src/core/business-mgt/order.schema.ts:149](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L149) |
-| <a id="ratevalue"></a> `rateValue` | `number` | [src/core/business-mgt/order.schema.ts:150](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L150) |
-| <a id="taxableamount"></a> `taxableAmount` | `number` | [src/core/business-mgt/order.schema.ts:151](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L151) |
-| <a id="taxamount"></a> `taxAmount` | `number` | [src/core/business-mgt/order.schema.ts:152](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L152) |
-| <a id="isinclusive"></a> `isInclusive` | `boolean` | [src/core/business-mgt/order.schema.ts:153](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/order.schema.ts#L153) |
+| <a id="taxruleid"></a> `taxRuleId?` | `string` | [src/core/business-mgt/order.schema.ts:169](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L169) |
+| <a id="externaltaxid"></a> `externalTaxId?` | `string` | [src/core/business-mgt/order.schema.ts:170](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L170) |
+| <a id="productid"></a> `productId?` | `string` | [src/core/business-mgt/order.schema.ts:171](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L171) |
+| <a id="menuitemid"></a> `menuItemId?` | `string` | [src/core/business-mgt/order.schema.ts:172](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L172) |
+| <a id="businessserviceid"></a> `businessServiceId?` | `string` | [src/core/business-mgt/order.schema.ts:173](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L173) |
+| <a id="resourceid"></a> `resourceId?` | `string` | [src/core/business-mgt/order.schema.ts:174](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L174) |
+| <a id="variantid"></a> `variantId?` | `string` | [src/core/business-mgt/order.schema.ts:175](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L175) |
+| <a id="name"></a> `name` | `string` | [src/core/business-mgt/order.schema.ts:176](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L176) |
+| <a id="scope"></a> `scope` | [`TaxScope`](../../type-definitions/enumerations/TaxScope.md) | [src/core/business-mgt/order.schema.ts:177](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L177) |
+| <a id="ratetype"></a> `rateType` | [`TaxRateType`](../../type-definitions/enumerations/TaxRateType.md) | [src/core/business-mgt/order.schema.ts:178](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L178) |
+| <a id="ratevalue"></a> `rateValue` | `number` | [src/core/business-mgt/order.schema.ts:179](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L179) |
+| <a id="taxableamount"></a> `taxableAmount` | `number` | [src/core/business-mgt/order.schema.ts:180](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L180) |
+| <a id="taxamount"></a> `taxAmount` | `number` | [src/core/business-mgt/order.schema.ts:181](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L181) |
+| <a id="isinclusive"></a> `isInclusive` | `boolean` | [src/core/business-mgt/order.schema.ts:182](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/order.schema.ts#L182) |

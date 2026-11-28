@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,10 @@
 const UpdateProductOrderSchema: ZodObject<UpdateProductOrder>;
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-order.schema.ts:151](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-order.schema.ts#L151)
+Defined in: [src/core/business-mgt/product-management/product-order.schema.ts:234](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-order.schema.ts#L234)
 
 Schema for updating an existing product order.
-All fields are optional except id.
+All fields are optional except id. `paymentLinkRequested` is not accepted.
+`items`, when sent, replaces the order's items: each entry is either an
+existing item (with `id` and `productOrderId`) or a new item; server-owned
+item fields are not accepted.

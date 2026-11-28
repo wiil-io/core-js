@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const MenuSetChannelMappingSchema: ZodObject<MenuSetChannelMapping>;
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu-set.schema.ts:51](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/menu-set.schema.ts#L51)
+Defined in: [src/core/business-mgt/menu-management/menu-set.schema.ts:53](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu-set.schema.ts#L53)
 
 Menu set channel mapping schema.
-Maps menu sets to external platform identifiers.
+Maps a menu set to its ID on an external platform integration.

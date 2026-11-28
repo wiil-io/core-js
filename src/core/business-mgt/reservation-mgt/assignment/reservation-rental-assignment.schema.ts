@@ -123,28 +123,3 @@ export interface RentalAssignmentFilters {
     damageReported?: boolean;
 }
 
-/**
- * Rental assignment sorting options.
- * @interface RentalAssignmentSorting
- */
-export interface RentalAssignmentSorting {
-    /** Field to sort by */
-    field: "assignedAt" | "releasedAt" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Rental assignment query options.
- * @interface RentalAssignmentQueryOptions
- */
-export interface RentalAssignmentQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: RentalAssignmentFilters;
-    /** Optional sorting */
-    sorting?: RentalAssignmentSorting;
-}

@@ -6,12 +6,17 @@ This document provides comprehensive documentation for the Discount Rule system,
 
 1. [Overview](#overview)
 2. [DiscountRule](#discountrule)
+   - [Fields](#fields)
+   - [Channel Mappings](#channel-mappings)
+   - [Create Request](#create-request)
+   - [Update Request](#update-request)
 3. [Discount Calculation](#discount-calculation)
 4. [Validation Rules](#validation-rules)
 5. [Enums](#enums)
 6. [Query Options](#query-options)
 7. [Relationships](#relationships)
 8. [Best Practices](#best-practices)
+9. [Quick Reference](#quick-reference)
 
 ---
 
@@ -20,65 +25,75 @@ This document provides comprehensive documentation for the Discount Rule system,
 The Discount Rule system manages discount configurations for order pricing. It provides:
 
 - **Multiple discount types** supporting percentage and fixed amount discounts
-- **Flexible scoping** for order-level, item-level, or category-level discounts
-- **Promo code support** with usage tracking and limits
+- **Flexible scoping** for order-level, item-level, shipping-level, or set-level discounts
+- **Catalog targeting** limiting eligibility to a catalog family (menu, product, service, or set)
+- **Promo code support** with usage limits
 - **Customer targeting** with segments and first-order restrictions
 - **Time-based validity** with effective date ranges
-- **Stackable discounts** with priority-based application order
+- **Stackable discounts** with priority-based evaluation order
+- **Channel mappings** linking a rule to its discount IDs in external integration platforms
 
 **Use Cases:**
 - Promotional campaigns with percentage discounts
 - Fixed amount coupons for customer acquisition
-- Category-specific sales events
+- Catalog-specific sales events
 - First-order customer incentives
 - Loyalty program rewards
+
+See also: [Tax Rule Overview](./tax-rule.md).
 
 ---
 
 ## DiscountRule
 
-Defines discount configurations for orders.
+Defines discount configurations for orders (`DiscountRuleSchema`).
 
 ### Fields
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| id | string | Yes | auto-generated | Unique identifier |
-| locationId | string | No | - | Business location where discount applies |
-| name | string | Yes | - | Discount display name (1-100 chars) |
-| code | string | No | - | Discount/promo code for redemption |
-| scope | enum | Yes | ORDER | Discount scope (order, item, category) |
-| type | enum | Yes | PERCENTAGE | Discount type (percentage, fixed) |
-| value | number | Yes | - | Discount value (percentage or amount) |
-| currency | string | Yes | USD | Currency code for fixed discounts (3 chars) |
-| catalogScope | enum | Yes | ALL | Catalog scope for item-level discounts |
-| externalDiscountId | string | No | - | External system discount ID |
-| minSubtotal | number | No | - | Minimum order subtotal required |
-| customerSegment | string | No | - | Target customer segment |
-| firstOrderOnly | boolean | Yes | false | Whether for first orders only |
-| maxUses | number | No | - | Maximum total uses allowed |
-| maxUsesPerCustomer | number | No | - | Maximum uses per customer |
-| isStackable | boolean | Yes | true | Whether can stack with other discounts |
-| priority | number | Yes | 0 | Priority for application order |
-| effectiveFrom | number | No | - | Start timestamp for validity |
-| effectiveTo | number | No | - | End timestamp for validity |
-| isActive | boolean | Yes | true | Whether currently active |
-| createdAt | number | Yes | auto-generated | Creation timestamp |
-| updatedAt | number | No | - | Last modification timestamp |
+| id | string | Yes | - | Unique identifier for the discount rule |
+| createdAt | number | No | - | Creation timestamp (Unix milliseconds) |
+| updatedAt | number | No | - | Last modification timestamp (Unix milliseconds) |
+| locationId | string \| null | No | - | Optional location restriction; null applies across the organization |
+| name | string | Yes | - | Merchant-readable discount rule name (1-100 chars) |
+| code | string | No | - | Optional customer- or merchant-entered discount code |
+| scope | [DiscountScope](#discountscope) | No | `ORDER` | Transaction component to which the discount applies |
+| type | [DiscountType](#discounttype) | No | `PERCENTAGE` | Whether `value` is a percentage or fixed monetary amount |
+| value | number | Yes | - | Non-negative discount value; percentage values cannot exceed 100 |
+| currency | string | No | `USD` | ISO 4217 currency code used for fixed discounts (exactly 3 chars) |
+| catalogScope | [DiscountCatalogScope](#discountcatalogscope) | No | `ALL` | Catalog family eligible for this discount |
+| externalDiscountId | string \| null | No | - | Legacy external discount identifier managed by integrations |
+| minSubtotal | number \| null | No | - | Minimum qualifying subtotal (non-negative); null means no minimum |
+| customerSegment | string \| null | No | - | Optional customer segment required to qualify |
+| firstOrderOnly | boolean | No | `false` | Whether only a customer's first order qualifies |
+| maxUses | integer \| null | No | - | Optional organization-wide usage limit (positive integer) |
+| maxUsesPerCustomer | integer \| null | No | - | Optional usage limit per customer (positive integer) |
+| isStackable | boolean | No | `true` | Whether this discount may combine with other discounts |
+| priority | integer | No | `0` | Evaluation priority (non-negative); lower values are evaluated first |
+| effectiveFrom | integer \| null | No | - | Optional inclusive start timestamp in Unix milliseconds (non-negative) |
+| effectiveTo | integer \| null | No | - | Optional inclusive end timestamp in Unix milliseconds (non-negative) |
+| isActive | boolean | No | `true` | Whether the rule is eligible for evaluation |
+| channelMappings | [DiscountRuleChannelMapping](#channel-mappings)[] \| null | No | - | External discount rule ID mappings per integration channel |
+
+> Fields with a default may be omitted from input; the parsed output always contains them with the default applied.
 
 ### Example
 
 ```json
 {
   "id": "disc_abc123xyz",
+  "createdAt": 1717100000000,
+  "updatedAt": 1717100000000,
   "locationId": "loc_downtown",
   "name": "Summer Sale 20% Off",
   "code": "SUMMER20",
-  "scope": "order",
-  "type": "percentage",
+  "scope": "ORDER",
+  "type": "PERCENTAGE",
   "value": 20,
   "currency": "USD",
-  "catalogScope": "all",
+  "catalogScope": "ALL",
+  "externalDiscountId": null,
   "minSubtotal": 50.00,
   "customerSegment": "loyalty_gold",
   "firstOrderOnly": false,
@@ -89,8 +104,13 @@ Defines discount configurations for orders.
   "effectiveFrom": 1717200000000,
   "effectiveTo": 1719878400000,
   "isActive": true,
-  "createdAt": 1717100000000,
-  "updatedAt": 1717100000000
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_square_main",
+      "businessIntegrationProvider": "SQUARE",
+      "externalDiscountId": "sq_disc_summer20"
+    }
+  ]
 }
 ```
 
@@ -101,11 +121,11 @@ Defines discount configurations for orders.
   "id": "disc_fixed_001",
   "name": "$10 Off First Order",
   "code": "WELCOME10",
-  "scope": "order",
-  "type": "fixed",
+  "scope": "ORDER",
+  "type": "FIXED",
   "value": 10.00,
   "currency": "USD",
-  "catalogScope": "all",
+  "catalogScope": "ALL",
   "minSubtotal": 25.00,
   "firstOrderOnly": true,
   "maxUsesPerCustomer": 1,
@@ -115,19 +135,19 @@ Defines discount configurations for orders.
 }
 ```
 
-### Category-Specific Discount Example
+### Catalog-Specific Discount Example
 
 ```json
 {
   "id": "disc_cat_001",
   "locationId": "loc_main",
-  "name": "Electronics 15% Off",
-  "scope": "category",
-  "type": "percentage",
+  "name": "Products 15% Off",
+  "scope": "ITEM",
+  "type": "PERCENTAGE",
   "value": 15,
   "currency": "USD",
-  "catalogScope": "category",
-  "externalDiscountId": "ext_promo_electronics",
+  "catalogScope": "PRODUCT",
+  "externalDiscountId": "ext_promo_products",
   "isStackable": true,
   "priority": 20,
   "effectiveFrom": 1717200000000,
@@ -136,23 +156,111 @@ Defines discount configurations for orders.
 }
 ```
 
-### Create Request Example
+### Channel Mappings
+
+`channelMappings` links a discount rule to the discount IDs it has in external integration platforms, one entry per integration channel (`DiscountRuleChannelMappingSchema`). The field is optional and nullable on the record; on update, `null` clears it.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID for this mapping |
+| businessIntegrationProvider | BusinessIntegrationProvider | Yes | Business integration provider for this mapping |
+| externalDiscountId | string | Yes | External discount rule ID for this specific channel |
+
+`BusinessIntegrationProvider` values: `SQUARE`, `TOAST`, `CLOVER`, `HUBSPOT`, `HIGHLEVEL`, `SALESFORCE`, `SHOPIFY`, `ETSY`, `ZOHO`, `ZOHO_BOOKINGS`, `ZOHO_COMMERCE`, `LIGHTSPEED`, `MEWS`, `CLOUDBEDS`, `STRIPE`, `OPENTABLE`, `UBER_EATS`, `WOLT`, `BOLT_FOOD`, `DOORDASH`, `ZEN_PLANNER`, `QUICKBOOKS_ONLINE`, `XERO`, `OTHER`.
+
+The top-level `externalDiscountId` field is a legacy single external identifier; `channelMappings` holds per-channel IDs.
+
+```json
+{
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_square_main",
+      "businessIntegrationProvider": "SQUARE",
+      "externalDiscountId": "sq_disc_summer20"
+    },
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_store",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalDiscountId": "gid://shopify/DiscountCodeNode/1057371"
+    }
+  ]
+}
+```
+
+### Create Request
+
+`CreateDiscountRuleSchema` accepts every [DiscountRule field](#fields) except `id`, `createdAt`, and `updatedAt`, with the same types, defaults, and constraints, plus an optional `placement` block:
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| placement | CreateDisplayOrderPlacement | No | Optional placement for display ordering (create only) |
+
+`placement` fields:
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| placementIntent.mode | `BEGINNING` \| `END` \| `KEEP_CURRENT` \| `BEFORE_ITEM` \| `AFTER_ITEM` \| `ABSOLUTE_INDEX` | Yes | Positioning mode |
+| anchorItemId | string \| null | No | Anchor item for relative positioning; required for `BEFORE_ITEM` / `AFTER_ITEM`, must be null or omitted otherwise |
+| absoluteIndex | integer \| null | No | Non-negative index for `ABSOLUTE_INDEX` mode; must be null or omitted otherwise |
+
+Only `name` and `value` are required. Omitted defaulted fields (`scope`, `type`, `currency`, `catalogScope`, `firstOrderOnly`, `isStackable`, `priority`, `isActive`) receive their defaults.
+
+#### Create Request Example
 
 ```json
 {
   "name": "Black Friday 30% Off",
   "code": "BLACKFRIDAY30",
-  "scope": "order",
-  "type": "percentage",
+  "scope": "ORDER",
+  "type": "PERCENTAGE",
   "value": 30,
   "minSubtotal": 100.00,
   "maxUses": 5000,
   "maxUsesPerCustomer": 1,
   "isStackable": false,
-  "priority": 100,
+  "priority": 0,
   "effectiveFrom": 1732348800000,
   "effectiveTo": 1732521600000,
-  "isActive": true
+  "isActive": true,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_square_main",
+      "businessIntegrationProvider": "SQUARE",
+      "externalDiscountId": "sq_disc_bf30"
+    }
+  ],
+  "placement": {
+    "placementIntent": { "mode": "BEGINNING" }
+  }
+}
+```
+
+### Update Request
+
+`UpdateDiscountRuleSchema` is a partial update:
+
+- **`id`** (string) is required: the unique identifier of the discount rule to update.
+- **Every other field is optional**, and **no defaults are applied**: an omitted field stays absent from the parsed payload, so it is left unchanged.
+- **Defaulted fields** (`scope`, `type`, `currency`, `catalogScope`, `firstOrderOnly`, `isStackable`, `priority`, `isActive`) accept a value but **not `null`**.
+- **Nullable fields** (`locationId`, `externalDiscountId`, `minSubtotal`, `customerSegment`, `maxUses`, `maxUsesPerCustomer`, `effectiveFrom`, `effectiveTo`, `channelMappings`) accept `null` to clear the stored value.
+- `name`, `code`, and `value` accept a value but not `null`.
+- **`placement` is not part of the update schema**: display placement is set on create only, and a `placement` key sent on update is stripped.
+
+#### Update Request Example
+
+```json
+{
+  "id": "disc_abc123xyz",
+  "value": 25,
+  "customerSegment": null,
+  "effectiveTo": null,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_square_main",
+      "businessIntegrationProvider": "SQUARE",
+      "externalDiscountId": "sq_disc_summer25"
+    }
+  ]
 }
 ```
 
@@ -177,10 +285,10 @@ Defines discount configurations for orders.
 │      - Check customerSegment match                                  │
 │      - Check firstOrderOnly restriction                             │
 │      - Check maxUsesPerCustomer limit                               │
+│      - Check catalogScope matches the item's catalog family         │
 │                                                                      │
 │   3. Sort by Priority                                               │
-│      - Higher priority discounts applied first                      │
-│      - Same priority: order by createdAt                            │
+│      - Lower priority values are evaluated first                    │
 │                                                                      │
 │   4. Apply Discounts                                                │
 │      - If isStackable = false, only one discount applies            │
@@ -215,7 +323,8 @@ Defines discount configurations for orders.
 │   SCOPE APPLICATION                                                 │
 │   - ORDER: Applied to entire order subtotal                        │
 │   - ITEM: Applied to specific item(s)                              │
-│   - CATEGORY: Applied to items in specific category                │
+│   - SHIPPING: Applied to the shipping amount                       │
+│   - SET: Applied to a set                                          │
 │                                                                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -231,7 +340,7 @@ Defines discount configurations for orders.
 │   ┌─────────────────────────────────────────────────────────────┐  │
 │   │ Order Subtotal: $100                                         │  │
 │   │                                                              │  │
-│   │ Discount A (priority 10): 20% off = $20                     │  │
+│   │ Discount A (priority 0): 20% off = $20                      │  │
 │   │ Discount B (priority 5): $15 off = $15  ← NOT APPLIED       │  │
 │   │                                                              │  │
 │   │ Final: $100 - $20 = $80                                     │  │
@@ -241,7 +350,7 @@ Defines discount configurations for orders.
 │   ┌─────────────────────────────────────────────────────────────┐  │
 │   │ Order Subtotal: $100                                         │  │
 │   │                                                              │  │
-│   │ Discount A (priority 10): 20% off = $20                     │  │
+│   │ Discount A (priority 0): 20% off = $20                      │  │
 │   │ Discount B (priority 5): $15 off = $15  ← APPLIED           │  │
 │   │                                                              │  │
 │   │ Final: $100 - $20 - $15 = $65                               │  │
@@ -254,7 +363,7 @@ Defines discount configurations for orders.
 
 ## Validation Rules
 
-The schema includes built-in validation:
+`DiscountRuleSchema` includes built-in refinements:
 
 ### Percentage Value Limit
 
@@ -262,7 +371,7 @@ The schema includes built-in validation:
 {
   "rule": "percentage_value_limit",
   "when": {
-    "type": "percentage",
+    "type": "PERCENTAGE",
     "value": { "greaterThan": 100 }
   },
   "error": "value cannot exceed 100 for percentage discounts"
@@ -271,15 +380,20 @@ The schema includes built-in validation:
 
 ### Date Range Validation
 
+Checked only when both `effectiveFrom` and `effectiveTo` are non-null.
+
 ```json
 {
   "rule": "effective_date_range",
   "when": {
-    "effectiveTo": { "lessThanField": "effectiveFrom" }
+    "effectiveFrom": { "notNull": true },
+    "effectiveTo": { "notNull": true, "lessThanField": "effectiveFrom" }
   },
   "error": "effectiveTo must be greater than or equal to effectiveFrom"
 }
 ```
+
+> **Note:** These two refinements are defined on `DiscountRuleSchema`. `CreateDiscountRuleSchema` and `UpdateDiscountRuleSchema` are derived from it with `.omit()`, which in Zod 4 drops object-level refinements, so core-js does not apply these two checks when parsing create or update payloads. Clients should still respect them.
 
 ### Field Constraints
 
@@ -287,14 +401,19 @@ The schema includes built-in validation:
 |-------|------------|
 | name | 1-100 characters |
 | currency | Exactly 3 characters (ISO 4217) |
-| value | Non-negative number |
+| value | Non-negative number; at most 100 when `type` is `PERCENTAGE` |
+| minSubtotal | Non-negative number or null |
 | priority | Non-negative integer |
-| maxUses | Positive integer |
-| maxUsesPerCustomer | Positive integer |
+| maxUses | Positive integer or null |
+| maxUsesPerCustomer | Positive integer or null |
+| effectiveFrom | Non-negative integer or null |
+| effectiveTo | Non-negative integer or null; not before `effectiveFrom` |
 
 ---
 
 ## Enums
+
+Enum values are sent on the wire exactly as shown (upper case).
 
 ### DiscountScope
 
@@ -302,7 +421,8 @@ The schema includes built-in validation:
 |-------|-------------|
 | ORDER | Applied to entire order subtotal |
 | ITEM | Applied to specific item(s) |
-| CATEGORY | Applied to items in specific category |
+| SHIPPING | Applied to the shipping amount |
+| SET | Applied to a set |
 
 ### DiscountType
 
@@ -315,56 +435,40 @@ The schema includes built-in validation:
 
 | Value | Description |
 |-------|-------------|
-| ALL | Applies to all catalog items |
-| CATEGORY | Applies to specific category items |
-| ITEM | Applies to specific items only |
+| ALL | All catalog families |
+| MENU | Menu catalog items |
+| PRODUCT | Product catalog items |
+| SERVICE | Service catalog items |
+| SET | Set catalog items |
 
 ---
 
 ## Query Options
 
+core-js defines a filter interface for discount rule queries (`DiscountRuleFilters`); it does not define sorting or pagination types.
+
 ### Filters
 
 | Field | Type | Description |
 |-------|------|-------------|
-| search | string | Text search across name and code |
-| locationId | string | Filter by business location |
+| search | string | Text search across discount name and code |
+| locationId | string | Filter by business location ID |
 | code | string | Filter by discount code |
-| scope | enum | Filter by discount scope |
-| type | enum | Filter by discount type |
-| catalogScope | enum | Filter by catalog scope |
+| scope | [DiscountScope](#discountscope) | Filter by discount scope |
+| type | [DiscountType](#discounttype) | Filter by discount type |
+| catalogScope | [DiscountCatalogScope](#discountcatalogscope) | Filter by catalog scope |
 | isStackable | boolean | Filter by stackable status |
 | isActive | boolean | Filter by active status |
 
-### Sorting
-
-| Field | Values | Description |
-|-------|--------|-------------|
-| field | name, priority, value, createdAt | Field to sort by |
-| direction | asc, desc | Sort direction |
-
-### Pagination
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| page | integer | Yes | Page number (1-indexed) |
-| pageSize | integer | Yes | Items per page |
+All filter fields are optional.
 
 ### Query Example
 
 ```json
 {
-  "page": 1,
-  "pageSize": 20,
-  "filters": {
-    "isActive": true,
-    "scope": "order",
-    "type": "percentage"
-  },
-  "sorting": {
-    "field": "priority",
-    "direction": "desc"
-  }
+  "isActive": true,
+  "scope": "ORDER",
+  "type": "PERCENTAGE"
 }
 ```
 
@@ -377,32 +481,35 @@ The schema includes built-in validation:
 │                    DISCOUNT RULE RELATIONSHIPS                       │
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                      │
-│   ┌──────────────────┐                                              │
-│   │     Location     │                                              │
-│   │   (optional)     │                                              │
-│   └────────┬─────────┘                                              │
-│            │ N:1                                                     │
-│            ▼                                                         │
-│   ┌──────────────────┐         ┌──────────────────┐                │
-│   │   DiscountRule   │         │   DisplayOrder   │                │
-│   │                  │         │    Placement     │                │
-│   │  - name          │────────►│   (optional)     │                │
-│   │  - code          │  has    │                  │                │
-│   │  - scope         │         │  - displayOrder  │                │
-│   │  - type          │         │  - section       │                │
-│   │  - value         │         └──────────────────┘                │
+│   ┌──────────────────┐         ┌──────────────────────────┐        │
+│   │     Location     │         │   Business Integration   │        │
+│   │   (optional)     │         │      Configuration       │        │
+│   └────────┬─────────┘         └────────────┬─────────────┘        │
+│            │ N:1                            │ channelMappings[]    │
+│            ▼                                ▼                      │
+│   ┌──────────────────┐         ┌──────────────────────────┐        │
+│   │   DiscountRule   │         │   DisplayOrder Placement │        │
+│   │                  │         │   (create only, optional)│        │
+│   │  - name          │────────►│                          │        │
+│   │  - code          │  has    │  - placementIntent.mode  │        │
+│   │  - scope         │         │  - anchorItemId          │        │
+│   │  - type          │         │  - absoluteIndex         │        │
+│   │  - value         │         └──────────────────────────┘        │
 │   │  - priority      │                                              │
+│   │  - channel-      │                                              │
+│   │    Mappings[]    │                                              │
 │   └────────┬─────────┘                                              │
 │            │                                                         │
 │            │ applied to                                              │
 │            ▼                                                         │
-│   ┌──────────────────┐                                              │
-│   │      Order       │                                              │
-│   │                  │                                              │
-│   │  - subtotal      │                                              │
-│   │  - discounts[]   │                                              │
-│   │  - total         │                                              │
-│   └──────────────────┘                                              │
+│   ┌──────────────────────────┐                                      │
+│   │      Order pricing       │                                      │
+│   │                          │                                      │
+│   │  - subtotal              │                                      │
+│   │  - appliedDiscounts[]    │                                      │
+│   │  - totalDiscountAmount   │                                      │
+│   │  - total                 │                                      │
+│   └──────────────────────────┘                                      │
 │                                                                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -411,9 +518,10 @@ The schema includes built-in validation:
 
 | From | To | Relationship | Description |
 |------|----|--------------|-------------|
-| DiscountRule | Location | N:1 | Optional location-specific discount |
-| DiscountRule | DisplayOrderPlacement | 1:1 | Optional UI display ordering |
-| DiscountRule | Order | N:N | Discounts applied to orders |
+| DiscountRule | Location | N:1 | Optional location-specific discount (`locationId`) |
+| DiscountRule | Business integration configuration | N:N | Per-channel external IDs via `channelMappings` |
+| DiscountRule | DisplayOrderPlacement | 1:1 | Optional UI display ordering, set on create only |
+| DiscountRule | Order pricing | N:N | Discounts applied to orders are captured as `AppliedDiscount` entries in `appliedDiscounts[]`, referencing the rule via `discountRuleId` |
 
 ---
 
@@ -421,7 +529,7 @@ The schema includes built-in validation:
 
 ### Discount Configuration
 
-1. **Set meaningful priorities** - Use priority to control which discounts apply first. Higher priority discounts are evaluated before lower ones.
+1. **Set meaningful priorities** - Use priority to control the evaluation order. Lower priority values are evaluated first.
 
 2. **Use minSubtotal wisely** - Set minimum subtotal requirements to protect margins on small orders.
 
@@ -441,7 +549,7 @@ The schema includes built-in validation:
 
 8. **Use unique codes** - Ensure promo codes are unique and memorable for marketing campaigns.
 
-9. **Track external IDs** - Use externalDiscountId to correlate with external promotion management systems.
+9. **Track external IDs per channel** - Use channelMappings to correlate a rule with its discount ID in each integration channel; externalDiscountId is a legacy single identifier.
 
 10. **Segment effectively** - Use customerSegment to target discounts to specific customer groups.
 
@@ -452,6 +560,8 @@ The schema includes built-in validation:
 12. **Monitor usage** - Track usage against maxUses to know when promotions are exhausted.
 
 13. **Review expired discounts** - Periodically review and clean up expired discounts.
+
+14. **Send only changed fields on update** - Update payloads apply no defaults; send `null` only for nullable fields you intend to clear.
 
 ---
 
@@ -471,5 +581,6 @@ The schema includes built-in validation:
 | Site-wide sale | scope: ORDER, isStackable: false |
 | Promo code | code: "SAVE10", maxUsesPerCustomer: 1 |
 | First order | firstOrderOnly: true, maxUsesPerCustomer: 1 |
-| Category sale | scope: CATEGORY, catalogScope: CATEGORY |
+| Product catalog sale | scope: ITEM, catalogScope: PRODUCT |
+| Free/discounted shipping | scope: SHIPPING |
 | VIP discount | customerSegment: "vip", isStackable: true |

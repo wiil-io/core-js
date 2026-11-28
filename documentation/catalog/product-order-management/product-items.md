@@ -1,19 +1,21 @@
 # Product Items Domain
 
-This document provides comprehensive documentation for the Product Items domain, covering categories, products, attribute definitions, and channel mappings.
+This document covers the Product Items domain: categories, products, attribute bindings and values, and channel mappings. Product variants and variant axes are documented in [Product Variants & Axes](./product-variants.md); the read-optimized product representation is documented in [Product Catalog](./product-catalog.md).
 
 ## Table of Contents
 
 1. [Overview](#overview)
 2. [Enums](#enums)
-3. [AttributeDef](#attributedef)
-4. [ProductCategory](#productcategory)
-5. [BusinessProduct](#businessproduct)
-6. [Channel Mappings](#channel-mappings)
-7. [Catalog Schemas](#catalog-schemas)
-8. [Query Options](#query-options)
-9. [Relationships](#relationships)
-10. [Usage Examples](#usage-examples)
+3. [Catalog Draft State](#catalog-draft-state)
+4. [Attribute Bindings and Values](#attribute-bindings-and-values)
+5. [ProductCategory](#productcategory)
+6. [BusinessProduct](#businessproduct)
+7. [Display Placement](#display-placement)
+8. [Channel Mappings](#channel-mappings)
+9. [Query Filters](#query-filters)
+10. [Relationships](#relationships)
+11. [Usage Examples](#usage-examples)
+12. [Best Practices](#best-practices)
 
 ---
 
@@ -21,40 +23,30 @@ This document provides comprehensive documentation for the Product Items domain,
 
 The Product Items domain provides the foundational schemas for organizing and managing retail products:
 
-- **AttributeDef** - Organization-level attribute definitions for custom product specifications
-- **ProductCategory** - Hierarchical groupings with attribute bindings and channel mappings
-- **BusinessProduct** - Individual products with full pricing, inventory, shipping, and tax configuration
-- **Channel Mappings** - External platform synchronization for multi-channel commerce
+- **ProductCategory** - Hierarchical groupings with attribute bindings, default axes, channel mappings, and business rules
+- **BusinessProduct** - Individual products with pricing, classification, inventory settings, shipping, and tax configuration
+- **CategoryAttributeBinding / ProductAttributeValue** - Building blocks that link categories and products to attribute definitions
+- **Channel Mappings** - Links to external IDs on connected business integrations (e.g., Shopify, Square)
+
+**SKU-level data lives on variants.** SKU, barcode, stock quantity, low-stock threshold, weight, and dimensions are set on each [ProductVariant](./product-variants.md#productvariant), not on the product. Every product has at least one variant.
 
 ### Key Features
 
 - Nested category hierarchy with parent-child relationships
-- Custom attribute system with type validation
-- Multi-channel synchronization for Shopify, Amazon, etc.
-- Advanced inventory management with reorder points and supplier tracking
+- Category-level attribute bindings and product-level attribute values
+- Multi-channel synchronization through business integration channel mappings
+- Product-level inventory settings (tracking flag, reorder point, lead time, supplier)
 - Tax and shipping class integration
 - Product tagging and search optimization
+- Free-form `metadata` and read-only working-draft state (`draft`) on categories and products
 
 ---
 
 ## Enums
 
-### AttributeDefType
-
-Determines the data type of attribute values.
-
-| Value | Description |
-|-------|-------------|
-| string | Text value |
-| number | Numeric value |
-| boolean | True/false value |
-| enum | Constrained to allowed values |
-| date | Date value |
-| url | URL value |
-
 ### CategoryLocationScope
 
-Determines whether category is inherited or local.
+Determines whether a category is inherited or local.
 
 | Value | Description |
 |-------|-------------|
@@ -63,7 +55,7 @@ Determines whether category is inherited or local.
 
 ### BarcodeFormat
 
-Supported barcode formats for product identifiers.
+Supported barcode formats for variant barcodes.
 
 | Value | Description |
 |-------|-------------|
@@ -76,66 +68,52 @@ Supported barcode formats for product identifiers.
 | ITF_14 | Interleaved 2 of 5 for shipping |
 | QR | Quick Response 2D code |
 
+### CatalogItemDraftState
+
+See [Catalog Draft State](#catalog-draft-state).
+
+| Value | Description |
+|-------|-------------|
+| CREATED | The item was created in the draft and is not live until the draft is published |
+| UPDATED | The item is live; the draft holds its pending content |
+| DELETED | The item is live; publishing the draft deletes it |
+
 ---
 
-## AttributeDef
+## Catalog Draft State
 
-Organization-level attribute definitions for products. Categories bind to these definitions, and products store values.
-
-### Schema Definition
-
-| Field | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| id | string | Yes | auto-generated | Unique identifier |
-| name | string | Yes | - | Attribute name (e.g., "Voltage", "Warranty Months") |
-| slug | string | Yes | - | URL-friendly slug for filtering and API queries |
-| type | enum | Yes | - | Attribute value type (AttributeDefType) |
-| unit | string | No | null | Unit of measurement (e.g., "V", "kg", "cm") |
-| enumValues | array | No | null | Allowed values for enum type |
-| isActive | boolean | No | true | Whether attribute definition is active |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
-
-### CategoryAttributeBinding
-
-Links categories to attribute definitions.
-
-| Field | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| attributeDefId | string | Yes | - | Reference to AttributeDef.id |
-| required | boolean | No | false | Whether attribute is required for products |
-| displayOrder | integer | No | 0 | Display order in category |
-
-### ProductAttributeValue
-
-Stores actual attribute values for products.
+Categories, products, variants, and variant axes (as well as product sets and pricing rules) may carry a pending change from a working draft. Responses expose only its state through the `draft` field (`CatalogItemDraftStatus`):
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| attributeDefId | string | Yes | Reference to AttributeDef.id |
-| value | string/number/boolean | Yes | Attribute value (type must match AttributeDef.type) |
+| state | enum | Yes | `CREATED`, `UPDATED`, or `DELETED` (see [CatalogItemDraftState](#catalogitemdraftstate)) |
 
-### Example
+`draft` is read-only: it is `null` or absent when the item has no pending change, and it is omitted from the create and update schemas.
 
-```json
-{
-  "name": "Voltage",
-  "slug": "voltage",
-  "type": "number",
-  "unit": "V",
-  "isActive": true
-}
-```
+---
 
-```json
-{
-  "name": "Material",
-  "slug": "material",
-  "type": "enum",
-  "enumValues": ["Cotton", "Polyester", "Silk", "Wool"],
-  "isActive": true
-}
-```
+## Attribute Bindings and Values
+
+These schemas reference attribute definitions by ID. The attribute definition records themselves are not part of core-js.
+
+### CategoryAttributeBinding
+
+Links a category to an attribute definition with category-specific settings.
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| attributeDefId | string | Yes | - | Attribute definition ID |
+| required | boolean | No | false | Whether the attribute is required for products in this category |
+| displayOrder | integer | No | 0 | Display order for this attribute in the category (lower = first) |
+
+### ProductAttributeValue
+
+Stores an attribute value on a product.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| attributeDefId | string | Yes | Attribute definition ID |
+| value | string \| number \| boolean | Yes | Attribute value; its type should match the attribute definition |
 
 ---
 
@@ -148,48 +126,49 @@ Categories organize products into a hierarchical structure with support for attr
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| productRevisionId | string \| null | No | null | Version control for category changes |
-| parentId | string | No | null | Parent category ID for nested hierarchy |
-| name | string | Yes | - | Category name (min 1 character) |
-| slug | string | No | null | URL-friendly slug for SEO and deep linking |
-| description | string | No | null | Category description |
-| channelMappings | array | No | null | Per-channel external category ID mappings |
-| iconId | string | No | null | Icon image ID for navigation menus |
-| heroImageId | string | No | null | Hero/banner image ID for landing pages |
-| displayOrder | integer | No | null | Display order in catalog |
-| isDefault | boolean | No | false | Whether this is the default category |
-| attributeBindings | array | No | null | Attribute bindings for products in this category |
-| defaultAxisIds | array | No | null | Default variant axis IDs (e.g., Size, Color) |
-| defaultChannelIds | array | No | null | Default channel IDs for products |
-| taxClassId | string | No | null | Tax class ID for products |
-| targetMargin | number | No | null | Target profit margin (0-1) |
-| ageRestricted | boolean | No | null | Whether products are age-restricted |
-| requireImage | boolean | No | null | Whether products must have an image |
-| locationScope | enum | No | null | Location inheritance scope |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
+| parentId | string \| null | No | - | Parent category ID for nested hierarchy; null for root categories |
+| name | string | Yes | - | Category name; trimmed, at least 1 character after trimming |
+| slug | string \| null | No | - | URL-friendly slug for SEO and deep linking (min 1 character when set) |
+| description | string \| null | No | - | Category description |
+| channelMappings | [ProductCategoryChannelMapping](#productcategorychannelmapping)[] \| null | No | - | Per-integration external category ID mappings |
+| iconId | string \| null | No | - | Icon image ID for navigation menus |
+| heroImageId | string \| null | No | - | Hero/banner image ID for landing pages |
+| displayOrder | integer \| null | No | - | Display order in catalog (lower = first) |
+| isDefault | boolean | No | false | Whether this is the default category for uncategorized products |
+| attributeBindings | [CategoryAttributeBinding](#categoryattributebinding)[] \| null | No | - | Attribute bindings for products in this category |
+| defaultAxisIds | string[] \| null | No | - | Default [variant axis](./product-variants.md#variantaxis) IDs (e.g., Size, Color) |
+| defaultChannelIds | string[] \| null | No | - | Default channel IDs inherited by products in this category |
+| taxClassId | string \| null | No | - | Tax class ID for products in this category |
+| targetMargin | number \| null | No | - | Target profit margin, 0 to 1 |
+| ageRestricted | boolean \| null | No | - | Whether products in this category are age-restricted |
+| requireImage | boolean \| null | No | - | Whether products must have an image before publishing |
+| locationScope | [CategoryLocationScope](#categorylocationscope) \| null | No | - | Location inheritance scope |
+| metadata | object \| null | No | - | Free-form key/value metadata |
+| draft | [CatalogItemDraftStatus](#catalog-draft-state) \| null | No | - | Pending draft change state (read-only) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`
 
-Adds: `placement` (optional) for display ordering.
+Adds: `placement` (optional, see [Display Placement](#display-placement)).
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All create fields are optional; `id` is required. Omitted fields are left unchanged; no defaults are applied. `placement` is also accepted.
 
-### ProductCategoryWithDescendants
+### Validation Rules
 
-Extended schema for hierarchical queries:
+| Rule | Error Message |
+|------|---------------|
+| name is trimmed and has minimum length 1 | "Category name is required" |
+| slug minimum length 1 (when set) | Minimum length validation |
+| targetMargin between 0 and 1 | Range validation |
+| displayOrder is an integer | Integer validation |
+| channelMappings use the business integration shape | Legacy `channelId` mappings are rejected |
 
-| Field | Type | Description |
-|-------|------|-------------|
-| descendants | array | Nested descendant categories |
-| descendantIds | array | Flattened list of descendant category IDs |
-| descendantCount | integer | Total number of descendants |
-
-### Example
+### Create Example
 
 ```json
 {
@@ -197,21 +176,60 @@ Extended schema for hierarchical queries:
   "slug": "electronics",
   "description": "Smartphones, laptops, and accessories",
   "parentId": null,
-  "displayOrder": 1,
   "attributeBindings": [
     { "attributeDefId": "attr_voltage_id", "required": false, "displayOrder": 1 },
     { "attributeDefId": "attr_warranty_id", "required": true, "displayOrder": 2 }
   ],
   "defaultAxisIds": ["axis_color_id", "axis_storage_id"],
-  "defaultChannelIds": ["channel_web_id", "channel_amazon_id"],
+  "defaultChannelIds": ["channel_web_id"],
   "taxClassId": "tax_electronics_id",
   "targetMargin": 0.35,
   "ageRestricted": false,
   "requireImage": true,
+  "placement": { "placementIntent": { "mode": "END" } },
   "channelMappings": [
-    { "channelId": "shopify", "externalCategoryId": "gid://shopify/Collection/123" },
-    { "channelId": "amazon", "externalCategoryId": "Electronics_Node" }
-  ]
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalCategoryId": "gid://shopify/Collection/123"
+    }
+  ],
+  "metadata": { "importedFrom": "shopify" }
+}
+```
+
+### Response Example
+
+```json
+{
+  "id": "cat_electronics",
+  "parentId": null,
+  "name": "Electronics",
+  "slug": "electronics",
+  "description": "Smartphones, laptops, and accessories",
+  "displayOrder": 3,
+  "isDefault": false,
+  "attributeBindings": [
+    { "attributeDefId": "attr_voltage_id", "required": false, "displayOrder": 1 },
+    { "attributeDefId": "attr_warranty_id", "required": true, "displayOrder": 2 }
+  ],
+  "defaultAxisIds": ["axis_color_id", "axis_storage_id"],
+  "taxClassId": "tax_electronics_id",
+  "targetMargin": 0.35,
+  "ageRestricted": false,
+  "requireImage": true,
+  "locationScope": null,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalCategoryId": "gid://shopify/Collection/123"
+    }
+  ],
+  "metadata": { "importedFrom": "shopify" },
+  "draft": { "state": "UPDATED" },
+  "createdAt": 1760000000000,
+  "updatedAt": 1760000000000
 }
 ```
 
@@ -219,118 +237,139 @@ Extended schema for hierarchical queries:
 
 ## BusinessProduct
 
-Represents individual products with complete details for ordering, inventory, shipping, and multi-channel commerce.
+Represents an individual product with details for ordering, inventory settings, shipping, tax, and multi-channel commerce. SKU, barcode, stock, and physical attributes are set on the product's [variants](./product-variants.md#productvariant).
 
 ### Schema Definition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| productRevisionId | string \| null | No | null | Version control for product changes |
-| channelMappings | array | No | null | Per-channel product ID mappings |
+| channelMappings | [ProductChannelMapping](#productchannelmapping)[] \| null | No | - | Per-integration external product ID mappings |
 | name | string | Yes | - | Product name (min 1 character) |
-| description | string | No | null | Detailed product description |
-| imageUrl | string (URL) | No | null | Primary image URL |
-| imageUrls | array (URLs) | No | null | Product gallery image URLs |
-| tags | array | No | null | Product tags for search and filtering |
-| price | number | Yes | - | Base price (>= 0) |
-| cost | number | No | null | Cost of goods for margin calculation |
-| compareAtPrice | number | No | null | Original price for sale display |
-| sku | string | No | null | Stock Keeping Unit identifier |
-| skuPattern | string | No | null | SKU template for variant generation |
-| barcode | string | No | null | Product barcode |
-| barcodeFormat | enum | No | null | Barcode format (BarcodeFormat enum) |
-| isAlcoholic | boolean | No | false | Whether product is alcoholic |
-| categoryId | string | Yes | - | Parent category reference |
-| category | object | No | null | Populated ProductCategory object |
-| brand | string | No | null | Product brand name |
-| brandId | string | No | null | Product brand ID |
-| trackInventory | boolean | No | false | Whether inventory tracking is enabled |
-| stockQuantity | integer | No | null | Current available stock quantity |
-| lowStockThreshold | integer | No | null | Low inventory alert threshold |
-| stockedAt | number | No | null | Unix timestamp when stock was last updated |
-| reorderPoint | integer | No | null | Inventory threshold for replenishment |
-| leadTime | integer | No | null | Supplier lead time in days |
-| supplierId | string | No | null | Preferred supplier ID |
-| weight | number | No | null | Product weight for shipping |
-| dimensions | object | No | null | Physical dimensions |
-| shippingClassId | string | No | null | Shipping class ID |
-| HSCode | string | No | null | Harmonized System Code for customs |
-| taxRuleIds | array | No | null | Tax rule IDs (overrides category) |
-| attributes | array | No | null | Product attribute values |
-| isActive | boolean | No | true | Whether product is available for sale |
-| displayOrder | integer | No | null | Display order in category |
-| orderCount | integer | No | null | Total orders (all time) - read-only |
-| recentOrderCount | integer | No | null | Orders in last 30 days - read-only |
-| lastOrderedAt | number | No | null | Unix timestamp of last order - read-only |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
-
-### Dimensions Object
-
-| Field | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| length | number | Yes | - | Product length (positive) |
-| width | number | Yes | - | Product width (positive) |
-| height | number | Yes | - | Product height (positive) |
-| unit | enum | No | "inches" | Measurement unit: "inches" or "cm" |
+| description | string \| null | No | - | Detailed product description |
+| imageUrl | string (URL) \| null | No | - | Primary image URL |
+| imageUrls | string (URL)[] \| null | No | - | Product gallery image URLs |
+| tags | string[] \| null | No | - | Product tags for search and filtering |
+| price | number | Yes | - | Base price (>= 0); variants without their own price inherit it |
+| cost | number \| null | No | - | Cost of goods for margin calculation (>= 0) |
+| compareAtPrice | number \| null | No | - | Original price for sale/strikethrough display (>= 0) |
+| skuPattern | string \| null | No | - | SKU template for generating variant SKUs (e.g., `PROD-{size}-{color}`) |
+| barcodeFormat | [BarcodeFormat](#barcodeformat) \| null | No | - | Barcode format used for variant barcodes |
+| isAlcoholic | boolean \| null | No | false | Whether the product is alcoholic (triggers age verification) |
+| requiresAmount | boolean | No | false | The amount is entered at the time of sale: `price` stays 0 and the merchant confirms the amount on each order. Applies to the product as a whole, not per variant |
+| categoryId | string | Yes | - | Category this product belongs to |
+| category | [ProductCategory](#productcategory) \| null | No | - | Resolved category (read-only) |
+| brand | string \| null | No | - | Brand or manufacturer name |
+| brandId | string \| null | No | - | Brand ID |
+| trackInventory | boolean | No | false | Whether inventory tracking is enabled; when true, variant stock quantities are enforced |
+| stockedAt | integer \| null | No | - | Unix timestamp (seconds) when stock was last received or updated |
+| reorderPoint | integer \| null | No | - | Inventory threshold that should trigger replenishment (>= 0) |
+| leadTime | integer \| null | No | - | Supplier lead time in days (>= 0) |
+| supplierId | string \| null | No | - | Preferred supplier ID |
+| shippingClassId | string \| null | No | - | Shipping class ID |
+| HSCode | string \| null | No | - | Harmonized System Code for customs |
+| attributes | [ProductAttributeValue](#productattributevalue)[] \| null | No | - | Product attribute values |
+| taxRuleIds | string[] \| null | No | - | Tax rule IDs (override category tax settings) |
+| isActive | boolean | No | true | Whether the product is available for sale |
+| displayOrder | integer \| null | No | - | Display order within its category |
+| orderCount | integer \| null | No | - | Total orders, all time (>= 0, read-only) |
+| recentOrderCount | integer \| null | No | - | Orders in the last 30 days (>= 0, read-only) |
+| lastOrderedAt | integer \| null | No | - | Unix timestamp of the last order (> 0, read-only) |
+| metadata | object \| null | No | - | Free-form key/value metadata |
+| draft | [CatalogItemDraftStatus](#catalog-draft-state) \| null | No | - | Pending draft change state (read-only) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`, `category`, `orderCount`, `recentOrderCount`, `lastOrderedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `category`, `draft`, `orderCount`, `recentOrderCount`, `lastOrderedAt`
 
-Adds: `placement` (optional) for display ordering, and `variants` (**required**, at least one).
+`categoryId` remains required.
 
-Note: `categoryId` becomes optional for creation.
-
-**Required variants:** A product must be created with at least one variant. Each entry uses the ProductVariant create schema with `productId` omitted — the parent link is assigned by the server once the product is created.
+Adds:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| variants | array | Yes (min 1) | Variants to create with this product (each without `productId`) |
+| variants | array | Yes (min 1) | Variants to create with this product, each a [ProductVariant create payload](./product-variants.md#productvariant) without `productId`; the parent link is assigned by the server |
+| axisBindings | [ProductAxisBindingInput](#productaxisbindinginput)[] \| null | No | Variant axes that apply to this product, each with its display order on the product. Accepted only at creation |
+| placement | object | No | Position among the category's products (see [Display Placement](#display-placement)) |
+
+#### ProductAxisBindingInput
+
+Binds the product being created to an organization-level [variant axis](./product-variants.md#variantaxis).
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| axisId | string | Yes | - | Reference to `VariantAxis.id` |
+| displayOrder | integer | No | 0 | Display order for this axis on the product; lower numbers appear first |
 
 ### Create Response
 
-On success, product creation returns the ProductDisplay representation (`ProductDisplaySchema`) — the persisted product hydrated with its created `variants` (including resolved stock status), the computed `priceRange`, and `isVariantSelectable` — rather than the raw create payload.
+On success, product creation returns the [ProductDisplay](./product-catalog.md#productdisplay) representation: the persisted product with its created `variants` (each with a resolved `stockStatus`), the computed `priceRange`, and `isVariantSelectable`.
 
 ### Update Schema
 
-All fields optional except `id` (required). `variants` is not enforced on update.
+All create fields except `variants` and `axisBindings` are optional; `id` is required. Omitted fields are left unchanged; no defaults are applied. Variants and axis bindings are accepted only at creation; variants are then managed through the product variant schemas, not through a product update. `placement` is also accepted.
 
 ### Validation Rules
 
 | Rule | Error Message |
 |------|---------------|
 | name minimum length 1 | "Product name is required" |
-| price >= 0 | Non-negative validation |
-| variants minimum length 1 | "A product must have at least one variant" |
+| price, cost, compareAtPrice >= 0 | Non-negative validation |
+| imageUrl / imageUrls are URLs | Invalid URL |
+| reorderPoint, leadTime are non-negative integers | Integer / non-negative validation |
+| categoryId required on create | Required validation |
+| variants minimum length 1 (create) | "A product must have at least one variant" |
+| axisBindings[].axisId required; displayOrder is an integer (create) | Required / integer validation |
 
-### Create Example (with required variants)
+### Create Example
 
 ```json
 {
   "name": "Wireless Bluetooth Headphones",
+  "description": "Premium noise-cancelling wireless headphones with 30-hour battery life",
   "price": 149.99,
-  "categoryId": "category_electronics_id",
-  "isActive": true,
+  "categoryId": "cat_electronics",
+  "skuPattern": "WBH-2024-{color}",
+  "barcodeFormat": "UPC_A",
+  "trackInventory": true,
+  "requiresAmount": false,
+  "placement": { "placementIntent": { "mode": "BEGINNING" } },
+  "axisBindings": [
+    { "axisId": "axis_color_id", "displayOrder": 0 }
+  ],
   "variants": [
     {
       "axisValues": { "axis_color_id": "value_black_id" },
       "sku": "WBH-2024-BLK",
+      "barcode": "012345678901",
+      "stockQuantity": 150,
+      "lowStockThreshold": 20,
+      "weight": 0.55,
+      "dimensions": { "length": 8.5, "width": 7.0, "height": 3.5, "unit": "inches" },
       "isDefault": true
     },
     {
       "axisValues": { "axis_color_id": "value_white_id" },
-      "sku": "WBH-2024-WHT"
+      "sku": "WBH-2024-WHT",
+      "barcode": "012345678918",
+      "stockQuantity": 80,
+      "lowStockThreshold": 20,
+      "weight": 0.55,
+      "dimensions": { "length": 8.5, "width": 7.0, "height": 3.5, "unit": "inches" }
     }
   ]
 }
 ```
 
-### Example
+### Record Example
+
+A `BusinessProduct` record (without variants; see [ProductDisplay](./product-catalog.md#productdisplay) for the representation that includes them):
 
 ```json
 {
+  "id": "prod_wbh_2024",
   "name": "Wireless Bluetooth Headphones",
   "description": "Premium noise-cancelling wireless headphones with 30-hour battery life",
   "imageUrl": "https://cdn.example.com/products/wbh-2024-blk.jpg",
@@ -342,26 +381,24 @@ All fields optional except `id` (required). `variants` is not enforced on update
   "price": 149.99,
   "cost": 65.00,
   "compareAtPrice": 199.99,
-  "sku": "WBH-2024-BLK",
   "skuPattern": "WBH-2024-{color}",
-  "barcode": "012345678901",
   "barcodeFormat": "UPC_A",
-  "categoryId": "category_electronics_id",
+  "isAlcoholic": false,
+  "requiresAmount": false,
+  "categoryId": "cat_electronics",
+  "category": {
+    "id": "cat_electronics",
+    "name": "Electronics",
+    "isDefault": false,
+    "draft": null
+  },
   "brand": "AudioTech",
   "brandId": "brand_audiotech_id",
   "trackInventory": true,
-  "stockQuantity": 150,
-  "lowStockThreshold": 20,
+  "stockedAt": 1759900000,
   "reorderPoint": 50,
   "leadTime": 14,
   "supplierId": "supplier_audio_corp_id",
-  "weight": 0.55,
-  "dimensions": {
-    "length": 8.5,
-    "width": 7.0,
-    "height": 3.5,
-    "unit": "inches"
-  },
   "shippingClassId": "shipping_standard_id",
   "HSCode": "8518.30.20",
   "taxRuleIds": ["tax_electronics_id"],
@@ -370,143 +407,112 @@ All fields optional except `id` (required). `variants` is not enforced on update
     { "attributeDefId": "attr_connectivity_id", "value": "Bluetooth 5.2" }
   ],
   "channelMappings": [
-    { "channelId": "shopify", "externalProductId": "gid://shopify/Product/123", "externalCategoryId": "gid://shopify/Collection/456" },
-    { "channelId": "amazon", "externalProductId": "B0ABC123XYZ" }
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalProductId": "gid://shopify/Product/123",
+      "externalCategoryId": "gid://shopify/Collection/456"
+    },
+    {
+      "businessIntegrationConfigurationId": "bic_etsy_shop",
+      "businessIntegrationProvider": "ETSY",
+      "externalProductId": "1234567890",
+      "externalCategoryId": null
+    }
   ],
   "isActive": true,
-  "displayOrder": 1
+  "displayOrder": 1,
+  "orderCount": 412,
+  "recentOrderCount": 37,
+  "lastOrderedAt": 1759990000,
+  "metadata": { "vendor": "AudioTech Distribution" },
+  "draft": null,
+  "createdAt": 1750000000000,
+  "updatedAt": 1760000000000
 }
+```
+
+---
+
+## Display Placement
+
+Category and product create payloads accept an optional `placement` (`CreateDisplayOrderPlacement`) used to resolve `displayOrder` relative to siblings. Update payloads accept it as well.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| placementIntent.mode | enum | Yes | `BEGINNING`, `END`, `KEEP_CURRENT`, `BEFORE_ITEM`, `AFTER_ITEM`, `ABSOLUTE_INDEX` |
+| anchorItemId | string \| null | No | Sibling ID; required for `BEFORE_ITEM` / `AFTER_ITEM`, otherwise omit or null |
+| absoluteIndex | integer \| null | No | Zero-based index (>= 0); required for `ABSOLUTE_INDEX`, otherwise omit or null |
+
+```json
+{ "placementIntent": { "mode": "AFTER_ITEM" }, "anchorItemId": "prod_wbh_2024" }
 ```
 
 ---
 
 ## Channel Mappings
 
+Channel mappings link a record to its ID on a connected business integration. Every mapping carries the integration identity:
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID |
+| businessIntegrationProvider | enum | Yes | `BusinessIntegrationProvider` value, e.g. `SHOPIFY`, `SQUARE`, `ETSY`, `LIGHTSPEED`, `ZOHO_COMMERCE`, `OTHER` |
+
+plus the entity-specific external IDs below. Variant and variant axis mappings are documented in [Product Variants & Axes](./product-variants.md#channel-mappings).
+
 ### ProductCategoryChannelMapping
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| channelId | string | Yes | Platform identifier (e.g., "shopify", "amazon") |
-| externalCategoryId | string | Yes | Category ID in external platform |
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID |
+| businessIntegrationProvider | enum | Yes | Business integration provider |
+| externalCategoryId | string | Yes | Category ID in the external platform |
 
 ### ProductChannelMapping
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| channelId | string | Yes | Platform identifier |
-| externalProductId | string | Yes | Product ID in external platform |
-| externalCategoryId | string | No | Category ID in channel (for sync payloads) |
+| businessIntegrationConfigurationId | string | Yes | Business integration configuration ID |
+| businessIntegrationProvider | enum | Yes | Business integration provider |
+| externalProductId | string | Yes | Product ID in the external platform |
+| externalCategoryId | string \| null | No | Category ID in the external platform, if needed for sync payloads |
 
 ### Example
 
 ```json
 {
   "channelMappings": [
-    { "channelId": "shopify", "externalProductId": "gid://shopify/Product/123" },
-    { "channelId": "amazon", "externalProductId": "B0ABC123XYZ" },
-    { "channelId": "ebay", "externalProductId": "123456789012" }
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalProductId": "gid://shopify/Product/123",
+      "externalCategoryId": "gid://shopify/Collection/456"
+    },
+    {
+      "businessIntegrationConfigurationId": "bic_square_pos",
+      "businessIntegrationProvider": "SQUARE",
+      "externalProductId": "SQ_ITEM_789"
+    }
   ]
 }
 ```
 
 ---
 
-## Catalog Schemas
+## Query Filters
 
-### ProductCatalog
+core-js exports a filter interface for categories only. There is no filter interface for products in core-js.
 
-Represents a category with its list of products.
-
-| Field | Type | Description |
-|-------|------|-------------|
-| productCategory | ProductCategory | The category for this catalog section |
-| items | array | List of BusinessProduct objects |
-
-### BusinessProductCatalog
-
-Full catalog as array of ProductCatalog sections (one per category).
-
-```json
-[
-  {
-    "productCategory": {
-      "id": "cat_electronics",
-      "name": "Electronics",
-      "displayOrder": 1
-    },
-    "items": [
-      { "id": "prod_headphones", "name": "Wireless Headphones", "price": 129.99 }
-    ]
-  },
-  {
-    "productCategory": {
-      "id": "cat_clothing",
-      "name": "Clothing",
-      "displayOrder": 2
-    },
-    "items": [
-      { "id": "prod_polo", "name": "Classic Polo Shirt", "price": 39.99 }
-    ]
-  }
-]
-```
-
----
-
-## Query Options
-
-### AttributeDef Query Options
-
-**Filters:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| search | string | Text search across name/slug |
-| type | enum | Filter by attribute type |
-| isActive | boolean | Filter by active status |
-
-**Sorting Fields:** `name`, `slug`, `createdAt`
-
-### ProductCategory Query Options
-
-**Filters:**
+### ProductCategoryFilters
 
 | Field | Type | Description |
 |-------|------|-------------|
 | search | string | Text search across name/description |
-| parentId | string/null | Filter by parent category (null = root categories only) |
-| includeDescendants | boolean | Whether to include descendant categories |
-| locationScope | enum | Filter by location scope |
+| parentId | string \| null | Filter by parent category ID (null = root categories only) |
+| includeDescendants | boolean | Whether to include descendant categories in search |
+| locationScope | [CategoryLocationScope](#categorylocationscope) | Filter by location scope |
 | ageRestricted | boolean | Filter by age-restricted status |
-
-**Sorting Fields:** `name`, `displayOrder`, `createdAt`
-
-### BusinessProduct Query Options
-
-**Filters:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| search | string | Text search across name/description |
-| locationId | string | Filter by location |
-| categoryId | string | Filter by category |
-| isActive | boolean | Filter by active status |
-| brand | string | Filter by brand name |
-| brandId | string | Filter by brand ID |
-| trackInventory | boolean | Filter by inventory tracking status |
-| priceRange | object | Filter by price range { min, max } |
-| lowStock | boolean | Filter products at or below low stock threshold |
-| isAlcoholic | boolean | Filter by alcoholic status |
-| tags | array | Filter by tags |
-
-**Sorting Fields:** `name`, `price`, `createdAt`, `displayOrder`
-
-**Pagination:**
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| page | integer | Yes | Page number (1-indexed) |
-| pageSize | integer | Yes | Items per page |
 
 ---
 
@@ -517,46 +523,37 @@ Full catalog as array of ProductCatalog sections (one per category).
 │                    PRODUCT ITEMS STRUCTURE                       │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
-│   ┌─────────────────┐                                           │
-│   │  AttributeDef   │ (organization-level)                      │
-│   │                 │                                           │
-│   │  - name, slug   │                                           │
-│   │  - type, unit   │                                           │
-│   │  - enumValues   │                                           │
-│   └────────┬────────┘                                           │
-│            │                                                     │
-│            │ bound via CategoryAttributeBinding                  │
-│            ▼                                                     │
-│   ┌─────────────────┐                                           │
-│   │ ProductCategory │                                           │
-│   │                 │                                           │
-│   │  - parentId ───────────▶ ProductCategory (self-reference)   │
-│   │  - attributeBindings[]   │                                  │
-│   │  - defaultAxisIds[]      │                                  │
-│   │  - channelMappings[] ───▶ External Platforms                │
-│   └────────┬────────┘                                           │
-│            │                                                     │
-│            │ 1:N (categoryId)                                    │
-│            ▼                                                     │
-│   ┌─────────────────┐                                           │
-│   │ BusinessProduct │                                           │
-│   │                 │                                           │
-│   │  - attributes[] ────────▶ ProductAttributeValue             │
-│   │  - channelMappings[] ───▶ External Platforms                │
+│   ┌──────────────────────────┐                                  │
+│   │ ProductCategory          │                                  │
+│   │                          │                                  │
+│   │  - parentId ─────────────────▶ ProductCategory (self-ref)   │
+│   │  - attributeBindings[] ──────▶ CategoryAttributeBinding     │
+│   │  - defaultAxisIds[] ─────────▶ VariantAxis                  │
+│   │  - channelMappings[] ────────▶ External Platforms           │
+│   └────────────┬─────────────┘                                  │
+│                │                                                 │
+│                │ 1:N (categoryId)                                │
+│                ▼                                                 │
+│   ┌──────────────────────────┐                                  │
+│   │ BusinessProduct          │                                  │
+│   │                          │                                  │
+│   │  - attributes[] ─────────────▶ ProductAttributeValue        │
+│   │  - channelMappings[] ────────▶ External Platforms           │
 │   │  - taxRuleIds[]          │                                  │
-│   │  - supplierId ──────────▶ Supplier                          │
-│   │  - brandId ─────────────▶ Brand                             │
-│   └────────┬────────┘                                           │
-│            │                                                     │
-│            │ 1:N (productId)                                     │
-│            ▼                                                     │
-│   ┌─────────────────┐                                           │
-│   │ ProductVariant  │                                           │
-│   │                 │                                           │
-│   │  - axisValues   │                                           │
-│   │  - sku, price   │                                           │
-│   │  - stockQuantity│                                           │
-│   └─────────────────┘                                           │
+│   │  - supplierId ───────────────▶ Supplier                     │
+│   │  - brandId ──────────────────▶ Brand                        │
+│   └────────────┬─────────────┘                                  │
+│                │                                                 │
+│                │ 1:N (productId), at least one                   │
+│                ▼                                                 │
+│   ┌──────────────────────────┐                                  │
+│   │ ProductVariant           │                                  │
+│   │                          │                                  │
+│   │  - axisValues            │                                  │
+│   │  - sku, barcode, price   │                                  │
+│   │  - stockQuantity         │                                  │
+│   │  - weight, dimensions    │                                  │
+│   └──────────────────────────┘                                  │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -565,13 +562,13 @@ Full catalog as array of ProductCatalog sections (one per category).
 
 ## Usage Examples
 
-### Create Category with Attribute Bindings
+### Create Subcategory with Attribute Bindings
 
 ```json
 {
   "name": "Laptops",
   "slug": "laptops",
-  "parentId": "category_electronics_id",
+  "parentId": "cat_electronics",
   "description": "Portable computers for work and gaming",
   "attributeBindings": [
     { "attributeDefId": "attr_processor_id", "required": true, "displayOrder": 1 },
@@ -585,7 +582,7 @@ Full catalog as array of ProductCatalog sections (one per category).
 }
 ```
 
-### Create Product with All Features
+### Create Product with Variants
 
 ```json
 {
@@ -600,84 +597,80 @@ Full catalog as array of ProductCatalog sections (one per category).
   "price": 1999.99,
   "cost": 1400.00,
   "compareAtPrice": 2299.99,
-  "sku": "LAPTOP-PRO-001",
-  "barcode": "012345678901",
+  "skuPattern": "LAPTOP-PRO-{storage}",
   "barcodeFormat": "UPC_A",
-  "categoryId": "category_laptops_id",
+  "categoryId": "cat_laptops",
   "brand": "TechPro",
   "brandId": "brand_techpro_id",
   "trackInventory": true,
-  "stockQuantity": 50,
-  "lowStockThreshold": 10,
   "reorderPoint": 20,
   "leadTime": 21,
   "supplierId": "supplier_techpro_id",
-  "weight": 5.5,
-  "dimensions": { "length": 14.5, "width": 10.0, "height": 0.8, "unit": "inches" },
   "shippingClassId": "shipping_fragile_id",
   "HSCode": "8471.30.01",
   "taxRuleIds": ["tax_electronics_id"],
   "attributes": [
     { "attributeDefId": "attr_processor_id", "value": "Intel Core i9-13900HX" },
     { "attributeDefId": "attr_ram_id", "value": 32 },
-    { "attributeDefId": "attr_storage_id", "value": "1TB NVMe SSD" },
     { "attributeDefId": "attr_screen_size_id", "value": 15.6 }
   ],
   "channelMappings": [
-    { "channelId": "shopify", "externalProductId": "gid://shopify/Product/789" },
-    { "channelId": "amazon", "externalProductId": "B0XYZ789ABC" }
+    {
+      "businessIntegrationConfigurationId": "bic_shopify_main",
+      "businessIntegrationProvider": "SHOPIFY",
+      "externalProductId": "gid://shopify/Product/789"
+    }
   ],
-  "isActive": true
+  "metadata": { "launchCampaign": "back-to-school" },
+  "isActive": true,
+  "variants": [
+    {
+      "axisValues": { "axis_storage_id": "val_1tb" },
+      "sku": "LAPTOP-PRO-1TB",
+      "barcode": "012345678901",
+      "stockQuantity": 50,
+      "lowStockThreshold": 10,
+      "inventoryUnit": "each",
+      "weight": 5.5,
+      "dimensions": { "length": 14.5, "width": 10.0, "height": 0.8, "unit": "inches" },
+      "isDefault": true
+    },
+    {
+      "axisValues": { "axis_storage_id": "val_2tb" },
+      "sku": "LAPTOP-PRO-2TB",
+      "barcode": "012345678918",
+      "price": 2299.99,
+      "stockQuantity": 20,
+      "lowStockThreshold": 5,
+      "inventoryUnit": "each",
+      "weight": 5.5,
+      "dimensions": { "length": 14.5, "width": 10.0, "height": 0.8, "unit": "inches" }
+    }
+  ]
 }
 ```
 
-### Query Root Categories
+### Update Product
+
+Only the provided fields change; `variants` is not part of the update schema.
 
 ```json
 {
-  "page": 1,
-  "pageSize": 20,
-  "filters": {
-    "parentId": null
-  },
-  "sorting": {
-    "field": "displayOrder",
-    "direction": "asc"
-  }
+  "id": "prod_laptop_pro",
+  "price": 1899.99,
+  "tags": ["gaming", "laptop", "sale"],
+  "metadata": { "launchCampaign": "holiday" }
 }
 ```
 
-### Query Products by Tags
+### Filter Root Categories
+
+A `ProductCategoryFilters` value selecting root categories that are not age-restricted:
 
 ```json
 {
-  "page": 1,
-  "pageSize": 20,
-  "filters": {
-    "tags": ["gaming", "wireless"],
-    "isActive": true
-  },
-  "sorting": {
-    "field": "price",
-    "direction": "desc"
-  }
-}
-```
-
-### Query Alcoholic Products
-
-```json
-{
-  "page": 1,
-  "pageSize": 50,
-  "filters": {
-    "isAlcoholic": true,
-    "isActive": true
-  },
-  "sorting": {
-    "field": "name",
-    "direction": "asc"
-  }
+  "parentId": null,
+  "ageRestricted": false
 }
 ```
 
@@ -685,22 +678,22 @@ Full catalog as array of ProductCatalog sections (one per category).
 
 ## Best Practices
 
-1. **Use attribute definitions for specifications** - Create organization-level AttributeDefs for product specifications, then bind them to categories.
+1. **Build category hierarchy logically** - Use `parentId` to create a navigable category tree (e.g., Electronics > Computers > Laptops).
 
-2. **Build category hierarchy logically** - Use parentId to create a navigable category tree (e.g., Electronics > Computers > Laptops).
+2. **Bind attributes at the category level** - Use `attributeBindings` to declare which attributes products in a category carry, then store values in the product's `attributes`.
 
-3. **Maintain channel mappings** - Keep externalProductId and externalCategoryId synchronized with external platforms.
+3. **Maintain channel mappings** - Keep `externalProductId` and `externalCategoryId` synchronized with each business integration configuration.
 
-4. **Set reorder points for inventory** - Configure reorderPoint and leadTime for automated replenishment alerts.
+4. **Set reorder points for inventory** - Configure `reorderPoint` and `leadTime` for replenishment alerts; stock quantities themselves live on variants.
 
-5. **Use SKU patterns for variants** - Define skuPattern templates to auto-generate variant SKUs consistently.
+5. **Use SKU patterns for variants** - Define `skuPattern` templates to generate variant SKUs consistently.
 
 6. **Include cost for margin analysis** - Track cost of goods to calculate profitability per product.
 
 7. **Use tags for discovery** - Add relevant tags to improve search and enable faceted navigation.
 
-8. **Configure shipping attributes** - Include weight, dimensions, and shippingClassId for accurate shipping calculations.
+8. **Configure shipping attributes** - Set `shippingClassId` on the product and `weight` / `dimensions` on each variant for accurate shipping calculations.
 
 9. **Set HSCode for international sales** - Required for customs and international shipping compliance.
 
-10. **Mark alcoholic products** - Set isAlcoholic to trigger age verification in order flows.
+10. **Mark alcoholic products** - Set `isAlcoholic` to trigger age verification in order flows.

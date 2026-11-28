@@ -1,6 +1,6 @@
 # Modifiers Domain
 
-This document provides comprehensive documentation for the Modifiers domain, covering modifier groups, options, bindings, and applied modifiers.
+This document covers the Modifiers domain: modifier groups, options, bindings, and applied modifiers.
 
 ## Table of Contents
 
@@ -10,11 +10,10 @@ This document provides comprehensive documentation for the Modifiers domain, cov
 4. [ItemModifierBinding](#itemmodifierbinding)
 5. [ModifierOptionOverride](#modifieroptionoverride)
 6. [AppliedModifier](#appliedmodifier)
-7. [View Schemas](#view-schemas)
-8. [Channel Mappings](#channel-mappings)
-9. [Query Options](#query-options)
-10. [Relationships](#relationships)
-11. [Usage Examples](#usage-examples)
+7. [Channel Mappings](#channel-mappings)
+8. [Relationships](#relationships)
+9. [Usage Examples](#usage-examples)
+10. [Best Practices](#best-practices)
 
 ---
 
@@ -24,76 +23,124 @@ The Modifiers domain enables customization options for menu items:
 
 - **ModifierGroup** - Groups of related options (e.g., "Size", "Add-ons", "Sauces")
 - **ModifierOption** - Individual options within a group with price adjustments
-- **ItemModifierBinding** - Links modifier groups to specific menu items/variants/sets
+- **ItemModifierBinding** - Attaches a modifier group to a menu item (optionally a variant) or a menu set, with overrides
 - **AppliedModifier** - Captures selected modifiers on order items
 
-### Key Features
+Modifier groups as hydrated into menu item responses (`ModifierGroupView`, `ModifierOptionView`) are documented with the [menu item catalog](./menu-catalog.md#modifiergroupview).
 
-- Flexible selection rules (min/max selections, required)
-- Per-binding overrides for context-specific behavior
-- Location-specific modifiers via `locationId`
-- Version control via `modifierRevisionId`
-- External platform sync via channel mappings
+Optional text and numeric fields on modifiers are **omitted** when unset; send no value rather than `null` (for example `description`, `maxSelection`, and binding overrides reject `null`).
 
 ---
 
 ## ModifierGroup
-
-Groups of related modifier options that can be applied to menu items.
 
 ### Schema Definition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| modifierRevisionId | string \| null | No | null | Version control ID for tracking changes |
-| locationId | string | No | null | Location-specific modifier group |
+| locationId | string \| null | No | - | Location-specific modifier group |
 | name | string | Yes | - | Group name (e.g., "Size", "Add-ons") |
-| description | string | No | null | Group description |
-| options | array | Yes | - | ModifierOption array (min 1 required) |
-| minSelection | integer | No | 0 | Minimum options customer must select |
-| maxSelection | integer | No | null | Maximum options customer can select |
-| isRequired | boolean | No | false | Whether selection is required |
-| displayOrder | integer | No | 0 | Display order in menu |
-| isActive | boolean | No | true | Whether group is active |
-| channelMappings | array | No | null | Per-channel external group ID mappings |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
+| description | string | No | - | Customer-facing explanation |
+| options | ModifierOption[] | Yes | - | Options in this group (min 1) |
+| minSelection | integer | No | 0 | Minimum options a customer must select (>= 0) |
+| maxSelection | integer | No | - | Maximum options a customer may select (> 0) |
+| isRequired | boolean | No | false | Whether a selection is required |
+| displayOrder | integer | No | 0 | Zero-based display order among groups |
+| channelMappings | array \| null | No | - | Per-integration external group ID mappings |
+| isActive | boolean | No | true | Whether the group is available |
+| trackStock | boolean | No | false | Whether option stock counts limit orders and availability |
+| draft | object \| null | No | - | Pending draft change state `{ state }` (read-only; see [Catalog Draft State](./menu-items.md#catalog-draft-state)) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`
 
-Options use `CreateModifierGroupOptionSchema` (omits `modifierGroupId`).
+Changes: `options` items use the [option create schema](#modifieroption) without `modifierGroupId` (assigned by the server).
+
+Adds: `placement` (optional, see [Display Placement](./menu-items.md#display-placement)).
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All create fields optional; `id` required. Omitted fields are left unchanged; no defaults are applied. When `options` is provided (min 1), it replaces the group's options.
 
 ### Validation Rules
 
 | Rule | Error Message |
 |------|---------------|
-| name minimum length 1 | Required validation |
 | options minimum 1 | "At least one modifier option is required" |
 | maxSelection >= minSelection | "maxSelection must be greater than or equal to minSelection" |
-| maxSelection <= options.length | "maxSelection cannot exceed the number of provided options" |
+| maxSelection <= number of options (create) | "maxSelection cannot exceed the number of provided options" |
 
-### Example
+### Create Example
 
 ```json
 {
-  "name": "Pizza Size",
-  "description": "Choose your pizza size",
+  "name": "Size",
+  "description": "Choose your size",
+  "isRequired": true,
+  "minSelection": 1,
+  "maxSelection": 1,
+  "placement": { "placementIntent": { "mode": "BEGINNING" } },
+  "options": [
+    { "name": "Regular", "priceDelta": 0, "isDefault": true },
+    { "name": "Large", "priceDelta": 1.5 }
+  ]
+}
+```
+
+### Response Example
+
+```json
+{
+  "id": "mg_size",
+  "locationId": null,
+  "name": "Size",
+  "description": "Choose your size",
+  "options": [
+    {
+      "id": "mo_regular",
+      "locationId": null,
+      "modifierGroupId": "mg_size",
+      "name": "Regular",
+      "priceDelta": 0,
+      "isDefault": true,
+      "displayOrder": 0,
+      "channelMappings": null,
+      "isActive": true,
+      "draft": null
+    },
+    {
+      "id": "mo_large",
+      "locationId": null,
+      "modifierGroupId": "mg_size",
+      "name": "Large",
+      "priceDelta": 1.5,
+      "isDefault": false,
+      "displayOrder": 1,
+      "channelMappings": null,
+      "isActive": true,
+      "draft": null
+    }
+  ],
   "minSelection": 1,
   "maxSelection": 1,
   "isRequired": true,
-  "displayOrder": 1,
-  "options": [
-    { "name": "Small (10\")", "priceDelta": 0, "isDefault": true, "displayOrder": 1 },
-    { "name": "Medium (12\")", "priceDelta": 4.00, "isDefault": false, "displayOrder": 2 },
-    { "name": "Large (14\")", "priceDelta": 7.00, "isDefault": false, "displayOrder": 3 }
-  ]
+  "displayOrder": 0,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_toast_main",
+      "businessIntegrationProvider": "TOAST",
+      "externalModifierGroupId": "toast_mg_42"
+    }
+  ],
+  "isActive": true,
+  "trackStock": false,
+  "draft": null,
+  "createdAt": 1760000000000,
+  "updatedAt": 1760000000000
 }
 ```
 
@@ -101,51 +148,51 @@ All fields optional except `id` (required).
 
 ## ModifierOption
 
-Individual options within a modifier group.
-
 ### Schema Definition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| modifierRevisionId | string \| null | No | null | Version control ID |
-| locationId | string | No | null | Location-specific option |
-| modifierGroupId | string | Yes | - | Parent modifier group reference |
-| name | string | Yes | - | Option name (e.g., "Extra Cheese") |
-| description | string | No | null | Option description |
+| locationId | string \| null | No | - | Location-specific option |
+| modifierGroupId | string | Yes | - | Parent modifier group |
+| name | string | Yes | - | Option name (e.g., "Large", "Extra Cheese") |
+| description | string | No | - | Customer-facing explanation |
 | priceDelta | number | No | 0 | Price adjustment when selected |
-| isDefault | boolean | No | false | Whether this is pre-selected |
-| displayOrder | integer | No | 0 | Display order within group |
-| isActive | boolean | No | true | Whether option is active |
-| channelMappings | array | No | null | Per-channel external option ID mappings |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
+| isDefault | boolean | No | false | Whether selected by default |
+| displayOrder | integer | No | 0 | Zero-based display order within the group |
+| channelMappings | array \| null | No | - | Per-integration external option ID mappings |
+| isActive | boolean | No | true | Whether customers may select this option |
+| draft | object \| null | No | - | Pending draft change state (read-only) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`
+
+Adds: `placement` (optional, see [Display Placement](./menu-items.md#display-placement)).
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All create fields optional; `id` required. Omitted fields are left unchanged; no defaults are applied.
 
-### Validation Rules
-
-| Rule | Error Message |
-|------|---------------|
-| name minimum length 1 | Required validation |
-
-### Example
+### Create Example
 
 ```json
 {
-  "modifierGroupId": "toppings_group_id",
+  "modifierGroupId": "mg_extra_toppings",
   "name": "Extra Cheese",
-  "description": "Add extra mozzarella cheese",
-  "priceDelta": 2.00,
-  "isDefault": false,
-  "displayOrder": 1,
-  "isActive": true
+  "description": "A double layer of mozzarella",
+  "priceDelta": 2,
+  "placement": { "placementIntent": { "mode": "ABSOLUTE_INDEX" }, "absoluteIndex": 0 },
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_toast_main",
+      "businessIntegrationProvider": "TOAST",
+      "externalModifierOptionId": "toast_mo_7",
+      "externalModifierGroupId": "toast_mg_3"
+    }
+  ]
 }
 ```
 
@@ -153,73 +200,66 @@ All fields optional except `id` (required).
 
 ## ItemModifierBinding
 
-Links modifier groups to menu items, variants, or menu sets with optional overrides.
+Attaches a modifier group to exactly one target — a menu item (optionally narrowed to one variant) or a menu set — with optional overrides.
 
 ### Schema Definition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| modifierRevisionId | string \| null | No | null | Version control ID |
-| locationId | string | No | null | Location-specific binding |
-| menuItemId | string | Conditional | null | Target menu item (exactly one target required) |
-| menuItemVariantId | string | No | null | Target variant (requires menuItemId) |
-| menuSetId | string | Conditional | null | Target menu set (exactly one target required) |
+| locationId | string \| null | No | - | Location-specific binding |
+| menuItemId | string | Conditional | - | Target menu item (exactly one of menuItemId / menuSetId) |
+| menuItemVariantId | string | No | - | Target variant (requires menuItemId) |
+| menuSetId | string | Conditional | - | Target menu set (exactly one of menuItemId / menuSetId) |
 | modifierGroupId | string | Yes | - | Modifier group to bind |
-| isRequiredOverride | boolean | No | null | Override group's isRequired |
-| minSelectionOverride | integer | No | null | Override group's minSelection |
-| maxSelectionOverride | integer | No | null | Override group's maxSelection |
-| excludedOptionIds | array | No | null | Option IDs to exclude from this binding |
-| optionOverrides | array | No | null | Per-option overrides (ModifierOptionOverride[]) |
-| displayOrder | integer | No | 0 | Display order for this binding |
-| isActive | boolean | No | true | Whether binding is active |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
+| isRequiredOverride | boolean | No | - | Override the group's isRequired |
+| minSelectionOverride | integer | No | - | Override the group's minSelection (>= 0) |
+| maxSelectionOverride | integer | No | - | Override the group's maxSelection (> 0) |
+| excludedOptionIds | string[] | No | - | Option IDs hidden on this target |
+| optionOverrides | ModifierOptionOverride[] | No | - | Per-option overrides |
+| displayOrder | integer | No | 0 | Zero-based order of this group on the target |
+| isActive | boolean | No | true | Whether the binding is applied |
+| draft | object \| null | No | - | Pending draft change state (read-only) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`
+
+Adds: `placement` (optional) - position of the modifier group among the bound target's modifier groups; takes precedence over `displayOrder` (see [Display Placement](./menu-items.md#display-placement)).
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All create fields optional; `id` required. Omitted fields are left unchanged; no defaults are applied. `placement` is accepted and repositions the binding.
 
 ### Validation Rules
+
+These rules are checked on binding records.
 
 | Rule | Error Message |
 |------|---------------|
 | Exactly one of menuItemId or menuSetId | "Exactly one of menuItemId or menuSetId is required" |
 | menuItemVariantId requires menuItemId | "menuItemVariantId can only be provided when menuItemId is set" |
-| maxSelectionOverride >= minSelectionOverride | "maxSelectionOverride must be >= minSelectionOverride" |
+| maxSelectionOverride >= minSelectionOverride | "maxSelectionOverride must be greater than or equal to minSelectionOverride" |
 
-### Example
+### Create Example
 
 ```json
 {
-  "menuItemId": "pizza_margherita_id",
-  "modifierGroupId": "extra_toppings_group_id",
-  "isRequiredOverride": false,
+  "menuItemId": "item_margherita",
+  "modifierGroupId": "mg_extra_toppings",
   "minSelectionOverride": 0,
   "maxSelectionOverride": 3,
-  "excludedOptionIds": ["option_anchovy_id"],
-  "optionOverrides": [
-    {
-      "modifierOptionId": "option_cheese_id",
-      "priceDeltaOverride": 1.50
-    }
-  ],
-  "displayOrder": 1,
-  "isActive": true
+  "excludedOptionIds": ["mo_anchovy"],
+  "optionOverrides": [{ "modifierOptionId": "mo_cheese", "priceDeltaOverride": 1.5 }],
+  "placement": { "placementIntent": { "mode": "BEGINNING" } }
 }
 ```
 
 ---
 
 ## ModifierOptionOverride
-
-Per-option overrides within a binding for context-specific behavior.
-
-### Schema Definition
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -228,264 +268,84 @@ Per-option overrides within a binding for context-specific behavior.
 | isDefaultOverride | boolean | No | Override default selection |
 | displayOrderOverride | integer | No | Override display order |
 
-### Example
-
-```json
-{
-  "modifierOptionId": "option_extra_cheese_id",
-  "priceDeltaOverride": 1.50,
-  "isDefaultOverride": true,
-  "displayOrderOverride": 1
-}
-```
-
 ---
 
 ## AppliedModifier
 
-Captures a modifier selected on an order item, preserving both internal and external references.
-
-### Schema Definition
+A modifier selected on a [menu order item](./menu-orders.md#menuorderitembase), preserving names and pricing at order time.
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| modifierGroupId | string | No | null | Internal modifier group ID |
-| modifierOptionId | string | No | null | Internal modifier option ID |
-| externalModifierGroupId | string | No | null | External platform group ID |
-| externalModifierOptionId | string | No | null | External platform option ID |
-| groupName | string | Yes | - | Modifier group name (preserved) |
-| optionName | string | Yes | - | Modifier option name (preserved) |
-| quantity | integer | No | 1 | Quantity of this modifier |
+| modifierGroupId | string | No | - | Internal modifier group ID |
+| modifierOptionId | string | No | - | Internal modifier option ID |
+| externalModifierGroupId | string | No | - | External platform group ID |
+| externalModifierOptionId | string | No | - | External platform option ID |
+| groupName | string | Yes | - | Modifier group name |
+| optionName | string | Yes | - | Modifier option name |
+| quantity | integer | No | 1 | Quantity (> 0) |
 | priceDelta | number | No | 0 | Price adjustment applied |
-
-### Example
 
 ```json
 {
-  "modifierGroupId": "toppings_group_id",
-  "modifierOptionId": "option_extra_cheese_id",
+  "modifierGroupId": "mg_extra_toppings",
+  "modifierOptionId": "mo_cheese",
   "groupName": "Extra Toppings",
   "optionName": "Extra Cheese",
   "quantity": 1,
-  "priceDelta": 2.00
+  "priceDelta": 2
 }
 ```
-
----
-
-## View Schemas
-
-Simplified schemas optimized for display purposes.
-
-### ModifierOptionView
-
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| id | string | - | Modifier option ID |
-| name | string | - | Option name |
-| description | string | null | Option description |
-| priceDelta | number | 0 | Price adjustment |
-| isDefault | boolean | false | Whether default |
-| displayOrder | integer | 0 | Display order |
-| channelMappings | array | null | Channel mappings |
-| isActive | boolean | true | Whether active |
-
-### ModifierGroupView
-
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| id | string | - | Modifier group ID |
-| name | string | - | Group name |
-| description | string | null | Group description |
-| displayOrder | integer | 0 | Display order |
-| channelMappings | array | null | Channel mappings |
-| isActive | boolean | true | Whether active |
-| isRequired | boolean | false | Whether required |
-| minSelection | integer | 0 | Minimum selections |
-| maxSelection | integer | null | Maximum selections |
-| options | array | [] | ModifierOptionView array |
 
 ---
 
 ## Channel Mappings
 
-### Modifier Group Channel Mapping
+Every mapping carries `businessIntegrationConfigurationId` (string) and `businessIntegrationProvider` (enum, e.g. `SQUARE`, `TOAST`, `CLOVER`, `UBER_EATS`, `DOORDASH`, `OTHER`), plus:
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| channelId | string | Yes | Platform identifier (e.g., "doordash") |
-| externalModifierGroupId | string | Yes | Group ID in external platform |
-
-### Modifier Option Channel Mapping
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| channelId | string | Yes | Platform identifier |
-| externalModifierOptionId | string | Yes | Option ID in external platform |
-| externalModifierGroupId | string | No | Optional parent group ID |
-
----
-
-## Query Options
-
-### ModifierGroup Query Options
-
-**Filters:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| search | string | Text search |
-| locationId | string | Filter by location |
-| isRequired | boolean | Filter by required status |
-| isActive | boolean | Filter by active status |
-
-**Sorting Fields:** `name`, `displayOrder`, `createdAt`
-
-### ModifierOption Query Options
-
-**Filters:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| search | string | Text search |
-| locationId | string | Filter by location |
-| modifierGroupId | string | Filter by parent group |
-| isDefault | boolean | Filter by default status |
-| isActive | boolean | Filter by active status |
-
-**Sorting Fields:** `name`, `displayOrder`, `createdAt`
-
-### ItemModifierBinding Query Options
-
-**Filters:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| locationId | string | Filter by location |
-| menuItemId | string | Filter by menu item |
-| menuSetId | string | Filter by menu set |
-| modifierGroupId | string | Filter by modifier group |
-| isActive | boolean | Filter by active status |
-
-**Sorting Fields:** `displayOrder`, `createdAt`
+| Mapping | External ID fields |
+|---------|--------------------|
+| Modifier group | `externalModifierGroupId` (required) |
+| Modifier option | `externalModifierOptionId` (required), `externalModifierGroupId` (optional, nullable) |
 
 ---
 
 ## Relationships
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                      MODIFIER SYSTEM                             │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   ┌─────────────────┐                                           │
-│   │ Modifier Group  │                                           │
-│   │ (e.g., "Size")  │                                           │
-│   └────────┬────────┘                                           │
-│            │                                                     │
-│            │ 1:N (contains)                                      │
-│            ▼                                                     │
-│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐ │
-│   │ Modifier Option │  │ Modifier Option │  │ Modifier Option │ │
-│   │    "Small"      │  │    "Medium"     │  │    "Large"      │ │
-│   │   priceDelta: 0 │  │  priceDelta: 4  │  │  priceDelta: 7  │ │
-│   └─────────────────┘  └─────────────────┘  └─────────────────┘ │
-│                                                                  │
-│            ▲                                                     │
-│            │ N:1 (references)                                    │
-│            │                                                     │
-│   ┌─────────────────────────────────────────────────────────┐   │
-│   │              Item Modifier Binding                       │   │
-│   │  Links modifier group to menu item/variant/set          │   │
-│   │  - Overrides: minSelection, maxSelection, isRequired    │   │
-│   │  - Excludes: specific options                           │   │
-│   │  - Per-option overrides: priceDelta, isDefault          │   │
-│   └─────────────────────────────────────────────────────────┘   │
-│            │                                                     │
-│            │ N:1 (targets)                                       │
-│            ▼                                                     │
-│   ┌─────────────────┐  OR  ┌─────────────────┐                  │
-│   │ BusinessMenuItem│      │    MenuSet      │                  │
-│   │ (+ optional     │      │                 │                  │
-│   │   variant)      │      │                 │                  │
-│   └─────────────────┘      └─────────────────┘                  │
-│                                                                  │
-└─────────────────────────────────────────────────────────────────┘
+┌──────────────────┐   1:N   ┌──────────────────┐
+│  ModifierGroup   │────────▶│  ModifierOption  │
+└────────┬─────────┘         └──────────────────┘
+         │ N:1
+┌────────┴─────────────┐
+│ ItemModifierBinding  │──▶ BusinessMenuItem (+ optional MenuItemVariant)
+│                      │──▶ or MenuSet
+└──────────────────────┘
 ```
 
 ---
 
 ## Usage Examples
 
-### Create a Size Modifier Group
+### Update a group's options
 
 ```json
 {
-  "name": "Size",
-  "description": "Select your portion size",
-  "minSelection": 1,
-  "maxSelection": 1,
-  "isRequired": true,
+  "id": "mg_size",
   "options": [
-    { "name": "Regular", "priceDelta": 0, "isDefault": true },
-    { "name": "Large", "priceDelta": 3.00, "isDefault": false }
+    { "name": "Regular", "isDefault": true },
+    { "name": "Large", "priceDelta": 1.5 },
+    { "name": "Family", "priceDelta": 4 }
   ]
 }
 ```
 
-### Create an Add-ons Modifier Group
+### Bind a group to a menu set
 
 ```json
 {
-  "name": "Add-ons",
-  "description": "Customize with extra toppings",
-  "minSelection": 0,
-  "maxSelection": 5,
-  "isRequired": false,
-  "options": [
-    { "name": "Extra Cheese", "priceDelta": 2.00 },
-    { "name": "Bacon", "priceDelta": 2.50 },
-    { "name": "Avocado", "priceDelta": 1.50 },
-    { "name": "Jalapeños", "priceDelta": 0.75 }
-  ]
-}
-```
-
-### Bind Modifier to Menu Item with Overrides
-
-```json
-{
-  "menuItemId": "burger_classic_id",
-  "modifierGroupId": "addons_group_id",
-  "isRequiredOverride": false,
-  "maxSelectionOverride": 3,
-  "excludedOptionIds": ["option_avocado_id"],
-  "optionOverrides": [
-    {
-      "modifierOptionId": "option_bacon_id",
-      "priceDeltaOverride": 2.00,
-      "isDefaultOverride": true
-    }
-  ],
-  "displayOrder": 2
-}
-```
-
-### Query Modifier Groups
-
-```json
-{
-  "page": 1,
-  "pageSize": 20,
-  "filters": {
-    "locationId": "location_main_id",
-    "isActive": true,
-    "isRequired": true
-  },
-  "sorting": {
-    "field": "displayOrder",
-    "direction": "asc"
-  }
+  "menuSetId": "set_burger_combo",
+  "modifierGroupId": "mg_drink_choice",
+  "isRequiredOverride": true
 }
 ```
 
@@ -493,14 +353,8 @@ Simplified schemas optimized for display purposes.
 
 ## Best Practices
 
-1. **Set appropriate selection limits** - Use `minSelection` and `maxSelection` to guide customer choices.
-
-2. **Use bindings for context-specific rules** - Override group defaults at the binding level for item-specific behavior.
-
-3. **Mark default options** - Set `isDefault: true` for recommended or popular options.
-
-4. **Leverage exclusions** - Use `excludedOptionIds` to hide inapplicable options for specific items.
-
-5. **Maintain version control** - Use `modifierRevisionId` for tracking changes across menu revisions.
-
-6. **Keep display orders consistent** - Set explicit `displayOrder` values for predictable UI rendering.
+1. **Set selection limits** - Use `minSelection` / `maxSelection` to guide choices.
+2. **Override at the binding** - Use binding overrides and `excludedOptionIds` instead of duplicating groups.
+3. **Mark default options** - Set `isDefault: true` on recommended options.
+4. **Use placement for ordering** - Prefer `placement` over manual `displayOrder` values when inserting.
+5. **Enable `trackStock` deliberately** - Option stock counts only apply while the group tracks stock.

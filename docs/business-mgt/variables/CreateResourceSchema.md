@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,11 +10,12 @@
 const CreateResourceSchema: ZodObject<CreateResource>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:366](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L366)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:476](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L476)
 
 Schema for creating a new reservation resource.
 
 ## Remarks
 
 A reservation resource must be created with at least one instance, except for
-table resources, where instances are optional at creation time.
+table resources, where instances are optional at creation time. Capacity and
+pricing must match the resource type, and a percentage deposit cannot exceed 100.

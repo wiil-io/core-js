@@ -17,12 +17,12 @@ import { z } from 'zod';
  * @property {boolean} hasPreviousPage - Whether there is a previous page available for navigation
  */
 export const PaginationMetaSchema = z.object({
-    page: z.number().int().positive(),
-    pageSize: z.number().int().positive().max(1000),
-    totalCount: z.number().int().nonnegative(),
-    totalPages: z.number().int().nonnegative(),
-    hasNextPage: z.boolean(),
-    hasPreviousPage: z.boolean(),
+    page: z.number().int().positive().describe("Current page number (1-based indexing)"),
+    pageSize: z.number().int().positive().max(1000).describe("Number of items per page - limited to 1000 for performance"),
+    totalCount: z.number().int().nonnegative().describe("Total number of items across all pages"),
+    totalPages: z.number().int().nonnegative().describe("Total number of pages available"),
+    hasNextPage: z.boolean().describe("Whether there is a next page available for navigation"),
+    hasPreviousPage: z.boolean().describe("Whether there is a previous page available for navigation"),
 });
 
 /**
@@ -34,8 +34,8 @@ export const PaginationMetaSchema = z.object({
  */
 export const createPaginatedResultSchema = <T extends z.ZodTypeAny>(dataSchema: T) => {
     return z.object({
-        data: z.array(dataSchema),
-        meta: PaginationMetaSchema,
+        data: z.array(dataSchema).describe("Array of data items for the current page"),
+        meta: PaginationMetaSchema.describe("Pagination metadata including page info and navigation flags"),
     });
 };
 
@@ -48,20 +48,22 @@ export const createPaginatedResultSchema = <T extends z.ZodTypeAny>(dataSchema: 
  * @property {Object} meta - Pagination metadata including page info and navigation flags
  */
 export const BasePaginatedResultSchema = z.object({
-    data: z.array(z.any()),
-    meta: PaginationMetaSchema,
+    data: z.array(z.any()).describe("Array of data items for the current page"),
+    meta: PaginationMetaSchema.describe("Pagination metadata including page info and navigation flags"),
 });
 
 /**
  * Schema for paginated account requests.
+ *
+ * The organization is resolved from the API credentials, so it is not part of the request.
  *
  * @typedef {Object} PaginatedAccountRequest
  * @property {number} page - Page number to retrieve (1-based)
  * @property {number} pageSize - Number of items per page (max 1000)
  */
 export const PaginatedAccountRequestSchema = z.object({
-    page: z.number().int().positive().default(1),
-    pageSize: z.number().int().positive().max(1000).default(20),
+    page: z.number().int().positive().default(1).describe("Page number to retrieve (1-based)"),
+    pageSize: z.number().int().positive().max(1000).default(20).describe("Number of items per page (max 1000)"),
 });
 
 /**
@@ -74,10 +76,10 @@ export const PaginatedAccountRequestSchema = z.object({
  * @property {string} sortDirection - Sort direction - ascending or descending
  */
 export const PaginationRequestSchema = z.object({
-    page: z.number().int().positive().default(1),
-    pageSize: z.number().int().positive().max(1000).default(20),
-    sortBy: z.string().optional(),
-    sortDirection: z.enum(['asc', 'desc']).default('asc'),
+    page: z.number().int().positive().default(1).describe("Page number to retrieve (1-based)"),
+    pageSize: z.number().int().positive().max(1000).default(20).describe("Number of items per page (max 1000)"),
+    sortBy: z.string().optional().describe("Field name to sort by"),
+    sortDirection: z.enum(['asc', 'desc']).default('asc').describe("Sort direction - ascending or descending"),
 });
 
 /**
@@ -92,8 +94,8 @@ export const PaginationRequestSchema = z.object({
  * @property {string[]} [searchFields] - Specific fields to search within
  */
 export const SearchablePaginationRequestSchema = PaginationRequestSchema.safeExtend({
-    search: z.string().optional(),
-    searchFields: z.array(z.string()).optional(),
+    search: z.string().optional().describe("Search query to filter results"),
+    searchFields: z.array(z.string()).optional().describe("Specific fields to search within"),
 });
 
 // Type exports

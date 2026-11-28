@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -11,23 +11,28 @@ type CreateProductPricingRule = {
   locationId?: string | null;
   name: string;
   channelMappings?:   | {
-     channelId: string;
      externalPricingRuleId: string;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
    }[]
      | null;
   discountId: string;
-  productSetRevisionId?: string | null;
   condition: {
-     daysOfWeek: number[];
+     daysOfWeek?: number[];
      startMinute?: number;
      endMinute?: number;
      customerSegmentIds?: string[];
-     channel: PricingChannel;
+     channel?:   | ALL
+        | DIRECT
+        | ONLINE
+        | PHONE
+        | WALK_IN;
      productSetId: string;
   };
   effectiveFrom?: number;
   effectiveTo?: number;
-  isActive: boolean;
+  isActive?: boolean;
+  metadata?: Record<string, any> | null;
   placement?: {
      placementIntent: {
         mode:   | "BEGINNING"
@@ -43,32 +48,32 @@ type CreateProductPricingRule = {
 };
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:81](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L81)
+Defined in: [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:97](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L97)
 
 Schema for creating a new product pricing rule.
-Omits auto-generated fields.
+Omits auto-generated fields and draft status.
 
 ## Type Declaration
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="locationid"></a> `locationId?` | `string` \| `null` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:32](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L32) |
-| <a id="name"></a> `name` | `string` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:33](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L33) |
-| <a id="channelmappings"></a> `channelMappings?` | \| \{ `channelId`: `string`; `externalPricingRuleId`: `string`; \}[] \| `null` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:34](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L34) |
-| <a id="discountid"></a> `discountId` | `string` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:35](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L35) |
-| <a id="productsetrevisionid"></a> `productSetRevisionId?` | `string` \| `null` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:36](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L36) |
-| <a id="condition"></a> `condition` | \{ `daysOfWeek`: `number`[]; `startMinute?`: `number`; `endMinute?`: `number`; `customerSegmentIds?`: `string`[]; `channel`: [`PricingChannel`](../../type-definitions/enumerations/PricingChannel.md); `productSetId`: `string`; \} | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:37](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L37) |
-| `condition.daysOfWeek` | `number`[] | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:47](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/pricing-rule.shared.schema.ts#L47) |
-| `condition.startMinute?` | `number` | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:48](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/pricing-rule.shared.schema.ts#L48) |
-| `condition.endMinute?` | `number` | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:49](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/pricing-rule.shared.schema.ts#L49) |
-| `condition.customerSegmentIds?` | `string`[] | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:50](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/pricing-rule.shared.schema.ts#L50) |
-| `condition.channel` | [`PricingChannel`](../../type-definitions/enumerations/PricingChannel.md) | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:51](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/pricing-rule.shared.schema.ts#L51) |
-| `condition.productSetId` | `string` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:20](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L20) |
-| <a id="effectivefrom"></a> `effectiveFrom?` | `number` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:38](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L38) |
-| <a id="effectiveto"></a> `effectiveTo?` | `number` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:39](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L39) |
-| <a id="isactive"></a> `isActive` | `boolean` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:40](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L40) |
-| <a id="placement"></a> `placement?` | \{ `placementIntent`: \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \}; `anchorItemId?`: `string` \| `null`; `absoluteIndex?`: `number` \| `null`; \} | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:64](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L64) |
-| `placement.placementIntent` | \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \} | `DisplayOrderPositionIntentSchema` | [src/core/type-definitions/display-order.ts:104](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L104) |
-| `placement.placementIntent.mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | - | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L24) |
-| `placement.anchorItemId?` | `string` \| `null` | - | [src/core/type-definitions/display-order.ts:105](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L105) |
-| `placement.absoluteIndex?` | `number` \| `null` | - | [src/core/type-definitions/display-order.ts:106](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/display-order.ts#L106) |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:46](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L46) |
+| <a id="name"></a> `name` | `string` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:47](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L47) |
+| <a id="channelmappings"></a> `channelMappings?` | \| \{ `externalPricingRuleId`: `string`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:48](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L48) |
+| <a id="discountid"></a> `discountId` | `string` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:49](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L49) |
+| <a id="condition"></a> `condition` | \{ `daysOfWeek?`: `number`[]; `startMinute?`: `number`; `endMinute?`: `number`; `customerSegmentIds?`: `string`[]; `channel?`: \| [`ALL`](../../type-definitions/enumerations/PricingChannel.md#all) \| [`DIRECT`](../../type-definitions/enumerations/PricingChannel.md#direct) \| [`ONLINE`](../../type-definitions/enumerations/PricingChannel.md#online) \| [`PHONE`](../../type-definitions/enumerations/PricingChannel.md#phone) \| [`WALK_IN`](../../type-definitions/enumerations/PricingChannel.md#walk_in); `productSetId`: `string`; \} | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:50](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L50) |
+| `condition.daysOfWeek?` | `number`[] | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:52](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L52) |
+| `condition.startMinute?` | `number` | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:53](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L53) |
+| `condition.endMinute?` | `number` | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:54](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L54) |
+| `condition.customerSegmentIds?` | `string`[] | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:55](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L55) |
+| `condition.channel?` | \| [`ALL`](../../type-definitions/enumerations/PricingChannel.md#all) \| [`DIRECT`](../../type-definitions/enumerations/PricingChannel.md#direct) \| [`ONLINE`](../../type-definitions/enumerations/PricingChannel.md#online) \| [`PHONE`](../../type-definitions/enumerations/PricingChannel.md#phone) \| [`WALK_IN`](../../type-definitions/enumerations/PricingChannel.md#walk_in) | - | [src/core/business-mgt/pricing-rule.shared.schema.ts:56](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/pricing-rule.shared.schema.ts#L56) |
+| `condition.productSetId` | `string` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:22](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L22) |
+| <a id="effectivefrom"></a> `effectiveFrom?` | `number` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:51](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L51) |
+| <a id="effectiveto"></a> `effectiveTo?` | `number` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:52](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L52) |
+| <a id="isactive"></a> `isActive?` | `boolean` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:53](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L53) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:54](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L54) |
+| <a id="placement"></a> `placement?` | \{ `placementIntent`: \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \}; `anchorItemId?`: `string` \| `null`; `absoluteIndex?`: `number` \| `null`; \} | - | [src/core/business-mgt/product-management/product-pricing-rule.schema.ts:80](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/product-management/product-pricing-rule.schema.ts#L80) |
+| `placement.placementIntent` | \{ `mode`: \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"`; \} | `DisplayOrderPositionIntentSchema` | [src/core/type-definitions/display-order.ts:77](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L77) |
+| `placement.placementIntent.mode` | \| `"BEGINNING"` \| `"END"` \| `"KEEP_CURRENT"` \| `"BEFORE_ITEM"` \| `"AFTER_ITEM"` \| `"ABSOLUTE_INDEX"` | - | [src/core/type-definitions/display-order.ts:24](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L24) |
+| `placement.anchorItemId?` | `string` \| `null` | - | [src/core/type-definitions/display-order.ts:78](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L78) |
+| `placement.absoluteIndex?` | `number` \| `null` | - | [src/core/type-definitions/display-order.ts:79](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/display-order.ts#L79) |

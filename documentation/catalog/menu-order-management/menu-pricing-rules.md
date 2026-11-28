@@ -1,431 +1,186 @@
 # Menu Pricing Rules Domain
 
-This document provides comprehensive documentation for the Menu Pricing Rules domain, covering menu-specific discounts, promotions, and conditional pricing.
+This document covers menu pricing rules: discounts applied to a menu set's members when schedule, customer segment, and sales channel conditions match.
 
 ## Table of Contents
 
 1. [Overview](#overview)
 2. [MenuPricingRule](#menupricingrule)
-3. [Conditions](#conditions)
-4. [Display Order Placement](#display-order-placement)
-5. [Channel Mappings](#channel-mappings)
-6. [Query Options](#query-options)
-7. [Relationships](#relationships)
-8. [Usage Examples](#usage-examples)
+3. [Condition](#condition)
+4. [Channel Mappings](#channel-mappings)
+5. [Relationships](#relationships)
+6. [Usage Examples](#usage-examples)
+7. [Best Practices](#best-practices)
 
 ---
 
 ## Overview
 
-The Menu Pricing Rules domain enables conditional pricing and promotions for menu items:
+A menu pricing rule links a **discount rule** (`discountId`) to a **menu set** (`condition.menuSetId`). When an order matches the rule's condition, the discount applies to the set's members.
 
-- **Time-based promotions** - Happy hour, lunch specials
-- **Channel-specific pricing** - Different prices for delivery vs dine-in
-- **Customer group targeting** - VIP discounts, loyalty rewards
-- **Order amount conditions** - Minimum spend requirements
-- **Menu set integration** - Pricing rules linked to specific sets
-
-### Key Features
-
-- Flexible condition matching (channel, time, amount, customer group)
-- Effective date ranges for scheduled promotions
-- Location-specific rules via `locationId`
-- External platform synchronization
+- **Schedules** - Eligible weekdays and a minute-of-day window (e.g., happy hour)
+- **Customer segments** - Restrict to specific customer segments
+- **Sales channel** - Restrict to one pricing channel or allow all
+- **Effective dates** - Optional start/end timestamps for scheduled campaigns
+- **Location scope** - Optional `locationId`; when null the rule applies across the organization
 
 ---
 
 ## MenuPricingRule
-
-Defines a pricing rule with conditions and associated discount.
 
 ### Schema Definition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| locationId | string | No | null | Location-specific rule |
+| locationId | string \| null | No | - | Location restriction; null applies across the organization |
 | name | string | Yes | - | Rule name (1-120 characters) |
-| description | string | No | null | Rule description |
-| channelMappings | array | No | null | Per-channel external rule ID mappings |
-| discountId | string | Yes | - | Associated discount definition |
-| menuSetRevisionId | string \| null | No | null | Menu set revision for version scoping |
-| condition | object | Yes | - | Conditions for rule application |
-| effectiveFrom | number | No | null | Start timestamp for rule validity |
-| effectiveTo | number | No | null | End timestamp for rule validity |
-| displayOrder | integer | No | 0 | Display order in rule list |
-| isActive | boolean | No | true | Whether rule is active |
-| createdAt | number | No | auto-generated | Unix timestamp of creation |
-| updatedAt | number | No | auto-generated | Unix timestamp of last update |
+| channelMappings | array \| null | No | - | Per-integration external rule ID mappings |
+| discountId | string | Yes | - | Discount rule applied when the condition matches |
+| condition | MenuPricingRuleCondition | Yes | - | Menu set, schedule, segment, and channel eligibility |
+| effectiveFrom | integer \| null | No | - | Inclusive start timestamp (Unix seconds) |
+| effectiveTo | integer \| null | No | - | Inclusive end timestamp (Unix seconds) |
+| isActive | boolean | No | true | Whether the rule is evaluated |
+| draft | object \| null | No | - | Pending draft change state `{ state }` (read-only; see [Catalog Draft State](./menu-items.md#catalog-draft-state)) |
+| createdAt | number | No | auto-generated | Creation timestamp |
+| updatedAt | number | No | auto-generated | Last update timestamp |
 
 ### Create Schema
 
-Omits: `id`, `createdAt`, `updatedAt`
+Omits: `id`, `createdAt`, `updatedAt`, `draft`
 
-Adds optional `placement` field for display ordering.
+Adds: `placement` (optional) - position among the menu pricing rules (see [Display Placement](./menu-items.md#display-placement)).
 
 ### Update Schema
 
-All fields optional except `id` (required).
+All create fields optional; `id` required. Omitted fields are left unchanged; no defaults are applied. `placement` is accepted and repositions the rule.
 
 ### Validation Rules
 
 | Rule | Error Message |
 |------|---------------|
-| name length 1-120 | Required validation |
-| discountId minimum 1 | Required validation |
-| effectiveTo >= effectiveFrom | "effectiveTo must be greater than or equal to effectiveFrom" |
-
-### Example
-
-```json
-{
-  "name": "Happy Hour Pizza Deal",
-  "description": "20% off all pizzas from 4-6 PM",
-  "discountId": "discount_20pct_id",
-  "condition": {
-    "channel": "all",
-    "menuSetId": "pizza_category_set_id",
-    "dayOfWeek": [1, 2, 3, 4, 5],
-    "timeStart": "16:00",
-    "timeEnd": "18:00"
-  },
-  "effectiveFrom": 1699833600,
-  "effectiveTo": 1702425600,
-  "isActive": true
-}
-```
+| name length 1-120 | Length validation |
+| discountId minimum length 1 | Length validation |
+| effectiveTo >= effectiveFrom (on rule records) | "effectiveTo must be greater than or equal to effectiveFrom" |
 
 ---
 
-## Conditions
-
-### Common Condition Fields
-
-Base condition fields available for all pricing rules.
+## Condition
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| channel | enum | No | "all" | Target channel for rule |
-| minOrderAmount | number | No | null | Minimum order amount to apply |
-| maxOrderAmount | number | No | null | Maximum order amount to apply |
-| customerGroupIds | array | No | null | Target customer group IDs |
-| dayOfWeek | array | No | null | Days of week (0=Sunday, 6=Saturday) |
-| timeStart | string | No | null | Start time (HH:mm format) |
-| timeEnd | string | No | null | End time (HH:mm format) |
+| menuSetId | string | Yes | - | Menu set whose members are eligible |
+| daysOfWeek | integer[] | No | [] | Eligible weekdays 0-6 (0 = Sunday); empty means every day |
+| startMinute | integer | No | - | Start minute after midnight (0-1439) |
+| endMinute | integer | No | - | End minute after midnight (0-1439); cannot precede startMinute |
+| customerSegmentIds | string[] | No | - | Eligible customer segment IDs |
+| channel | enum | No | "ALL" | Eligible sales channel |
 
-### Menu-Specific Condition Fields
+### Validation Rules
 
-Additional fields for menu pricing rules.
+| Rule | Error Message |
+|------|---------------|
+| endMinute >= startMinute | "endMinute must be greater than or equal to startMinute" |
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| menuSetId | string | Yes | Menu set ID this rule applies to |
-| menuItemIds | array | No | Specific menu item IDs to target |
-| categoryIds | array | No | Menu category IDs to target |
-
-### Pricing Channel Enum
+### PricingChannel Enum
 
 | Value | Description |
 |-------|-------------|
-| all | Applies to all channels |
-| dine_in | Dine-in orders only |
-| takeout | Takeout orders only |
-| delivery | Delivery orders only |
-| online | Online orders (web/app) |
-
-### Example Conditions
-
-**Happy Hour (Time-Based):**
-```json
-{
-  "channel": "dine_in",
-  "menuSetId": "drinks_set_id",
-  "dayOfWeek": [1, 2, 3, 4, 5],
-  "timeStart": "16:00",
-  "timeEnd": "19:00"
-}
-```
-
-**Delivery Discount (Channel-Based):**
-```json
-{
-  "channel": "delivery",
-  "menuSetId": "all_items_set_id",
-  "minOrderAmount": 30.00
-}
-```
-
-**VIP Customer Discount:**
-```json
-{
-  "channel": "all",
-  "menuSetId": "premium_items_set_id",
-  "customerGroupIds": ["group_vip_id", "group_gold_id"]
-}
-```
-
-**Category-Specific Promotion:**
-```json
-{
-  "channel": "all",
-  "menuSetId": "appetizers_set_id",
-  "categoryIds": ["category_appetizers_id"],
-  "dayOfWeek": [0, 6]
-}
-```
-
----
-
-## Display Order Placement
-
-Schema for positioning rules in ordered lists.
-
-### Schema Definition
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| position | enum | Yes | Position relative to reference ("before" or "after") |
-| referenceId | string | No | Reference rule ID for positioning |
-
-### Example
-
-```json
-{
-  "placement": {
-    "position": "after",
-    "referenceId": "rule_happy_hour_id"
-  }
-}
-```
+| ALL | Every channel |
+| DIRECT | Direct orders |
+| ONLINE | Online orders (web/app) |
+| PHONE | Phone orders |
+| WALK_IN | Walk-in orders |
 
 ---
 
 ## Channel Mappings
 
-### Pricing Rule Channel Mapping
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| channelId | string | Yes | Platform identifier (e.g., "doordash") |
-| externalPricingRuleId | string | Yes | Rule ID in external platform |
-
-### Example
-
-```json
-{
-  "channelMappings": [
-    { "channelId": "doordash", "externalPricingRuleId": "dd_promo_123" },
-    { "channelId": "uber-eats", "externalPricingRuleId": "ue_deal_456" }
-  ]
-}
-```
-
----
-
-## Query Options
-
-### Filters
-
-| Field | Type | Description |
-|-------|------|-------------|
-| search | string | Text search across name/description |
-| locationId | string | Filter by location |
-| channel | enum | Filter by target channel |
-| menuSetId | string | Filter by menu set |
-| discountId | string | Filter by discount |
-| isActive | boolean | Filter by active status |
-| effectiveAt | number | Filter by timestamp (rule must be effective) |
-
-### Sorting
-
-**Fields:** `name`, `createdAt`, `displayOrder`
-
-**Directions:** `asc`, `desc`
-
-### Pagination
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| page | integer | Yes | Page number |
-| pageSize | integer | Yes | Items per page |
-
-### Example Query
-
-```json
-{
-  "page": 1,
-  "pageSize": 20,
-  "filters": {
-    "locationId": "location_main_id",
-    "isActive": true,
-    "channel": "dine_in",
-    "effectiveAt": 1699900000
-  },
-  "sorting": {
-    "field": "displayOrder",
-    "direction": "desc"
-  }
-}
-```
+Each mapping carries `businessIntegrationConfigurationId` (string), `businessIntegrationProvider` (enum, e.g. `SQUARE`, `TOAST`, `CLOVER`, `UBER_EATS`, `DOORDASH`, `OTHER`), and `externalPricingRuleId` (string).
 
 ---
 
 ## Relationships
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                   PRICING RULE STRUCTURE                         │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│   ┌─────────────────┐                                           │
-│   │MenuPricingRule  │                                           │
-│   │                 │                                           │
-│   │  - locationId ──────────▶ Location                          │
-│   │  - discountId ──────────▶ Discount Definition               │
-│   │  - menuSetRevisionId ───▶ MenuSet Revision                  │
-│   │  - condition    │                                           │
-│   └────────┬────────┘                                           │
-│            │                                                     │
-│            │ contains                                            │
-│            ▼                                                     │
-│   ┌─────────────────────────────────────────────────────────┐   │
-│   │           MenuPricingRuleCondition                       │   │
-│   │                                                          │   │
-│   │  - channel (all, dine_in, takeout, delivery, online)    │   │
-│   │  - menuSetId ────────────▶ MenuSet                       │   │
-│   │  - menuItemIds[] ────────▶ BusinessMenuItem[]            │   │
-│   │  - categoryIds[] ────────▶ MenuCategory[]                │   │
-│   │  - customerGroupIds[] ───▶ CustomerGroup[]               │   │
-│   │  - minOrderAmount, maxOrderAmount                        │   │
-│   │  - dayOfWeek[], timeStart, timeEnd                       │   │
-│   └─────────────────────────────────────────────────────────┘   │
-│                                                                  │
-│   Rule Application Logic:                                        │
-│   ┌─────────────────────────────────────────────────────────┐   │
-│   │  1. Filter active rules                                  │   │
-│   │  2. Filter by effectiveFrom/To date range               │   │
-│   │  3. Match condition criteria:                            │   │
-│   │     - Channel matches order channel                      │   │
-│   │     - Order amount within range                          │   │
-│   │     - Customer in target group                           │   │
-│   │     - Current day/time matches                           │   │
-│   │     - Items match menuSetId/menuItemIds/categoryIds     │   │
-│   │  4. Sort by discount priority (highest first)           │   │
-│   │  5. Apply discount from discountId                       │   │
-│   └─────────────────────────────────────────────────────────┘   │
-│                                                                  │
-└─────────────────────────────────────────────────────────────────┘
+┌─────────────────┐ discountId          ┌──────────────┐
+│ MenuPricingRule │────────────────────▶│ DiscountRule │
+│                 │ condition.menuSetId ┌──────────────┐
+│                 │────────────────────▶│   MenuSet    │
+└─────────────────┘                     └──────────────┘
 ```
 
 ---
 
 ## Usage Examples
 
-### Happy Hour Promotion
+### Weekday Happy Hour (create)
+
+Applies `disc_20pct` to the "Happy Hour Pizzas" set Monday-Friday, 16:00-18:00, for online orders.
 
 ```json
 {
-  "name": "Happy Hour - 25% Off Appetizers",
-  "description": "Weekday happy hour special on all appetizers",
-  "discountId": "discount_25pct_id",
+  "name": "Happy Hour Pizza Deal",
+  "discountId": "disc_20pct",
   "condition": {
-    "channel": "dine_in",
-    "menuSetId": "appetizers_set_id",
-    "dayOfWeek": [1, 2, 3, 4, 5],
-    "timeStart": "16:00",
-    "timeEnd": "18:00"
+    "menuSetId": "set_happy_hour_pizzas",
+    "daysOfWeek": [1, 2, 3, 4, 5],
+    "startMinute": 960,
+    "endMinute": 1080,
+    "channel": "ONLINE"
   },
-  "isActive": true
+  "effectiveFrom": 1760000000,
+  "effectiveTo": 1767225599,
+  "placement": { "placementIntent": { "mode": "END" } }
 }
 ```
 
-### Delivery Minimum Spend Discount
+### Response
 
 ```json
 {
-  "name": "Free Delivery Over $30",
-  "description": "Free delivery on orders $30 or more",
-  "discountId": "discount_free_delivery_id",
+  "id": "rule_happy_hour",
+  "locationId": null,
+  "name": "Happy Hour Pizza Deal",
+  "channelMappings": null,
+  "discountId": "disc_20pct",
   "condition": {
-    "channel": "delivery",
-    "menuSetId": "all_items_set_id",
-    "minOrderAmount": 30.00
+    "menuSetId": "set_happy_hour_pizzas",
+    "daysOfWeek": [1, 2, 3, 4, 5],
+    "startMinute": 960,
+    "endMinute": 1080,
+    "channel": "ONLINE"
   },
-  "isActive": true
+  "effectiveFrom": 1760000000,
+  "effectiveTo": 1767225599,
+  "isActive": true,
+  "draft": null,
+  "createdAt": 1760000000000,
+  "updatedAt": 1760000000000
 }
 ```
 
-### VIP Customer Discount
+### VIP Segment, Any Day (create)
 
 ```json
 {
-  "name": "VIP Member 15% Off",
-  "description": "Exclusive discount for VIP members",
-  "discountId": "discount_15pct_id",
-  "condition": {
-    "channel": "all",
-    "menuSetId": "premium_items_set_id",
-    "customerGroupIds": ["group_vip_id"]
-  },
-  "isActive": true
+  "name": "VIP Combo Discount",
+  "discountId": "disc_vip_5off",
+  "condition": { "menuSetId": "set_family_pizza", "customerSegmentIds": ["seg_vip"] }
 }
 ```
 
-### Weekend Brunch Special
+### Deactivate (update)
 
 ```json
-{
-  "name": "Weekend Brunch Special",
-  "description": "20% off brunch items Saturday and Sunday",
-  "discountId": "discount_20pct_id",
-  "condition": {
-    "channel": "all",
-    "menuSetId": "brunch_set_id",
-    "categoryIds": ["category_brunch_id"],
-    "dayOfWeek": [0, 6],
-    "timeStart": "09:00",
-    "timeEnd": "14:00"
-  },
-  "effectiveFrom": 1699833600,
-  "effectiveTo": 1702425600,
-  "isActive": true
-}
-```
-
-### Limited-Time Promotion
-
-```json
-{
-  "name": "Summer Pizza Festival",
-  "description": "Buy one pizza, get 50% off second",
-  "discountId": "discount_bogo_50_id",
-  "condition": {
-    "channel": "all",
-    "menuSetId": "pizza_set_id",
-    "menuItemIds": ["pizza_margherita_id", "pizza_pepperoni_id", "pizza_supreme_id"]
-  },
-  "effectiveFrom": 1688169600,
-  "effectiveTo": 1693526400,
-  "isActive": true
-}
+{ "id": "rule_happy_hour", "isActive": false }
 ```
 
 ---
 
 ## Best Practices
 
-1. **Precedence comes from the discount** - When multiple rules match, the linked discount's priority decides precedence.
-
-2. **Use effective dates for scheduled promotions** - Enables set-and-forget campaign management.
-
-3. **Target specific menu sets** - More precise than broad category targeting.
-
-4. **Consider channel-specific pricing** - Delivery often has different pricing structures.
-
-5. **Test rule combinations** - Ensure rules don't conflict or stack unexpectedly.
-
-6. **Document rule descriptions** - Clear descriptions help staff understand active promotions.
-
-7. **Use customer groups for loyalty programs** - Enables tiered pricing without complex logic.
-
-8. **Set reasonable time windows** - Ensure time-based rules account for time zones.
+1. **Scope with a dedicated menu set** - The set defines exactly which items a rule discounts.
+2. **Use effective dates for campaigns** - Schedule start and end instead of toggling manually.
+3. **Express times in minutes** - `startMinute`/`endMinute` are minutes after midnight (16:00 = 960).
+4. **Check overlapping rules** - Make sure rules on the same set do not stack unexpectedly.

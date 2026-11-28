@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,19 +10,9 @@
 const CallChannelSchema: ZodObject<CallChannelType>;
 ```
 
-Defined in: [src/core/service-configuration/interaction-channels.schema.ts:128](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/interaction-channels.schema.ts#L128)
+Defined in: [src/core/service-configuration/interaction-channels.schema.ts:176](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/interaction-channels.schema.ts#L176)
 
-Zod schema for call-based deployment channel.
-
-Defines a voice telephony channel for inbound and outbound phone calls. Integrates with
-telephony providers (SignalWire, Twilio) through PhoneConfiguration.
-
-## Remarks
-
-**Architecture Context:**
-- **Channel Type**: Phone (Voice Calls)
-- **Integration**: PBX systems, contact centers, SIP trunks, cloud telephony
-- **Features**: Call recording, DTMF input, call forwarding, SIP/VoIP support
+Zod schema for a call-based (voice) deployment channel.
 
 ## Example
 
@@ -32,6 +22,7 @@ const callChannel: CallChannelType = {
   channelIdentifier: '+12125551234',
   deploymentType: DeploymentType.CALLS,
   recordingEnabled: true,
+  isSystemChannel: false,
   configuration: {
     phoneConfigurationId: '789*',
     hasForwardingEnabled: false

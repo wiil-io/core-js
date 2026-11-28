@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,13 +6,13 @@
 
 # Enumeration: DiscountScope
 
-Defined in: [src/core/type-definitions/business-definitions.ts:429](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L429)
+Defined in: [src/core/type-definitions/business-definitions.ts:395](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L395)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="order"></a> `ORDER` | `"ORDER"` | [src/core/type-definitions/business-definitions.ts:430](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L430) |
-| <a id="item"></a> `ITEM` | `"ITEM"` | [src/core/type-definitions/business-definitions.ts:431](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L431) |
-| <a id="shipping"></a> `SHIPPING` | `"SHIPPING"` | [src/core/type-definitions/business-definitions.ts:432](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L432) |
-| <a id="set"></a> `SET` | `"SET"` | [src/core/type-definitions/business-definitions.ts:433](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/business-definitions.ts#L433) |
+| <a id="order"></a> `ORDER` | `"ORDER"` | [src/core/type-definitions/business-definitions.ts:396](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L396) |
+| <a id="item"></a> `ITEM` | `"ITEM"` | [src/core/type-definitions/business-definitions.ts:397](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L397) |
+| <a id="shipping"></a> `SHIPPING` | `"SHIPPING"` | [src/core/type-definitions/business-definitions.ts:398](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L398) |
+| <a id="set"></a> `SET` | `"SET"` | [src/core/type-definitions/business-definitions.ts:399](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/business-definitions.ts#L399) |

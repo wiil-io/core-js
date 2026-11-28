@@ -1,5 +1,7 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
+import { GeoCoordinatesSchema } from "../business-location.schema";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Shipping Address schema definitions for customer management.
@@ -42,6 +44,7 @@ const phoneNumberSchema = z.string()
  * @property {string} [recipientName] - Name of recipient
  * @property {string} [phoneNumber] - Contact phone for delivery
  * @property {string} [instructions] - Special delivery instructions
+ * @property {GeoCoordinates|null} [coordinates] - Latitude and longitude of the address, when known
  * @property {boolean} isPrimary - Whether this is the primary address
  */
 export const ShippingAddressSchema = BaseModelSchema.safeExtend({
@@ -55,6 +58,7 @@ export const ShippingAddressSchema = BaseModelSchema.safeExtend({
     recipientName: z.string().optional().describe("Name of the recipient for shipping"),
     phoneNumber: phoneNumberSchema.nullable().optional().describe("Phone number for shipping contact"),
     instructions: z.string().optional().describe("Special instructions for delivery"),
+    coordinates: GeoCoordinatesSchema.nullable().optional().describe("Latitude and longitude of the address, when known; never guessed"),
     isPrimary: z.boolean().default(false).describe("Whether this is the primary shipping address"),
 });
 
@@ -76,61 +80,19 @@ export const CreateShippingAddressSchema = ShippingAddressSchema.omit({
  * Schema for updating an existing shipping address.
  * All fields optional except id (required).
  */
-export const UpdateShippingAddressSchema = CreateShippingAddressSchema.partial().safeExtend({
+export const UpdateShippingAddressSchema = withoutUpdateDefaults(CreateShippingAddressSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the ShippingAddress to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type ShippingAddress = z.infer<typeof ShippingAddressSchema>;
-export type CreateShippingAddress = z.infer<typeof CreateShippingAddressSchema>;
-export type UpdateShippingAddress = z.infer<typeof UpdateShippingAddressSchema>;
+export type CreateShippingAddress = z.input<typeof CreateShippingAddressSchema>;
+export type UpdateShippingAddress = z.input<typeof UpdateShippingAddressSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
 // ============================================================================
 
-/**
- * Shipping address filter options.
- * @interface ShippingAddressFilters
- */
-export interface ShippingAddressFilters {
-    /** Filter by customer ID */
-    customerId?: string;
-    /** Filter by primary status */
-    isPrimary?: boolean;
-    /** Filter by country */
-    country?: string;
-    /** Filter by city */
-    city?: string;
-    /** Filter by state */
-    state?: string;
-}
-
-/**
- * Shipping address sorting options.
- * @interface ShippingAddressSorting
- */
-export interface ShippingAddressSorting {
-    /** Field to sort by */
-    field: "createdAt" | "isPrimary" | "country" | "city";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Shipping address query options.
- * @interface ShippingAddressQueryOptions
- */
-export interface ShippingAddressQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: ShippingAddressFilters;
-    /** Optional sorting */
-    sorting?: ShippingAddressSorting;
-}

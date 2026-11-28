@@ -1,7 +1,13 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
+import {
+    BusinessIntegrationChannelMappingBaseSchema,
+    CatalogItemDraftStatusSchema,
+    CreateDisplayOrderPlacementSchema,
+} from "../../type-definitions";
 import { MenuItemDaypartSchema } from "../order.schema";
 import { CreateMenuItemVariantSchema } from "./menu-item-variant.schema";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Business menu configuration schema definitions.
@@ -9,6 +15,7 @@ import { CreateMenuItemVariantSchema } from "./menu-item-variant.schema";
  *
  * Includes menu categories, menu items, channel mappings,
  * and nutritional information for restaurant/food service businesses.
+ * Menu item prices live on the item's variants.
  */
 
 // ============================================================================
@@ -17,28 +24,28 @@ import { CreateMenuItemVariantSchema } from "./menu-item-variant.schema";
 
 /**
  * Menu category channel mapping schema.
- * Maps menu categories to external platform identifiers.
+ * Maps a menu category to its ID on an external platform integration.
  *
  * @typedef {Object} MenuCategoryChannelMapping
- * @property {string} channelId - Channel identifier (e.g., doordash, uber-eats)
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
  * @property {string} externalCategoryId - External category ID for synchronization
  */
-export const MenuCategoryChannelMappingSchema = z.object({
-    channelId: z.string().describe("Channel ID (e.g., doordash, uber-eats)"),
+export const MenuCategoryChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
     externalCategoryId: z.string().describe("External category ID for this specific channel"),
 }).describe("Per-channel external category ID mapping");
 
 /**
  * Menu item channel mapping schema.
- * Maps menu items to external platform identifiers.
+ * Maps a menu item to its ID on an external platform integration.
  *
  * @typedef {Object} MenuItemChannelMapping
- * @property {string} channelId - Channel identifier (e.g., doordash, uber-eats)
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
  * @property {string} externalMenuItemId - External menu item ID for synchronization
  * @property {string} [externalCategoryId] - Optional external category ID in channel
  */
-export const MenuItemChannelMappingSchema = z.object({
-    channelId: z.string().describe("Channel ID (e.g., doordash, uber-eats)"),
+export const MenuItemChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
     externalMenuItemId: z.string().describe("External menu item ID for this specific channel"),
     externalCategoryId: z.string().nullable().optional().describe("External category ID in this channel, if needed for sync payloads"),
 }).describe("Per-channel external menu item ID mapping");
@@ -53,15 +60,19 @@ export const MenuItemChannelMappingSchema = z.object({
  *
  * @typedef {Object} MenuCategory
  * @property {string} name - Category name for menu organization
+ * @property {MenuCategoryChannelMapping[]} [channelMappings] - Per-channel mappings
  * @property {string} [description] - Category description
  * @property {number} [displayOrder] - Numeric order for display
- * @property {MenuCategoryChannelMapping[]} [channelMappings] - Per-channel mappings
+ * @property {boolean} isDefault - Whether this is the default category
+ * @property {CatalogItemDraftStatus} [draft] - Pending change of the working draft (read-only)
  */
 export const MenuCategorySchema = BaseModelSchema.safeExtend({
     name: z.string().min(1, "Category name is required").describe("Category name for menu organization (e.g., Appetizers, Main Course, Desserts). Used by AI Powered Services when presenting menu options to customers."),
-    description: z.string().nullable().optional().describe("Category description providing context about the type of items included. Helps customers navigate the menu."),
-    displayOrder: z.number().int().optional().describe("Numeric order for category display in menu listings. Lower numbers appear first. Enables custom menu organization."),
     channelMappings: z.array(MenuCategoryChannelMappingSchema).nullable().optional().describe("Per-channel category ID mappings for external platform integrations"),
+    description: z.string().nullable().optional().describe("Category description providing context about the type of items included. Helps customers navigate the menu."),
+    displayOrder: z.number().int().nullable().optional().describe("Numeric order for category display in menu listings. Lower numbers appear first."),
+    isDefault: z.boolean().default(false).describe("Whether this is the default category. Defaults to false."),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the category has none. Read-only."),
 });
 
 // ============================================================================
@@ -70,43 +81,55 @@ export const MenuCategorySchema = BaseModelSchema.safeExtend({
 
 /**
  * Business menu item schema.
- * Individual menu items available for ordering.
+ * Individual menu items available for ordering. Prices are set on the item's variants.
  *
  * @typedef {Object} BusinessMenuItem
  * @property {string} name - Display name of the menu item
  * @property {string} [description] - Detailed item description
- * @property {number} price - Base price for this menu item
+ * @property {string} [imageUrl] - Public image URL
+ * @property {string[]} modifierGroupIds - Modifier groups attachable to this item
+ * @property {string[]} [taxRuleIds] - Tax rules applicable to this item
  * @property {string} categoryId - References MenuCategory this item belongs to
- * @property {MenuCategory} [category] - Populated MenuCategory object
+ * @property {MenuCategory} [category] - Resolved MenuCategory (read-only)
  * @property {string[]} [ingredients] - List of primary ingredients
  * @property {string[]} [allergens] - Common allergens present
+ * @property {string[]} [dietaryTags] - Dietary tags (e.g., vegan, gluten-free)
+ * @property {boolean} [isAlcoholic] - Whether the item is alcoholic
+ * @property {boolean} requiresAmount - Whether the amount is entered at the time of sale
  * @property {Object} [nutritionalInfo] - Nutritional information
  * @property {boolean} isAvailable - Real-time availability status
  * @property {number} [preparationTime] - Estimated preparation time in minutes
  * @property {boolean} isActive - Whether item is active in the menu catalog
- * @property {number} [displayOrder] - Display order within category
+ * @property {boolean} trackStock - Whether variant stock counts apply
  * @property {MenuItemChannelMapping[]} [channelMappings] - Per-channel mappings
- * @property {Array} [dayParts] - Recurring availability dayparts
+ * @property {number} [displayOrder] - Display order within category
+ * @property {MenuItemDaypart[]} [dayParts] - Recurring availability dayparts
  * @property {number} [orderCount] - Total orders for this item (read-only)
  * @property {number} [recentOrderCount] - Orders in the last 30 days (read-only)
  * @property {number} [lastOrderedAt] - Unix timestamp of the last order (read-only)
+ * @property {Object} [metadata] - Additional item-specific metadata
+ * @property {CatalogItemDraftStatus} [draft] - Pending change of the working draft (read-only)
  */
 export const BusinessMenuItemSchema = BaseModelSchema.safeExtend({
     name: z.string().min(1, "Menu item name is required").describe("Display name of the menu item shown to customers. Used by AI Powered Services in menu order conversations."),
     description: z.string().nullable().optional().describe("Detailed item description including preparation style, ingredients, or special features. Helps customers make informed selections."),
+    imageUrl: z.url().nullable().optional().describe("Public image URL for the menu item"),
 
-    // Menu-specific fields
-    price: z.number().nonnegative().describe("Base price for this menu item in the account's currency. Used for order pricing calculations."),
+    modifierGroupIds: z.array(z.string()).default([]).describe("Modifier group IDs attachable to this menu item. Defaults to an empty list."),
+    taxRuleIds: z.array(z.string()).nullable().optional().describe("Tax rule IDs applicable to this menu item"),
     categoryId: z.string().describe("References MenuCategory this item belongs to. Used for menu organization and AI-driven category-based browsing."),
-    category: MenuCategorySchema.optional().describe("Populated MenuCategory object for convenient access. Not required during creation; managed by Menu Management."),
-    ingredients: z.array(z.string()).optional().describe("List of primary ingredients for dietary information and AI-powered ingredient-based searches (e.g., 'vegetarian options')."),
-    allergens: z.array(z.string()).optional().describe("Common allergens present (e.g., ['nuts', 'dairy', 'gluten']). Critical for customer safety and AI allergen filtering."),
+    category: MenuCategorySchema.nullable().optional().describe("Resolved MenuCategory this item belongs to. Read-only; an update moves the item with categoryId or a category name or ID."),
+    ingredients: z.array(z.string()).nullable().optional().describe("List of primary ingredients for dietary information and AI-powered ingredient-based searches (e.g., 'vegetarian options')."),
+    allergens: z.array(z.string()).nullable().optional().describe("Common allergens present (e.g., ['nuts', 'dairy', 'gluten']). Critical for customer safety and AI allergen filtering."),
+    dietaryTags: z.array(z.string()).nullable().optional().describe("Dietary tags (e.g., ['vegan', 'gluten-free']). Used for dietary filtering."),
+    isAlcoholic: z.boolean().nullable().optional().default(false).describe("Whether this menu item is alcoholic. Defaults to false."),
+    requiresAmount: z.boolean().default(false).describe("The amount is entered at the time of sale: variant prices stay 0 and the merchant confirms the amount on each order. Defaults to false."),
     nutritionalInfo: z.object({
-        calories: z.number().optional().describe("Caloric content per serving."),
-        protein: z.number().optional().describe("Protein content in grams."),
-        carbs: z.number().optional().describe("Carbohydrate content in grams."),
-        fat: z.number().optional().describe("Fat content in grams."),
-    }).optional().describe("Optional nutritional information for health-conscious customers and dietary compliance."),
+        calories: z.number().nullable().optional().describe("Caloric content per serving."),
+        protein: z.number().nullable().optional().describe("Protein content in grams."),
+        carbs: z.number().nullable().optional().describe("Carbohydrate content in grams."),
+        fat: z.number().nullable().optional().describe("Fat content in grams."),
+    }).nullable().optional().describe("Optional calories and macronutrients per serving for health-conscious customers and dietary compliance."),
 
     // Availability
     isAvailable: z.boolean().default(true).describe("Real-time availability status (e.g., sold out, temporarily unavailable). AI Powered Services only presents available items. Defaults to true."),
@@ -114,16 +137,20 @@ export const BusinessMenuItemSchema = BaseModelSchema.safeExtend({
 
     // Business Management
     isActive: z.boolean().default(true).describe("Whether item is active in the menu catalog. Inactive items are hidden from customers. Defaults to true."),
-    displayOrder: z.number().int().optional().describe("Display order within category. Lower numbers appear first. Enables strategic item positioning."),
+    trackStock: z.boolean().default(false).describe("Whether menu stock counts of this item's variants apply. Off by default: a variant's count limits orders and availability only while its menu item tracks stock."),
     channelMappings: z.array(MenuItemChannelMappingSchema).nullable().optional().describe("Per-channel menu item ID mappings for external platform integrations"),
+    displayOrder: z.number().int().nullable().optional().describe("Display order within category. Lower numbers appear first."),
 
     // Daypart availability
-    dayParts: z.array(MenuItemDaypartSchema).nullable().optional().describe("Resolved recurring availability dayparts (e.g., Breakfast, Lunch, Dinner windows)"),
+    dayParts: z.array(MenuItemDaypartSchema).nullable().optional().describe("Recurring availability dayparts (e.g., Breakfast, Lunch, Dinner windows)"),
 
-    // Ordering analytics (View Model only - not set on create/update)
-    orderCount: z.number().int().nonnegative().nullable().optional().describe("Total orders for this item (all time)"),
-    recentOrderCount: z.number().int().nonnegative().nullable().optional().describe("Orders for this item in the last 30 days"),
-    lastOrderedAt: z.number().int().positive().nullable().optional().describe("Unix timestamp of the last order for this item"),
+    // Ordering analytics (read-only - not set on create/update)
+    orderCount: z.number().int().nonnegative().nullable().optional().describe("Total orders for this item (all time). Read-only."),
+    recentOrderCount: z.number().int().nonnegative().nullable().optional().describe("Orders for this item in the last 30 days. Read-only."),
+    lastOrderedAt: z.number().int().positive().nullable().optional().describe("Unix timestamp of the last order for this item. Read-only."),
+
+    metadata: z.record(z.string(), z.any()).nullable().optional().describe("Additional metadata for menu item-specific extensions and integrations"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the item has none. Read-only."),
 });
 
 // ============================================================================
@@ -132,54 +159,69 @@ export const BusinessMenuItemSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new menu category.
- * Omits auto-generated fields.
+ * Omits auto-generated and read-only fields; accepts an optional create-time placement.
  */
 export const CreateMenuCategorySchema = MenuCategorySchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    draft: true,
+}).safeExtend({
+    placement: CreateDisplayOrderPlacementSchema.optional().describe("Optional placement among sibling categories; takes precedence over displayOrder"),
 });
 
+/**
+ * Schema for updating an existing menu category.
+ * All fields optional except id; omitted fields are left unchanged.
+ */
+export const UpdateMenuCategorySchema = withoutUpdateDefaults(CreateMenuCategorySchema.partial().safeExtend({
+    id: z.string().describe("ID of the menu category to update"),
+}));
 
 /**
- * Schema for creating a new business menu item.
- * Omits auto-generated fields and allows optional category specification.
- *
- * @remarks
- * A menu item must be created with at least one variant. Nested variants use the
- * menu item variant create schema with `menuItemId` omitted; the parent link is
- * assigned by the server once the menu item is created.
+ * Menu item fields accepted on create and update.
+ * Omits auto-generated and read-only fields; the category is referenced by ID and
+ * placement positions the item among the category's items.
  */
-export const CreateBusinessMenuItemSchema = BusinessMenuItemSchema.omit({
+const MenuItemWriteFieldsSchema = BusinessMenuItemSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
     category: true,
     categoryId: true,
-    // Omit analytics fields (view model only)
     orderCount: true,
     recentOrderCount: true,
     lastOrderedAt: true,
+    draft: true,
 }).safeExtend({
-    categoryId: z.string().nullable().optional(),
+    categoryId: z.string().nullable().optional().describe("ID of the category this item belongs to"),
+    placement: CreateDisplayOrderPlacementSchema.optional().describe("Optional placement among the category's items; takes precedence over displayOrder"),
+});
+
+/**
+ * Schema for creating a new business menu item together with its variants.
+ *
+ * @remarks
+ * A menu item must be created with at least one variant; prices are set on the variants.
+ * Nested variants use the menu item variant create schema with `menuItemId` omitted; the
+ * parent link is assigned by the server once the menu item is created.
+ */
+export const CreateBusinessMenuItemSchema = MenuItemWriteFieldsSchema.safeExtend({
     variants: z.array(CreateMenuItemVariantSchema.omit({ menuItemId: true })).min(1, "A menu item must have at least one variant").describe("Variants to create with this menu item. At least one is required; the parent menu item ID is assigned by the server."),
 });
 
 /**
- * Schema for updating an existing menu category.
- * All fields optional except id (required).
- */
-export const UpdateMenuCategorySchema = CreateMenuCategorySchema.partial().safeExtend({
-    id: z.string(),
-});
-
-/**
  * Schema for updating an existing business menu item.
- * All fields optional except id (required).
+ * All fields optional except id; omitted fields are left unchanged.
+ * Variants are managed through the menu item variant endpoints.
+ *
+ * @property {string} id - ID of the menu item to update
+ * @property {string} [category] - Category to move the item to, by name or ID; alternative to categoryId
  */
-export const UpdateBusinessMenuItemSchema = CreateBusinessMenuItemSchema.partial().safeExtend({
-    id: z.string(),
-});
+export const UpdateBusinessMenuItemSchema = withoutUpdateDefaults(MenuItemWriteFieldsSchema.partial().safeExtend({
+    id: z.string().describe("ID of the menu item to update"),
+    category: z.string().nullable().optional().describe("Category to move this item to, by name or ID; resolved by the server. Alternative to categoryId."),
+}));
 
 // ============================================================================
 // TYPE EXPORTS
@@ -187,58 +229,9 @@ export const UpdateBusinessMenuItemSchema = CreateBusinessMenuItemSchema.partial
 
 export type MenuCategory = z.infer<typeof MenuCategorySchema>;
 export type BusinessMenuItem = z.infer<typeof BusinessMenuItemSchema>;
-export type CreateMenuCategory = z.infer<typeof CreateMenuCategorySchema>;
-export type CreateBusinessMenuItem = z.infer<typeof CreateBusinessMenuItemSchema>;
-export type UpdateMenuCategory = z.infer<typeof UpdateMenuCategorySchema>;
-export type UpdateBusinessMenuItem = z.infer<typeof UpdateBusinessMenuItemSchema>;
+export type CreateMenuCategory = z.input<typeof CreateMenuCategorySchema>;
+export type CreateBusinessMenuItem = z.input<typeof CreateBusinessMenuItemSchema>;
+export type UpdateMenuCategory = z.input<typeof UpdateMenuCategorySchema>;
+export type UpdateBusinessMenuItem = z.input<typeof UpdateBusinessMenuItemSchema>;
 export type MenuCategoryChannelMapping = z.infer<typeof MenuCategoryChannelMappingSchema>;
 export type MenuItemChannelMapping = z.infer<typeof MenuItemChannelMappingSchema>;
-
-// ============================================================================
-// QUERY OPTIONS
-// ============================================================================
-
-/**
- * Business menu item filter options.
- * @interface BusinessMenuItemFilters
- */
-export interface BusinessMenuItemFilters {
-    /** Text search across name/description */
-    search?: string;
-    /** Filter by location ID */
-    locationId?: string;
-    /** Filter by category ID */
-    categoryId?: string;
-    /** Filter by active status */
-    isActive?: boolean;
-    /** Filter by availability status */
-    isAvailable?: boolean;
-    /** Filter by allergens */
-    allergens?: string[];
-}
-
-/**
- * Business menu item sorting options.
- * @interface BusinessMenuItemSorting
- */
-export interface BusinessMenuItemSorting {
-    /** Field to sort by */
-    field: 'name' | 'price' | 'createdAt' | 'displayOrder';
-    /** Sort direction */
-    direction: 'asc' | 'desc';
-}
-
-/**
- * Business menu item query options.
- * @interface BusinessMenuItemQueryOptions
- */
-export interface BusinessMenuItemQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: BusinessMenuItemFilters;
-    /** Optional sorting */
-    sorting?: BusinessMenuItemSorting;
-}

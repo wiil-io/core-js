@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,6 +10,8 @@
 const AccountPaginatedTimestampQuerySchema: ZodObject<AccountPaginatedTimestampQuery>;
 ```
 
-Defined in: [src/request/models/paginated-quest.schema.ts:31](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/request/models/paginated-quest.schema.ts#L31)
+Defined in: [src/request/models/paginated-quest.schema.ts:36](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/request/models/paginated-quest.schema.ts#L36)
 
 Schema for paginated queries based on a specific timestamp.
+
+The organization is resolved from the API credentials, so it is not part of the query.

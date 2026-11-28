@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../README.md)
 
 ***
 
@@ -17,7 +17,8 @@ Central export point for all type definitions.
 | [ServiceStatus](enumerations/ServiceStatus.md) | Service status enumeration for organizations and projects. |
 | [ServiceSuspensionType](enumerations/ServiceSuspensionType.md) | Service suspension type enumeration. |
 | [BusinessSupportServices](enumerations/BusinessSupportServices.md) | Business support services enumeration. |
-| [BusinessServiceType](enumerations/BusinessServiceType.md) | - |
+| [BusinessIntegrationProvider](enumerations/BusinessIntegrationProvider.md) | External business platform a record is integrated with. |
+| [CatalogItemDraftState](enumerations/CatalogItemDraftState.md) | Pending change a working draft holds on a catalog item. |
 | [CalendarProvider](enumerations/CalendarProvider.md) | - |
 | [ResourceType](enumerations/ResourceType.md) | Reservation resource type. Identifies the kind of resource used by reservation and resource-management schemas. |
 | [ResourceReservationDurationUnit](enumerations/ResourceReservationDurationUnit.md) | - |
@@ -26,19 +27,12 @@ Central export point for all type definitions.
 | [AppointmentStatus](enumerations/AppointmentStatus.md) | - |
 | [ServiceProviderTimeOffType](enumerations/ServiceProviderTimeOffType.md) | - |
 | [ServiceProviderTimeOffStatus](enumerations/ServiceProviderTimeOffStatus.md) | - |
-| [ReservationSlotStatus](enumerations/ReservationSlotStatus.md) | - |
-| [RecurrenceType](enumerations/RecurrenceType.md) | - |
 | [OrderStatus](enumerations/OrderStatus.md) | - |
 | [PaymentStatus](enumerations/PaymentStatus.md) | - |
 | [MenuOrderType](enumerations/MenuOrderType.md) | - |
-| [ProductOrderType](enumerations/ProductOrderType.md) | - |
+| [CatalogTransactionCreationOrigin](enumerations/CatalogTransactionCreationOrigin.md) | Where an order, appointment or reservation was created. Server-owned and read-only. |
 | [InventoryUnit](enumerations/InventoryUnit.md) | - |
-| [StockAdjustmentType](enumerations/StockAdjustmentType.md) | - |
 | [StockStatus](enumerations/StockStatus.md) | - |
-| [RestockStatus](enumerations/RestockStatus.md) | - |
-| [BusinessServiceDocumentTypes](enumerations/BusinessServiceDocumentTypes.md) | - |
-| [BusinessDocumentTypes](enumerations/BusinessDocumentTypes.md) | - |
-| [CallPriority](enumerations/CallPriority.md) | - |
 | [PreferredContactMethod](enumerations/PreferredContactMethod.md) | - |
 | [BestTimeToCall](enumerations/BestTimeToCall.md) | - |
 | [PropertyType](enumerations/PropertyType.md) | - |
@@ -47,8 +41,6 @@ Central export point for all type definitions.
 | [ListingStatus](enumerations/ListingStatus.md) | - |
 | [PropertyCondition](enumerations/PropertyCondition.md) | - |
 | [RentalPeriod](enumerations/RentalPeriod.md) | - |
-| [PropertyPurchaseStatus](enumerations/PropertyPurchaseStatus.md) | - |
-| [PropertyLeaseStatus](enumerations/PropertyLeaseStatus.md) | - |
 | [DepositStatus](enumerations/DepositStatus.md) | - |
 | [PropertyInquiryType](enumerations/PropertyInquiryType.md) | - |
 | [PropertyInquiryStatus](enumerations/PropertyInquiryStatus.md) | - |
@@ -62,24 +54,18 @@ Central export point for all type definitions.
 | [PricingRuleAdjustmentType](enumerations/PricingRuleAdjustmentType.md) | - |
 | [PricingChannel](enumerations/PricingChannel.md) | - |
 | [VariantAxisType](enumerations/VariantAxisType.md) | - |
-| [ServiceConversationType](enumerations/ServiceConversationType.md) | Service conversation channel types. |
-| [ConversationStatus](enumerations/ConversationStatus.md) | Conversation lifecycle status. |
-| [TranslationDirection](enumerations/TranslationDirection.md) | Translation direction for multilingual conversations. |
-| [ConversationSummarySentiment](enumerations/ConversationSummarySentiment.md) | Conversation summary sentiment classification. |
 | [CallRequestStatus](enumerations/CallRequestStatus.md) | Call request status for outbound call lifecycle tracking. |
 | [ScheduleType](enumerations/ScheduleType.md) | Schedule type for outbound call timing configuration. |
 | [EmailStatus](enumerations/EmailStatus.md) | Email delivery status for tracking email lifecycle. |
 | [SmsStatus](enumerations/SmsStatus.md) | SMS delivery status for tracking message lifecycle. |
 | [OutboundTemplateChannel](enumerations/OutboundTemplateChannel.md) | Outbound template channel types. |
-| [ConversationDirection](enumerations/ConversationDirection.md) | Conversation direction for tracking inbound/outbound interactions. |
+| [DynamicFieldType](enumerations/DynamicFieldType.md) | Dynamic Field Types |
 | [KnowledgeBaseProcessingStatus](enumerations/KnowledgeBaseProcessingStatus.md) | - |
 | [KnowledgeTypes](enumerations/KnowledgeTypes.md) | - |
 | [StorageTier](enumerations/StorageTier.md) | - |
-| [SupportedDocumentTypes](enumerations/SupportedDocumentTypes.md) | - |
 | [DeploymentType](enumerations/DeploymentType.md) | - |
 | [DeploymentStatus](enumerations/DeploymentStatus.md) | - |
 | [ProviderType](enumerations/ProviderType.md) | - |
-| [EmailProviderType](enumerations/EmailProviderType.md) | - |
 | [PhonePurchaseStatus](enumerations/PhonePurchaseStatus.md) | - |
 | [PhoneStatus](enumerations/PhoneStatus.md) | - |
 | [PhoneNumberType](enumerations/PhoneNumberType.md) | - |
@@ -89,15 +75,15 @@ Central export point for all type definitions.
 | [AssistantType](enumerations/AssistantType.md) | - |
 | [LLMType](enumerations/LLMType.md) | - |
 | [SupportedProprietor](enumerations/SupportedProprietor.md) | - |
-| [SupportedLLMKit](enumerations/SupportedLLMKit.md) | - |
-| [LLMRequestType](enumerations/LLMRequestType.md) | - |
 | [AgentRoleTemplateIdentifier](enumerations/AgentRoleTemplateIdentifier.md) | - |
 
 ## Type Aliases
 
 | Type Alias | Description |
 | ------ | ------ |
-| [ExternalRef](type-aliases/ExternalRef.md) | External reference schema for synchronization with external systems. |
+| [BusinessIntegrationChannelMappingBase](type-aliases/BusinessIntegrationChannelMappingBase.md) | Business integration identity shared by every external entity mapping. |
+| [ExternalRef](type-aliases/ExternalRef.md) | External reference schema for records synchronized with or imported from an external system. |
+| [CatalogItemDraftStatus](type-aliases/CatalogItemDraftStatus.md) | Public view of a catalog item's pending draft change: its state only. |
 | [TimeSlot](type-aliases/TimeSlot.md) | Time slot schema for scheduling. Defines a start and end time in HH:MM format. |
 | [BreakTime](type-aliases/BreakTime.md) | Break time schema (alias for TimeSlotSchema). |
 | [SimpleDaySchedule](type-aliases/SimpleDaySchedule.md) | Simple day schedule schema. Defines basic availability for a single day. |
@@ -107,23 +93,16 @@ Central export point for all type definitions.
 | [DisplayOrderPositionMode](type-aliases/DisplayOrderPositionMode.md) | Display order position mode enum. |
 | [DisplayOrderPositionIntent](type-aliases/DisplayOrderPositionIntent.md) | Display order position intent schema. |
 | [CreateDisplayOrderPlacement](type-aliases/CreateDisplayOrderPlacement.md) | Create display order placement schema for create-time positioning. |
-| [DisplayOrderRequest](type-aliases/DisplayOrderRequest.md) | Display order request schema for item positioning. |
-| [DisplayOrderResponse](type-aliases/DisplayOrderResponse.md) | Display order response schema. |
-| [CategoryDisplayOrderRequest](type-aliases/CategoryDisplayOrderRequest.md) | Category display order request schema. |
-| [CategoryDisplayOrderResponse](type-aliases/CategoryDisplayOrderResponse.md) | Category display order response schema. |
-| [CategoryOrderEntry](type-aliases/CategoryOrderEntry.md) | Category order entry schema for bulk ordering. |
-| [CategoryDisplayOrdersRequest](type-aliases/CategoryDisplayOrdersRequest.md) | Bulk category display orders request schema. |
-| [CategoryItemOrderEntry](type-aliases/CategoryItemOrderEntry.md) | Category item order entry schema. |
-| [CategoryItemDisplayOrdersRequest](type-aliases/CategoryItemDisplayOrdersRequest.md) | Bulk category item display orders request schema. |
 | [AgentCapabilities](type-aliases/AgentCapabilities.md) | - |
 
 ## Variables
 
 | Variable | Description |
 | ------ | ------ |
-| [ExternalRefSchema](variables/ExternalRefSchema.md) | External reference schema for synchronization with external systems. |
-| [DAYS\_OF\_WEEK](variables/DAYS_OF_WEEK.md) | - |
-| [TIMEZONES](variables/TIMEZONES.md) | - |
+| [BusinessIntegrationChannelMappingBaseSchema](variables/BusinessIntegrationChannelMappingBaseSchema.md) | Business integration identity shared by every external entity mapping. |
+| [ExternalRefSchema](variables/ExternalRefSchema.md) | External reference schema for records synchronized with or imported from an external system. |
+| [CatalogItemDraftStatusSchema](variables/CatalogItemDraftStatusSchema.md) | Public view of a catalog item's pending draft change: its state only. |
+| [CatalogTransactionCreationOriginSchema](variables/CatalogTransactionCreationOriginSchema.md) | - |
 | [TimeSlotSchema](variables/TimeSlotSchema.md) | Time slot schema for scheduling. Defines a start and end time in HH:MM format. |
 | [BreakTimeSchema](variables/BreakTimeSchema.md) | Break time schema (alias for TimeSlotSchema). |
 | [SimpleDayScheduleSchema](variables/SimpleDayScheduleSchema.md) | Simple day schedule schema. Defines basic availability for a single day. |
@@ -132,13 +111,6 @@ Central export point for all type definitions.
 | [WeeklyScheduleSchema](variables/WeeklyScheduleSchema.md) | Weekly schedule schema with breaks. Record of day index (0-6) to full day schedule with breaks. |
 | [DisplayOrderPositionModeSchema](variables/DisplayOrderPositionModeSchema.md) | Display order position mode enum. |
 | [DisplayOrderPositionIntentSchema](variables/DisplayOrderPositionIntentSchema.md) | Display order position intent schema. |
-| [DisplayOrderRequestSchema](variables/DisplayOrderRequestSchema.md) | Display order request schema for item positioning. |
-| [DisplayOrderResponseSchema](variables/DisplayOrderResponseSchema.md) | Display order response schema. |
 | [CreateDisplayOrderPlacementSchema](variables/CreateDisplayOrderPlacementSchema.md) | Create display order placement schema for create-time positioning. |
-| [CategoryDisplayOrderRequestSchema](variables/CategoryDisplayOrderRequestSchema.md) | Category display order request schema. |
-| [CategoryDisplayOrderResponseSchema](variables/CategoryDisplayOrderResponseSchema.md) | Category display order response schema. |
-| [CategoryOrderEntrySchema](variables/CategoryOrderEntrySchema.md) | Category order entry schema for bulk ordering. |
-| [CategoryDisplayOrdersRequestSchema](variables/CategoryDisplayOrdersRequestSchema.md) | Bulk category display orders request schema. |
-| [CategoryItemOrderEntrySchema](variables/CategoryItemOrderEntrySchema.md) | Category item order entry schema. |
-| [CategoryItemDisplayOrdersRequestSchema](variables/CategoryItemDisplayOrdersRequestSchema.md) | Bulk category item display orders request schema. |
+| [DynamicFieldTypes](variables/DynamicFieldTypes.md) | Array of all dynamic field types for Zod enum usage |
 | [AgentCapabilities](variables/AgentCapabilities.md) | - |

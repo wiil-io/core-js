@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const PhoneNumberPricingSchema: ZodObject<PhoneNumberPricing>;
 ```
 
-Defined in: [src/core/service-configuration/phone-number.schema.ts:236](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L236)
+Defined in: [src/core/service-configuration/phone-number.schema.ts:201](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L201)
 
 Zod schema for phone number pricing information.
 
@@ -28,6 +28,7 @@ const pricing: PhoneNumberPricing = {
   ],
   price: 1.00,
   priceUnit: 'per month',
+  providerType: ProviderType.SIGNALWIRE,
   currency: 'USD'
 };
 ```

@@ -1,6 +1,7 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
 import { CreateDisplayOrderPlacementSchema } from "../../type-definitions/display-order";
+import { CatalogItemDraftStatusSchema } from "../../type-definitions/business-definitions";
 import {
     PropertyType,
     PropertySubType,
@@ -9,6 +10,7 @@ import {
     PropertyCondition,
     RentalPeriod,
 } from "../../type-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Property configuration schema definitions for property management.
@@ -32,6 +34,7 @@ import {
  * @property {PropertyType} propertyType - Type of property
  * @property {number} [displayOrder] - Display order in listing
  * @property {boolean} isDefault - Whether this is the default category
+ * @property {CatalogItemDraftStatus|null} [draft] - Pending working-draft change (read-only)
  */
 export const PropertyCategorySchema = BaseModelSchema.safeExtend({
     name: z.string().min(1, "Category name is required").describe("Category name (e.g., Luxury Homes, Commercial Offices)"),
@@ -39,6 +42,7 @@ export const PropertyCategorySchema = BaseModelSchema.safeExtend({
     propertyType: z.enum(PropertyType).describe("Type of property (residential, commercial, land)"),
     displayOrder: z.number().int().optional().describe("Display order in listing"),
     isDefault: z.boolean().default(false).describe("Whether this is the default category"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the category has none. Read-only."),
 });
 
 // ============================================================================
@@ -62,6 +66,7 @@ export const PropertyCategorySchema = BaseModelSchema.safeExtend({
  * @property {boolean} isVerified - Whether address is verified
  * @property {number} [verifiedAt] - Verification timestamp
  * @property {string} [primaryUserAccountId] - User account managing property
+ * @property {CatalogItemDraftStatus|null} [draft] - Pending working-draft change (read-only)
  */
 export const PropertyAddressSchema = BaseModelSchema.safeExtend({
     street: z.string().min(1, "Street address is required").describe("Street address"),
@@ -79,6 +84,7 @@ export const PropertyAddressSchema = BaseModelSchema.safeExtend({
     isVerified: z.boolean().default(false).describe("Whether address has been verified"),
     verifiedAt: z.number().nullable().optional().describe("Timestamp when address was verified"),
     primaryUserAccountId: z.string().nullable().optional().describe("User account managing the property at this address"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the address has none. Read-only."),
 });
 
 // ============================================================================
@@ -235,7 +241,7 @@ export const LandDetailsSchema = z.object({
  * @property {string} categoryId - Category ID
  * @property {PropertyCategory} [category] - Property category
  * @property {string} title - Property listing title
- * @property {string} [description] - Detailed description
+ * @property {string|null} [description] - Detailed description
  * @property {PropertyType} propertyType - Type of property
  * @property {PropertySubType} propertySubType - Subtype of property
  * @property {string} addressId - Address ID
@@ -264,6 +270,7 @@ export const LandDetailsSchema = z.object({
  * @property {ResidentialDetails} [residentialDetails] - Residential details
  * @property {CommercialDetails} [commercialDetails] - Commercial details
  * @property {LandDetails} [landDetails] - Land details
+ * @property {CatalogItemDraftStatus|null} [draft] - Pending working-draft change (read-only)
  */
 export const PropertySchema = BaseModelSchema.safeExtend({
     categoryId: z.string().describe("ID of the category this property belongs to"),
@@ -271,7 +278,7 @@ export const PropertySchema = BaseModelSchema.safeExtend({
 
     // Basic Info
     title: z.string().min(1, "Property title is required").describe("Property listing title"),
-    description: z.string().optional().describe("Detailed property description"),
+    description: z.string().nullable().optional().describe("Detailed property description"),
     propertyType: z.enum(PropertyType).describe("Type of property"),
     propertySubType: z.enum(PropertySubType).describe("Subtype of property"),
 
@@ -324,6 +331,9 @@ export const PropertySchema = BaseModelSchema.safeExtend({
     residentialDetails: ResidentialDetailsSchema.nullable().optional().describe("Residential-specific details (when propertyType is 'residential')"),
     commercialDetails: CommercialDetailsSchema.nullable().optional().describe("Commercial-specific details (when propertyType is 'commercial')"),
     landDetails: LandDetailsSchema.nullable().optional().describe("Land-specific details (when propertyType is 'land')"),
+
+    // Server-managed
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the property has none. Read-only."),
 });
 
 // ============================================================================
@@ -337,6 +347,7 @@ export const CreatePropertyCategorySchema = PropertyCategorySchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    draft: true,
 }).safeExtend({
     placement: CreateDisplayOrderPlacementSchema.optional(),
 });
@@ -344,9 +355,9 @@ export const CreatePropertyCategorySchema = PropertyCategorySchema.omit({
 /**
  * Schema for updating an existing property category.
  */
-export const UpdatePropertyCategorySchema = CreatePropertyCategorySchema.partial().safeExtend({
+export const UpdatePropertyCategorySchema = withoutUpdateDefaults(CreatePropertyCategorySchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the PropertyCategory to update"),
-});
+}));
 
 /**
  * Schema for creating a new property address.
@@ -356,14 +367,15 @@ export const CreatePropertyAddressSchema = PropertyAddressSchema.omit({
     createdAt: true,
     updatedAt: true,
     verifiedAt: true,
+    draft: true,
 });
 
 /**
  * Schema for updating an existing property address.
  */
-export const UpdatePropertyAddressSchema = CreatePropertyAddressSchema.partial().safeExtend({
+export const UpdatePropertyAddressSchema = withoutUpdateDefaults(CreatePropertyAddressSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the PropertyAddress to update"),
-});
+}));
 
 /**
  * Schema for creating a new property.
@@ -374,26 +386,27 @@ export const CreatePropertySchema = PropertySchema.omit({
     updatedAt: true,
     category: true,
     address: true,
+    draft: true,
 });
 
 /**
  * Schema for updating an existing property.
  */
-export const UpdatePropertySchema = CreatePropertySchema.partial().safeExtend({
+export const UpdatePropertySchema = withoutUpdateDefaults(CreatePropertySchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the Property to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type PropertyCategory = z.infer<typeof PropertyCategorySchema>;
-export type CreatePropertyCategory = z.infer<typeof CreatePropertyCategorySchema>;
-export type UpdatePropertyCategory = z.infer<typeof UpdatePropertyCategorySchema>;
+export type CreatePropertyCategory = z.input<typeof CreatePropertyCategorySchema>;
+export type UpdatePropertyCategory = z.input<typeof UpdatePropertyCategorySchema>;
 
 export type PropertyAddress = z.infer<typeof PropertyAddressSchema>;
-export type CreatePropertyAddress = z.infer<typeof CreatePropertyAddressSchema>;
-export type UpdatePropertyAddress = z.infer<typeof UpdatePropertyAddressSchema>;
+export type CreatePropertyAddress = z.input<typeof CreatePropertyAddressSchema>;
+export type UpdatePropertyAddress = z.input<typeof UpdatePropertyAddressSchema>;
 
 export type PropertyFeatures = z.infer<typeof PropertyFeaturesSchema>;
 export type ResidentialDetails = z.infer<typeof ResidentialDetailsSchema>;
@@ -401,154 +414,5 @@ export type CommercialDetails = z.infer<typeof CommercialDetailsSchema>;
 export type LandDetails = z.infer<typeof LandDetailsSchema>;
 
 export type Property = z.infer<typeof PropertySchema>;
-export type CreateProperty = z.infer<typeof CreatePropertySchema>;
-export type UpdateProperty = z.infer<typeof UpdatePropertySchema>;
-
-// ============================================================================
-// CATALOG SCHEMAS
-// ============================================================================
-
-/**
- * Property Catalog schema.
- * Category with its property listings.
- */
-export const PropertyCatalogSchema = z.object({
-    propertyCategory: PropertyCategorySchema,
-    items: z.array(PropertySchema).describe("List of properties in this category"),
-}).describe("Schema representing a property category and its listings");
-
-/**
- * Business Property Catalog schema.
- * Full property catalog array.
- */
-export const BusinessPropertyCatalogSchema = z.array(PropertyCatalogSchema).describe("Schema representing a business property catalog");
-
-export type PropertyCatalog = z.infer<typeof PropertyCatalogSchema>;
-export type BusinessPropertyCatalog = z.infer<typeof BusinessPropertyCatalogSchema>;
-
-// ============================================================================
-// QUERY OPTIONS
-// ============================================================================
-
-/**
- * Property filter options.
- * @interface PropertyFilters
- */
-export interface PropertyFilters {
-    /** Text search across title/description */
-    search?: string;
-    /** Filter by category ID */
-    categoryId?: string;
-    /** Filter by address IDs */
-    addressIds?: string[];
-    /** Filter by address properties */
-    address?: PropertyAddressFilters;
-    /** Filter by property type */
-    propertyType?: PropertyType;
-    /** Filter by property sub-type */
-    propertySubType?: PropertySubType;
-    /** Filter by listing type */
-    listingType?: ListingType;
-    /** Filter by listing status(es) */
-    listingStatus?: ListingStatus[];
-    /** Filter by active status */
-    isActive?: boolean;
-    /** Filter by featured status */
-    isFeatured?: boolean;
-    /** Filter by verified status */
-    isVerified?: boolean;
-    /** Filter by property condition */
-    condition?: PropertyCondition;
-    /** Filter by furnished status */
-    furnished?: boolean;
-    /** Filter by price range */
-    priceRange?: { min?: number; max?: number };
-    /** Filter by bedrooms range */
-    bedroomsRange?: { min?: number; max?: number };
-    /** Filter by bathrooms range */
-    bathroomsRange?: { min?: number; max?: number };
-    /** Filter by square footage range */
-    squareFootageRange?: { min?: number; max?: number };
-}
-
-/**
- * Property sorting options.
- * @interface PropertySorting
- */
-export interface PropertySorting {
-    /** Field to sort by */
-    field: 'title' | 'salePrice' | 'rentalPrice' | 'createdAt' | 'displayOrder' | 'squareFootage';
-    /** Sort direction */
-    direction: 'asc' | 'desc';
-}
-
-/**
- * Property query options.
- * @interface PropertyQueryOptions
- */
-export interface PropertyQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: PropertyFilters;
-    /** Optional sorting */
-    sorting?: PropertySorting;
-}
-
-/**
- * Property address filter options.
- * @interface PropertyAddressFilters
- */
-export interface PropertyAddressFilters {
-    /** Text search across street/city/state */
-    search?: string;
-    /** Filter by city */
-    city?: string;
-    /** Filter by state */
-    state?: string;
-    /** Filter by country */
-    country?: string;
-    /** Filter by neighborhood */
-    neighborhood?: string;
-    /** Filter by district */
-    district?: string;
-    /** Filter by geolocation radius */
-    geolocation?: {
-        latitude: number;
-        longitude: number;
-        radiusKm: number;
-    };
-    /** Filter by verified status */
-    isVerified?: boolean;
-}
-
-/**
- * Property address sorting options.
- * @interface PropertyAddressSorting
- */
-export interface PropertyAddressSorting {
-    /** Field to sort by */
-    field: 'street' | 'city' | 'state' | 'country' | 'createdAt';
-    /** Sort direction */
-    direction: 'asc' | 'desc';
-}
-
-/**
- * Property address query options.
- * @interface PropertyAddressQueryOptions
- */
-export interface PropertyAddressQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: PropertyAddressFilters;
-    /** Optional sorting */
-    sorting?: PropertyAddressSorting;
-}
-
-
-
+export type CreateProperty = z.input<typeof CreatePropertySchema>;
+export type UpdateProperty = z.input<typeof UpdatePropertySchema>;

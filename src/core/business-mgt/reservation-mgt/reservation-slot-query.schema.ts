@@ -31,18 +31,6 @@ export const ReservationTimeOfDayValueSchema = z
     .string()
     .regex(/^(0?[1-9]|1[0-2]):[0-5]\d\s?(AM|PM)$/i, "startTimeOfDay must be h:mm AM/PM");
 
-/**
- * Reservation slot resource type schema.
- * Restricts slot queries to supported reservation resource types.
- *
- * @typedef {ResourceType} ReservationSlotResourceType
- */
-export const ReservationSlotResourceTypeSchema = z.union([
-    z.literal(ResourceType.TABLE),
-    z.literal(ResourceType.ROOM),
-    z.literal(ResourceType.RENTAL),
-]);
-
 const ReservationSlotQueryRequestBaseSchema = z.object({
     locationId: z.string().nullable().optional().describe("Optional business location ID used to scope slot generation."),
     resourceId: z.string().nullable().optional().describe("Optional resource or category ID used to scope slot generation."),
@@ -96,36 +84,36 @@ export const RoomReservationSlotQueryRequestSchema = ReservationSlotQueryRequest
 
 /**
  * Rental reservation slot query request schema.
- * Requests candidate rental slots for intra-day or multi-day rental periods.
+ * Requests candidate rental slots for one rental resource. The return time is calculated from
+ * the resource's pricing: give `durationMinutes` for hourly pricing or `pricingOptionId` for
+ * fixed-option pricing — exactly one of the two.
  *
  * @typedef {Object} RentalReservationSlotQueryRequest
  * @property {ResourceType} resourceType - Rental resource type discriminator
  * @property {string} [locationId] - Business location used to scope slot generation
- * @property {string} [resourceId] - Resource or category used to scope slot generation
+ * @property {string} resourceId - Rental resource to generate slots for
  * @property {string} localDate - Business-local pickup date
  * @property {number} maxResults - Maximum number of slots returned
- * @property {string} [returnDate] - Return date for multi-day rentals
- * @property {string} [tierId] - Requested rental tier ID
- * @property {number} [durationMinutes] - Requested intra-day duration in minutes
+ * @property {number} [durationMinutes] - Requested duration for hourly rental pricing
+ * @property {string} [pricingOptionId] - Selected option for fixed rental pricing
  */
 export const RentalReservationSlotQueryRequestSchema = ReservationSlotQueryRequestBaseSchema.extend({
     resourceType: z.literal(ResourceType.RENTAL),
-    returnDate: ReservationLocalDateSchema.nullable().optional().describe("Return date in YYYY-MM-DD format. Omit for intra-day rentals that use durationMinutes."),
-    tierId: z.string().nullable().optional().describe("Requested rental tier ID from ReservationSettings."),
-    durationMinutes: z.number().int().positive().nullable().optional().describe("Requested intra-day rental duration in minutes."),
-});
+    resourceId: z.string().describe("Rental resource ID to generate slots for."),
+    durationMinutes: z.number().int().positive().nullable().optional().describe("Requested rental duration in minutes for hourly (rentalHourly) pricing. Provide exactly one of durationMinutes or pricingOptionId."),
+    pricingOptionId: z.string().nullable().optional().describe("Selected option ID for fixed-option (rentalFixed) pricing. Provide exactly one of durationMinutes or pricingOptionId."),
+}).superRefine((data, ctx) => {
+    const hasDuration = data.durationMinutes != null;
+    const hasPricingOption = data.pricingOptionId != null;
 
-/**
- * Reservation slot query request schema.
- * Discriminated union of supported slot query request types.
- *
- * @typedef {TableReservationSlotQueryRequest|RoomReservationSlotQueryRequest|RentalReservationSlotQueryRequest} ReservationSlotQueryRequest
- */
-export const ReservationSlotQueryRequestSchema = z.discriminatedUnion("resourceType", [
-    TableReservationSlotQueryRequestSchema,
-    RoomReservationSlotQueryRequestSchema,
-    RentalReservationSlotQueryRequestSchema,
-]);
+    if (hasDuration === hasPricingOption) {
+        ctx.addIssue({
+            code: "custom",
+            path: hasDuration ? ["pricingOptionId"] : ["durationMinutes"],
+            message: "Provide exactly one of durationMinutes for hourly pricing or pricingOptionId for fixed pricing",
+        });
+    }
+});
 
 // ============================================================================
 // CANDIDATE SLOT SCHEMAS
@@ -219,12 +207,12 @@ export const RoomCandidateSlotSchema = z.object({
  * @property {string} returnDate - Return date
  * @property {string} [pickupTimeOfDay] - Pickup time for intra-day rentals
  * @property {string} [returnTimeOfDay] - Return time for intra-day rentals
- * @property {number} [durationMinutes] - Intra-day duration in minutes
+ * @property {number} durationMinutes - Authoritative rental duration in minutes
  * @property {number} startTimeUtcSec - Pickup timestamp in UTC seconds
  * @property {number} endTimeUtcSec - Return timestamp in UTC seconds
  * @property {number} unitsAvailable - Units still available
  * @property {number} totalWithTax - Total including tax
- * @property {number} [priceQuote] - Quoted price before tax
+ * @property {number} priceQuote - Backend-calculated price before tax
  * @property {boolean} isAvailable - Whether the slot can be booked
  */
 export const RentalCandidateSlotSchema = z.object({
@@ -233,12 +221,12 @@ export const RentalCandidateSlotSchema = z.object({
     returnDate: ReservationLocalDateSchema.describe("Return date in YYYY-MM-DD format. Same as pickupDate for intra-day rentals."),
     pickupTimeOfDay: ReservationTimeOfDayValueSchema.nullable().optional().describe("Pickup time of day for intra-day rentals."),
     returnTimeOfDay: ReservationTimeOfDayValueSchema.nullable().optional().describe("Return time of day for intra-day rentals."),
-    durationMinutes: z.number().int().positive().nullable().optional().describe("Duration in minutes for intra-day rentals."),
+    durationMinutes: z.number().int().positive().describe("Authoritative rental duration in minutes."),
     startTimeUtcSec: z.number().describe("Pickup timestamp in UTC seconds."),
     endTimeUtcSec: z.number().describe("Return timestamp in UTC seconds."),
     unitsAvailable: z.number().int().nonnegative().describe("Number of rental units still available for the requested period."),
     totalWithTax: z.number().nonnegative().describe("Pre-computed total including tax."),
-    priceQuote: z.number().nonnegative().nullable().optional().describe("Quoted price before tax."),
+    priceQuote: z.number().nonnegative().describe("Backend-calculated quoted price before tax."),
     isAvailable: z.boolean().default(true).describe("Whether this rental slot can currently be booked."),
 }).superRefine((slot, ctx) => {
     if (slot.returnDate < slot.pickupDate) {
@@ -345,12 +333,10 @@ export const ReservationSlotQueryResponseSchema = z.discriminatedUnion("resource
 
 export type ReservationLocalDate = z.infer<typeof ReservationLocalDateSchema>;
 export type ReservationTimeOfDayValue = z.infer<typeof ReservationTimeOfDayValueSchema>;
-export type ReservationSlotResourceType = z.infer<typeof ReservationSlotResourceTypeSchema>;
 
 export type TableReservationSlotQueryRequest = z.infer<typeof TableReservationSlotQueryRequestSchema>;
 export type RoomReservationSlotQueryRequest = z.infer<typeof RoomReservationSlotQueryRequestSchema>;
 export type RentalReservationSlotQueryRequest = z.infer<typeof RentalReservationSlotQueryRequestSchema>;
-export type ReservationSlotQueryRequest = z.infer<typeof ReservationSlotQueryRequestSchema>;
 
 export type ReservationCandidateSlot = z.infer<typeof ReservationCandidateSlotSchema>;
 export type RoomCandidateSlot = z.infer<typeof RoomCandidateSlotSchema>;

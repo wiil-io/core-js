@@ -2,6 +2,8 @@ import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
 import { FieldDefinitionSchema, FieldGroupSchema } from "../../type-definitions/dynamic-fields";
 import { BusinessSupportServices } from "../../type-definitions/account-definitions";
+import { BusinessIntegrationChannelMappingBaseSchema } from "../../type-definitions/business-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Organization-level appointment field configuration schema.
@@ -10,12 +12,12 @@ import { BusinessSupportServices } from "../../type-definitions/account-definiti
  * This schema represents the **Organization Level** in the dynamic fields hierarchy:
  *
  * ```
- * Organization Level (AppointmentFieldConfigSchema) ← THIS SCHEMA
- *         │
- *         ▼ inherits via appointmentFieldConfigId
+ * Organization Level (AppointmentFieldConfigSchema) â† THIS SCHEMA
+ *         â”‚
+ *         â–¼ inherits via appointmentFieldConfigId
  * Service Level (ServiceAppointmentFieldConfigSchema)
- *         │
- *         ▼ stores values
+ *         â”‚
+ *         â–¼ stores values
  * Appointment Level (AppointmentAdditionalInfoSchema)
  * ```
  *
@@ -26,6 +28,21 @@ import { BusinessSupportServices } from "../../type-definitions/account-definiti
  * @see ServiceAppointmentFieldConfigSchema - Service-level field customization
  * @see AppointmentAdditionalInfoSchema - Stores captured field values
  */
+
+// ============================================================================
+// CHANNEL MAPPING SCHEMA
+// ============================================================================
+
+/**
+ * Per-integration external appointment field config ID mapping.
+ * @typedef {Object} AppointmentFieldConfigChannelMapping
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID for this mapping
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider for this mapping
+ * @property {string} externalFieldConfigId - External appointment field config ID for this specific channel
+ */
+export const AppointmentFieldConfigChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
+    externalFieldConfigId: z.string().describe("External appointment field config ID for this specific channel"),
+}).describe("Per-channel external appointment field config ID mapping");
 
 // ============================================================================
 // APPOINTMENT FIELD CONFIG SCHEMA
@@ -41,7 +58,8 @@ import { BusinessSupportServices } from "../../type-definitions/account-definiti
  * @property {boolean} reuseDetails - Whether to reuse data for returning customers
  * @property {boolean} ensureEmail - Ensure email field is always included
  * @property {boolean} ensurePhone - Ensure phone field is always included
- * @property {BusinessSupportServices} [supportService] - Business support service this field configuration applies to
+ * @property {BusinessSupportServices|null} [supportService] - Business support service this field configuration applies to
+ * @property {AppointmentFieldConfigChannelMapping[]|null} [channelMappings] - Per-integration external field config ID mappings
  */
 export const AppointmentFieldConfigSchema = BaseModelSchema.safeExtend({
     fields: z.array(FieldDefinitionSchema).default([]).describe("Array of field definitions available at the organization level. Each field has a unique fieldKey, fieldType, label, and optional validation/UI hints."),
@@ -50,6 +68,7 @@ export const AppointmentFieldConfigSchema = BaseModelSchema.safeExtend({
     ensureEmail: z.boolean().default(false).describe("When true, ensures an email field is always included in the field configuration."),
     ensurePhone: z.boolean().default(false).describe("When true, ensures a phone field is always included in the field configuration."),
     supportService: z.enum(BusinessSupportServices).nullable().optional().describe("Business support service this field configuration applies to (e.g., appointment management)."),
+    channelMappings: z.array(AppointmentFieldConfigChannelMappingSchema).nullable().optional().describe("External field config ID mappings per integration channel."),
 });
 
 // ============================================================================
@@ -70,57 +89,20 @@ export const CreateAppointmentFieldConfigSchema = AppointmentFieldConfigSchema.o
  * Schema for updating an appointment field config.
  * All fields optional except id (required).
  */
-export const UpdateAppointmentFieldConfigSchema = CreateAppointmentFieldConfigSchema.partial().safeExtend({
+export const UpdateAppointmentFieldConfigSchema = withoutUpdateDefaults(CreateAppointmentFieldConfigSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the AppointmentFieldConfig to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type AppointmentFieldConfig = z.infer<typeof AppointmentFieldConfigSchema>;
-export type CreateAppointmentFieldConfig = z.infer<typeof CreateAppointmentFieldConfigSchema>;
-export type UpdateAppointmentFieldConfig = z.infer<typeof UpdateAppointmentFieldConfigSchema>;
+export type AppointmentFieldConfigChannelMapping = z.infer<typeof AppointmentFieldConfigChannelMappingSchema>;
+export type CreateAppointmentFieldConfig = z.input<typeof CreateAppointmentFieldConfigSchema>;
+export type UpdateAppointmentFieldConfig = z.input<typeof UpdateAppointmentFieldConfigSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
 // ============================================================================
 
-/**
- * Appointment field config filter options.
- * @interface AppointmentFieldConfigFilters
- */
-export interface AppointmentFieldConfigFilters {
-    /** Filter by reuseDetails setting */
-    reuseDetails?: boolean;
-    /** Filter by ensureEmail setting */
-    ensureEmail?: boolean;
-    /** Filter by ensurePhone setting */
-    ensurePhone?: boolean;
-}
-
-/**
- * Appointment field config sorting options.
- * @interface AppointmentFieldConfigSorting
- */
-export interface AppointmentFieldConfigSorting {
-    /** Field to sort by */
-    field: "createdAt" | "updatedAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Appointment field config query options.
- * @interface AppointmentFieldConfigQueryOptions
- */
-export interface AppointmentFieldConfigQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: AppointmentFieldConfigFilters;
-    /** Optional sorting */
-    sorting?: AppointmentFieldConfigSorting;
-}

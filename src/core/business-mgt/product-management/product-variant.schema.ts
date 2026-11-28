@@ -1,14 +1,19 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
-import { InventoryUnit } from "../../type-definitions";
+import {
+    BusinessIntegrationChannelMappingBaseSchema,
+    CatalogItemDraftStatusSchema,
+    InventoryUnit,
+} from "../../type-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Product variant schema definitions for SKU-level variants.
  * @module business-mgt/product-variant
  *
  * Product variants represent individual SKU-level items with axis value selections
- * (e.g., size, color). Variants can override parent product attributes for pricing,
- * inventory, and physical properties.
+ * (e.g., size, color). Identifiers, inventory, and physical properties live on the
+ * variant; pricing can override the parent product.
  */
 
 // ============================================================================
@@ -20,14 +25,16 @@ import { InventoryUnit } from "../../type-definitions";
  * Maps variants to external platform identifiers for multi-channel synchronization.
  *
  * @typedef {Object} ProductVariantChannelMapping
- * @property {string} channelId - Platform identifier (e.g., "shopify", "amazon")
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
  * @property {string} externalVariantId - Variant ID in external platform
  * @property {string} [externalProductId] - Parent product ID in external platform
+ * @property {string} [externalInventoryItemId] - Inventory item ID in external platform
  */
-export const ProductVariantChannelMappingSchema = z.object({
-    channelId: z.string().describe("Channel ID (e.g., doordash, uber-eats)"),
+export const ProductVariantChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
     externalVariantId: z.string().describe("External variant ID for this specific channel"),
     externalProductId: z.string().nullable().optional().describe("Optional external parent product ID in this channel"),
+    externalInventoryItemId: z.string().nullable().optional().describe("Optional external inventory-item ID associated with this channel variant"),
 }).describe("Per-channel external variant ID mapping");
 
 // ============================================================================
@@ -36,16 +43,25 @@ export const ProductVariantChannelMappingSchema = z.object({
 // ============================================================================
 
 /**
+ * Variant dimensions schema.
+ * Physical length, width, and height for a product variant.
+ */
+export const ProductVariantDimensionsSchema = z.object({
+    length: z.number().positive().describe("Length dimension"),
+    width: z.number().positive().describe("Width dimension"),
+    height: z.number().positive().describe("Height dimension"),
+    unit: z.enum(['inches', 'cm']).default('inches').describe("Measurement unit"),
+}).describe("Physical length, width, and height for a product variant");
+
+/**
  * Product variant schema.
  * Represents an individual SKU-level variant with axis value selections.
- * Variants can override parent product attributes for pricing, inventory, and physical properties.
  *
  * @typedef {Object} ProductVariant
- * @property {string} [productRevisionId] - Version control for product changes
  * @property {string} productId - Parent product ID
  * @property {Object} axisValues - Map of axisId to selected valueId
- * @property {string} [sku] - Stock Keeping Unit identifier (overrides parent)
- * @property {string} [barcode] - Product barcode (overrides parent)
+ * @property {string} [sku] - Stock Keeping Unit identifier
+ * @property {string} [barcode] - Product barcode
  * @property {string} [partNumber] - Manufacturer part number
  * @property {string} [globalTradeItemNumber] - GTIN identifier
  * @property {number} [price] - Variant price (overrides parent)
@@ -55,8 +71,8 @@ export const ProductVariantChannelMappingSchema = z.object({
  * @property {number} [lowStockThreshold] - Low stock alert threshold
  * @property {string} [unitDefinitionId] - Inventory unit definition reference
  * @property {string} [inventoryUnit] - Inventory unit type
- * @property {number} [weight] - Variant weight (overrides parent)
- * @property {Object} [dimensions] - Variant dimensions (overrides parent)
+ * @property {number} [weight] - Variant weight
+ * @property {Object} [dimensions] - Variant dimensions
  * @property {string} [imageId] - Primary variant image ID
  * @property {Array} [imageIds] - Variant gallery image IDs
  * @property {Array} [channelMappings] - Per-channel external variant ID mappings
@@ -65,15 +81,16 @@ export const ProductVariantChannelMappingSchema = z.object({
  * @property {number} [orderCount] - Total orders for this variant (all time)
  * @property {number} [recentOrderCount] - Orders in last 30 days
  * @property {number} [lastOrderedAt] - Unix timestamp of last order
+ * @property {Object} [metadata] - Additional metadata
+ * @property {Object} [draft] - Pending working-draft change, if any
  */
 export const ProductVariantSchema = BaseModelSchema.safeExtend({
-    productRevisionId: z.string().nullable().optional().describe("Optional product revision ID for version-scoped data"),
     productId: z.string().describe("Parent product ID"),
 
     // Axis value selections (e.g., { "axis_size": "value_large", "axis_color": "value_red" })
     axisValues: z.record(z.string(), z.string()).describe("Map of axisId to selected valueId"),
 
-    // Override-capable fields (null = inherit from parent product)
+    // Identifiers and pricing (null price = inherit from parent product)
     sku: z.string().nullable().optional().describe("Stock Keeping Unit identifier"),
     barcode: z.string().nullable().optional().describe("Product barcode (EAN-13, UPC-A, etc.)"),
     partNumber: z.string().nullable().optional().describe("Manufacturer part number"),
@@ -88,14 +105,9 @@ export const ProductVariantSchema = BaseModelSchema.safeExtend({
     unitDefinitionId: z.string().nullable().optional().describe("Optional inventory unit definition snapshot pointer for this variant"),
     inventoryUnit: z.enum(InventoryUnit).nullable().optional().describe("Inventory unit for this variant"),
 
-    // Physical attributes (overrides)
-    weight: z.number().positive().nullable().optional().describe("Variant weight (overrides parent)"),
-    dimensions: z.object({
-        length: z.number().positive().describe("Length dimension"),
-        width: z.number().positive().describe("Width dimension"),
-        height: z.number().positive().describe("Height dimension"),
-        unit: z.enum(['inches', 'cm']).default('inches').describe("Measurement unit"),
-    }).nullable().optional().describe("Variant dimensions (overrides parent)"),
+    // Physical attributes
+    weight: z.number().positive().nullable().optional().describe("Variant weight for shipping calculations"),
+    dimensions: ProductVariantDimensionsSchema.nullable().optional().describe("Variant dimensions for shipping cost estimation"),
 
     // Media
     imageId: z.string().nullable().optional().describe("Primary variant image ID"),
@@ -110,6 +122,9 @@ export const ProductVariantSchema = BaseModelSchema.safeExtend({
     orderCount: z.number().int().nonnegative().nullable().optional().describe("Total orders for this variant (all time)"),
     recentOrderCount: z.number().int().nonnegative().nullable().optional().describe("Orders for this variant in the last 30 days"),
     lastOrderedAt: z.number().int().positive().nullable().optional().describe("Unix timestamp of the last order for this variant"),
+
+    metadata: z.record(z.string(), z.any()).nullable().optional().describe("Additional metadata for product variant-specific extensions and integrations"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the variant has none"),
 });
 
 // ============================================================================
@@ -118,13 +133,14 @@ export const ProductVariantSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new product variant.
- * Omits auto-generated fields and analytics (view model only).
+ * Omits auto-generated fields, draft status, and analytics (read model only).
  */
 export const CreateProductVariantSchema = ProductVariantSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
-    // Omit analytics fields (view model only)
+    draft: true,
+    // Omit analytics fields (read model only)
     orderCount: true,
     recentOrderCount: true,
     lastOrderedAt: true,
@@ -134,62 +150,16 @@ export const CreateProductVariantSchema = ProductVariantSchema.omit({
  * Schema for updating an existing product variant.
  * All fields optional except id (required).
  */
-export const UpdateProductVariantSchema = CreateProductVariantSchema.partial().safeExtend({
+export const UpdateProductVariantSchema = withoutUpdateDefaults(CreateProductVariantSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the ProductVariant to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
 export type ProductVariantChannelMapping = z.infer<typeof ProductVariantChannelMappingSchema>;
+export type ProductVariantDimensions = z.infer<typeof ProductVariantDimensionsSchema>;
 export type ProductVariant = z.infer<typeof ProductVariantSchema>;
-export type CreateProductVariant = z.infer<typeof CreateProductVariantSchema>;
-export type UpdateProductVariant = z.infer<typeof UpdateProductVariantSchema>;
-
-// ============================================================================
-// QUERY OPTIONS
-// ============================================================================
-
-/**
- * Product variant filter options.
- * @interface ProductVariantFilters
- */
-export interface ProductVariantFilters {
-    /** Filter by parent product ID */
-    productId?: string;
-    /** Filter by axis value ID */
-    axisValueId?: string;
-    /** Filter by SKU */
-    sku?: string;
-    /** Filter by active status */
-    isActive?: boolean;
-    /** Filter by stock availability */
-    inStock?: boolean;
-}
-
-/**
- * Product variant sorting options.
- * @interface ProductVariantSorting
- */
-export interface ProductVariantSorting {
-    /** Field to sort by */
-    field: 'sku' | 'price' | 'stockQuantity' | 'createdAt';
-    /** Sort direction */
-    direction: 'asc' | 'desc';
-}
-
-/**
- * Product variant query options.
- * @interface ProductVariantQueryOptions
- */
-export interface ProductVariantQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: ProductVariantFilters;
-    /** Optional sorting */
-    sorting?: ProductVariantSorting;
-}
+export type CreateProductVariant = z.input<typeof CreateProductVariantSchema>;
+export type UpdateProductVariant = z.input<typeof UpdateProductVariantSchema>;

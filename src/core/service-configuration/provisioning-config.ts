@@ -1,13 +1,12 @@
 import z from "zod";
 import { BaseModelSchema } from "../base.schema";
-import { DynamicModelConfigurationSchema, DynamicSTTModelConfigurationSchema, DynamicTTSModelConfigurationSchema } from "./base-agent-setup";
 
 /**
  * @fileoverview Provisioning configuration chain schema definitions.
  *
  * Provisioning chains orchestrate the complete voice interaction pipeline by linking Speech-to-Text (STT),
  * Agent Configuration, and Text-to-Speech (TTS) models. Used for voice-based deployments with CHAINED
- * provisioning type.
+ * provisioning type. Provisioning chains are read-only through the public API.
  *
  * @module service-configuration/provisioning-config
  */
@@ -62,6 +61,7 @@ export type SttModelConfig = z.infer<typeof SttModelConfigSchema>;
  * @typedef {Object} TtsModelConfigProperties
  * @property {string} modelId - Identifier of the TTS model from Wiil registry (e.g., 'eleven-labs-v2', 'google-tts-wavenet')
  * @property {string} voiceId - Identifier of the specific voice for speech synthesis (e.g., 'adam', 'rachel', 'en-us-neural-female')
+ * @property {boolean} isCustomVoice - Whether voiceId is a business-supplied provider voice outside the platform registry (default: false)
  * @property {string} defaultLanguage - Default language code for speech synthesis (default: "en-US")
  * @property {Record<string, any>} [voiceSettings] - Optional voice-specific settings (pitch, speed, stability, etc.)
  *
@@ -70,6 +70,7 @@ export type SttModelConfig = z.infer<typeof SttModelConfigSchema>;
  * const ttsConfig: TtsModelConfig = {
  *   modelId: 'eleven-labs-v2',
  *   voiceId: 'adam',
+ *   isCustomVoice: false,
  *   defaultLanguage: 'en-US',
  *   voiceSettings: { stability: 0.75, similarity_boost: 0.5 }
  * };
@@ -77,7 +78,8 @@ export type SttModelConfig = z.infer<typeof SttModelConfigSchema>;
  */
 export const TtsModelConfigSchema = z.object({
     modelId: z.string().describe("Identifier of the TTS (Text-to-Speech) model from Wiil registry for converting agent responses to speech (e.g., 'eleven-labs-v2', 'google-tts-wavenet', 'azure-neural-tts')"),
-    voiceId: z.string().describe("Identifier of the specific voice to use for speech synthesis (e.g., 'adam', 'rachel', 'en-us-neural-female'). Must be available in the TTS model's supportedVoices"),
+    voiceId: z.string().describe("Identifier of the specific voice to use for speech synthesis (e.g., 'adam', 'rachel', 'en-us-neural-female'). Must be available in the TTS model's supportedVoices unless isCustomVoice is true"),
+    isCustomVoice: z.boolean().default(false).describe("Whether voiceId is a provider-side voice the business supplied rather than one from the platform's registry for this model. A custom voice is not validated against the model's supported voices"),
     defaultLanguage: z.string().default("en-US").describe("Default language code for speech synthesis in ISO 639-1 format with region (e.g., 'en-US', 'es-MX', 'fr-CA')"),
     voiceSettings: z.record(z.string(), z.any()).optional().describe("Optional voice-specific settings as key-value pairs for fine-tuning speech output (e.g., { stability: 0.75, similarity_boost: 0.5, pitch: 1.0, speed: 1.1 })"),
 });
@@ -150,216 +152,3 @@ export const ProvisioningConfigChainSchema = BaseModelSchema.safeExtend({
  */
 export type ProvisioningConfigChain = z.infer<typeof ProvisioningConfigChainSchema>;
 
-/**
- * Zod schema for creating a new provisioning configuration chain.
- *
- * Omits auto-generated fields that are populated by the system.
- *
- * @remarks
- * Use this schema when creating new provisioning chains.
- *
- * @example
- * ```typescript
- * const newChain: CreateProvisioningConfig = {
- *   chainName: 'New Voice Chain',
- *   description: 'Processing chain for multilingual support',
- *   sttConfig: {
- *     providerType: 'Deepgram',
- *     providerModelId: 'nova-2',
- *     languageId: 'en'
- *   },
- *   processingConfig: {
- *     providerType: 'OpenAI',
- *     providerModelId: 'gpt-4o-mini'
- *   },
- *   ttsConfig: {
- *     providerType: 'ElevenLabs',
- *     providerModelId: 'eleven_multilingual_v2',
- *     languageId: 'en',
- *     voiceId: 'rachel'
- *   }
- * };
- * ```
- */
-export const CreateProvisioningConfigSchema = z.object({
-    chainName: z.string().describe("Human-readable name for the provisioning chain used in administrative interfaces and deployment configuration (e.g., 'Customer Support Voice Chain', 'Multilingual Sales Pipeline')"),
-    description: z.string().optional().describe("Optional description of the chain's purpose, use case, language support, and configuration details for documentation"),
-    sttConfig: DynamicSTTModelConfigurationSchema.describe("Speech-to-Text provider configuration used when creating a provisioning chain"),
-    processingConfig: DynamicModelConfigurationSchema.describe("LLM provider configuration used for the agent processing stage in the provisioning chain, defining which model handles text interactions"),
-    ttsConfig: DynamicTTSModelConfigurationSchema.describe("Text-to-Speech provider configuration used when creating a provisioning chain"),
-});
-
-/**
- * Type definition for creating a provisioning configuration chain.
- */
-export type CreateProvisioningConfig = z.infer<typeof CreateProvisioningConfigSchema>;
-
-/**
- * Zod schema for updating an existing provisioning configuration chain.
- *
- * All fields are optional (partial) except id, which is required to identify the chain.
- *
- * @remarks
- * Supports partial updates - only include the fields you want to modify.
- *
- * @example
- * ```typescript
- * const updateChain: UpdateProvisioningConfig = {
- *   id: 'chain-123',
- *   chainName: 'Updated Voice Chain',
- *   description: 'Updated description'
- * };
- * ```
- */
-export const UpdateProvisioningConfigSchema = CreateProvisioningConfigSchema.partial().safeExtend({
-    id: z.string(),
-});
-
-/**
- * Type definition for updating a provisioning configuration chain.
- */
-export type UpdateProvisioningConfig = z.infer<typeof UpdateProvisioningConfigSchema>;
-
-/**
- * Zod schema for translation chain configuration.
- *
- * Extends the provisioning chain concept with translation-specific processing capabilities.
- * Enables real-time language translation in voice interactions (e.g., English caller to Spanish agent).
- *
- * @remarks
- * **Architecture Context:**
- * - **Extension Of**: ProvisioningConfigChain with translation capabilities
- * - **Purpose**: Real-time language translation for multilingual support
- * - **Pipeline Flow**: Speech (Lang A) → STT → Text (Lang A) → Translation → Text (Lang B) → TTS → Speech (Lang B)
- * - **Use Case**: Cross-language customer support, international business
- *
- * **Translation Pipeline:**
- * 1. **STT Stage**: Converts incoming speech to text in source language
- * 2. **Translation Stage**: Translates text between languages using processingModelId
- * 3. **TTS Stage**: Converts translated text to speech in target language
- *
- * @typedef {Object} TranslationChainConfigProperties
- * @property {string} id - Unique identifier for the translation chain
- * @property {string} chainName - Human-readable name for the translation chain (e.g., 'EN-ES Translation', 'Multilingual Support')
- * @property {string} [description] - Optional description of language pair, use case, and configuration
- * @property {SttModelConfig} sttConfig - Speech-to-text configuration for source language recognition
- * @property {string} processingModelId - ID of the LLM model used for translation processing between languages
- * @property {TtsModelConfig} ttsConfig - Text-to-speech configuration for target language synthesis
- * @property {boolean} isTranslation - Flag indicating this chain performs translation (default: true)
- * @property {number} [createdAt] - Unix timestamp (milliseconds) when created
- * @property {number} [updatedAt] - Unix timestamp (milliseconds) when last updated
- *
- * @example
- * ```typescript
- * const translationChain: TranslationChainConfig = {
- *   id: 'chain-123',
- *   chainName: 'EN-ES Translation Chain',
- *   description: 'English to Spanish translation for customer support',
- *   sttConfig: {
- *     modelId: 'whisper-v3',
- *     defaultLanguage: 'en-US'
- *   },
- *   processingModelId: 'gpt-4-translator',
- *   ttsConfig: {
- *     modelId: 'eleven-labs-v2',
- *     voiceId: 'spanish-voice',
- *     defaultLanguage: 'es-ES'
- *   },
- *   isTranslation: true,
- *   createdAt: Date.now(),
- *   updatedAt: Date.now()
- * };
- * ```
- */
-export const TranslationChainConfigSchema = BaseModelSchema.safeExtend({
-    chainName: z.string().describe("Human-readable name for the translation chain identifying the language pair (e.g., 'EN-ES Translation', 'French to English Support')"),
-    description: z.string().optional().describe("Optional description of the translation language pair, use case, supported scenarios, and configuration details"),
-    sttConfig: SttModelConfigSchema.describe("Speech-to-Text configuration for recognizing and transcribing speech in the source language"),
-    processingModelId: z.string().describe("ID of the LLM model used for translation processing between source and target languages (e.g., 'gpt-4-translator', 'claude-multilingual')"),
-    ttsConfig: TtsModelConfigSchema.describe("Text-to-Speech configuration for synthesizing speech in the target language with appropriate voice and accent"),
-    isTranslation: z.boolean().default(true).describe("Flag indicating this chain performs real-time language translation (always true for translation chains)"),
-});
-
-/**
- * Type definition for translation chain configuration.
- */
-export type TranslationChainConfig = z.infer<typeof TranslationChainConfigSchema>;
-
-/**
- * Zod schema for creating a new translation chain configuration.
- *
- * Omits auto-generated fields and sets isTranslation to true by default.
- *
- * @example
- * ```typescript
- * const newTranslationChain: CreateTranslationChainConfig = {
- *   chainName: 'FR-EN Translation',
- *   description: 'French to English translation chain',
- *   sttConfig: {
- *     providerType: 'Deepgram',
- *     providerModelId: 'nova-2',
- *     languageId: 'fr'
- *   },
- *   processingConfig: {
- *     providerType: 'OpenAI',
- *     providerModelId: 'gpt-4o-mini'
- *   },
- *   ttsConfig: {
- *     providerType: 'ElevenLabs',
- *     providerModelId: 'eleven_multilingual_v2',
- *     languageId: 'en',
- *     voiceId: 'english-voice'
- *   },
- *   isTranslation: true
- * };
- * ```
- */
-export const CreateTranslationChainConfigSchema = CreateProvisioningConfigSchema.safeExtend({
-    isTranslation: z.boolean().default(true),
-});
-
-/**
- * Type definition for creating a translation chain configuration.
- */
-export type CreateTranslationChainConfig = z.infer<typeof CreateTranslationChainConfigSchema>;
-
-/**
- * Zod schema for updating an existing translation chain configuration.
- *
- * All fields are optional (partial) except id.
- *
- * @example
- * ```typescript
- * const updateTranslationChain: UpdateTranslationChainConfig = {
- *   id: 'chain-123',
- *   chainName: 'Updated Translation Chain',
- *   processingConfig: {
- *     providerType: 'OpenAI',
- *     providerModelId: 'gpt-4.1-mini'
- *   }
- * };
- * ```
- */
-export const UpdateTranslationChainConfigSchema = CreateTranslationChainConfigSchema.partial().safeExtend({
-    id: z.string(),
-});
-
-/**
- * Type definition for updating a translation chain configuration.
- */
-export type UpdateTranslationChainConfig = z.infer<typeof UpdateTranslationChainConfigSchema>;
-
-/**
- * Union type for any chain configuration (provisioning or translation).
- */
-export type ChainConfiguration = ProvisioningConfigChain | TranslationChainConfig;
-
-/**
- * Union type for creating any chain configuration.
- */
-export type CreateChainConfiguration = CreateProvisioningConfig | CreateTranslationChainConfig;
-
-/**
- * Union type for updating any chain configuration.
- */
-export type UpdateChainConfiguration = UpdateProvisioningConfig | UpdateTranslationChainConfig;

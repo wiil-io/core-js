@@ -10,9 +10,8 @@ This document details floor plan, section, geometry, and table placement schemas
 4. [TablePlacement](#tableplacement)
 5. [Floor Plan Definition (Graph)](#floor-plan-definition-graph)
 6. [Geometry Models](#geometry-models)
-7. [Query Options](#query-options)
-8. [Validation Rules](#validation-rules)
-9. [Implementation Notes](#implementation-notes)
+7. [Validation Rules](#validation-rules)
+8. [Implementation Notes](#implementation-notes)
 
 ---
 
@@ -41,8 +40,8 @@ Represents a location-level canvas for table layouts.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "locationId": { "type": ["string", "null"] },
     "name": { "type": "string", "minLength": 1 },
     "description": { "type": "string" },
@@ -72,6 +71,11 @@ Represents a location-level canvas for table layouts.
 | `canvasDimensions` | CanvasDimensions | Yes | Layout coordinate system |
 | `capacity` | number | Yes | Total seating capacity |
 | `metadata` | object \| null | No | Renderer or integration metadata |
+
+### Create and Update
+
+- `CreateFloorPlanSchema` omits `id`, `createdAt`, and `updatedAt`.
+- `UpdateFloorPlanSchema` makes every create field optional and requires `id`. Omitted fields are left unchanged.
 
 ### Example
 
@@ -108,8 +112,8 @@ Represents a named area within a floor plan.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "locationId": { "type": "string" },
     "floorPlanId": { "type": "string" },
     "name": { "type": "string", "minLength": 1 },
@@ -132,6 +136,26 @@ Represents a named area within a floor plan.
   "required": ["id", "locationId", "floorPlanId", "name", "capacity", "color"]
 }
 ```
+
+### Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | Yes | Unique section identifier |
+| `locationId` | string | Yes | Business location |
+| `floorPlanId` | string | Yes | Parent floor plan |
+| `name` | string | Yes | Section name such as Patio, Main Dining, or Bar |
+| `capacity` | integer | Yes | Total seating capacity |
+| `color` | string | Yes | Six-digit hex color such as `#336699` |
+| `isActive` | boolean | Yes (default `true`) | Whether the section is active and bookable |
+| `sortOrder` | integer | Yes (default `0`) | Display order |
+| `tables` | TablePlacement[] | Yes (default `[]`) | Table placements in this section |
+| `geometry` | SectionGeometry | null | No | Optional boundary for rendering |
+
+### Create and Update
+
+- `CreateSectionSchema` omits `id`, `createdAt`, and `updatedAt`. Each entry in `tables` is a full [TablePlacement](#tableplacement), including its `id`.
+- `UpdateSectionSchema` makes every create field optional and requires `id`. A supplied `tables` array replaces the section's placements; omitted fields are left unchanged.
 
 ### Example
 
@@ -170,8 +194,8 @@ Represents a table placed on a floor plan canvas.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "floorPlanSectionId": { "type": "string" },
     "tableResourceId": { "type": "string" },
     "number": { "type": "string" },
@@ -196,6 +220,23 @@ Represents a table placed on a floor plan canvas.
   "required": ["id", "floorPlanSectionId", "tableResourceId", "number", "x", "y", "width", "height", "shape", "minParty", "maxParty"]
 }
 ```
+
+### Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | Yes | Placement identifier |
+| `floorPlanSectionId` | string | Yes | Section containing the table |
+| `tableResourceId` | string | Yes | Table resource represented by this placement |
+| `number` | string | Yes | Human-readable table number |
+| `x`, `y` | number | Yes | Position in canvas units |
+| `width`, `height` | number | Yes | Positive size in canvas units |
+| `shape` | TableShape | Yes | Rendered table shape |
+| `rotation` | number | null | No | Rotation in degrees |
+| `minParty` | integer | Yes | Minimum party size |
+| `maxParty` | integer | Yes | Maximum party size; at least `minParty` |
+| `combinableWith` | string[] | Yes (default `[]`) | Placement IDs (`TablePlacement.id`) of tables that can be combined with this one. Must not include this placement's own `id` |
+| `serverSectionId` | string | null | No | Server section assignment |
 
 ### Table Shapes
 
@@ -225,7 +266,7 @@ Represents a table placed on a floor plan canvas.
   "shape": "rect",
   "minParty": 2,
   "maxParty": 4,
-  "combinableWith": ["res_table_13"],
+  "combinableWith": ["tp_13"],
   "serverSectionId": "server_sec_a"
 }
 ```
@@ -366,8 +407,8 @@ The response graph — every `FloorPlan` field plus a `sections` array of full [
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "locationId": { "type": ["string", "null"] },
     "name": { "type": "string", "minLength": 1 },
     "description": { "type": "string" },
@@ -477,48 +518,6 @@ Capacity is treated as **maximum seats**, so sums use each table's `maxParty`. T
 
 ---
 
-## Query Options
-
-### FloorPlanQueryOptions
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "page": { "type": "integer", "minimum": 1 },
-    "pageSize": { "type": "integer", "minimum": 1 },
-    "filters": {
-      "type": "object",
-      "properties": {
-        "locationId": { "type": "string" },
-        "isActive": { "type": "boolean" }
-      }
-    }
-  },
-  "required": ["page", "pageSize"]
-}
-```
-
-### SectionQueryOptions
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "page": { "type": "integer", "minimum": 1 },
-    "pageSize": { "type": "integer", "minimum": 1 },
-    "filters": {
-      "type": "object",
-      "properties": {
-        "locationId": { "type": "string" },
-        "isActive": { "type": "boolean" }
-      }
-    }
-  },
-  "required": ["page", "pageSize"]
-}
-```
-
 ## Validation Rules
 
 - `FloorPlan.name` must be non-empty.
@@ -527,14 +526,14 @@ Capacity is treated as **maximum seats**, so sums use each table's `maxParty`. T
 - Polygon section geometry must include at least three points.
 - Table placement width and height must be positive.
 - `TablePlacement.maxParty` must be greater than or equal to `minParty` when both are provided.
-- `TablePlacement.combinableWith` cannot contain its own `tableResourceId`.
+- `TablePlacement.combinableWith` holds placement IDs and cannot contain the placement's own `id`.
 
 ---
 
 ## Implementation Notes
 
-1. Floor-plan schemas should not define `organizationId`.
-2. Query options should not expose `includeDeleted` or `includedDeleted`.
-3. Store coordinate-system details in `canvasDimensions`.
-4. Use `metadata` only for renderer-specific or integration-specific details.
+1. Floor plan, section, and placement schemas never carry `organizationId`; the API scopes every request to the caller's organization.
+2. Store coordinate-system details in `canvasDimensions`.
+3. Use `metadata` only for renderer-specific or integration-specific details.
+4. Prefer `CreateFloorPlanDefinition` to create a layout: it creates the floor plan, sections, and table placements in one request, with `combinableWith` referencing table numbers within the payload.
 5. Use `floorPlanId` and `floorPlanSectionId` on table assignments to preserve layout context.

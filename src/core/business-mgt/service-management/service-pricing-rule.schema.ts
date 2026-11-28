@@ -1,6 +1,7 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
 import { CreateDisplayOrderPlacementSchema } from "../../type-definitions/display-order";
+import { CatalogItemDraftStatusSchema } from "../../type-definitions/business-definitions";
 import {
     PricingChannel,
     PricingRuleActionSchema,
@@ -9,6 +10,7 @@ import {
     PricingRuleChannelMappingSchema,
     PricingRuleCommonConditionSchema,
 } from "../pricing-rule.shared.schema";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Service Pricing Rule schema definitions.
@@ -32,7 +34,7 @@ import {
  * @property {string[]} serviceIdsAll - Apply only if all these services are present
  */
 export const ServicePricingRuleConditionSchema = PricingRuleCommonConditionSchema.safeExtend({
-    allServices: z.boolean().default(false).describe("Apply rule to all services"),
+    allServices: z.boolean().default(false).describe("Whether every service is eligible; cannot be combined with service ID selectors"),
     serviceIdsAny: z.array(z.string()).default([]).describe("Apply if any of these service IDs match"),
     serviceIdsAll: z.array(z.string()).default([]).describe("Apply only if all these service IDs are present"),
 }).superRefine((data, ctx) => {
@@ -57,22 +59,23 @@ export const ServicePricingRuleConditionSchema = PricingRuleCommonConditionSchem
  * @typedef {Object} ServicePricingRule
  * @property {string} [locationId] - Location scope (null for all locations)
  * @property {string} name - Rule display name
- * @property {string} applyLevel - Apply at ORDER or LINE level
+ * @property {string} applyLevel - Apply per ITEM or to the ORDER
  * @property {boolean} isStackable - Whether rule can stack with others
- * @property {number} priority - Rule priority (higher = applied first)
- * @property {Array} [channelMappings] - Per-channel external rule ID mappings
+ * @property {number} priority - Evaluation priority (lower values are evaluated first)
+ * @property {Array} [channelMappings] - Per-integration external rule ID mappings
  * @property {Object} condition - Rule matching conditions
  * @property {Object} action - Pricing adjustment action
- * @property {number} [effectiveFrom] - Start timestamp for rule
- * @property {number} [effectiveTo] - End timestamp for rule
+ * @property {number|null} [effectiveFrom] - Inclusive UTC start timestamp in Unix seconds
+ * @property {number|null} [effectiveTo] - Inclusive UTC end timestamp in Unix seconds
  * @property {boolean} isActive - Whether rule is active
+ * @property {CatalogItemDraftStatus|null} [draft] - Pending working-draft change (read-only)
  */
 export const ServicePricingRuleSchema = BaseModelSchema.safeExtend({
     locationId: z.string().nullable().optional().describe("Location ID scope. Null for all locations."),
     name: z.string().min(1).max(120).describe("Rule display name"),
-    applyLevel: z.enum(PricingRuleApplyLevel).default(PricingRuleApplyLevel.ORDER).describe("Apply at ORDER or LINE level"),
+    applyLevel: z.enum(PricingRuleApplyLevel).default(PricingRuleApplyLevel.ORDER).describe("Whether the adjustment applies per service item (ITEM) or to the order (ORDER)"),
     isStackable: z.boolean().default(true).describe("Whether this rule can stack with other rules"),
-    priority: z.number().int().nonnegative().default(0).describe("Rule priority (higher = applied first)"),
+    priority: z.number().int().nonnegative().default(0).describe("Evaluation priority; lower values are evaluated first"),
     channelMappings: z.array(PricingRuleChannelMappingSchema).nullable().optional().describe("Per-channel external pricing rule ID mappings"),
     condition: ServicePricingRuleConditionSchema.default({
         allServices: false,
@@ -82,9 +85,10 @@ export const ServicePricingRuleSchema = BaseModelSchema.safeExtend({
         channel: PricingChannel.ALL,
     }).describe("Rule matching conditions"),
     action: PricingRuleActionSchema.describe("Pricing adjustment action"),
-    effectiveFrom: z.number().int().nonnegative().optional().describe("Unix timestamp when rule becomes active"),
-    effectiveTo: z.number().int().nonnegative().optional().describe("Unix timestamp when rule expires"),
+    effectiveFrom: z.number().int().nonnegative().nullable().optional().describe("Optional inclusive UTC start timestamp in Unix seconds"),
+    effectiveTo: z.number().int().nonnegative().nullable().optional().describe("Optional inclusive UTC end timestamp in Unix seconds"),
     isActive: z.boolean().default(true).describe("Whether this rule is currently active"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the rule has none. Read-only."),
 }).superRefine((data, ctx) => {
     if (data.action.adjustmentType === PricingRuleAdjustmentType.PERCENTAGE && data.action.adjustmentValue > 100) {
         ctx.addIssue({
@@ -94,7 +98,7 @@ export const ServicePricingRuleSchema = BaseModelSchema.safeExtend({
         });
     }
 
-    if (data.effectiveFrom !== undefined && data.effectiveTo !== undefined && data.effectiveTo < data.effectiveFrom) {
+    if (data.effectiveFrom != null && data.effectiveTo != null && data.effectiveTo < data.effectiveFrom) {
         ctx.addIssue({
             code: "custom",
             path: ["effectiveTo"],
@@ -109,12 +113,13 @@ export const ServicePricingRuleSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new service pricing rule.
- * Omits auto-generated fields, includes optional placement for ordering.
+ * Omits auto-generated and server-managed fields, includes optional placement for ordering.
  */
 export const CreateServicePricingRuleSchema = ServicePricingRuleSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    draft: true,
 }).safeExtend({
     placement: CreateDisplayOrderPlacementSchema.optional().describe("Optional placement for display ordering"),
 });
@@ -123,9 +128,9 @@ export const CreateServicePricingRuleSchema = ServicePricingRuleSchema.omit({
  * Schema for updating an existing service pricing rule.
  * All fields optional except id (required).
  */
-export const UpdateServicePricingRuleSchema = CreateServicePricingRuleSchema.partial().safeExtend({
+export const UpdateServicePricingRuleSchema = withoutUpdateDefaults(CreateServicePricingRuleSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the ServicePricingRule to update"),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
@@ -133,8 +138,8 @@ export const UpdateServicePricingRuleSchema = CreateServicePricingRuleSchema.par
 
 export type ServicePricingRuleCondition = z.infer<typeof ServicePricingRuleConditionSchema>;
 export type ServicePricingRule = z.infer<typeof ServicePricingRuleSchema>;
-export type CreateServicePricingRule = z.infer<typeof CreateServicePricingRuleSchema>;
-export type UpdateServicePricingRule = z.infer<typeof UpdateServicePricingRuleSchema>;
+export type CreateServicePricingRule = z.input<typeof CreateServicePricingRuleSchema>;
+export type UpdateServicePricingRule = z.input<typeof UpdateServicePricingRuleSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -159,28 +164,3 @@ export interface ServicePricingRuleFilters {
     isActive?: boolean;
 }
 
-/**
- * Service pricing rule sorting options.
- * @interface ServicePricingRuleSorting
- */
-export interface ServicePricingRuleSorting {
-    /** Field to sort by */
-    field: "name" | "priority" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Service pricing rule query options.
- * @interface ServicePricingRuleQueryOptions
- */
-export interface ServicePricingRuleQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: ServicePricingRuleFilters;
-    /** Optional sorting */
-    sorting?: ServicePricingRuleSorting;
-}

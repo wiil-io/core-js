@@ -1,10 +1,29 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../../base.schema";
+import { BusinessIntegrationChannelMappingBaseSchema } from "../../type-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Reservation maintenance block schema definitions.
  * @module business-mgt/reservation-mgt/maintenance-block
  */
+
+// ============================================================================
+// CHANNEL MAPPING SCHEMAS
+// ============================================================================
+
+/**
+ * Maintenance block channel mapping schema.
+ * Maps a maintenance block to its resource-block ID in a connected business integration.
+ *
+ * @typedef {Object} MaintenanceBlockChannelMapping
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
+ * @property {string} externalMaintenanceBlockId - Maintenance or resource-block ID in the external system
+ */
+export const MaintenanceBlockChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
+    externalMaintenanceBlockId: z.string().min(1).describe("External maintenance/resource-block ID for this integration."),
+}).describe("Per-integration external maintenance block ID mapping");
 
 // ============================================================================
 // MAINTENANCE BLOCK SCHEMA
@@ -20,13 +39,15 @@ import { BaseModelSchema } from "../../base.schema";
  * @property {number} startDate - Maintenance block start as Unix epoch seconds
  * @property {number} endDate - Maintenance block end as Unix epoch seconds
  * @property {string} [reason] - Operational reason for the maintenance block
+ * @property {MaintenanceBlockChannelMapping[]} [channelMappings] - Per-integration resource-block mappings
  */
 export const MaintenanceBlockSchema = BaseModelSchema.safeExtend({
     locationId: z.string().nullable().optional().describe("Business location ID where the maintenance block applies. Null applies when the resource is not location-specific."),
-    resourceInstanceId: z.string().describe("Room/resource ID under maintenance"),
+    resourceInstanceId: z.string().describe("Room/resource instance ID under maintenance"),
     startDate: z.number().describe("Maintenance block start as Unix epoch seconds"),
     endDate: z.number().describe("Maintenance block end as Unix epoch seconds"),
     reason: z.string().nullable().optional().describe("Reason for maintenance block"),
+    channelMappings: z.array(MaintenanceBlockChannelMappingSchema).optional().describe("Per-integration external resource-block mappings."),
 }).superRefine((data, ctx) => {
     if (data.endDate < data.startDate) {
         ctx.addIssue({
@@ -55,57 +76,15 @@ export const CreateMaintenanceBlockSchema = MaintenanceBlockSchema.omit({
  * Schema for updating an existing maintenance block.
  * All fields optional except id.
  */
-export const UpdateMaintenanceBlockSchema = CreateMaintenanceBlockSchema.partial().safeExtend({
+export const UpdateMaintenanceBlockSchema = withoutUpdateDefaults(CreateMaintenanceBlockSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the maintenance block to update."),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
 // ============================================================================
 
+export type MaintenanceBlockChannelMapping = z.infer<typeof MaintenanceBlockChannelMappingSchema>;
 export type MaintenanceBlock = z.infer<typeof MaintenanceBlockSchema>;
-export type CreateMaintenanceBlock = z.infer<typeof CreateMaintenanceBlockSchema>;
-export type UpdateMaintenanceBlock = z.infer<typeof UpdateMaintenanceBlockSchema>;
-
-// ============================================================================
-// QUERY OPTIONS
-// ============================================================================
-
-/**
- * Maintenance block filter options.
- * @interface MaintenanceBlockFilters
- */
-export interface MaintenanceBlockFilters {
-    /** Filter by maintained resource instance ID */
-    resourceInstanceId?: string;
-    /** Filter by business location ID */
-    locationId?: string;
-    /** Filter by maintenance date range (Unix epoch seconds) */
-    dateRange?: { start?: number; end?: number; };
-}
-
-/**
- * Maintenance block sorting options.
- * @interface MaintenanceBlockSorting
- */
-export interface MaintenanceBlockSorting {
-    /** Field to sort by */
-    field: "startDate" | "endDate" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Maintenance block query options.
- * @interface MaintenanceBlockQueryOptions
- */
-export interface MaintenanceBlockQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: MaintenanceBlockFilters;
-    /** Optional sorting */
-    sorting?: MaintenanceBlockSorting;
-}
+export type CreateMaintenanceBlock = z.input<typeof CreateMaintenanceBlockSchema>;
+export type UpdateMaintenanceBlock = z.input<typeof UpdateMaintenanceBlockSchema>;

@@ -34,6 +34,12 @@ All other attributes documented below are safe to customize.
 
 All options are set as `data-*` attributes directly on the widget `<div>`. The widget reads them on load, so there is no separate configuration file or initialization code to write. To change an option, edit its attribute value; to revert to the default, remove the attribute.
 
+:::note Embed attributes vs. web channel configuration
+The `data-*` attributes on this page configure the embedded script and use their own value sets (for example `data-position="bottom-right"`, `data-theme="light"`). They are separate from the `widgetConfiguration` stored on a web deployment channel through the API, whose fields are `position` (`left` or `right`), `theme` (`light`, `dark` or `custom`) and `customTheme`. Do not copy values from one to the other. See [Deployment Channels → Web Channel](./deployment-config.md#2-web-channel-web).
+
+The widget runs only on the web channel's `channelIdentifier` origin and its `allowedOrigins`.
+:::
+
 ## Connection
 
 These attributes identify your deployment. The first two are managed values — see the warning above.

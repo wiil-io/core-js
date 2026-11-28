@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,37 +10,6 @@
 const DeploymentConfigurationDetailsSchema: ZodObject<DeploymentConfigurationDetails>;
 ```
 
-Defined in: [src/core/service-configuration/deployment-config.schema.ts:302](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/deployment-config.schema.ts#L302)
+Defined in: [src/core/service-configuration/deployment-config.schema.ts:235](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/deployment-config.schema.ts#L235)
 
-Zod schema for deployment configuration details (full version with all relations).
-
-Extends the base schema by requiring all relation fields to be fully populated
-with their complete schemas.
-
-## Remarks
-
-Use this schema when returning a single deployment configuration with all
-associated details fully populated. Ideal for detail views where complete
-information about the deployment, channel, project, agent, and instruction is needed.
-
-## Example
-
-```typescript
-const deploymentDetails: DeploymentConfigurationDetails = {
-  id: '123*',
-  projectId: '456*',
-  deploymentChannelId: 'abc*',
-  deploymentName: 'Customer Support',
-  agentConfigurationId: 'def*',
-  instructionConfigurationId: 'ghi*',
-  deploymentStatus: DeploymentStatus.ACTIVE,
-  provisioningType: DeploymentProvisioningType.DIRECT,
-  isActive: true,
-  channel: { /* full DeploymentChannel object */ },
-  project: { /* full Project object */ },
-  agent: { /* full AgentConfiguration object */ },
-  instruction: { /* full InstructionConfiguration object */ },
-  createdAt: Date.now(),
-  updatedAt: Date.now()
-};
-```
+Zod schema for deployment configuration details with all relations fully populated.

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,17 +10,16 @@
 const CreateProjectSchema: ZodObject<CreateProject>;
 ```
 
-Defined in: [src/core/account/project.schema.ts:76](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/account/project.schema.ts#L76)
+Defined in: [src/core/account/project.schema.ts:76](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/account/project.schema.ts#L76)
 
 Zod schema for creating a new project.
 
-Omits auto-generated fields (id, timestamps) and system-managed fields (isDefault)
-that are populated by the system.
+Omits auto-generated fields (id, timestamps) and the system-managed `isDefault` flag.
 
 ## Remarks
 
 Use this schema when creating new projects within an organization.
-All required fields must be provided.
+`regionId` is optional: when omitted, the organization's primary region is used.
 
 ## Example
 

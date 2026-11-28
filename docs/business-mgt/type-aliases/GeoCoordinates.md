@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type GeoCoordinates = {
 };
 ```
 
-Defined in: [src/core/business-mgt/business-location.schema.ts:190](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/business-location.schema.ts#L190)
+Defined in: [src/core/business-mgt/business-location.schema.ts:429](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/business-location.schema.ts#L429)
 
 Geographic coordinates inferred from [GeoCoordinatesSchema](../variables/GeoCoordinatesSchema.md).
 
@@ -21,5 +21,5 @@ Geographic coordinates inferred from [GeoCoordinatesSchema](../variables/GeoCoor
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="latitude"></a> `latitude` | `number` | [src/core/business-mgt/business-location.schema.ts:58](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/business-location.schema.ts#L58) |
-| <a id="longitude"></a> `longitude` | `number` | [src/core/business-mgt/business-location.schema.ts:59](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/business-location.schema.ts#L59) |
+| <a id="latitude"></a> `latitude` | `number` | [src/core/business-mgt/business-location.schema.ts:245](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/business-location.schema.ts#L245) |
+| <a id="longitude"></a> `longitude` | `number` | [src/core/business-mgt/business-location.schema.ts:246](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/business-location.schema.ts#L246) |

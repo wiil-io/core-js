@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../../base.schema";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Floor plan schema definitions for table reservations.
@@ -83,9 +84,9 @@ export const CreateFloorPlanSchema = FloorPlanSchema.omit({
  * Schema for updating an existing floor plan.
  * All fields optional except id.
  */
-export const UpdateFloorPlanSchema = CreateFloorPlanSchema.partial().safeExtend({
+export const UpdateFloorPlanSchema = withoutUpdateDefaults(CreateFloorPlanSchema.partial().safeExtend({
     id: z.string().describe("Unique identifier of the floor plan to update."),
-});
+}));
 
 // ============================================================================
 // TYPE EXPORTS
@@ -93,33 +94,5 @@ export const UpdateFloorPlanSchema = CreateFloorPlanSchema.partial().safeExtend(
 
 export type CanvasDimensions = z.infer<typeof CanvasDimensionsSchema>;
 export type FloorPlan = z.infer<typeof FloorPlanSchema>;
-export type CreateFloorPlan = z.infer<typeof CreateFloorPlanSchema>;
-export type UpdateFloorPlan = z.infer<typeof UpdateFloorPlanSchema>;
-
-// ============================================================================
-// QUERY OPTIONS
-// ============================================================================
-
-/**
- * Floor plan filter options.
- * @interface FloorPlanFilters
- */
-export interface FloorPlanFilters {
-    /** Filter by business location ID */
-    locationId?: string;
-    /** Filter by active status */
-    isActive?: boolean;
-}
-
-/**
- * Floor plan query options.
- * @interface FloorPlanQueryOptions
- */
-export interface FloorPlanQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: FloorPlanFilters;
-}
+export type CreateFloorPlan = z.input<typeof CreateFloorPlanSchema>;
+export type UpdateFloorPlan = z.input<typeof UpdateFloorPlanSchema>;

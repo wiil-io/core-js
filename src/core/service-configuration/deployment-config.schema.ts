@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { BaseModelSchema } from "../base.schema";
-import { AgentConfigurationSchema } from './agent-config.schema';
-import { InstructionConfigurationSchema } from './instruction-config.schema';
+import { AgentConfigurationSchema, AgentInfoSchema } from './agent-config.schema';
+import { InstructionConfigurationSchema, InstructionInfoSchema } from './instruction-config.schema';
 import { DeploymentChannelSchema } from './interaction-channels.schema';
 import { DeploymentProvisioningType, DeploymentStatus } from '../type-definitions';
 import { ProjectSchema } from '../account/project.schema';
+import { withoutUpdateDefaults } from '../utils/update-schema.utils';
 
 /**
  * @fileoverview Deployment configuration schema definitions.
@@ -26,37 +27,40 @@ import { ProjectSchema } from '../account/project.schema';
  * @remarks
  * **Architecture Context:**
  * - **Central Entity**: Primary composition point for all deployment components
- * - **Managed By**: Service Configuration (administrative oversight)
  * - **Uses**: Agent Configuration (N:1), Instruction Configuration (N:1)
- * - **Associated With**: Project (N:1 for organizational grouping)
+ * - **Associated With**: Project (N:1 for organizational grouping), optionally a business location
  * - **Has**: Deployment Channel (1:1 - each deployment exposes through exactly one channel)
  * - **Pattern**: Multi-channel deployments require separate Deployment Configurations per channel
  *
  * **Provisioning Types:**
- * - **DIRECT**: Agent processes interactions directly without additional chains
- * - **CHAINED**: Uses provisioning chain (STT → Agent → TTS) for voice processing
+ * - **direct**: Agent processes interactions directly without additional chains
+ * - **chained**: Uses a provisioning chain (STT â†’ Agent â†’ TTS) for voice processing
  *
- * **Deployment Lifecycle:**
- * - **PENDING**: Created but not yet activated
- * - **ACTIVE**: Operational and accepting interactions
- * - **SUSPENDED**: Temporarily paused
- * - **FAILED**: Deployment encountered errors
+ * **Deployment Lifecycle (`deploymentStatus`):**
+ * - **pending**: Created but not yet activated
+ * - **active**: Operational and accepting interactions
+ * - **paused**: Temporarily paused
+ * - **archived**: Retired
  *
  * @typedef {Object} DeploymentConfigurationProperties
  * @property {string} id - Unique identifier for the deployment configuration
  * @property {string} projectId - ID of the project this deployment belongs to for organizational grouping and access control
- * @property {string} deploymentChannelId - ID of the deployment channel (1:1 relationship - phone, SMS, web, or mobile)
+ * @property {string|null} [locationId] - ID of the business location this deployment is scoped to, if any
+ * @property {string} deploymentChannelId - ID of the deployment channel (1:1 relationship)
  * @property {string} [deploymentName] - Optional human-readable name for administrative identification
  * @property {string} agentConfigurationId - ID of the agent configuration defining core behavior and capabilities (N:1)
  * @property {string} instructionConfigurationId - ID of the instruction configuration providing behavioral guidelines (N:1)
- * @property {DeploymentStatus} deploymentStatus - Current operational status (PENDING, ACTIVE, SUSPENDED, FAILED)
- * @property {DeploymentProvisioningType} provisioningType - How this deployment processes interactions (DIRECT or CHAINED) (default: DIRECT)
- * @property {string | null} [provisioningConfigChainId] - ID of the provisioning chain for voice processing (required for CHAINED type)
+ * @property {DeploymentStatus} deploymentStatus - Current operational status ('pending', 'active', 'paused', 'archived')
+ * @property {DeploymentProvisioningType|null} [provisioningType] - How this deployment processes interactions ('direct' or 'chained')
+ * @property {string | null} [provisioningConfigChainId] - ID of the provisioning chain for voice processing (required for 'chained')
  * @property {boolean} isActive - Whether this deployment is currently active and accepting interactions (default: false)
- * @property {DeploymentChannel | null} [channel] - Populated deployment channel configuration (for detail views)
+ * @property {string[]|null} [widgetFaqs] - IDs of widget FAQs to surface in the chat widget for this deployment
+ * @property {boolean} supportDataCatalog - Whether customer chat may augment the conversation with image galleries and the cart tray (default: false)
+ * @property {boolean|null} [isSystemManaged] - Read-only. Whether this deployment is managed by the platform
+ * @property {DeploymentChannel | null} [channel] - Populated deployment channel (for detail views)
  * @property {Project | null} [project] - Populated project information (for detail views)
- * @property {AgentConfiguration | null} [agent] - Populated agent configuration (for detail views)
- * @property {InstructionConfiguration | null} [instruction] - Populated instruction configuration (for detail views)
+ * @property {AgentInfo | null} [agent] - Populated lightweight agent reference (for detail views)
+ * @property {InstructionInfo | null} [instruction] - Populated lightweight instruction reference (for detail views)
  * @property {number} [createdAt] - Unix timestamp (milliseconds) when created
  * @property {number} [updatedAt] - Unix timestamp (milliseconds) when last updated
  *
@@ -65,6 +69,7 @@ import { ProjectSchema } from '../account/project.schema';
  * const deployment: DeploymentConfiguration = {
  *   id: '123*',
  *   projectId: '456*',
+ *   locationId: null,
  *   deploymentChannelId: 'abc*',
  *   deploymentName: 'Production Customer Support',
  *   agentConfigurationId: 'def*',
@@ -72,6 +77,8 @@ import { ProjectSchema } from '../account/project.schema';
  *   deploymentStatus: DeploymentStatus.ACTIVE,
  *   provisioningType: DeploymentProvisioningType.DIRECT,
  *   isActive: true,
+ *   widgetFaqs: ['faq_hours', 'faq_booking'],
+ *   supportDataCatalog: false,
  *   createdAt: Date.now(),
  *   updatedAt: Date.now()
  * };
@@ -79,49 +86,46 @@ import { ProjectSchema } from '../account/project.schema';
  */
 export const DeploymentConfigurationSchema = BaseModelSchema.safeExtend({
     projectId: z.string().describe("ID of the project this deployment belongs to for organizational grouping, access control, and resource management"),
+    locationId: z.string().nullable().optional().describe("ID of the business location this deployment is scoped to, if applicable"),
     deploymentChannelId: z.string().describe("ID of the deployment channel through which this deployment is accessible (1:1 relationship - each deployment has exactly one channel)"),
     deploymentName: z.string().optional().describe("Optional human-readable name for the deployment used in administrative interfaces and reporting"),
     agentConfigurationId: z.string().describe("ID of the agent configuration that defines the agent's core behavior, capabilities, and LLM model (N:1 relationship - multiple deployments can share an agent)"),
     instructionConfigurationId: z.string().describe("ID of the instruction configuration that provides behavioral guidelines, role definition, and conversation patterns for the agent (N:1 relationship)"),
-    deploymentStatus: z.enum(DeploymentStatus).describe("Current operational status of the deployment (PENDING: awaiting activation, ACTIVE: operational, SUSPENDED: temporarily paused, FAILED: encountered errors)"),
-    provisioningType: z.enum(DeploymentProvisioningType).default(DeploymentProvisioningType.DIRECT).describe("How this deployment processes interactions: DIRECT for direct agent processing, CHAINED for provisioning chain (STT → Agent → TTS) voice processing"),
-    provisioningConfigChainId: z.string().optional().nullable().describe("ID of the provisioning configuration chain for voice processing (required for CHAINED provisioning type, links STT, agent, and TTS models)"),
+    deploymentStatus: z.enum(DeploymentStatus).describe("Current operational status of the deployment: 'pending' (awaiting activation), 'active' (operational), 'paused' (temporarily paused) or 'archived' (retired)"),
+    provisioningType: z.enum(DeploymentProvisioningType).nullable().optional().describe("How this deployment processes interactions: 'direct' for direct agent processing, 'chained' for a provisioning chain (STT â†’ Agent â†’ TTS)"),
+    provisioningConfigChainId: z.string().optional().nullable().describe("ID of the provisioning configuration chain for voice processing (required for the 'chained' provisioning type, links STT, agent, and TTS models)"),
     isActive: z.boolean().default(false).describe("Whether this deployment is currently active and accepting user interactions (independent of deploymentStatus for granular control)"),
-    channel: DeploymentChannelSchema.optional().nullable().describe("Populated deployment channel configuration including type, identifier, and channel-specific settings (null if not loaded, populated for detail views)"),
-    project: ProjectSchema.optional().nullable().describe("Populated project information including name and organizational details (null if not loaded, populated for detail views)"),
-    agent: AgentConfigurationSchema.optional().nullable().describe("Populated agent configuration including model, operational mode, and capabilities (null if not loaded, populated for detail views)"),
-    instruction: InstructionConfigurationSchema.optional().nullable().describe("Populated instruction configuration including role, guidelines, and knowledge sources (null if not loaded, populated for detail views)"),
+    widgetFaqs: z.array(z.string()).nullable().optional().describe("IDs of widget FAQs to surface in the chat widget for this deployment"),
+    supportDataCatalog: z.boolean().default(false).describe("Whether customer chat may augment the conversation with image galleries and the cart tray. Applies to new chat sessions"),
+    isSystemManaged: z.boolean().nullable().optional().describe("Read-only. Whether this deployment is managed by the platform rather than the organization"),
+    channel: DeploymentChannelSchema.optional().nullable().describe("Populated deployment channel configuration including type, identifier, and channel-specific settings (null if not loaded)"),
+    project: ProjectSchema.optional().nullable().describe("Populated project information including name and organizational details (null if not loaded)"),
+    agent: AgentInfoSchema.optional().nullable().describe("Populated lightweight agent reference (id, name, model and operational mode; null if not loaded)"),
+    instruction: InstructionInfoSchema.optional().nullable().describe("Populated lightweight instruction reference (id, name and role; null if not loaded)"),
 });
 
 /**
- * Type definition for deployment configuration.
- *
- * Represents a complete deployment configuration including all metadata,
- * status information, and optional populated relations.
+ * Type definition for Deployment Configuration.
  */
 export type DeploymentConfiguration = z.infer<typeof DeploymentConfigurationSchema>;
 
 /**
  * Zod schema for creating a new deployment configuration.
  *
- * Omits auto-generated fields and populated relations. Sets deployment to PENDING status
- * with DIRECT provisioning by default.
- *
- * @remarks
- * This schema enforces required fields for deployment creation while excluding
- * fields that are automatically generated or populated by the system.
+ * Omits auto-generated fields, populated relations, read-only fields and the status/provisioning
+ * fields set by the platform. New deployments start in the 'pending' status with 'direct'
+ * provisioning.
  *
  * @example
  * ```typescript
  * const newDeployment: CreateDeploymentConfiguration = {
  *   projectId: '456*',
  *   deploymentChannelId: 'abc*',
- *   deploymentName: 'Customer Support Line',
+ *   deploymentName: 'Website Support',
  *   agentConfigurationId: 'def*',
  *   instructionConfigurationId: 'ghi*',
- *   isActive: false,
- *   deploymentStatus: DeploymentStatus.PENDING,
- *   provisioningType: DeploymentProvisioningType.DIRECT
+ *   isActive: true,
+ *   supportDataCatalog: false
  * };
  * ```
  */
@@ -135,38 +139,30 @@ export const CreateDeploymentConfigurationSchema = DeploymentConfigurationSchema
     instruction: true,
     deploymentStatus: true,
     provisioningType: true,
-})
+    isSystemManaged: true,
+});
 
 /**
- * Type definition for creating a new deployment configuration.
- *
- * Represents the payload required to create a new deployment,
- * excluding system-generated fields and populated relations.
+ * Type definition for creating a deployment configuration.
  */
-export type CreateDeploymentConfiguration = z.infer<typeof CreateDeploymentConfigurationSchema>;
+export type CreateDeploymentConfiguration = z.input<typeof CreateDeploymentConfigurationSchema>;
 
 /**
- * Zod schema for creating a chained deployment configuration.
+ * Zod schema for creating a chained (STT â†’ Agent â†’ TTS) deployment configuration.
  *
- * Similar to CreateDeploymentConfigurationSchema but requires a provisioningConfigChainId
- * and sets provisioningType to CHAINED by default.
- *
- * @remarks
- * Use this schema when creating deployments that are part of a provisioning chain.
- * The provisioningConfigChainId is required to link this deployment to the chain.
+ * Requires a provisioning chain and the initial 'pending' status; provisioning type defaults
+ * to 'chained'.
  *
  * @example
  * ```typescript
- * const chainedDeployment: CreateChainDeploymentConfiguration = {
+ * const chainDeployment: CreateChainDeploymentConfiguration = {
  *   projectId: '456*',
  *   deploymentChannelId: 'abc*',
- *   deploymentName: 'Multi-Step Support Flow',
  *   agentConfigurationId: 'def*',
  *   instructionConfigurationId: 'ghi*',
- *   provisioningConfigChainId: 'xyz*',
- *   isActive: false,
+ *   provisioningConfigChainId: 'chain_789',
  *   deploymentStatus: DeploymentStatus.PENDING,
- *   provisioningType: DeploymentProvisioningType.CHAINED
+ *   isActive: false
  * };
  * ```
  */
@@ -181,77 +177,45 @@ export const CreateChainDeploymentConfigurationSchema = DeploymentConfigurationS
     deploymentStatus: true,
     provisioningType: true,
     provisioningConfigChainId: true,
+    isSystemManaged: true,
 }).safeExtend({
-    provisioningConfigChainId: z.string(),
-    deploymentStatus: z.literal(DeploymentStatus.PENDING),
-    provisioningType: z.enum(DeploymentProvisioningType).default(DeploymentProvisioningType.CHAINED),
+    provisioningConfigChainId: z.string().describe("ID of the provisioning chain configuration (STT â†’ Agent â†’ TTS) to use"),
+    deploymentStatus: z.literal(DeploymentStatus.PENDING).describe("Initial deployment status (always 'pending' for new deployments)"),
+    provisioningType: z.enum(DeploymentProvisioningType).default(DeploymentProvisioningType.CHAINED).describe("Provisioning type (defaults to 'chained' for chain deployments)"),
 });
 
 /**
  * Type definition for creating a chained deployment configuration.
- *
- * Represents the payload required to create a deployment as part of a provisioning chain.
  */
-export type CreateChainDeploymentConfiguration = z.infer<typeof CreateChainDeploymentConfigurationSchema>;
+export type CreateChainDeploymentConfiguration = z.input<typeof CreateChainDeploymentConfigurationSchema>;
 
 /**
  * Zod schema for updating an existing deployment configuration.
  *
- * All fields from CreateDeploymentConfigurationSchema are optional (partial),
- * with the id field required to identify the deployment to update.
- *
- * @remarks
- * Supports partial updates - only include the fields you want to modify.
- * The id field is mandatory to specify which deployment configuration to update.
+ * All fields from CreateDeploymentConfigurationSchema are optional (partial) and keep no defaults,
+ * with the id field required to identify the configuration to update.
  *
  * @example
  * ```typescript
- * const updateDeployment: UpdateDeploymentConfiguration = {
+ * const update: UpdateDeploymentConfiguration = {
  *   id: '123*',
- *   deploymentName: 'Updated Support Line',
  *   isActive: true,
- *   deploymentStatus: DeploymentStatus.ACTIVE
+ *   widgetFaqs: ['faq_hours']
  * };
  * ```
  */
-export const UpdateDeploymentConfigurationSchema = CreateDeploymentConfigurationSchema.partial().safeExtend({
-    id: z.string(),
-    provisioningConfigChainId: z.string().optional(),
-});
+export const UpdateDeploymentConfigurationSchema = withoutUpdateDefaults(CreateDeploymentConfigurationSchema.partial().safeExtend({
+    id: z.string().describe("Unique identifier of the deployment configuration to update"),
+    provisioningConfigChainId: z.string().optional().describe("Optional provisioning chain configuration ID to update"),
+}));
 
 /**
- * Type definition for updating an existing deployment configuration.
- *
- * Represents a partial update payload with required id field.
+ * Type definition for updating a deployment configuration.
  */
-export type UpdateDeploymentConfiguration = z.infer<typeof UpdateDeploymentConfigurationSchema>;
+export type UpdateDeploymentConfiguration = z.input<typeof UpdateDeploymentConfigurationSchema>;
 
 /**
- * Zod schema for deployment configuration result (lightweight version).
- *
- * Omits populated relation fields (channel, project, agent, instruction) to provide
- * a lighter payload suitable for list views and search results.
- *
- * @remarks
- * Use this schema when returning deployment configurations in lists or search results
- * where full relation details are not needed.
- *
- * @example
- * ```typescript
- * const deploymentResult: DeploymentConfigurationResult = {
- *   id: '123*',
- *   projectId: '456*',
- *   deploymentChannelId: 'abc*',
- *   deploymentName: 'Customer Support',
- *   agentConfigurationId: 'def*',
- *   instructionConfigurationId: 'ghi*',
- *   deploymentStatus: DeploymentStatus.ACTIVE,
- *   provisioningType: DeploymentProvisioningType.DIRECT,
- *   isActive: true,
- *   createdAt: Date.now(),
- *   updatedAt: Date.now()
- * };
- * ```
+ * Zod schema for the deployment configuration API response (without populated relations).
  */
 export const DeploymentConfigurationResultSchema = DeploymentConfigurationSchema.omit({
     channel: true,
@@ -261,43 +225,12 @@ export const DeploymentConfigurationResultSchema = DeploymentConfigurationSchema
 });
 
 /**
- * Type definition for deployment configuration result.
- *
- * Lightweight version without populated relations, suitable for list views.
+ * Type definition for the deployment configuration API response.
  */
 export type DeploymentConfigurationResult = z.infer<typeof DeploymentConfigurationResultSchema>;
 
 /**
- * Zod schema for deployment configuration details (full version with all relations).
- *
- * Extends the base schema by requiring all relation fields to be fully populated
- * with their complete schemas.
- *
- * @remarks
- * Use this schema when returning a single deployment configuration with all
- * associated details fully populated. Ideal for detail views where complete
- * information about the deployment, channel, project, agent, and instruction is needed.
- *
- * @example
- * ```typescript
- * const deploymentDetails: DeploymentConfigurationDetails = {
- *   id: '123*',
- *   projectId: '456*',
- *   deploymentChannelId: 'abc*',
- *   deploymentName: 'Customer Support',
- *   agentConfigurationId: 'def*',
- *   instructionConfigurationId: 'ghi*',
- *   deploymentStatus: DeploymentStatus.ACTIVE,
- *   provisioningType: DeploymentProvisioningType.DIRECT,
- *   isActive: true,
- *   channel: { /* full DeploymentChannel object *\/ },
- *   project: { /* full Project object *\/ },
- *   agent: { /* full AgentConfiguration object *\/ },
- *   instruction: { /* full InstructionConfiguration object *\/ },
- *   createdAt: Date.now(),
- *   updatedAt: Date.now()
- * };
- * ```
+ * Zod schema for deployment configuration details with all relations fully populated.
  */
 export const DeploymentConfigurationDetailsSchema = DeploymentConfigurationSchema.omit({
     channel: true,
@@ -305,15 +238,13 @@ export const DeploymentConfigurationDetailsSchema = DeploymentConfigurationSchem
     agent: true,
     instruction: true,
 }).safeExtend({
-    channel: DeploymentChannelSchema,
-    project: ProjectSchema,
-    agent: AgentConfigurationSchema,
-    instruction: InstructionConfigurationSchema,
+    channel: DeploymentChannelSchema.describe("Complete channel configuration details"),
+    project: ProjectSchema.describe("Complete project details this deployment belongs to"),
+    agent: AgentConfigurationSchema.describe("Complete agent configuration details"),
+    instruction: InstructionConfigurationSchema.describe("Complete instruction configuration details"),
 });
 
 /**
  * Type definition for deployment configuration details.
- *
- * Full version with all relations populated, suitable for detail views.
  */
 export type DeploymentConfigurationDetails = z.infer<typeof DeploymentConfigurationDetailsSchema>;

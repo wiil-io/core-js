@@ -9,7 +9,7 @@ This document details the physical inventory assignment schemas used by reservat
 3. [RoomAssignment](#roomassignment)
 4. [RentalAssignment](#rentalassignment)
 5. [Rental Unit Conditions](#rental-unit-conditions)
-6. [Query Options](#query-options)
+6. [Filters](#filters)
 7. [Implementation Notes](#implementation-notes)
 
 ---
@@ -281,119 +281,21 @@ After return:
 
 ---
 
-## Query Options
+## Filters
 
-### TableAssignmentQueryOptions
+Assignments are read-only through the SDK API. Filter interfaces describe the supported list filters.
 
-```json
-{
-  "type": "object",
-  "properties": {
-    "page": { "type": "integer", "minimum": 1 },
-    "pageSize": { "type": "integer", "minimum": 1 },
-    "filters": {
-      "type": "object",
-      "properties": {
-        "reservationId": { "type": "string" },
-        "tableInstanceId": { "type": "string" },
-        "status": {
-          "type": "array",
-          "items": { "type": "string", "enum": ["assigned", "reassigned", "released"] }
-        },
-        "assignedBy": { "type": "string" },
-        "locationId": { "type": "string" }
-      }
-    },
-    "sorting": {
-      "type": "object",
-      "properties": {
-        "field": { "type": "string", "enum": ["assignedAt", "releasedAt", "createdAt"] },
-        "direction": { "type": "string", "enum": ["asc", "desc"] }
-      },
-      "required": ["field", "direction"]
-    }
-  },
-  "required": ["page", "pageSize"]
-}
-```
-
-### RoomAssignmentQueryOptions
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "page": { "type": "integer", "minimum": 1 },
-    "pageSize": { "type": "integer", "minimum": 1 },
-    "filters": {
-      "type": "object",
-      "properties": {
-        "reservationId": { "type": "string" },
-        "roomInstanceId": { "type": "string" },
-        "status": {
-          "type": "array",
-          "items": { "type": "string", "enum": ["assigned", "reassigned", "released"] }
-        },
-        "assignmentType": { "type": "string", "enum": ["soft", "hard"] },
-        "assignedBy": { "type": "string" },
-        "locationId": { "type": "string" }
-      }
-    },
-    "sorting": {
-      "type": "object",
-      "properties": {
-        "field": { "type": "string", "enum": ["assignedAt", "releasedAt", "createdAt"] },
-        "direction": { "type": "string", "enum": ["asc", "desc"] }
-      },
-      "required": ["field", "direction"]
-    }
-  },
-  "required": ["page", "pageSize"]
-}
-```
-
-### RentalAssignmentQueryOptions
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "page": { "type": "integer", "minimum": 1 },
-    "pageSize": { "type": "integer", "minimum": 1 },
-    "filters": {
-      "type": "object",
-      "properties": {
-        "reservationId": { "type": "string" },
-        "rentalInstanceId": { "type": "string" },
-        "status": {
-          "type": "array",
-          "items": { "type": "string", "enum": ["assigned", "reassigned", "released"] }
-        },
-        "assignmentType": { "type": "string", "enum": ["soft", "hard"] },
-        "assignedBy": { "type": "string" },
-        "locationId": { "type": "string" },
-        "damageReported": { "type": "boolean" }
-      }
-    },
-    "sorting": {
-      "type": "object",
-      "properties": {
-        "field": { "type": "string", "enum": ["assignedAt", "releasedAt", "createdAt"] },
-        "direction": { "type": "string", "enum": ["asc", "desc"] }
-      },
-      "required": ["field", "direction"]
-    }
-  },
-  "required": ["page", "pageSize"]
-}
-```
+| Interface | Fields |
+|-----------|--------|
+| `TableAssignmentFilters` | `reservationId`, `tableInstanceId`, `status[]`, `assignedBy`, `locationId` |
+| `RoomAssignmentFilters` | `reservationId`, `roomInstanceId`, `status[]`, `assignmentType`, `assignedBy`, `locationId` |
+| `RentalAssignmentFilters` | `reservationId`, `rentalInstanceId`, `status[]`, `assignmentType`, `assignedBy`, `locationId`, `damageReported` |
 
 ---
 
 ## Implementation Notes
 
-1. Assignments should use `locationId` for scope and should not define `organizationId`.
-2. Assignment query options should not expose `includeDeleted` or `includedDeleted`.
-3. Physical availability should be derived from assignments, maintenance blocks, and instance status.
-4. Keep reservation status and assignment status separate.
-5. Use `assignedBy`, `assignedAt`, and lifecycle timestamps for audit-like operational history.
+1. Assignments use `locationId` for scope and never carry `organizationId`; the API scopes every request to the caller's organization.
+2. Physical availability should be derived from assignments, maintenance blocks, and instance status.
+3. Keep reservation status and assignment status separate.
+4. Use `assignedBy`, `assignedAt`, and lifecycle timestamps for audit-like operational history.

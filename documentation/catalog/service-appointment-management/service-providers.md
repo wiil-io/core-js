@@ -22,21 +22,39 @@ Represents a staff member or provider who can perform services.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "locationId": { "type": ["string", "null"] },
     "userAccountId": { "type": ["string", "null"] },
-    "name": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
     "avatar": { "type": ["string", "null"], "format": "uri" },
     "description": { "type": ["string", "null"] },
     "skills": { "type": ["array", "null"], "items": { "type": "string" } },
     "commissionPercent": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
     "scheduleId": { "type": ["string", "null"] },
+    "workingHours": {
+      "type": ["object", "null"],
+      "propertyNames": { "pattern": "^[0-6]$" },
+      "additionalProperties": { "$ref": "#/$defs/DaySchedule" }
+    },
     "bookableOnline": { "type": "boolean", "default": true },
     "bookableByStaff": { "type": "boolean", "default": true },
-    "isActive": { "type": "boolean", "default": true }
+    "isActive": { "type": "boolean", "default": true },
+    "showInCatalog": { "type": ["boolean", "null"] },
+    "channelMappings": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "businessIntegrationConfigurationId": { "type": "string" },
+          "businessIntegrationProvider": { "type": "string" },
+          "externalServicePersonId": { "type": "string" }
+        },
+        "required": ["businessIntegrationConfigurationId", "businessIntegrationProvider", "externalServicePersonId"]
+      }
+    }
   },
-  "required": ["id", "name"]
+  "required": ["id", "name", "bookableOnline", "bookableByStaff", "isActive"]
 }
 ```
 
@@ -53,11 +71,22 @@ Represents a staff member or provider who can perform services.
 | `skills` | string[] \| null | No | Skill IDs this provider can perform |
 | `commissionPercent` | number (0-100) \| null | No | Commission percentage for payroll |
 | `scheduleId` | string \| null | No | Link to scheduling system for availability |
+| `workingHours` | WeeklySchedule \| null | No | Working hours in the booking location's timezone, keyed by weekday `"0"`-`"6"` (Sunday = `"0"`); each day is `{ isOpen, startTime, endTime, breakTimes? }` with `HH:MM` times and `breakTimes` as `{ start, end }`. Missing or null adds no restriction; an empty object means no working days. An update replaces the complete schedule |
 | `bookableOnline` | boolean | Yes | Whether customers can book online (default: true) |
 | `bookableByStaff` | boolean | Yes | Whether staff can assign internally (default: true) |
 | `isActive` | boolean | Yes | Whether provider is active (default: true) |
-| `createdAt` | number | Yes | Creation timestamp (from BaseModelSchema) |
-| `updatedAt` | number | Yes | Last update timestamp (from BaseModelSchema) |
+| `showInCatalog` | boolean \| null | No | Whether to show this provider in service catalog listings |
+| `channelMappings` | ServicePersonChannelMapping[] \| null | No | External service person ID per business integration |
+| `createdAt` | number | No | Creation timestamp (from BaseModelSchema) |
+| `updatedAt` | number | No | Last update timestamp (from BaseModelSchema) |
+
+### ServicePersonChannelMapping
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `businessIntegrationConfigurationId` | string | Yes | Business integration configuration ID for this mapping |
+| `businessIntegrationProvider` | enum | Yes | Business integration provider (e.g., `SQUARE`, `ZOHO_BOOKINGS`) |
+| `externalServicePersonId` | string | Yes | Staff member ID in the external system |
 
 ### Example
 
@@ -72,9 +101,22 @@ Represents a staff member or provider who can perform services.
   "skills": ["skill_haircut", "skill_coloring", "skill_styling"],
   "commissionPercent": 45,
   "scheduleId": "sched_jane_2024",
+  "workingHours": {
+    "1": { "isOpen": true, "startTime": "09:00", "endTime": "17:00", "breakTimes": [{ "start": "12:00", "end": "12:30" }] },
+    "2": { "isOpen": true, "startTime": "09:00", "endTime": "17:00" },
+    "3": { "isOpen": false, "startTime": "00:00", "endTime": "00:00" }
+  },
   "bookableOnline": true,
   "bookableByStaff": true,
   "isActive": true,
+  "showInCatalog": true,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_square_main",
+      "businessIntegrationProvider": "SQUARE",
+      "externalServicePersonId": "sq_team_member_42"
+    }
+  ],
   "createdAt": 1699900000,
   "updatedAt": 1699900000
 }
@@ -93,15 +135,15 @@ Links services to providers with optional price/duration overrides.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "serviceId": { "type": "string" },
     "providerId": { "type": "string" },
-    "priceOverride": { "type": ["number", "null"], "minimum": 0 },
-    "durationOverride": { "type": ["integer", "null"], "exclusiveMinimum": 0 },
+    "priceOverride": { "type": ["number", "null"], "minimum": 0, "default": null },
+    "durationOverride": { "type": ["integer", "null"], "exclusiveMinimum": 0, "default": null },
     "active": { "type": "boolean", "default": true }
   },
-  "required": ["id", "serviceId", "providerId"]
+  "required": ["id", "serviceId", "providerId", "priceOverride", "durationOverride", "active"]
 }
 ```
 
@@ -112,9 +154,11 @@ Links services to providers with optional price/duration overrides.
 | `id` | string | Yes | Unique identifier |
 | `serviceId` | string | Yes | Service ID being assigned |
 | `providerId` | string | Yes | Provider ID (typically ServicePerson ID) |
-| `priceOverride` | number \| null | No | Provider-specific price. Null = use service default |
-| `durationOverride` | number \| null | No | Provider-specific duration in minutes. Null = use service default |
+| `priceOverride` | number \| null | Yes | Provider-specific price (default: null = use service default) |
+| `durationOverride` | number \| null | Yes | Provider-specific duration in minutes (default: null = use service default) |
 | `active` | boolean | Yes | Whether assignment is active (default: true) |
+
+Create requests may omit `priceOverride`, `durationOverride`, and `active`; their defaults apply. Update requests change only the supplied fields.
 
 ### Example
 
@@ -153,12 +197,12 @@ Time-off records for periods when providers are unavailable.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "providerId": { "type": "string" },
     "type": { "type": "string", "enum": ["recurring", "specific"] },
-    "startDate": { "type": "integer", "exclusiveMinimum": 0 },
-    "endDate": { "type": "integer", "exclusiveMinimum": 0 },
+    "startDate": { "type": "number" },
+    "endDate": { "type": "number" },
     "reason": { "type": ["string", "null"] },
     "status": { "type": "string", "enum": ["approved", "pending", "rejected"], "default": "pending" },
     "recurrence": {
@@ -178,7 +222,7 @@ Time-off records for periods when providers are unavailable.
       ]
     }
   },
-  "required": ["id", "providerId", "type", "startDate", "endDate"]
+  "required": ["id", "providerId", "type", "startDate", "endDate", "status"]
 }
 ```
 
@@ -189,8 +233,8 @@ Time-off records for periods when providers are unavailable.
 | `id` | string | Yes | Unique identifier |
 | `providerId` | string | Yes | Provider ID (ServicePerson ID) |
 | `type` | enum | Yes | "recurring" or "specific" |
-| `startDate` | number | Yes | Start timestamp (Unix epoch seconds) |
-| `endDate` | number | Yes | End timestamp (Unix epoch seconds) |
+| `startDate` | number | Yes | Start date/time (Unix timestamp) |
+| `endDate` | number | Yes | End date/time (Unix timestamp) |
 | `reason` | string \| null | No | Reason for time off |
 | `status` | enum | Yes | Approval status (default: "pending") |
 | `recurrence` | object \| null | No | Recurrence rule (required if type = "recurring") |
@@ -210,6 +254,7 @@ Time-off records for periods when providers are unavailable.
 ### Examples
 
 **One-time vacation:**
+
 ```json
 {
   "id": "pto_vacation1",
@@ -224,6 +269,7 @@ Time-off records for periods when providers are unavailable.
 ```
 
 **Weekly recurring (every Monday off):**
+
 ```json
 {
   "id": "pto_mondays",
@@ -242,49 +288,6 @@ Time-off records for periods when providers are unavailable.
 ---
 
 ## Query Options
-
-### ServicePersonFilters
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "search": { "type": "string" },
-    "locationId": { "type": "string" },
-    "userAccountId": { "type": "string" },
-    "skillId": { "type": "string" },
-    "bookableOnline": { "type": "boolean" },
-    "bookableByStaff": { "type": "boolean" },
-    "isActive": { "type": "boolean" }
-  }
-}
-```
-
-### ServicePersonSorting
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "field": { "type": "string", "enum": ["name", "commissionPercent", "createdAt"] },
-    "direction": { "type": "string", "enum": ["asc", "desc"] }
-  },
-  "required": ["field", "direction"]
-}
-```
-
-### ServiceProviderFilters
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "serviceId": { "type": "string" },
-    "providerId": { "type": "string" },
-    "active": { "type": "boolean" }
-  }
-}
-```
 
 ### ServiceProviderTimeOffFilters
 

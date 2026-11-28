@@ -1,6 +1,13 @@
 import { z } from "zod";
 import { BaseModelSchema } from "../../base.schema";
-import { ExternalRefSchema, PaymentStatus, ReservationStatus } from "../../type-definitions";
+import {
+    CatalogTransactionCreationOriginSchema,
+    ExternalRefSchema,
+    PaymentStatus,
+    ReservationStatus,
+} from "../../type-definitions";
+import { OrderPricingSchema } from "../order.schema";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Room reservation schema definitions.
@@ -24,11 +31,24 @@ export const RoomRatePerNightSchema = z.object({
     amount: z.number().nonnegative().describe("Nightly room rate amount for this date before aggregation."),
 });
 
+/** A stay must end after it starts. */
+function refineRoomStay(data: { checkIn: number; checkOut: number }, ctx: z.RefinementCtx): void {
+    if (data.checkOut <= data.checkIn) {
+        ctx.addIssue({
+            code: "custom",
+            path: ["checkOut"],
+            message: "checkOut must be greater than checkIn",
+        });
+    }
+}
+
 /**
  * Room reservation schema.
  * Represents a lodging reservation with check-in/check-out dates and nightly pricing.
  *
  * @typedef {Object} RoomReservation
+ * @property {CatalogTransactionCreationOrigin} [creationOrigin] - Where the reservation was created (read-only)
+ * @property {boolean} paymentLinkRequested - Whether the guest is sent a payment link when the reservation is created
  * @property {string} [locationId] - Business location where the room reservation is booked
  * @property {string} [channelId] - Channel that created or owns the booking
  * @property {string} resourceId - Room resource or category being reserved
@@ -42,11 +62,16 @@ export const RoomRatePerNightSchema = z.object({
  * @property {RoomRatePerNight[]} ratePerNight - Nightly pricing breakdown
  * @property {number} totalWithTax - Total reservation amount including tax
  * @property {number} deposit - Deposit amount collected or required
- * @property {PaymentStatus} [paymentStatus] - Payment status for the stay
+ * @property {OrderPricing} [pricing] - Payable pricing captured for the reservation
+ * @property {PaymentStatus} paymentStatus - Payment state for the stay (read-only)
+ * @property {number|null} [amountPaid] - Amount payment processing has applied toward the stay (read-only)
  * @property {string} [notes] - Internal staff notes
- * @property {Object} [externalRef] - External platform reference
+ * @property {ExternalRef} [externalRef] - External platform reference
+ * @property {Object} [metadata] - Additional reservation metadata
  */
 export const RoomReservationSchema = BaseModelSchema.safeExtend({
+    creationOrigin: CatalogTransactionCreationOriginSchema.optional().describe("Where the reservation was created. Managed by the server; read-only. Absent on reservations created before creation origin was tracked."),
+    paymentLinkRequested: z.boolean().default(false).describe("Send the guest a payment link automatically when the reservation is created. Accepted on create only."),
     locationId: z.string().nullable().optional().describe("Business location ID where the room reservation is booked. Null applies when the reservation is not location-specific."),
     channelId: z.string().nullable().optional().describe("Channel ID for multi-channel bookings (e.g., web, marketplace, partner)"),
     resourceId: z.string().describe("Room type/category ID"),
@@ -60,18 +85,13 @@ export const RoomReservationSchema = BaseModelSchema.safeExtend({
     ratePerNight: z.array(RoomRatePerNightSchema).default([]).describe("Per-night pricing"),
     totalWithTax: z.number().nonnegative().describe("Total amount including tax"),
     deposit: z.number().nonnegative().default(0).describe("Deposit amount"),
-    paymentStatus: z.enum(PaymentStatus).nullable().optional().describe("Payment status"),
+    pricing: OrderPricingSchema.optional().describe("Authoritative payable pricing captured for the reservation."),
+    paymentStatus: z.enum(PaymentStatus).default(PaymentStatus.PENDING).describe("Payment state for the reservation charge. Managed by the server; not accepted on create."),
+    amountPaid: z.number().nonnegative().nullable().optional().describe("Amount payment processing has applied toward the reservation, in the currency's major unit. Managed by the server; read-only. Null or absent when nothing has been applied."),
     notes: z.string().nullable().optional().describe("Internal notes"),
     externalRef: ExternalRefSchema.nullable().optional().describe("External system reference (when imported/synced)"),
-}).superRefine((data, ctx) => {
-    if (data.checkOut <= data.checkIn) {
-        ctx.addIssue({
-            code: "custom",
-            path: ["checkOut"],
-            message: "checkOut must be greater than checkIn",
-        });
-    }
-});
+    metadata: z.record(z.string(), z.any()).nullable().optional().describe("Additional metadata for reservation-specific extensions and integrations."),
+}).superRefine(refineRoomStay);
 
 // ============================================================================
 // CREATE/UPDATE SCHEMAS
@@ -79,23 +99,25 @@ export const RoomReservationSchema = BaseModelSchema.safeExtend({
 
 /**
  * Schema for creating a new room reservation.
- * Omits auto-generated fields.
+ * Omits auto-generated and server-managed fields (creation origin, payment status, amount paid).
  */
 export const CreateRoomReservationSchema = RoomReservationSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
-});
+    creationOrigin: true,
+    paymentStatus: true,
+    amountPaid: true,
+}).superRefine(refineRoomStay);
 
 /**
  * Schema for updating an existing room reservation.
- * All fields optional except id.
+ * All fields optional except id; omitted fields are left unchanged.
+ * A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted.
  */
-export const UpdateRoomReservationSchema = CreateRoomReservationSchema.partial().extend({
+export const UpdateRoomReservationSchema = withoutUpdateDefaults(CreateRoomReservationSchema.omit({ paymentLinkRequested: true }).partial().safeExtend({
     id: z.string().describe("Unique identifier of the room reservation to update."),
-    // Re-declared without the base `.default()` so partial updates don't inject a status the caller never set
-    status: z.enum(ReservationStatus).nullable().optional().describe("Room reservation lifecycle status"),
-});
+}));
 
 // ============================================================================
 // REASSIGNMENT SCHEMA
@@ -109,7 +131,7 @@ export const RoomReAssignmentSchema = z.object({
     fromRoomInstanceId: z.string().nullable().optional().describe("Current room instance ID the reservation is being moved from."),
     toRoomInstanceId: z.string().describe("Target room instance ID the reservation is being moved to."),
     reason: z.string().nullable().optional().describe("Optional reason for the reassignment."),
-});
+}).describe("Room reassignment request");
 
 // ============================================================================
 // TYPE EXPORTS
@@ -117,8 +139,8 @@ export const RoomReAssignmentSchema = z.object({
 
 export type RoomRatePerNight = z.infer<typeof RoomRatePerNightSchema>;
 export type RoomReservation = z.infer<typeof RoomReservationSchema>;
-export type CreateRoomReservation = z.infer<typeof CreateRoomReservationSchema>;
-export type UpdateRoomReservation = z.infer<typeof UpdateRoomReservationSchema>;
+export type CreateRoomReservation = z.input<typeof CreateRoomReservationSchema>;
+export type UpdateRoomReservation = z.input<typeof UpdateRoomReservationSchema>;
 export type RoomReAssignment = z.infer<typeof RoomReAssignmentSchema>;
 
 // ============================================================================
@@ -138,40 +160,16 @@ export interface RoomReservationFilters {
     channelId?: string;
     /** Filter by room resource ID */
     resourceId?: string;
-    /** Filter by guest/customer ID */
-    guestId?: string;
+    /** Filter by primary guest/customer ID */
+    primaryGuestId?: string;
     /** Filter by reservation statuses */
     status?: ReservationStatus[];
     /** Filter by payment statuses */
     paymentStatus?: PaymentStatus[];
     /** Filter by check-in timestamp range */
     dateRange?: { start?: number; end?: number };
+    /** Filter by scheduled check-out timestamp range (inclusive), independent of the check-in dateRange */
+    endDateRange?: { start?: number; end?: number };
     /** Filter by external source platform */
     externalSource?: string;
-}
-
-/**
- * Room reservation sorting options.
- * @interface RoomReservationSorting
- */
-export interface RoomReservationSorting {
-    /** Field to sort by */
-    field: "checkIn" | "checkOut" | "createdAt";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Room reservation query options.
- * @interface RoomReservationQueryOptions
- */
-export interface RoomReservationQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: RoomReservationFilters;
-    /** Optional sorting */
-    sorting?: RoomReservationSorting;
 }

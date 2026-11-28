@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -6,13 +6,13 @@
 
 # Enumeration: PhoneStatus
 
-Defined in: [src/core/type-definitions/service-config.definitions.ts:46](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L46)
+Defined in: [src/core/type-definitions/service-config.definitions.ts:36](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L36)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="active"></a> `ACTIVE` | `"ACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:47](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L47) |
-| <a id="inactive"></a> `INACTIVE` | `"INACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:48](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L48) |
-| <a id="sms_active"></a> `SMS_ACTIVE` | `"SMS_ACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:49](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L49) |
-| <a id="call_active"></a> `CALL_ACTIVE` | `"CALL_ACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:50](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/type-definitions/service-config.definitions.ts#L50) |
+| <a id="active"></a> `ACTIVE` | `"ACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:37](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L37) |
+| <a id="inactive"></a> `INACTIVE` | `"INACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:38](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L38) |
+| <a id="sms_active"></a> `SMS_ACTIVE` | `"SMS_ACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:39](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L39) |
+| <a id="call_active"></a> `CALL_ACTIVE` | `"CALL_ACTIVE"` | [src/core/type-definitions/service-config.definitions.ts:40](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/type-definitions/service-config.definitions.ts#L40) |

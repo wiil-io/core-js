@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -17,11 +17,18 @@ type PhoneNumberPricing = {
   }[];
   price: number;
   priceUnit: string;
+  monthlyPrice?: number;
+  providerType?:   | TWILIO
+     | SIGNALWIRE
+     | TELNYX
+     | MESSAGEBIRD
+     | SNS
+     | CUSTOM;
   currency: string;
 };
 ```
 
-Defined in: [src/core/service-configuration/phone-number.schema.ts:252](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L252)
+Defined in: [src/core/service-configuration/phone-number.schema.ts:219](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L219)
 
 Type definition for phone number pricing.
 
@@ -29,10 +36,12 @@ Type definition for phone number pricing.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="number_type"></a> `number_type` | [`PhoneNumberType`](../../type-definitions/enumerations/PhoneNumberType.md) | [src/core/service-configuration/phone-number.schema.ts:237](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L237) |
-| <a id="country"></a> `country` | `string` | [src/core/service-configuration/phone-number.schema.ts:238](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L238) |
-| <a id="countrycode"></a> `countryCode` | `string` | [src/core/service-configuration/phone-number.schema.ts:239](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L239) |
-| <a id="phonenumberprices"></a> `phoneNumberPrices` | \{ `base_price`: `string`; `current_price`: `string`; \}[] | [src/core/service-configuration/phone-number.schema.ts:240](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L240) |
-| <a id="price"></a> `price` | `number` | [src/core/service-configuration/phone-number.schema.ts:244](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L244) |
-| <a id="priceunit"></a> `priceUnit` | `string` | [src/core/service-configuration/phone-number.schema.ts:245](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L245) |
-| <a id="currency"></a> `currency` | `string` | [src/core/service-configuration/phone-number.schema.ts:246](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/phone-number.schema.ts#L246) |
+| <a id="number_type"></a> `number_type` | [`PhoneNumberType`](../../type-definitions/enumerations/PhoneNumberType.md) | [src/core/service-configuration/phone-number.schema.ts:202](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L202) |
+| <a id="country"></a> `country` | `string` | [src/core/service-configuration/phone-number.schema.ts:203](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L203) |
+| <a id="countrycode"></a> `countryCode` | `string` | [src/core/service-configuration/phone-number.schema.ts:204](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L204) |
+| <a id="phonenumberprices"></a> `phoneNumberPrices` | \{ `base_price`: `string`; `current_price`: `string`; \}[] | [src/core/service-configuration/phone-number.schema.ts:205](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L205) |
+| <a id="price"></a> `price` | `number` | [src/core/service-configuration/phone-number.schema.ts:209](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L209) |
+| <a id="priceunit"></a> `priceUnit` | `string` | [src/core/service-configuration/phone-number.schema.ts:210](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L210) |
+| <a id="monthlyprice"></a> `monthlyPrice?` | `number` | [src/core/service-configuration/phone-number.schema.ts:211](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L211) |
+| <a id="providertype"></a> `providerType?` | \| [`TWILIO`](../../type-definitions/enumerations/ProviderType.md#twilio) \| [`SIGNALWIRE`](../../type-definitions/enumerations/ProviderType.md#signalwire) \| [`TELNYX`](../../type-definitions/enumerations/ProviderType.md#telnyx) \| [`MESSAGEBIRD`](../../type-definitions/enumerations/ProviderType.md#messagebird) \| [`SNS`](../../type-definitions/enumerations/ProviderType.md#sns) \| [`CUSTOM`](../../type-definitions/enumerations/ProviderType.md#custom) | [src/core/service-configuration/phone-number.schema.ts:212](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L212) |
+| <a id="currency"></a> `currency` | `string` | [src/core/service-configuration/phone-number.schema.ts:213](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/phone-number.schema.ts#L213) |

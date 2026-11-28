@@ -16,16 +16,19 @@ This document provides a high-level overview of the Service Management system. F
 
 ## Overview
 
-The Service Management system provides a comprehensive solution for managing service-based businesses (salons, spas, consultations, etc.). It supports:
+The Service Management system provides a comprehensive solution for managing service-based businesses (salons, spas, consultations, classes, etc.). It supports:
 
 - **Service catalog management** with categories, pricing, and availability
+- **Scheduling modes** for flexible appointments, recurring timetables, and one-off events
+- **Per-location service configuration** with availability, price, duration and staff overrides, and location-owned timetables
+- **Class and appointment check-in** settings per service
 - **Service providers (staff)** with skills, schedules, and commission tracking
 - **Appointment booking** with calendar integration and multi-channel support
 - **Dynamic field configurations** for customizable booking forms
 - **Provider time-off management** with recurring and one-time entries
 - **Pricing rules** for promotions and conditional discounts
 - **Slot availability queries** for real-time booking availability
-- **External calendar sync** (Google, Outlook, Calendly)
+- **External calendar sync** (Google, Outlook, Calendly, Yandex, custom)
 
 ---
 
@@ -62,6 +65,11 @@ The Service Management system provides a comprehensive solution for managing ser
 │  │                     (promotions)                              │  │
 │  └──────────────────────────────────────────────────────────────┘  │
 │                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │  ServiceLocationConfig (BusinessService × BusinessLocation)  │  │
+│  │      overrides + location-owned timetable / events           │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -78,26 +86,30 @@ Defines a service offering with pricing, scheduling, and booking rules.
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | `id` | string | Yes | auto | Unique identifier |
-| `serviceRevisionId` | string \| null | No | - | Version-scoped data reference |
 | `name` | string | Yes | - | Service name |
 | `description` | string \| null | No | - | Detailed description |
 | `imageUrl` | string \| null | No | - | Service image URL |
 | `categoryId` | string \| null | No | - | Service category ID |
 | `bookingCode` | string \| null | No | - | Short booking code |
 | `duration` | number | Yes | 60 | Duration in minutes (max 480) |
+| `bufferTime` | number | Yes | 0 | Buffer time between appointments (minutes) |
 | `durationSegments` | object \| null | No | - | Segmented duration breakdown |
 | `bufferBefore` | number | Yes | 0 | Buffer before appointment (minutes) |
 | `bufferAfter` | number | Yes | 0 | Buffer after appointment (minutes) |
 | `isBookable` | boolean | Yes | true | Can be booked online |
 | `allowsProcessingChairSwap` | boolean \| null | No | - | Allow resource swap during processing |
+| `schedulingMode` | enum | Yes | FLEXIBLE_APPOINTMENT | How bookable times are produced (see [ServiceSchedulingMode](#serviceschedulingmode)) |
 | `serviceAvailability` | object \| null | No | - | Service-specific availability |
 | `maxConcurrentBookings` | number \| null | No | - | Max simultaneous bookings (null = 1) |
+| `checkInSettings` | [ServiceCheckInSettings](#servicecheckinsettings) \| null | No | - | When and how its bookings accept check-in; absent uses the defaults |
+| `taxRuleIds` | string[] \| null | No | - | Tax rule IDs applicable to this service |
+| `price` | number \| null | No | - | Service price in account currency |
 | `basePrice` | number | Yes | 0 | Base price in account currency |
 | `priceMode` | enum \| null | No | - | Pricing mode |
 | `gratuityMode` | enum \| null | No | - | Gratuity policy |
 | `isActive` | boolean | Yes | true | Currently available |
 | `displayOrder` | number \| null | No | - | Display order in listings |
-| `channelMappings` | array \| null | No | - | Per-channel service ID mappings |
+| `channelMappings` | ServiceChannelMapping[] \| null | No | - | External service ID per business integration |
 | `primaryServiceUserAccountId` | string \| null | No | - | Primary responsible user |
 | `requiredResources` | string[] | Yes | [] | Required resource IDs |
 | `bookingRules` | object \| null | No | - | Booking constraints |
@@ -106,8 +118,13 @@ Defines a service offering with pricing, scheduling, and booking rules.
 | `lateCancelFeePercent` | number | Yes | 0 | Late cancellation fee % |
 | `noShowFeePercent` | number | Yes | 0 | No-show fee % |
 | `requiredDatafieldConfig` | object \| null | No | - | Dynamic field configuration |
+| `metadata` | object \| null | No | - | Additional metadata for service-specific extensions and integrations |
+| `isPropertyInquiry` | boolean \| null | No | - | Whether the service handles property inquiries. Read-only |
+| `draft` | object \| null | No | - | Pending catalog working-draft change: `{ "state": "CREATED" \| "UPDATED" \| "DELETED" }`. Read-only; absent when none |
 | `createdAt` | number | No | auto | Creation timestamp |
 | `updatedAt` | number | No | auto | Last update timestamp |
+
+**Requests:** `CreateBusinessService` accepts every field except `id`, `createdAt`, `updatedAt`, `isPropertyInquiry`, and `draft`, plus an optional `placement` for display ordering. `UpdateBusinessService` makes all of those optional (with required `id`) and leaves omitted fields unchanged.
 
 #### Example
 
@@ -118,6 +135,7 @@ Defines a service offering with pricing, scheduling, and booking rules.
   "description": "Professional haircut with styling",
   "categoryId": "cat_hair",
   "duration": 60,
+  "bufferTime": 0,
   "durationSegments": {
     "prep": 5,
     "active": 45,
@@ -128,11 +146,29 @@ Defines a service offering with pricing, scheduling, and booking rules.
   "bufferBefore": 0,
   "bufferAfter": 15,
   "isBookable": true,
+  "schedulingMode": "FLEXIBLE_APPOINTMENT",
+  "checkInSettings": {
+    "requireConfirmedBooking": false,
+    "opensMinutesBefore": 30,
+    "closesMinutesAfterEnd": 0,
+    "attendance": "booking_required"
+  },
+  "taxRuleIds": ["tax_state_sales"],
+  "price": null,
   "basePrice": 75.00,
   "priceMode": "FIXED",
   "gratuityMode": "OPTIONAL",
   "isActive": true,
   "displayOrder": 1,
+  "channelMappings": [
+    {
+      "businessIntegrationConfigurationId": "bic_square_main",
+      "businessIntegrationProvider": "SQUARE",
+      "externalServiceId": "sq_item_12345",
+      "externalCategoryId": "sq_cat_hair"
+    }
+  ],
+  "requiredResources": [],
   "bookingRules": {
     "onlineEnabled": true,
     "existingOnly": false,
@@ -145,6 +181,9 @@ Defines a service offering with pricing, scheduling, and booking rules.
   "depositValue": 25,
   "lateCancelFeePercent": 50,
   "noShowFeePercent": 100,
+  "metadata": null,
+  "isPropertyInquiry": null,
+  "draft": null,
   "createdAt": 1699900000,
   "updatedAt": 1699900000
 }
@@ -161,15 +200,17 @@ Groups related services for organization and display.
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | `id` | string | Yes | auto | Unique identifier |
-| `serviceRevisionId` | string \| null | No | - | Version-scoped data reference |
 | `name` | string | Yes | - | Category name |
 | `description` | string \| null | No | - | Category description |
 | `imageUrl` | string \| null | No | - | Category image URL |
-| `channelMappings` | array \| null | No | - | Per-channel category ID mappings |
+| `channelMappings` | ServiceCategoryChannelMapping[] \| null | No | - | External category ID per business integration |
 | `displayOrder` | number \| null | No | - | Display order in listing |
 | `isActive` | boolean | Yes | true | Whether category is active |
+| `draft` | object \| null | No | - | Pending catalog working-draft change (`state` only). Read-only |
 | `createdAt` | number | No | auto | Creation timestamp |
 | `updatedAt` | number | No | auto | Last update timestamp |
+
+**Requests:** `CreateServiceCategory` accepts every field except `id`, `createdAt`, `updatedAt`, and `draft`, plus an optional `placement`. `UpdateServiceCategory` makes those optional (with required `id`).
 
 #### Example
 
@@ -179,8 +220,10 @@ Groups related services for organization and display.
   "name": "Hair Services",
   "description": "Cuts, coloring, and styling",
   "imageUrl": "https://cdn.example.com/hair.jpg",
+  "channelMappings": null,
   "displayOrder": 1,
   "isActive": true,
+  "draft": { "state": "UPDATED" },
   "createdAt": 1699900000,
   "updatedAt": 1699900000
 }
@@ -243,6 +286,151 @@ Service-level field configuration (embedded in BusinessServiceConfig).
 
 ---
 
+### ServiceCheckInSettings
+
+When and how a service's bookings accept check-in (embedded in BusinessServiceConfig as `checkInSettings`). Absent settings use the defaults. The check-in itself is recorded read-only on the appointment (see [ServiceAppointmentCheckIn](./service-appointment-management/service-appointments.md#serviceappointmentcheckin)).
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `requireConfirmedBooking` | boolean | false | Refuse check-in on a booking that is still pending |
+| `opensMinutesBefore` | integer (0-1440) | 60 | Check-in opens this many minutes before the start |
+| `closesMinutesAfterEnd` | integer (0-1440) | 0 | Check-in closes this many minutes after the end; 0 closes it when the class ends |
+| `attendance` | enum | booking_required | `booking_required`: attendees must book first. `open`: checking in creates the booking |
+
+---
+
+### ServiceLocationConfig
+
+Makes an organization-wide service available at one business location and holds that location's overrides. For `RECURRING_TIMETABLE` and `SINGLE_EVENT` services, it also owns the location's timetable or event definitions.
+
+#### Fields
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `id` | string | Yes | auto | Unique identifier |
+| `serviceId` | string | Yes | - | Business service ID |
+| `locationId` | string | Yes | - | Business location ID |
+| `isAvailable` | boolean | Yes | true | Whether the service is available at this location |
+| `isBookable` | boolean | Yes | true | Whether the service can be booked online at this location |
+| `priceOverride` | number \| null | Yes | null | Location-specific price (null = use base price) |
+| `durationOverride` | integer \| null | Yes | null | Location-specific duration in minutes (positive) |
+| `bufferTimeOverride` | integer \| null | Yes | null | Location-specific buffer time in minutes (non-negative) |
+| `assignedStaffIds` | string[] | Yes | [] | Staff IDs who can perform this service at this location |
+| `primaryStaffId` | string \| null | Yes | null | Primary staff member for this service at this location |
+| `displayOrderOverride` | integer \| null | Yes | null | Location-specific display order |
+| `availableFrom` | number \| null | Yes | null | Available from time (Unix timestamp) |
+| `availableUntil` | number \| null | Yes | null | Available until time (Unix timestamp) |
+| `schedulingConfiguration` | [ServiceSchedulingConfiguration](#serviceschedulingconfiguration) \| null | No | - | Location-owned timetable or event definitions |
+| `publishedServiceEvents` | [ServiceEventPublication](#serviceeventpublication)[] | No | - | Dated occurrences exposed in the customer event schedule (max 500, unique `occurrenceKey`; omitted means none). Read-only |
+| `draft` | object \| null | No | - | Pending catalog working-draft change (`state` only). Read-only; absent when none |
+| `createdAt` | number | No | auto | Creation timestamp |
+| `updatedAt` | number | No | auto | Last update timestamp |
+
+**Requests:** `CreateServiceLocationConfig` accepts every field except `id`, `createdAt`, `updatedAt`, `publishedServiceEvents`, and `draft`; omitted defaulted fields take the defaults above. `UpdateServiceLocationConfig` makes those optional (with required `id`) and leaves omitted fields unchanged; send `null` to clear an override.
+
+#### Example
+
+```json
+{
+  "id": "slc_yoga_downtown",
+  "serviceId": "svc_yoga_class",
+  "locationId": "loc_downtown",
+  "isAvailable": true,
+  "isBookable": true,
+  "priceOverride": 22.00,
+  "durationOverride": null,
+  "bufferTimeOverride": 10,
+  "assignedStaffIds": ["sp_abc123", "sp_def456"],
+  "primaryStaffId": "sp_abc123",
+  "displayOrderOverride": null,
+  "availableFrom": null,
+  "availableUntil": null,
+  "schedulingConfiguration": {
+    "mode": "RECURRING_TIMETABLE",
+    "entries": [
+      {
+        "id": "entry_tue_evening",
+        "startTime": "18:30",
+        "durationMinutes": 60,
+        "capacity": 12,
+        "providerId": "sp_abc123",
+        "serviceProviderId": null,
+        "daysOfWeek": [2, 4],
+        "effectiveFrom": "2026-01-06",
+        "effectiveUntil": null
+      }
+    ],
+    "exceptions": [
+      { "scheduleEntryId": "entry_tue_evening", "localDate": "2026-12-24", "isCancelled": true }
+    ]
+  },
+  "publishedServiceEvents": [
+    {
+      "occurrenceKey": "entry_tue_evening:2026-12-01",
+      "localDate": "2026-12-01",
+      "venue": {
+        "name": "Riverside Hall",
+        "address": { "street": "12 River Rd", "city": "Austin", "state": "TX", "postalCode": "78701", "country": "US" }
+      }
+    }
+  ],
+  "draft": null,
+  "createdAt": 1699900000,
+  "updatedAt": 1699900000
+}
+```
+
+#### ServiceSchedulingConfiguration
+
+Discriminated by `mode`. Dates are `YYYY-MM-DD` and times 24-hour `HH:mm`, in the location's local timezone.
+
+| Mode | Fields |
+|------|--------|
+| `FLEXIBLE_APPOINTMENT` | `mode` only; slots come from provider and business availability |
+| `RECURRING_TIMETABLE` | `entries` (at least one recurring entry, unique `id`), `exceptions` (default `[]`; each references an existing entry, at most one per entry and `localDate`) |
+| `SINGLE_EVENT` | `events` (at least one single event, unique `id`) |
+
+**Schedule entry fields** (recurring entries and single events):
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | Yes | Stable schedule entry identifier |
+| `startTime` | string | Yes | Local start time (`HH:mm`) |
+| `durationMinutes` | integer \| null | No | Entry-specific duration (1-480); null uses the location or service duration |
+| `capacity` | integer \| null | No | Entry-specific capacity; null uses the service capacity |
+| `providerId` | string \| null | No | ServicePerson assigned to the entry |
+| `serviceProviderId` | string \| null | No | Service-provider assignment bound to the entry; requires `providerId` |
+| `daysOfWeek` | integer[] | Recurring only | Weekdays, 0 = Sunday to 6 = Saturday; at least one, no duplicates |
+| `effectiveFrom` | string \| null | Recurring only, optional | First local date the entry may occur |
+| `effectiveUntil` | string \| null | Recurring only, optional | Last local date the entry may occur; on or after `effectiveFrom` |
+| `localDate` | string | Single event only | Exact local date of the event |
+| `isCancelled` | boolean | Single event only | Whether the event is cancelled (default: false) |
+
+**Schedule exception fields** (recurring timetables):
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `scheduleEntryId` | string | Yes | Entry affected by the exception |
+| `localDate` | string | Yes | Local date affected |
+| `isCancelled` | boolean | No | Whether the occurrence is cancelled (default: false) |
+| `startTimeOverride` | string \| null | No | Replacement local start time; null inherits the entry |
+| `durationMinutesOverride` | integer \| null | No | Replacement duration (1-480); null inherits the entry |
+| `capacityOverride` | integer \| null | No | Replacement capacity; null inherits the entry |
+| `providerId` | string \| null | No | Replacement ServicePerson; omitted inherits the entry |
+| `serviceProviderId` | string \| null | No | Replacement service-provider assignment; omitted inherits the entry. The effective value requires an effective `providerId` |
+
+#### ServiceEventPublication
+
+One dated occurrence selected for customer-facing event discovery. Unknown keys are rejected.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `occurrenceKey` | string | Yes | Identity of the published occurrence |
+| `localDate` | string | Yes | Local date (`YYYY-MM-DD`) |
+| `venue` | [ServiceEventVenue](./service-appointment-management/service-appointments.md#serviceeventvenue) \| null | No | Venue of the event; absent or null when it takes place at the business location |
+
+---
+
 ## Enums
 
 ### ServicePriceMode
@@ -265,9 +453,24 @@ Service-level field configuration (embedded in BusinessServiceConfig).
 
 | Value | Description |
 |-------|-------------|
-| `ALWAYS` | Service available 24/7 |
+| `ALWAYS` | Service available whenever the location is open |
 | `SCHEDULED` | Service follows custom schedule |
 | `INHERIT` | Service inherits business hours |
+
+### ServiceSchedulingMode
+
+| Value | Description |
+|-------|-------------|
+| `FLEXIBLE_APPOINTMENT` | Appointment slots are generated from provider and business availability (default) |
+| `RECURRING_TIMETABLE` | The service publishes repeating weekly occurrences (classes) |
+| `SINGLE_EVENT` | The service publishes explicitly dated one-off occurrences |
+
+### ServiceCheckInAttendance
+
+| Value | Description |
+|-------|-------------|
+| `booking_required` | A booking must exist before check-in (default) |
+| `open` | Checking in creates the booking when there is none |
 
 ### ServiceDepositStrategy
 
@@ -289,7 +492,7 @@ Staff members who perform services.
 
 | Schema | Description |
 |--------|-------------|
-| ServicePerson | Staff member profile with skills, schedule, and booking settings |
+| ServicePerson | Staff member profile with skills, schedule, working hours, catalog visibility, and booking settings |
 | ServiceProvider | Links services to providers with optional overrides |
 | ServiceProviderTimeOff | Time-off entries (recurring or one-time) |
 
@@ -298,9 +501,10 @@ Staff members who perform services.
 - Provider profiles with avatar, description, and skills
 - Commission percentage tracking for payroll
 - Schedule linking for availability management
-- Online/staff bookability controls
+- Online/staff bookability controls and catalog visibility
 - Location assignment (or available at all locations)
 - User account linking for calendar sync
+- External staff ID mappings per business integration
 
 ---
 
@@ -318,9 +522,12 @@ Booking management and calendar integration.
 **Key Features:**
 
 - Multi-channel booking (web, marketplace, partner)
-- Calendar integration (Google, Outlook, Calendly)
-- Pricing breakdown with deposits
+- Calendar integration (Google, Outlook, Calendly, Yandex, custom)
+- Pricing breakdown with deposits and payment status; slot and appointment pricing flag estimates (`isEstimate`)
+- Automatic payment link on creation (`paymentLinkRequested`)
+- Read-only check-in, event venue, and creation origin
 - Provider assignment with slot indexing
+- Timetable and single-event occurrence booking (`scheduleEntryId`, `occurrenceKey`)
 - External system sync (Calendly, Acuity)
 - Cancellation tracking with reasons
 
@@ -356,12 +563,12 @@ Conditional pricing and promotions.
 
 **Key Features:**
 
-- Time-based promotions (effective dates)
+- Time-based promotions (effective dates in Unix seconds)
 - Channel-specific pricing
 - Service targeting (all, any, or specific services)
 - Stackable vs. exclusive rules
-- Priority-based rule ordering
-- Percentage or fixed amount adjustments
+- Priority-based rule ordering (lower values evaluated first)
+- Percentage, fixed amount, or override adjustments
 
 ---
 
@@ -426,29 +633,41 @@ The system supports integration with external calendar and booking platforms:
 
 | Provider | Description |
 |----------|-------------|
-| Google | Google Calendar sync for appointments |
-| Outlook | Microsoft Outlook calendar sync |
-| Calendly | Calendly integration for external bookings |
+| `google` | Google Calendar sync for appointments |
+| `outlook` | Microsoft Outlook calendar sync |
+| `calendly` | Calendly integration for external bookings |
+| `yandex` | Yandex Calendar sync |
+| `custom` | Custom calendar integration |
 
 ### Channel Mappings
 
-For services synced with external platforms:
+Services, categories, providers, field configs, and pricing rules synced with a connected business integration carry one mapping per integration. Every mapping identifies the integration with `businessIntegrationConfigurationId` and `businessIntegrationProvider`, plus the record's ID in that system:
 
 ```json
 {
   "channelMappings": [
     {
-      "channelId": "mindbody",
-      "externalServiceId": "mb_12345",
-      "externalCategoryId": "mb_cat_hair"
+      "businessIntegrationConfigurationId": "bic_square_main",
+      "businessIntegrationProvider": "SQUARE",
+      "externalServiceId": "sq_item_12345",
+      "externalCategoryId": "sq_cat_hair"
     },
     {
-      "channelId": "yelp",
-      "externalServiceId": "yelp_service_abc"
+      "businessIntegrationConfigurationId": "bic_zoho_bookings",
+      "businessIntegrationProvider": "ZOHO_BOOKINGS",
+      "externalServiceId": "zb_service_abc"
     }
   ]
 }
 ```
+
+| Schema | External ID field |
+|--------|-------------------|
+| ServiceChannelMapping | `externalServiceId` (+ optional `externalCategoryId`) |
+| ServiceCategoryChannelMapping | `externalCategoryId` |
+| ServicePersonChannelMapping | `externalServicePersonId` |
+| AppointmentFieldConfigChannelMapping | `externalFieldConfigId` |
+| PricingRuleChannelMapping | `externalPricingRuleId` |
 
 ---
 
@@ -482,25 +701,27 @@ For services synced with external platforms:
 
 11. **Use pricing breakdowns** - Store detailed pricing in the `pricing` field for transparency.
 
-12. **Track deposits separately** - Use `depositPaid` field for partial payment tracking.
+12. **Track deposits separately** - Use `depositPaid` field for partial payment tracking; `paymentStatus` is maintained by the platform.
 
 13. **Record cancellation reasons** - Always populate `cancelReason` when cancelling.
 
+14. **Book occurrences from slots** - For timetable and single-event services, pass the slot's `scheduleEntryId` and `occurrenceKey` when creating the appointment.
+
 ### Dynamic Fields
 
-14. **Design fields at org level** - Define reusable field configurations that services can inherit.
+15. **Design fields at org level** - Define reusable field configurations that services can inherit.
 
-15. **Enable data reuse** - Set `reuseDetails: true` to pre-populate forms for returning customers.
+16. **Enable data reuse** - Set `reuseDetails: true` to pre-populate forms for returning customers.
 
-16. **Group related fields** - Use field groups for logical form sections.
+17. **Group related fields** - Use field groups for logical form sections.
 
 ### Pricing Rules
 
-17. **Use effective dates** - Schedule promotions with `effectiveFrom`/`effectiveTo` timestamps.
+18. **Use effective dates** - Schedule promotions with `effectiveFrom`/`effectiveTo` timestamps (Unix seconds; null = open-ended).
 
-18. **Set appropriate priorities** - Higher priority rules take precedence.
+19. **Set appropriate priorities** - Lower `priority` values are evaluated first.
 
-19. **Consider stackability** - Decide if rules should combine or be exclusive.
+20. **Consider stackability** - Decide if rules should combine or be exclusive.
 
 ---
 
@@ -513,19 +734,23 @@ For services synced with external platforms:
 | ServicePriceMode | FIXED, STARTS_AT, VARIABLE |
 | ServiceGratuityMode | NONE, OPTIONAL, REQUIRED |
 | ServiceAvailabilityMode | ALWAYS, SCHEDULED, INHERIT |
+| ServiceSchedulingMode | FLEXIBLE_APPOINTMENT, RECURRING_TIMETABLE, SINGLE_EVENT |
 | ServiceDepositStrategy | NONE, FIXED, PERCENTAGE |
+| ServiceCheckInAttendance | booking_required, open |
+| ServiceAppointmentCheckInMethod | staff, qr_pass, kiosk, self_portal, external |
+| CatalogTransactionCreationOrigin | WIIL, EXTERNAL, UNKNOWN |
 | AppointmentStatus | pending, confirmed, completed, cancelled, no_show |
-| CalendarProvider | google, outlook, calendly |
+| PaymentStatus | not_required, pending, paid, partial, failed, refunded |
+| CalendarProvider | google, outlook, calendly, yandex, custom |
 | ServiceProviderTimeOffType | recurring, specific |
 | ServiceProviderTimeOffStatus | approved, pending, rejected |
-| PricingRuleApplyLevel | ORDER, LINE |
-| PricingRuleAdjustmentType | PERCENTAGE, FIXED |
+| PricingRuleApplyLevel | ITEM, ORDER |
+| PricingRuleAdjustmentType | PERCENTAGE, FIXED, OVERRIDE |
 | PricingChannel | ALL, DIRECT, ONLINE, PHONE, WALK_IN |
+| CatalogItemDraftState | CREATED, UPDATED, DELETED |
 
 ### Common Query Patterns
 
-All domains support pagination with:
+List endpoints are paginated with:
 - `page` (integer) - Page number (1-indexed)
 - `pageSize` (integer) - Items per page
-- `filters` (object) - Domain-specific filters
-- `sorting` (object) - Field and direction

@@ -1,6 +1,10 @@
 import z from "zod";
 import { BaseModelSchema } from "../../base.schema";
-import { BusinessProductSchema } from "./product-config.schema";
+import {
+    BusinessIntegrationChannelMappingBaseSchema,
+    CatalogItemDraftStatusSchema,
+} from "../../type-definitions";
+import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
 
 /**
  * @fileoverview Product set schema definitions for bundled products.
@@ -9,7 +13,6 @@ import { BusinessProductSchema } from "./product-config.schema";
  * Product sets enable bundling products into packages with flexible pricing
  * and targeting strategies. Sets can use fixed pricing or sum of component prices.
  */
-
 
 // ============================================================================
 // ENUMS
@@ -54,11 +57,11 @@ export enum ProductSetTargetingMode {
  * Maps product sets to external platform identifiers.
  *
  * @typedef {Object} ProductSetChannelMapping
- * @property {string} channelId - Platform identifier (e.g., "shopify", "amazon")
+ * @property {string} businessIntegrationConfigurationId - Business integration configuration ID
+ * @property {BusinessIntegrationProvider} businessIntegrationProvider - Business integration provider
  * @property {string} externalProductSetId - Set ID in external platform
  */
-export const ProductSetChannelMappingSchema = z.object({
-    channelId: z.string().describe("Platform identifier (e.g., 'shopify', 'amazon'). Used for external system synchronization."),
+export const ProductSetChannelMappingSchema = BusinessIntegrationChannelMappingBaseSchema.safeExtend({
     externalProductSetId: z.string().describe("Product set ID in the external platform. Enables cross-platform order reconciliation."),
 }).describe("Per-channel external product set ID mapping for platform synchronization");
 
@@ -142,7 +145,7 @@ export const ProductSetSelectorSchema = z.object({
             message: "quantityMax must be greater than or equal to quantityMin",
         });
     }
-});
+}).describe("Selector criteria for dynamically resolving product-set membership");
 
 // ============================================================================
 // PRODUCT SET SCHEMA
@@ -153,7 +156,6 @@ export const ProductSetSelectorSchema = z.object({
  * Represents a bundle or set of products with configurable pricing and targeting.
  *
  * @typedef {Object} ProductSet
- * @property {string} [productRevisionId] - Version control for product changes
  * @property {string} [code] - Stable internal code for integration matching
  * @property {string} name - Product set name
  * @property {string} [description] - Product set description
@@ -167,9 +169,10 @@ export const ProductSetSelectorSchema = z.object({
  * @property {string} [imageUrl] - Public image URL for the set
  * @property {Array} [imageUrls] - Multiple image URLs
  * @property {number} [displayOrder] - Display order in catalog
+ * @property {Object} [metadata] - Additional metadata
+ * @property {Object} [draft] - Pending working-draft change, if any
  */
 export const ProductSetSchema = BaseModelSchema.safeExtend({
-    productRevisionId: z.string().nullable().optional().describe("Optional product revision ID for version-scoped catalog targeting. Ensures set applies to specific catalog version."),
     code: z.string().min(1).nullable().optional().describe("Stable internal code for idempotent integration matching"),
     name: z.string().min(1, "Product set name is required").describe("Product set name"),
     description: z.string().nullable().optional().describe("Product set description"),
@@ -180,9 +183,11 @@ export const ProductSetSchema = BaseModelSchema.safeExtend({
     items: z.array(ProductSetItemSchema).nullable().optional().describe("Explicit product members for EXPLICIT targeting"),
     selector: ProductSetSelectorSchema.nullable().optional().describe("Selector definition for SELECTOR targeting"),
     isActive: z.boolean().default(true).describe("Whether this product set is active"),
-    imageUrl: z.string().nullable().optional().describe("Public image URL for the product set"),
-    imageUrls: z.array(z.string()).nullable().optional().describe("Public image URLs for the product set"),
+    imageUrl: z.url().nullable().optional().describe("Public image URL for the product set"),
+    imageUrls: z.array(z.url()).nullable().optional().describe("Public image URLs for the product set"),
     displayOrder: z.number().int().nullable().optional().describe("Display order in catalog"),
+    metadata: z.record(z.string(), z.any()).nullable().optional().describe("Additional metadata for product set-specific extensions and integrations"),
+    draft: CatalogItemDraftStatusSchema.nullable().optional().describe("Pending change of the working draft; absent when the set has none"),
 }).superRefine((data, ctx) => {
     if (data.pricingMode === ProductSetPricingMode.FIXED && (data.fixedPrice === undefined || data.fixedPrice === null)) {
         ctx.addIssue({
@@ -254,15 +259,28 @@ export const ProductSetSchema = BaseModelSchema.safeExtend({
     }
 });
 
+// ============================================================================
+// CREATE/UPDATE SCHEMAS
+// ============================================================================
+
+/**
+ * Schema for creating a new product set.
+ * Omits auto-generated fields and draft status.
+ */
 export const CreateProductSetSchema = ProductSetSchema.omit({
     id: true,
     createdAt: true,
     updatedAt: true,
+    draft: true,
 });
 
-export const UpdateProductSetSchema = CreateProductSetSchema.partial().safeExtend({
-    id: z.string(),
-});
+/**
+ * Schema for updating an existing product set.
+ * All fields optional except id (required).
+ */
+export const UpdateProductSetSchema = withoutUpdateDefaults(CreateProductSetSchema.partial().safeExtend({
+    id: z.string().describe("Unique identifier of the ProductSet to update"),
+}));
 
 // ============================================================================
 // TYPE EXPORTS
@@ -272,41 +290,8 @@ export type ProductSetItem = z.infer<typeof ProductSetItemSchema>;
 export type ProductSetChannelMapping = z.infer<typeof ProductSetChannelMappingSchema>;
 export type ProductSetSelector = z.infer<typeof ProductSetSelectorSchema>;
 export type ProductSet = z.infer<typeof ProductSetSchema>;
-export type CreateProductSet = z.infer<typeof CreateProductSetSchema>;
-export type UpdateProductSet = z.infer<typeof UpdateProductSetSchema>;
-
-// ============================================================================
-// DISPLAY SCHEMAS (read-optimized for catalog rendering)
-// ============================================================================
-
-/**
- * Product set item display schema.
- * Extended item schema with resolved product data for UI rendering.
- *
- * @typedef {Object} ProductSetItemDisplay
- * @property {Object} [product] - Resolved BusinessProduct snapshot
- */
-export const ProductSetItemDisplaySchema = ProductSetItemSchema.safeExtend({
-    product: BusinessProductSchema.optional().describe("Resolved BusinessProduct snapshot for display. Populated server-side for UI rendering."),
-}).describe("Product set item with resolved product data for catalog display");
-
-/**
- * Product set display schema.
- * Extended set schema with resolved items and computed pricing for UI rendering.
- *
- * @typedef {Object} ProductSetDisplay
- * @property {Array} items - ProductSetItemDisplay array with resolved data
- * @property {number} [resolvedPrice] - Computed display price for the set
- */
-export const ProductSetDisplaySchema = ProductSetSchema.omit({
-    items: true,
-}).safeExtend({
-    items: z.array(ProductSetItemDisplaySchema).nullable().optional().describe("Set items with resolved product snapshots for display"),
-    resolvedPrice: z.number().nonnegative().nullable().optional().describe("Computed display price for the set. For SUM_OF_ITEMS: sum of item prices × quantities. For FIXED: the fixedPrice value."),
-}).describe("Product set with resolved items and computed pricing for catalog display");
-
-export type ProductSetItemDisplay = z.infer<typeof ProductSetItemDisplaySchema>;
-export type ProductSetDisplay = z.infer<typeof ProductSetDisplaySchema>;
+export type CreateProductSet = z.input<typeof CreateProductSetSchema>;
+export type UpdateProductSet = z.input<typeof UpdateProductSetSchema>;
 
 // ============================================================================
 // QUERY OPTIONS
@@ -319,8 +304,6 @@ export type ProductSetDisplay = z.infer<typeof ProductSetDisplaySchema>;
 export interface ProductSetFilters {
     /** Text search across name/description */
     search?: string;
-    /** Filter by product revision ID */
-    productRevisionId?: string;
     /** Filter by location ID */
     locationId?: string;
     /** Filter by internal code */
@@ -331,31 +314,5 @@ export interface ProductSetFilters {
     isActive?: boolean;
     /** Filter by pricing mode */
     pricingMode?: ProductSetPricingMode;
-}
-
-/**
- * Product set sorting options.
- * @interface ProductSetSorting
- */
-export interface ProductSetSorting {
-    /** Field to sort by */
-    field: "name" | "createdAt" | "displayOrder";
-    /** Sort direction */
-    direction: "asc" | "desc";
-}
-
-/**
- * Product set query options.
- * @interface ProductSetQueryOptions
- */
-export interface ProductSetQueryOptions {
-    /** Page number (1-indexed) */
-    page: number;
-    /** Items per page */
-    pageSize: number;
-    /** Optional filters */
-    filters?: ProductSetFilters;
-    /** Optional sorting */
-    sorting?: ProductSetSorting;
 }
 

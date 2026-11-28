@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -56,18 +56,18 @@ type ReservationSlotQueryResponse =
      returnDate: string;
      pickupTimeOfDay?: string | null;
      returnTimeOfDay?: string | null;
-     durationMinutes?: number | null;
+     durationMinutes: number;
      startTimeUtcSec: number;
      endTimeUtcSec: number;
      unitsAvailable: number;
      totalWithTax: number;
-     priceQuote?: number | null;
+     priceQuote: number;
      isAvailable: boolean;
   }[];
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:361](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L361)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:347](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L347)
 
 Reservation slot query response schema.
 Discriminated union of supported slot query response types.

@@ -9,3 +9,4 @@ export * from './business-definitions';
 export * from './conversation.type.definition';
 export * from './knowledge-definitions';
 export * from './display-order';
+export { DynamicFieldType } from './dynamic-fields/field-types';

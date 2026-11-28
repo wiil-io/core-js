@@ -6,32 +6,27 @@ This document details availability request and response schemas for table, room,
 
 1. [Overview](#overview)
 2. [Shared Date and Time Models](#shared-date-and-time-models)
-3. [ReservationSlotQueryRequest](#reservationslotqueryrequest)
+3. [Shared Request Fields](#shared-request-fields)
 4. [Table Slot Queries](#table-slot-queries)
 5. [Room Slot Queries](#room-slot-queries)
 6. [Rental Slot Queries](#rental-slot-queries)
-7. [Validation Rules](#validation-rules)
-8. [Implementation Notes](#implementation-notes)
+7. [Response Union](#response-union)
+8. [Validation Rules](#validation-rules)
+9. [Implementation Notes](#implementation-notes)
 
 ---
 
 ## Overview
 
-Slot query schemas model the contract for availability generation. The request is discriminated by `resourceType`, and each response returns type-specific candidate slots.
+Slot query schemas model the contract for availability generation. Each reservation mode has its own request schema (sent as query parameters of the mode's `available-slots` endpoint) and returns a response discriminated by `resourceType`.
 
 ```text
-ReservationSlotQueryRequest
-  -> TableReservationSlotQueryRequest
-  -> RoomReservationSlotQueryRequest
-  -> RentalReservationSlotQueryRequest
-
-ReservationSlotQueryResponse
-  -> Table slots
-  -> Room slots
-  -> Rental slots
+TableReservationSlotQueryRequest  -> TableReservationSlotQueryResponse  (ReservationCandidateSlot[])
+RoomReservationSlotQueryRequest   -> RoomReservationSlotQueryResponse   (RoomCandidateSlot[])
+RentalReservationSlotQueryRequest -> RentalReservationSlotQueryResponse (RentalCandidateSlot[])
 ```
 
-Slot queries should be treated as read models. They do not create reservations or assignments.
+Slot queries are read models. They do not create reservations or assignments.
 
 ---
 
@@ -61,32 +56,15 @@ Human-readable business-local time of day such as `6:00 PM`.
 
 ---
 
-## ReservationSlotQueryRequest
-
-### Request Union
-
-```json
-{
-  "oneOf": [
-    { "$ref": "#/$defs/TableReservationSlotQueryRequest" },
-    { "$ref": "#/$defs/RoomReservationSlotQueryRequest" },
-    { "$ref": "#/$defs/RentalReservationSlotQueryRequest" }
-  ],
-  "discriminator": {
-    "propertyName": "resourceType"
-  }
-}
-```
-
-### Shared Request Fields
+## Shared Request Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `resourceType` | ResourceType | Yes | Discriminator for table, room, or rental |
+| `resourceType` | `table` \| `room` \| `rental` | Yes | Mode discriminator; set by the endpoint |
 | `locationId` | string \| null | No | Location scope |
-| `resourceId` | string \| null | No | Optional resource scope |
-| `localDate` | string | Yes | Business-local date |
-| `maxResults` | number | Yes | Maximum candidates to return |
+| `resourceId` | string \| null | No (rental: **Yes**) | Resource scope |
+| `localDate` | ReservationLocalDate | Yes | Business-local date (check-in date for rooms, pickup date for rentals) |
+| `maxResults` | integer | No (default `20`, max `1000`) | Maximum candidates to return |
 
 ---
 
@@ -135,18 +113,32 @@ Table slot queries search a single business-local date for time windows that can
 }
 ```
 
+### Response Schema
+
+```json
+{
+  "$id": "#/$defs/TableReservationSlotQueryResponse",
+  "type": "object",
+  "properties": {
+    "resourceType": { "type": "string", "const": "table" },
+    "localDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generatedAt": { "type": "number" },
+    "slots": { "type": "array", "items": { "$ref": "#/$defs/ReservationCandidateSlot" } }
+  },
+  "required": ["resourceType", "localDate", "generatedAt", "slots"]
+}
+```
+
 ### Example Request
 
 ```json
 {
   "resourceType": "table",
   "locationId": "loc_downtown",
-  "resourceId": "res_table_standard",
   "localDate": "2024-01-15",
-  "maxResults": 20,
   "partySize": 4,
   "floorPlanId": "fp_main",
-  "floorPlanSectionId": "sec_window"
+  "maxResults": 10
 }
 ```
 
@@ -177,7 +169,7 @@ Table slot queries search a single business-local date for time windows that can
 
 ## Room Slot Queries
 
-Room slot queries search a check-in date and stay length for room resources that can satisfy occupancy.
+Room slot queries search a stay starting on a business-local check-in date.
 
 ### Request Schema
 
@@ -230,17 +222,33 @@ Room slot queries search a check-in date and stay length for room resources that
 }
 ```
 
+### Response Schema
+
+```json
+{
+  "$id": "#/$defs/RoomReservationSlotQueryResponse",
+  "type": "object",
+  "properties": {
+    "resourceType": { "type": "string", "const": "room" },
+    "checkInDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "checkOutDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "nights": { "type": "integer", "exclusiveMinimum": 0 },
+    "generatedAt": { "type": "number" },
+    "slots": { "type": "array", "items": { "$ref": "#/$defs/RoomCandidateSlot" } }
+  },
+  "required": ["resourceType", "checkInDate", "checkOutDate", "nights", "generatedAt", "slots"]
+}
+```
+
 ### Example Request
 
 ```json
 {
   "resourceType": "room",
   "locationId": "loc_hotel",
-  "resourceId": "res_king_suite",
   "localDate": "2024-01-16",
-  "maxResults": 20,
   "nights": 2,
-  "occupancy": 4
+  "occupancy": 2
 }
 ```
 
@@ -276,7 +284,14 @@ Room slot queries search a check-in date and stay length for room resources that
 
 ## Rental Slot Queries
 
-Rental slot queries search pickup and return availability for rental resources and optional tier duration.
+Rental slot queries search one rental resource for pickup windows starting on a business-local date. The backend calculates the return time from the resource's pricing:
+
+| Resource pricing | Send | Rental length |
+|------------------|------|---------------|
+| `rentalHourly` | `durationMinutes` | The requested duration |
+| `rentalFixed` | `pricingOptionId` | The selected option's `durationMinutes` |
+
+Exactly one of `durationMinutes` and `pricingOptionId` must be provided.
 
 ### Request Schema
 
@@ -287,14 +302,13 @@ Rental slot queries search pickup and return availability for rental resources a
   "properties": {
     "resourceType": { "type": "string", "const": "rental" },
     "locationId": { "type": ["string", "null"] },
-    "resourceId": { "type": ["string", "null"] },
+    "resourceId": { "type": "string" },
     "localDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "maxResults": { "type": "integer", "exclusiveMinimum": 0, "maximum": 1000, "default": 20 },
-    "returnDate": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-    "tierId": { "type": ["string", "null"] },
-    "durationMinutes": { "type": ["integer", "null"], "exclusiveMinimum": 0 }
+    "durationMinutes": { "type": ["integer", "null"], "exclusiveMinimum": 0 },
+    "pricingOptionId": { "type": ["string", "null"] }
   },
-  "required": ["resourceType", "localDate"]
+  "required": ["resourceType", "resourceId", "localDate"]
 }
 ```
 
@@ -310,30 +324,57 @@ Rental slot queries search pickup and return availability for rental resources a
     "returnDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "pickupTimeOfDay": { "type": ["string", "null"], "pattern": "^(0?[1-9]|1[0-2]):[0-5]\\d\\s?(AM|PM)$" },
     "returnTimeOfDay": { "type": ["string", "null"], "pattern": "^(0?[1-9]|1[0-2]):[0-5]\\d\\s?(AM|PM)$" },
-    "durationMinutes": { "type": ["integer", "null"], "exclusiveMinimum": 0 },
+    "durationMinutes": { "type": "integer", "exclusiveMinimum": 0 },
     "startTimeUtcSec": { "type": "number" },
     "endTimeUtcSec": { "type": "number" },
     "unitsAvailable": { "type": "integer", "minimum": 0 },
     "totalWithTax": { "type": "number", "minimum": 0 },
-    "priceQuote": { "type": ["number", "null"], "minimum": 0 },
+    "priceQuote": { "type": "number", "minimum": 0 },
     "isAvailable": { "type": "boolean", "default": true }
   },
-  "required": ["resourceId", "pickupDate", "returnDate", "startTimeUtcSec", "endTimeUtcSec", "unitsAvailable", "totalWithTax"]
+  "required": ["resourceId", "pickupDate", "returnDate", "durationMinutes", "startTimeUtcSec", "endTimeUtcSec", "unitsAvailable", "totalWithTax", "priceQuote"]
 }
 ```
 
-### Example Request
+`durationMinutes` is the authoritative rental length and `priceQuote` the backend-calculated price before tax. To book a candidate, send `startAt = startTimeUtcSec`, `endAt = endTimeUtcSec`, and a `pricingSnapshot` whose `durationMinutes` equals the candidate's.
+
+### Response Schema
+
+```json
+{
+  "$id": "#/$defs/RentalReservationSlotQueryResponse",
+  "type": "object",
+  "properties": {
+    "resourceType": { "type": "string", "const": "rental" },
+    "pickupDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "returnDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generatedAt": { "type": "number" },
+    "slots": { "type": "array", "items": { "$ref": "#/$defs/RentalCandidateSlot" } }
+  },
+  "required": ["resourceType", "pickupDate", "returnDate", "generatedAt", "slots"]
+}
+```
+
+### Example Request (fixed option)
 
 ```json
 {
   "resourceType": "rental",
-  "locationId": "loc_marina",
+  "resourceId": "res_kayak",
+  "localDate": "2024-01-15",
+  "pricingOptionId": "half_day"
+}
+```
+
+### Example Request (hourly)
+
+```json
+{
+  "resourceType": "rental",
   "resourceId": "res_ebike",
   "localDate": "2024-01-15",
-  "returnDate": "2024-01-15",
-  "maxResults": 20,
-  "tierId": "tier_half_day",
-  "durationMinutes": 240
+  "durationMinutes": 90,
+  "maxResults": 5
 }
 ```
 
@@ -347,17 +388,17 @@ Rental slot queries search pickup and return availability for rental resources a
   "generatedAt": 1705330000,
   "slots": [
     {
-      "resourceId": "res_ebike",
+      "resourceId": "res_kayak",
       "pickupDate": "2024-01-15",
       "returnDate": "2024-01-15",
-      "pickupTimeOfDay": "10:00 AM",
-      "returnTimeOfDay": "2:00 PM",
+      "pickupTimeOfDay": "9:00 AM",
+      "returnTimeOfDay": "1:00 PM",
       "durationMinutes": 240,
-      "startTimeUtcSec": 1705341600,
-      "endTimeUtcSec": 1705356000,
-      "unitsAvailable": 6,
-      "totalWithTax": 59.95,
-      "priceQuote": 55,
+      "startTimeUtcSec": 1705330800,
+      "endTimeUtcSec": 1705345200,
+      "unitsAvailable": 4,
+      "totalWithTax": 48.6,
+      "priceQuote": 45,
       "isAvailable": true
     }
   ]
@@ -366,23 +407,38 @@ Rental slot queries search pickup and return availability for rental resources a
 
 ---
 
+## Response Union
+
+`ReservationSlotQueryResponseSchema` is the discriminated union every `available-slots` endpoint returns.
+
+```json
+{
+  "oneOf": [
+    { "$ref": "#/$defs/TableReservationSlotQueryResponse" },
+    { "$ref": "#/$defs/RoomReservationSlotQueryResponse" },
+    { "$ref": "#/$defs/RentalReservationSlotQueryResponse" }
+  ],
+  "discriminator": { "propertyName": "resourceType" }
+}
+```
+
+---
+
 ## Validation Rules
 
-- `localDate`, `checkInDate`, `checkOutDate`, `pickupDate`, and `returnDate` use `YYYY-MM-DD`.
-- `maxResults` should remain bounded to protect availability generation.
-- Table candidate `endMinuteOfDay` must be greater than `startMinuteOfDay`.
-- Table candidate `endTimeUtcSec` must be greater than `startTimeUtcSec`.
-- Room candidate `checkOutDate` must be after `checkInDate`.
-- Rental candidate `returnDate` must be on or after `pickupDate`.
-- Rental candidate `endTimeUtcSec` must be greater than `startTimeUtcSec`.
-- Rental candidate `pickupTimeOfDay` and `returnTimeOfDay` should both be present or both absent.
+| Rule | Error Message |
+|------|---------------|
+| Rental request: exactly one of `durationMinutes` and `pricingOptionId` | "Provide exactly one of durationMinutes for hourly pricing or pricingOptionId for fixed pricing" |
+| Table candidate `endMinuteOfDay` > `startMinuteOfDay` | "endMinuteOfDay must be greater than startMinuteOfDay" |
+| Table and rental candidate `endTimeUtcSec` > `startTimeUtcSec` | "endTimeUtcSec must be greater than startTimeUtcSec" |
+| Room candidate `checkOutDate` after `checkInDate` | "checkOutDate must be after checkInDate" |
+| Rental candidate `returnDate` on or after `pickupDate` | "returnDate must be on or after pickupDate" |
+| Rental candidate `pickupTimeOfDay` and `returnTimeOfDay` both present or both absent | "pickupTimeOfDay and returnTimeOfDay must both be present or both absent" |
 
 ---
 
 ## Implementation Notes
 
-1. Slot query schemas should not define `organizationId`.
-2. Slot query contracts should not expose `includeDeleted` or `includedDeleted`.
-3. Use business-local dates in requests and UTC timestamps in candidates.
-4. Use `resourceType` as the discriminant for request and response handling.
-5. Treat slot queries as generated availability read models, not persisted reservation records.
+1. Requests never carry `organizationId`; the API adds the caller's organization.
+2. Use business-local dates (`YYYY-MM-DD`) in requests to avoid timezone ambiguity; candidates return UTC-second timestamps plus local time-of-day labels.
+3. Slot queries quote availability and price only; create the reservation separately.

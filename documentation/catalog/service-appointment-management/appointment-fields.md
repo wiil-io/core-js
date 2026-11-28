@@ -7,7 +7,7 @@ This document details the dynamic field configuration schemas for customizable b
 1. [Overview](#overview)
 2. [AppointmentFieldConfig](#appointmentfieldconfig)
 3. [AppointmentAdditionalInfo](#appointmentadditionalinfo)
-4. [Query Options](#query-options)
+4. [Usage Patterns](#usage-patterns)
 
 ---
 
@@ -43,8 +43,8 @@ Organization-level field library for appointment booking forms.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "fields": {
       "type": "array",
       "items": { "$ref": "#/$defs/FieldDefinition" },
@@ -60,10 +60,26 @@ Organization-level field library for appointment booking forms.
     "ensurePhone": { "type": "boolean", "default": false },
     "supportService": {
       "type": ["string", "null"],
-      "enum": ["appointment_management", "menu_order_management", "product_order_management", "reservation_management", "property_management", "none", null]
+      "enum": [
+        "appointment_management", "menu_order_management", "product_order_management",
+        "table_reservation_management", "room_reservation_management", "rental_reservation_management",
+        "reservation_management", "property_management", "membership_management", "none", null
+      ]
+    },
+    "channelMappings": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "businessIntegrationConfigurationId": { "type": "string" },
+          "businessIntegrationProvider": { "type": "string" },
+          "externalFieldConfigId": { "type": "string" }
+        },
+        "required": ["businessIntegrationConfigurationId", "businessIntegrationProvider", "externalFieldConfigId"]
+      }
     }
   },
-  "required": ["id"]
+  "required": ["id", "fields", "groups", "reuseDetails", "ensureEmail", "ensurePhone"]
 }
 ```
 
@@ -77,7 +93,18 @@ Organization-level field library for appointment booking forms.
 | `reuseDetails` | boolean | Yes | Reuse data for returning customers (default: false) |
 | `ensureEmail` | boolean | Yes | Always include email field (default: false) |
 | `ensurePhone` | boolean | Yes | Always include phone field (default: false) |
-| `supportService` | BusinessSupportServices \| null | No | Business support service this config applies to |
+| `supportService` | BusinessSupportServices \| null | No | Business support service this config applies to (e.g., `appointment_management`, `table_reservation_management`) |
+| `channelMappings` | AppointmentFieldConfigChannelMapping[] \| null | No | External field config ID per business integration |
+| `createdAt` | number | No | Creation timestamp |
+| `updatedAt` | number | No | Last update timestamp |
+
+### AppointmentFieldConfigChannelMapping
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `businessIntegrationConfigurationId` | string | Yes | Business integration configuration ID for this mapping |
+| `businessIntegrationProvider` | enum | Yes | Business integration provider (e.g., `ZOHO_BOOKINGS`) |
+| `externalFieldConfigId` | string | Yes | Field configuration ID in the external system |
 
 ### FieldDefinition Structure
 
@@ -233,6 +260,7 @@ Organization-level field library for appointment booking forms.
   "ensureEmail": true,
   "ensurePhone": true,
   "supportService": "appointment_management",
+  "channelMappings": null,
   "createdAt": 1699900000,
   "updatedAt": 1699900000
 }
@@ -251,8 +279,8 @@ Stores dynamic field values captured during appointment booking.
   "type": "object",
   "properties": {
     "id": { "type": "string" },
-    "createdAt": { "type": "integer" },
-    "updatedAt": { "type": "integer" },
+    "createdAt": { "type": "number" },
+    "updatedAt": { "type": "number" },
     "businessServiceId": { "type": "string" },
     "appointmentId": { "type": "string" },
     "customerId": { "type": "string" },
@@ -306,62 +334,6 @@ The `data` field is a key-value map where:
   },
   "createdAt": 1699900000,
   "updatedAt": 1699900000
-}
-```
-
----
-
-## Query Options
-
-### AppointmentFieldConfigFilters
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "reuseDetails": { "type": "boolean" },
-    "ensureEmail": { "type": "boolean" },
-    "ensurePhone": { "type": "boolean" }
-  }
-}
-```
-
-### AppointmentFieldConfigSorting
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "field": { "type": "string", "enum": ["createdAt", "updatedAt"] },
-    "direction": { "type": "string", "enum": ["asc", "desc"] }
-  },
-  "required": ["field", "direction"]
-}
-```
-
-### AppointmentAdditionalInfoFilters
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "businessServiceId": { "type": "string" },
-    "appointmentId": { "type": "string" },
-    "customerId": { "type": "string" }
-  }
-}
-```
-
-### AppointmentAdditionalInfoSorting
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "field": { "type": "string", "enum": ["createdAt", "updatedAt"] },
-    "direction": { "type": "string", "enum": ["asc", "desc"] }
-  },
-  "required": ["field", "direction"]
 }
 ```
 

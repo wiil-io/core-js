@@ -1,6 +1,6 @@
 # Menu Management System Overview
 
-This document provides a high-level overview of the Menu Management system. For detailed schema documentation, see the domain-specific files in the [menu-order-management](./menu-order-management/) directory.
+This document is a high-level overview of the Menu Management system. Detailed schema documentation lives in the [menu-order-management](./menu-order-management/) directory.
 
 ## Table of Contents
 
@@ -9,22 +9,24 @@ This document provides a high-level overview of the Menu Management system. For 
 3. [Domain Aggregates](#domain-aggregates)
 4. [Schema Relationships](#schema-relationships)
 5. [External Integrations](#external-integrations)
-6. [Best Practices](#best-practices)
+6. [Catalog Drafts](#catalog-drafts)
+7. [Best Practices](#best-practices)
+8. [Quick Reference](#quick-reference)
 
 ---
 
 ## Overview
 
-The Menu Management system provides a flexible, scalable solution for managing restaurant and business menus. It supports:
+The Menu Management system manages restaurant and food service menus and orders. It supports:
 
-- **Multi-location menus** with location-specific configurations
-- **External platform integrations** (DoorDash, Uber Eats, etc.) via channel mappings
-- **Variant-based pricing** for items with multiple sizes/options
-- **Modifier groups** for customizations and add-ons
-- **Menu sets/bundles** with flexible pricing modes
-- **Pricing rules** for promotions and conditional discounts
-- **Order management** with multi-channel support
-- **Version control** through revision IDs
+- **Categories and items** with dietary, allergen, nutrition, and daypart details
+- **Variant-based pricing** - every menu item has at least one priced variant
+- **Modifier groups** for customizations and add-ons, attached per item, variant, or set
+- **Menu sets/bundles** with fixed or sum-of-items pricing
+- **Pricing rules** that apply discounts to a menu set on a schedule, segment, or channel
+- **Orders** for dine-in, takeout, and delivery
+- **Business integrations** (POS and delivery platforms) via channel mappings and external references
+- **Location scope** where the domain supports it: orders, modifiers, bindings, and pricing rules carry an optional `locationId`
 
 ---
 
@@ -34,30 +36,21 @@ The Menu Management system provides a flexible, scalable solution for managing r
 ┌─────────────────────────────────────────────────────────────────────┐
 │                        MENU MANAGEMENT SYSTEM                        │
 ├─────────────────────────────────────────────────────────────────────┤
+│  ┌──────────────┐    ┌──────────────────┐    ┌──────────────────┐   │
+│  │   Category   │───▶│  Business Menu   │───▶│  Menu Item       │   │
+│  │              │    │      Item        │    │  Variant (price) │   │
+│  └──────────────┘    └────────┬─────────┘    └──────────────────┘   │
+│                               │                                      │
+│                               ▼                                      │
+│                      ┌──────────────────┐    ┌──────────────────┐   │
+│                      │  Item Modifier   │───▶│  Modifier Groups │   │
+│                      │    Bindings      │    │    & Options     │   │
+│                      └──────────────────┘    └──────────────────┘   │
 │                                                                      │
-│  ┌──────────────┐    ┌──────────────────┐    ┌──────────────────┐  │
-│  │   Category   │───▶│  Business Menu   │───▶│  Menu Item       │  │
-│  │              │    │      Item        │    │    Variant       │  │
-│  └──────────────┘    └──────────────────┘    └──────────────────┘  │
-│         │                    │                        │             │
-│         │                    │                        │             │
-│         ▼                    ▼                        ▼             │
-│  ┌──────────────┐    ┌──────────────────┐    ┌──────────────────┐  │
-│  │   Channel    │    │  Item Modifier   │    │  Variant Channel │  │
-│  │   Mappings   │    │    Bindings      │    │    Mappings      │  │
-│  └──────────────┘    └──────────────────┘    └──────────────────┘  │
-│                              │                                      │
-│                              ▼                                      │
-│                      ┌──────────────────┐                          │
-│                      │  Modifier Groups │                          │
-│                      │    & Options     │                          │
-│                      └──────────────────┘                          │
-│                                                                      │
-│  ┌──────────────┐    ┌──────────────────┐    ┌──────────────────┐  │
-│  │  Menu Sets   │    │  Pricing Rules   │    │   Menu Orders    │  │
-│  │  (Bundles)   │    │  (Promotions)    │    │   (Fulfillment)  │  │
-│  └──────────────┘    └──────────────────┘    └──────────────────┘  │
-│                                                                      │
+│  ┌──────────────┐    ┌──────────────────┐    ┌──────────────────┐   │
+│  │  Menu Sets   │◀───│  Pricing Rules   │    │   Menu Orders    │   │
+│  │  (Bundles)   │    │  (Promotions)    │    │   (Fulfillment)  │   │
+│  └──────────────┘    └──────────────────┘    └──────────────────┘   │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -65,248 +58,142 @@ The Menu Management system provides a flexible, scalable solution for managing r
 
 ## Domain Aggregates
 
-The Menu Management system is organized into distinct domain aggregates, each with dedicated documentation:
-
 ### [Menu Items](./menu-order-management/menu-items.md)
-
-Core menu structure including categories, items, and variants.
 
 | Schema | Description |
 |--------|-------------|
 | MenuCategory | Logical groupings for menu items |
-| BusinessMenuItem | Individual menu items with pricing and details |
-| MenuItemVariant | Size/option variations with independent pricing |
+| BusinessMenuItem | Menu items with descriptive, dietary, and availability details |
+| MenuItemVariant | Size/option variations; carries the price |
 
-**Key Features:**
-- Category-based organization
-- Nutritional information and allergens
-- Real-time availability control
-- External platform channel mappings
-- Daypart availability (breakfast, lunch, dinner windows)
-- Ordering analytics (orderCount, recentOrderCount, lastOrderedAt)
+### [Menu Item Catalog](./menu-order-management/menu-catalog.md)
 
----
+| Schema | Description |
+|--------|-------------|
+| MenuItemCatalog | The representation menu item endpoints return: item + variants + price range + modifier groups |
+| ModifierGroupView / ModifierOptionView | Modifier groups hydrated into the item, with binding overrides merged |
 
 ### [Modifiers](./menu-order-management/modifiers.md)
-
-Customization options for menu items.
 
 | Schema | Description |
 |--------|-------------|
 | ModifierGroup | Groups of related options (e.g., "Size", "Add-ons") |
 | ModifierOption | Individual options with price adjustments |
-| ItemModifierBinding | Links modifier groups to menu items/sets |
-| ModifierOptionOverride | Per-option overrides within bindings |
+| ItemModifierBinding | Attaches a group to a menu item/variant or menu set |
+| ModifierOptionOverride | Per-option overrides within a binding |
 | AppliedModifier | Selected modifiers on order items |
-
-**Key Features:**
-- Flexible selection rules (min/max)
-- Per-binding overrides
-- Location-specific modifiers
-- Version control via revision IDs
-
----
-
-### [Menu Catalog](./menu-order-management/menu-catalog.md)
-
-Read-optimized views for rendering complete menus.
-
-| Schema | Description |
-|--------|-------------|
-| MenuItemCatalog | Extended item with variants and modifier groups |
-| MenuCatalog | Category with its complete item list |
-| BusinessMenuCatalog | Full menu catalog |
-
-**Key Features:**
-- Denormalized structure for fast rendering
-- Pre-computed price ranges
-- Hydrated modifier groups with merged overrides
-
----
 
 ### [Menu Sets](./menu-order-management/menu-sets.md)
 
-Bundled menu items (combos, deals, packages).
-
 | Schema | Description |
 |--------|-------------|
-| MenuSet | Bundle configuration with pricing mode |
-| MenuSetItem | Items included in a set |
-| MenuSetSelector | Dynamic item matching criteria |
-
-**Key Features:**
-- Fixed or sum-of-items pricing
-- Explicit or selector-based targeting
-- Variant-level specificity
-- Optional and required items
-
----
-
-### [Menu Orders](./menu-order-management/menu-orders.md)
-
-Order management for food service.
-
-| Schema | Description |
-|--------|-------------|
-| MenuOrder | Complete order with items and fulfillment |
-| MenuOrderItem | Order line items with modifiers |
-| MenuOrderItemBase | Item schema for order creation |
-
-**Key Features:**
-- Multi-type orders (dine-in, takeout, delivery)
-- Item-level status tracking
-- Payment processing integration
-- External platform synchronization
-
----
+| MenuSet | Bundle configuration with pricing and targeting modes |
+| MenuSetItem | Explicit members (menu item + variant) |
+| MenuSetSelector | Dynamic member matching criteria |
 
 ### [Menu Pricing Rules](./menu-order-management/menu-pricing-rules.md)
 
-Conditional pricing and promotions.
+| Schema | Description |
+|--------|-------------|
+| MenuPricingRule | Links a discount rule to a menu set under a condition |
+| MenuPricingRuleCondition | Menu set, weekdays, minute window, customer segments, channel |
+
+### [Menu Orders](./menu-order-management/menu-orders.md)
 
 | Schema | Description |
 |--------|-------------|
-| MenuPricingRule | Pricing rule with conditions and discount |
-| MenuPricingRuleCondition | Matching criteria for rule application |
-
-**Key Features:**
-- Time-based promotions (happy hour)
-- Channel-specific pricing
-- Customer group targeting
-- Priority-based rule application
+| MenuOrder | Order with items, customer, pricing, payment, and fulfillment |
+| MenuOrderItemBase | Order item as submitted |
+| MenuOrderItem | Order item as returned |
+| UpdateMenuOrderLine | A line of an order update's full line list (with `id` to change a line, without to add one) |
+| MenuDeliveryAddress | Delivery address of a delivery order |
+| KitchenTiming | Server-calculated kitchen deadline and lateness (read-only) |
+| UpdateMenuOrderStatus | Status transition payload |
 
 ---
 
 ## Schema Relationships
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           SCHEMA RELATIONSHIPS                               │
-└─────────────────────────────────────────────────────────────────────────────┘
+                    ┌─────────────────┐
+                    │  MenuCategory   │
+                    └────────┬────────┘
+                             │ 1:N
+                             ▼
+                    ┌─────────────────┐      ┌─────────────────────┐
+                    │BusinessMenuItem │◀─────│ ItemModifierBinding │
+                    └────────┬────────┘      └──────────┬──────────┘
+                             │ 1:N (min 1)              │ N:1
+                             ▼                          ▼
+                    ┌─────────────────┐      ┌─────────────────────┐
+                    │ MenuItemVariant │      │   ModifierGroup     │──1:N──▶ ModifierOption
+                    └─────────────────┘      └─────────────────────┘
+                             ▲
+             items[] (item + variant)
+                             │
+┌─────────────────┐ menuSetId ┌─────────────┐
+│ MenuPricingRule │──────────▶│   MenuSet   │
+└─────────────────┘           └─────────────┘
 
-                              ┌─────────────────┐
-                              │  MenuCategory   │
-                              └────────┬────────┘
-                                       │ 1:N
-                                       ▼
-                              ┌─────────────────┐
-                              │BusinessMenuItem │◀──────────────┐
-                              └────────┬────────┘               │
-                                       │                        │
-                          ┌────────────┼────────────┐           │
-                          │ 1:N        │            │ N:M       │
-                          ▼            │            ▼           │
-               ┌─────────────────┐     │   ┌─────────────────┐  │
-               │MenuItemVariant  │     │   │ItemModifierBinding│  │
-               └─────────────────┘     │   └────────┬────────┘  │
-                                       │            │ N:1       │
-                                       │            ▼           │
-                                       │   ┌─────────────────┐  │
-                                       │   │ ModifierGroup   │  │
-                                       │   └────────┬────────┘  │
-                                       │            │ 1:N       │
-                                       │            ▼           │
-                                       │   ┌─────────────────┐  │
-                                       │   │ ModifierOption  │  │
-                                       │   └─────────────────┘  │
-                                       │                        │
-┌─────────────────┐                    │                        │
-│    MenuSet      │────────────────────┼────────────────────────┘
-│  (items[])      │                    │
-└────────┬────────┘                    │
-         │                             │
-         │ references                  ▼
-         │                    ┌─────────────────┐
-         │                    │  MenuCatalog    │
-         │                    │    (View)       │
-         │                    └─────────────────┘
-         │
-         ▼
-┌─────────────────┐           ┌─────────────────┐
-│MenuPricingRule  │           │   MenuOrder     │
-│ (condition)     │           │   (items[])     │
-└─────────────────┘           └─────────────────┘
+┌─────────────────┐
+│   MenuOrder     │── items[] reference menu items, variants, and sets
+└─────────────────┘
 ```
 
 ---
 
 ## External Integrations
 
-The system supports integration with external delivery platforms via channel mappings:
+Records synchronized with a POS or delivery platform carry **channel mappings**. Every mapping identifies the business integration and the record's external ID:
 
-### Supported Patterns
+| Field | Type | Description |
+|-------|------|-------------|
+| businessIntegrationConfigurationId | string | Business integration configuration ID |
+| businessIntegrationProvider | enum | Provider, e.g. `SQUARE`, `TOAST`, `CLOVER`, `LIGHTSPEED`, `UBER_EATS`, `DOORDASH`, `WOLT`, `BOLT_FOOD`, `OTHER` |
 
-| Entity | Channel Mapping Field |
-|--------|----------------------|
-| MenuCategory | channelMappings (externalCategoryId) |
-| BusinessMenuItem | channelMappings (externalMenuItemId) |
-| MenuItemVariant | variantChannelMappings (externalVariantId) |
-| ModifierGroup | channelMappings (externalModifierGroupId) |
-| ModifierOption | channelMappings (externalModifierOptionId) |
-| MenuSet | channelMappings (externalMenuSetId) |
-| MenuPricingRule | channelMappings (externalPricingRuleId) |
-
-### Channel Mapping Flow
-
-```
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│  Internal Menu  │────▶│ Channel Mappings │────▶│ External Platform│
-│     System      │     │   (per entity)   │     │  (DoorDash etc) │
-└─────────────────┘     └──────────────────┘     └─────────────────┘
-```
+| Entity | Mapping field | External ID fields |
+|--------|---------------|--------------------|
+| MenuCategory | channelMappings | externalCategoryId |
+| BusinessMenuItem | channelMappings | externalMenuItemId, externalCategoryId? |
+| MenuItemVariant | variantChannelMappings | externalVariantId, externalMenuItemId? |
+| ModifierGroup | channelMappings | externalModifierGroupId |
+| ModifierOption | channelMappings | externalModifierOptionId, externalModifierGroupId? |
+| MenuSet | channelMappings | externalMenuSetId |
+| MenuPricingRule | channelMappings | externalPricingRuleId |
 
 ### External Reference (Orders)
 
-For orders synced from external platforms:
+Orders imported from or synced with an external platform carry `externalRef`:
 
 ```json
 {
   "externalRef": {
+    "businessIntegrationConfigurationId": "bic_doordash_main",
+    "businessIntegrationProvider": "DOORDASH",
     "externalId": "dd_order_12345",
-    "source": "doordash",
-    "url": "https://doordash.com/orders/dd_order_12345",
-    "syncedAt": 1699900000
+    "url": "https://merchant.doordash.com/orders/dd_order_12345",
+    "syncedAt": 1760000000000
   }
 }
 ```
 
 ---
 
+## Catalog Drafts
+
+Catalog records (categories, items, variants, modifier groups/options, bindings, sets, and pricing rules) may hold a pending change from a working draft. Responses expose it as `draft: { "state": "CREATED" | "UPDATED" | "DELETED" }` (or `null`); it is read-only and never accepted in requests. See [Catalog Draft State](./menu-order-management/menu-items.md#catalog-draft-state).
+
+---
+
 ## Best Practices
 
-### Menu Structure
-
-1. **Always create at least one variant** - Even single-option items should have a variant for consistent ordering flow.
-
-2. **Set explicit display orders** - Ensures consistent menu presentation across platforms.
-
-3. **Keep allergens updated** - Critical for customer safety and legal compliance.
-
-4. **Use descriptive names** - Include size details in variant names (e.g., "Small (10\")" instead of just "Small").
-
-### Modifiers
-
-5. **Set appropriate selection limits** - Use `minSelection` and `maxSelection` to guide customer choices.
-
-6. **Leverage binding overrides** - Apply context-specific rules at the binding level rather than duplicating modifier groups.
-
-7. **Maintain version control** - Use `modifierRevisionId` for tracking changes across menu revisions.
-
-### Orders
-
-8. **Capture item names at order time** - Preserves accuracy even if menu items are renamed later.
-
-9. **Track external references** - Essential for multi-platform order reconciliation.
-
-10. **Set realistic prep times** - Helps with customer communication and kitchen scheduling.
-
-### Pricing Rules
-
-11. **Use effective dates for scheduled promotions** - Enables set-and-forget campaign management.
-
-12. **Set appropriate priorities** - Higher priority rules take precedence when multiple rules match.
-
-13. **Test rule combinations** - Ensure rules don't conflict or stack unexpectedly.
+1. **Price on variants** - Every item needs at least one variant; mark one `isDefault`.
+2. **Use placement when inserting** - Categories, items, modifier groups/options, modifier bindings, and menu pricing rules accept a create-time `placement`.
+3. **Keep allergens and dietary tags current** - Critical for customer safety and AI filtering.
+4. **Override at the binding** - Use binding overrides rather than duplicating modifier groups.
+5. **Capture names and prices on orders** - Order items preserve them even if the menu changes.
+6. **Scope pricing rules with menu sets** - The set defines exactly which items a rule discounts.
+7. **Use effective dates for campaigns** - Schedule promotions instead of toggling them manually.
 
 ---
 
@@ -318,15 +205,9 @@ For orders synced from external platforms:
 |------|--------|
 | MenuOrderType | dine_in, takeout, delivery |
 | OrderStatus | pending, confirmed, preparing, ready, out_for_delivery, completed, cancelled, returned |
-| PaymentStatus | pending, paid, partial, failed, refunded |
+| PaymentStatus | not_required, pending, paid, partial, failed, refunded |
 | MenuSetPricingMode | FIXED, SUM_OF_ITEMS |
 | MenuSetTargetingMode | EXPLICIT, SELECTOR |
 | PricingChannel | ALL, DIRECT, ONLINE, PHONE, WALK_IN |
-
-### Common Query Patterns
-
-All domains support pagination with:
-- `page` (integer) - Page number
-- `pageSize` (integer) - Items per page
-- `filters` (object) - Domain-specific filters
-- `sorting` (object) - Field and direction
+| CatalogItemDraftState | CREATED, UPDATED, DELETED |
+| DisplayOrderPositionMode | BEGINNING, END, KEEP_CURRENT, BEFORE_ITEM, AFTER_ITEM, ABSOLUTE_INDEX |

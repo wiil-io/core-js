@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -9,13 +9,13 @@
 ```ts
 type ModifierOptionOverride = {
   modifierOptionId: string;
-  priceDeltaOverride?: number | null;
-  isDefaultOverride?: boolean | null;
-  displayOrderOverride?: number | null;
+  priceDeltaOverride?: number;
+  isDefaultOverride?: boolean;
+  displayOrderOverride?: number;
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:376](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L376)
+Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:396](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L396)
 
 Modifier option override schema.
 Per-option override within a binding.
@@ -24,7 +24,7 @@ Per-option override within a binding.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="modifieroptionid"></a> `modifierOptionId` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:135](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L135) |
-| <a id="pricedeltaoverride"></a> `priceDeltaOverride?` | `number` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:136](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L136) |
-| <a id="isdefaultoverride"></a> `isDefaultOverride?` | `boolean` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:137](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L137) |
-| <a id="displayorderoverride"></a> `displayOrderOverride?` | `number` \| `null` | [src/core/business-mgt/menu-management/modifier.schema.ts:138](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/business-mgt/menu-management/modifier.schema.ts#L138) |
+| <a id="modifieroptionid"></a> `modifierOptionId` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:143](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L143) |
+| <a id="pricedeltaoverride"></a> `priceDeltaOverride?` | `number` | [src/core/business-mgt/menu-management/modifier.schema.ts:144](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L144) |
+| <a id="isdefaultoverride"></a> `isDefaultOverride?` | `boolean` | [src/core/business-mgt/menu-management/modifier.schema.ts:145](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L145) |
+| <a id="displayorderoverride"></a> `displayOrderOverride?` | `number` | [src/core/business-mgt/menu-management/modifier.schema.ts:146](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/modifier.schema.ts#L146) |

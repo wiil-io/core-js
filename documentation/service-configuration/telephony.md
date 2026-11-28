@@ -1,13 +1,13 @@
 # Telephony Configuration
 
-This document covers Phone Configuration, Phone Number Purchase, and telephony management schemas for managing phone resources and call handling.
+This document covers Phone Configuration, Phone Number Purchase, and telephony management schemas for managing phone resources.
 
 ## Table of Contents
 
 1. [Overview](#overview)
 2. [PhoneConfiguration](#phoneconfiguration)
 3. [PhoneNumberPurchase](#phonenumberpurchase)
-4. [PhoneNumberInfo](#phonenumberinfo)
+4. [BasePhoneNumberInfo](#basephonenumberinfo)
 5. [PhoneNumberPricing](#phonenumberpricing)
 6. [Enums](#enums)
 7. [Relationships](#relationships)
@@ -20,11 +20,11 @@ This document covers Phone Configuration, Phone Number Purchase, and telephony m
 The Telephony Configuration system manages phone number resources from various providers:
 
 - **Phone Configuration** - Manages phone number resources and provider integration
-- **Phone Number Purchase** - Handles phone acquisition lifecycle
+- **Phone Number Purchase** - Handles the phone acquisition lifecycle
 - **Phone Number Info** - Describes available phone numbers from providers
 - **Phone Number Pricing** - Pricing information for phone numbers
 
-Supported providers include SignalWire, Twilio, and other SIP/VoIP providers.
+Supported providers: SignalWire, Twilio, Telnyx, MessageBird, Amazon SNS, and custom providers. All enum values in this document are shown as they appear on the wire.
 
 ---
 
@@ -37,27 +37,31 @@ Manages a phone number resource from a telephony provider.
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
-| phoneNumber | string | Yes | - | Phone number, short code, or alphanumeric ID |
+| phoneNumber | string | Yes | - | Phone number, short code, or alphanumeric sender ID |
 | providerPhoneNumberId | string | Yes | - | Provider's unique ID for this number |
 | phoneRequestId | string | Yes | - | Original request/setup reference |
-| friendlyName | string | No | - | Human-readable display name |
-| regionId | string | No | - | Provider-specific region identifier |
-| monthlyPrice | number | No | - | Monthly recurring cost |
-| regionOrCountryName | string | No | - | Human-readable region/country |
-| countryCode | string | No | - | ISO 3166-1 alpha-2 country code |
-| providerType | enum | Yes | SIGNALWIRE | Telephony provider |
-| isImported | boolean | Yes | false | Whether imported from external system |
-| status | enum | Yes | INACTIVE | Current operational status |
-| isPorted | boolean | Yes | false | Whether ported from another provider |
-| markedForRelease | boolean | No | false | Whether marked for disconnection |
+| friendlyName | string \| null | Yes | - | Human-readable display name |
+| regionId | string \| null | No | - | Provider-specific region identifier |
+| monthlyPrice | number \| null | No | - | Monthly recurring cost |
+| regionOrCountryName | string \| null | No | - | Human-readable region/country |
+| countryCode | string | No | - | ISO country code |
+| providerType | ProviderType | Yes | `signal-wire` | Telephony provider |
+| providerAccountId | string | No | - | Account identifier with the telephony provider |
+| isImported | boolean | Yes | `false` | Whether imported from an external system |
+| status | PhoneStatus | Yes | `INACTIVE` | Channel usage status |
+| isPorted | boolean | Yes | `false` | Whether ported from another provider |
+| markedForRelease | boolean \| null | No | `false` | Whether marked for disconnection |
 | metadata | object | No | - | Provider-specific metadata |
-| voiceChannelId | string | No | - | Associated voice channel ID |
-| smsChannelId | string | No | - | Associated SMS channel ID |
-| voiceChannel | object | No | - | Populated voice channel details |
-| smsChannel | object | No | - | Populated SMS channel details |
-| isUSSMSPermitted | boolean | Yes | false | US SMS compliance flag |
-| createdAt | number | Yes | auto-generated | Creation timestamp |
-| updatedAt | number | No | - | Last modification timestamp |
+| voiceChannelId | string \| null | No | - | Associated voice channel ID |
+| smsChannelId | string \| null | No | - | Associated SMS channel ID |
+| voiceChannel | DeploymentChannelInfo \| null | No | - | Populated voice channel with its deployment |
+| smsChannel | DeploymentChannelInfo \| null | No | - | Populated SMS channel with its deployment |
+| isUSSMSPermitted | boolean | Yes | `false` | US SMS compliance flag (A2P 10DLC) |
+| smsSendingEnabled | boolean | Yes | `false` | Whether sending SMS is enabled |
+| whatsappEnabled | boolean | Yes | `false` | Whether WhatsApp messaging is enabled |
+| useExternalConfiguration | boolean | Yes | `false` | Whether the number uses an external telephony provider configuration |
+| createdAt | number | No | auto-generated | Creation timestamp (ms) |
+| updatedAt | number | No | - | Last modification timestamp (ms) |
 
 ### Example
 
@@ -72,58 +76,78 @@ Manages a phone number resource from a telephony provider.
   "monthlyPrice": 1.00,
   "regionOrCountryName": "New York, United States",
   "countryCode": "US",
-  "providerType": "SIGNALWIRE",
+  "providerType": "signal-wire",
+  "providerAccountId": "AC_9f8e7d",
   "isImported": false,
   "status": "ACTIVE",
   "isPorted": false,
   "markedForRelease": false,
   "isUSSMSPermitted": true,
+  "smsSendingEnabled": true,
+  "whatsappEnabled": false,
+  "useExternalConfiguration": false,
   "voiceChannelId": "channel_voice_001",
   "smsChannelId": "channel_sms_001",
   "metadata": {
-    "a2p_campaign_id": "CAMP123",
-    "carrier": "T-Mobile"
+    "a2p_campaign_id": "CAMP123"
   },
   "createdAt": 1699900000000,
   "updatedAt": 1699900000000
 }
 ```
 
-### Dual-Channel Phone Example
+### DeploymentChannelInfo (`voiceChannel` / `smsChannel`)
 
-A single phone number supporting both voice and SMS:
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| id | string | Yes | - | Channel ID |
+| deploymentType | DeploymentType | Yes | - | Channel type |
+| channelName | string | No | - | Channel name |
+| recordingEnabled | boolean | Yes | `true` | Whether interactions are recorded |
+| channelIdentifier | string | Yes | - | Channel identifier |
+| configuration | object | Yes | - | Configuration of the channel type (see [Deployment Channels](./deployment-config.md#channel-types)) |
+| deployment | object \| null | Yes | - | Deployment using this channel (`id`, `projectId`, `deploymentChannelId`, `deploymentName`, `agentConfigurationId`, `instructionConfigurationId`, `provisioningConfigChainId`, `provisioningType`, `deploymentStatus`, `isActive`, `createdAt`), or null |
 
 ```json
 {
-  "id": "phone_config_dual",
-  "phoneNumber": "+18005559999",
-  "providerPhoneNumberId": "PN_toll_free_001",
-  "phoneRequestId": "REQ_tf_purchase",
-  "friendlyName": "Toll-Free Support",
-  "countryCode": "US",
-  "providerType": "TWILIO",
-  "status": "ACTIVE",
-  "isUSSMSPermitted": true,
-  "voiceChannelId": "channel_tf_voice",
-  "smsChannelId": "channel_tf_sms",
   "voiceChannel": {
     "id": "channel_tf_voice",
-    "deploymentType": "CALLS",
+    "deploymentType": "calls",
+    "recordingEnabled": true,
     "channelIdentifier": "+18005559999",
+    "configuration": {
+      "phoneConfigurationId": "phone_config_dual",
+      "hasForwardingEnabled": false
+    },
     "deployment": {
       "id": "deploy_tf_voice",
-      "deploymentName": "Toll-Free Voice Support"
-    }
-  },
-  "smsChannel": {
-    "id": "channel_tf_sms",
-    "deploymentType": "SMS",
-    "channelIdentifier": "+18005559999",
-    "deployment": {
-      "id": "deploy_tf_sms",
-      "deploymentName": "Toll-Free SMS Support"
+      "projectId": "proj_support",
+      "deploymentChannelId": "channel_tf_voice",
+      "deploymentName": "Toll-Free Voice Support",
+      "agentConfigurationId": "agent_sarah",
+      "instructionConfigurationId": "instr_support",
+      "provisioningType": "direct",
+      "deploymentStatus": "active",
+      "isActive": true,
+      "createdAt": 1699900000000
     }
   }
+}
+```
+
+### UpdatePhoneConfiguration
+
+Only the display name can be changed through the public API.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| id | string | Yes | Phone configuration to update |
+| friendlyName | string \| null | Yes | New display name (`null` clears it) |
+
+```json
+{
+  "id": "phone_config_abc123",
+  "friendlyName": "Sales Main Number"
 }
 ```
 
@@ -139,16 +163,24 @@ Represents a phone number purchase transaction and lifecycle.
 |-------|------|----------|---------|-------------|
 | id | string | Yes | auto-generated | Unique identifier |
 | friendlyName | string | Yes | - | Human-readable name for the number |
-| phoneNumber | string | Yes | - | Phone number in E.164 format |
-| countryCode | string | Yes | - | ISO 3166-1 alpha-2 country code (2 chars) |
-| chargedCredits | number | Yes | - | Amount charged (positive number) |
-| status | enum | Yes | PENDING | Purchase status |
-| numberType | enum | Yes | LOCAL | Type of phone number |
-| statusDetails | string | No | - | Additional status information |
-| completedAt | number | No | - | Completion timestamp |
-| metadata | object | No | - | Additional purchase metadata |
-| createdAt | number | Yes | auto-generated | Creation timestamp |
-| updatedAt | number | No | - | Last modification timestamp |
+| phoneNumber | string | Yes | - | Phone number being purchased |
+| requestTime | number | No | - | When the purchase was requested (ms) |
+| providerType | ProviderType | Yes | - | Provider the number is purchased from |
+| countryCode | string | Yes | - | ISO country code |
+| amount | number | Yes | - | Purchase price (must be positive) |
+| monthlyPrice | number | No | - | Monthly price (must be positive), if different from `amount` |
+| currency | string | Yes | `USD` | ISO 4217 currency code |
+| chargedCredits | number \| null | No | - | Credits charged (non-negative), if applicable |
+| phoneNumberInfo | object | No | - | Complete phone number information from the provider (capabilities, location, etc.); its shape depends on the provider |
+| status | PhonePurchaseStatus | Yes | `pending` | Purchase status |
+| numberType | PhoneNumberType | Yes | `local` | Type of phone number |
+| providerPhoneNumberId | string \| null | No | - | Provider's ID for the number, once known |
+| transactionId | string \| null | No | - | Provider transaction ID |
+| statusDetails | string \| null | No | - | Additional status information |
+| completedAt | number \| null | No | - | Completion timestamp (ms) |
+| metadata | object \| null | No | - | Additional purchase metadata |
+| createdAt | number | No | auto-generated | Creation timestamp (ms) |
+| updatedAt | number | No | - | Last modification timestamp (ms) |
 
 ### Example
 
@@ -157,72 +189,77 @@ Represents a phone number purchase transaction and lifecycle.
   "id": "purchase_abc123xyz",
   "friendlyName": "Sales Hotline",
   "phoneNumber": "+12125557890",
+  "requestTime": 1699900000000,
+  "providerType": "signal-wire",
   "countryCode": "US",
+  "amount": 1.5,
+  "monthlyPrice": 1.5,
+  "currency": "USD",
   "chargedCredits": 1500,
-  "status": "COMPLETED",
-  "numberType": "LOCAL",
+  "phoneNumberInfo": {
+    "friendlyName": "(212) 555-7890",
+    "phoneNumber": "+12125557890",
+    "countryCode": "US",
+    "capabilities": { "voice": true, "SMS": true, "MMS": false },
+    "beta": false,
+    "numberType": "local",
+    "providerType": "signal-wire"
+  },
+  "status": "completed",
+  "numberType": "local",
+  "providerPhoneNumberId": "PN789xyz",
+  "transactionId": "txn_456",
   "statusDetails": "Number provisioned successfully",
   "completedAt": 1699900100000,
-  "metadata": {
-    "campaign": "q4_expansion",
-    "requestedBy": "admin@company.com"
-  },
   "createdAt": 1699900000000,
   "updatedAt": 1699900100000
 }
 ```
 
-### Create Purchase Request Example
+### BusinessPhoneNumberPurchaseRequest
+
+The organization's country determines the provider and country code; only the number and an optional display name are supplied.
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| phoneNumber | string | Yes | Phone number in international format |
+| friendlyName | string | No | Display name for the number |
 
 ```json
 {
-  "friendlyName": "New Support Line",
   "phoneNumber": "+14155551234",
-  "countryCode": "US",
-  "numberType": "LOCAL"
-}
-```
-
-### Toll-Free Purchase Example
-
-```json
-{
-  "friendlyName": "1-800 Customer Service",
-  "phoneNumber": "+18005551234",
-  "countryCode": "US",
-  "numberType": "TOLL_FREE"
+  "friendlyName": "New Support Line"
 }
 ```
 
 ---
 
-## PhoneNumberInfo
+## BasePhoneNumberInfo
 
-Describes available phone numbers from providers.
+Describes a phone number available for purchase.
 
 ### Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| friendlyName | string | Yes | Human-readable name |
+| friendlyName | string | Yes | Formatted version of the number |
 | phoneNumber | string | Yes | Phone number in E.164 format |
-| lata | string | No | Local Access and Transport Area code |
+| lata | string \| null | No | Local Access and Transport Area code |
 | rateCenter | string | No | Rate center for billing |
 | region | string | No | State or province code |
 | postalCode | string | No | Associated postal/ZIP code |
 | countryCode | string | Yes | ISO country code |
-| capabilities | object | Yes | Supported capabilities |
-| capabilities.voice | boolean | Yes | Supports voice calls |
-| capabilities.SMS | boolean | Yes | Supports SMS |
-| capabilities.MMS | boolean | Yes | Supports MMS |
-| beta | boolean | Yes | Whether beta/experimental |
-| numberType | enum | Yes | Type of phone number |
+| capabilities | object | Yes | Supported capabilities (`voice`, `SMS`, `MMS` booleans) |
+| beta | boolean | Yes | Whether this is a newly released number type |
+| numberType | PhoneNumberType | Yes | Type of phone number |
+| providerType | ProviderType | Yes | Provider offering the number |
+| requiresAdditionalRequirements | boolean | No | Read-only. Whether the provider requires regulatory information (an address, identity or documents) before it sells this number; such a number cannot be bought directly |
 
 ### Example
 
 ```json
 {
-  "friendlyName": "New York Local",
+  "friendlyName": "(212) 555-1234",
   "phoneNumber": "+12125551234",
   "lata": "132",
   "rateCenter": "NWYRCYZN01",
@@ -235,7 +272,9 @@ Describes available phone numbers from providers.
     "MMS": false
   },
   "beta": false,
-  "numberType": "LOCAL"
+  "numberType": "local",
+  "providerType": "signal-wire",
+  "requiresAdditionalRequirements": false
 }
 ```
 
@@ -247,21 +286,23 @@ Pricing information for phone numbers.
 
 ### Fields
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| number_type | enum | Yes | Type of phone number |
-| country | string | Yes | Full country name |
-| countryCode | string | Yes | ISO country code |
-| phoneNumberPrices | array | Yes | Pricing tiers |
-| price | number | Yes | Final price |
-| priceUnit | string | Yes | Unit of pricing |
-| currency | string | Yes | Currency code (3 chars, default: USD) |
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| number_type | PhoneNumberType | Yes | - | Type of phone number |
+| country | string | Yes | - | Country name |
+| countryCode | string | Yes | - | ISO country code |
+| phoneNumberPrices | array | Yes | - | Pricing tiers (`base_price`, `current_price` strings) |
+| price | number | Yes | - | Standard price |
+| priceUnit | string | Yes | - | Unit of pricing |
+| monthlyPrice | number | No | - | Monthly price, if applicable |
+| providerType | ProviderType | No | - | Provider offering these prices, when known |
+| currency | string | Yes | `USD` | ISO 4217 currency code |
 
 ### Example
 
 ```json
 {
-  "number_type": "LOCAL",
+  "number_type": "local",
   "country": "United States",
   "countryCode": "US",
   "phoneNumberPrices": [
@@ -272,6 +313,8 @@ Pricing information for phone numbers.
   ],
   "price": 0.85,
   "priceUnit": "per month",
+  "monthlyPrice": 0.85,
+  "providerType": "signal-wire",
   "currency": "USD"
 }
 ```
@@ -284,38 +327,39 @@ Pricing information for phone numbers.
 
 | Value | Description |
 |-------|-------------|
-| PENDING | Purchase initiated, awaiting provisioning |
-| ACTIVE | Operational and ready for deployments |
-| INACTIVE | Purchased but not yet activated |
-| SUSPENDED | Temporarily disabled |
-| RELEASED | Disconnected and returned to provider |
+| `ACTIVE` | Used by both a call channel and an SMS channel |
+| `CALL_ACTIVE` | Used by a call channel |
+| `SMS_ACTIVE` | Used by an SMS channel |
+| `INACTIVE` | Not attached to any channel |
 
 ### PhonePurchaseStatus
 
 | Value | Description |
 |-------|-------------|
-| PENDING | Purchase request submitted |
-| PROCESSING | Purchase being processed |
-| COMPLETED | Purchase successful, number active |
-| FAILED | Purchase failed |
-| CANCELLED | Purchase cancelled |
+| `pending` | Purchase request submitted |
+| `completed` | Purchase successful, number active |
+| `failed` | Purchase failed |
+| `cancelled` | Purchase cancelled |
 
 ### ProviderType
 
 | Value | Description |
 |-------|-------------|
-| SIGNALWIRE | SignalWire telephony provider |
-| TWILIO | Twilio telephony provider |
-| VONAGE | Vonage telephony provider |
+| `twilio` | Twilio |
+| `signal-wire` | SignalWire |
+| `telnyx` | Telnyx |
+| `messagebird` | MessageBird |
+| `sns` | Amazon SNS |
+| `custom` | Custom / external provider |
 
 ### PhoneNumberType
 
 | Value | Description |
 |-------|-------------|
-| LOCAL | Geographic local number |
-| TOLL_FREE | Toll-free number (1-800, etc.) |
-| MOBILE | Mobile/cellular number |
-| SHORT_CODE | Short code for SMS |
+| `local` | Geographic local number |
+| `toll-free` | Toll-free number |
+| `short-code` | SMS short code |
+| `alphanumeric` | Alphanumeric sender ID |
 
 ---
 
@@ -328,45 +372,25 @@ Pricing information for phone numbers.
 │                                                                      │
 │   ┌──────────────────────────────────────────────────────────┐      │
 │   │                  PHONE CONFIGURATION                      │      │
-│   │                                                           │      │
 │   │   phoneNumber: +12125551234                              │      │
-│   │   providerType: SIGNALWIRE                               │      │
+│   │   providerType: signal-wire                              │      │
 │   │   status: ACTIVE                                         │      │
-│   │                                                           │      │
 │   └──────────────────────────┬───────────────────────────────┘      │
-│                              │                                       │
 │              ┌───────────────┴───────────────┐                      │
-│              │                               │                      │
 │              ▼                               ▼                      │
 │   ┌──────────────────┐            ┌──────────────────┐             │
 │   │  Voice Channel   │            │   SMS Channel    │             │
-│   │  (CALLS)         │            │   (SMS)          │             │
-│   │                  │            │                  │             │
-│   │  channelId: xxx  │            │  channelId: yyy  │             │
+│   │  (calls)         │            │   (sms)          │             │
 │   └────────┬─────────┘            └────────┬─────────┘             │
-│            │                               │                        │
 │            │ 1:1                           │ 1:1                    │
 │            ▼                               ▼                        │
 │   ┌──────────────────┐            ┌──────────────────┐             │
 │   │   Deployment     │            │   Deployment     │             │
 │   │  Configuration   │            │  Configuration   │             │
-│   │  (Voice)         │            │  (SMS)           │             │
 │   └──────────────────┘            └──────────────────┘             │
 │                                                                      │
-│                                                                      │
 │   PURCHASE FLOW:                                                    │
-│                                                                      │
-│   ┌──────────────────┐     ┌──────────────────┐                    │
-│   │ PhoneNumberInfo  │────►│PhoneNumberPurchase│                    │
-│   │ (Available)      │     │ (Transaction)     │                    │
-│   └──────────────────┘     └─────────┬────────┘                    │
-│                                      │                              │
-│                                      │ creates                      │
-│                                      ▼                              │
-│                            ┌──────────────────┐                    │
-│                            │PhoneConfiguration│                    │
-│                            │ (Resource)       │                    │
-│                            └──────────────────┘                    │
+│   BasePhoneNumberInfo ──► PhoneNumberPurchase ──► PhoneConfiguration │
 │                                                                      │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -375,88 +399,17 @@ Pricing information for phone numbers.
 
 | From | To | Relationship | Description |
 |------|----|--------------|-------------|
-| PhoneConfiguration | DeploymentChannel (Voice) | 1:1 | One phone can have one voice channel |
-| PhoneConfiguration | DeploymentChannel (SMS) | 1:1 | Same phone can also have one SMS channel |
-| PhoneNumberPurchase | PhoneConfiguration | 1:1 | Purchase creates a phone config |
+| PhoneConfiguration | DeploymentChannel (`calls`) | 1:1 | One phone can have one voice channel |
+| PhoneConfiguration | DeploymentChannel (`sms`) | 1:1 | The same phone can also have one SMS channel |
+| PhoneNumberPurchase | PhoneConfiguration | 1:1 | A completed purchase creates a phone configuration |
 | DeploymentChannel | PhoneConfiguration | N:1 | Channels reference phone configs |
 
 ---
 
 ## Best Practices
 
-### Phone Configuration
-
-1. **Use friendly names** - Set descriptive friendlyName for easy identification.
-
-2. **Track both channels** - A single phone number can serve both voice and SMS; track both channel IDs.
-
-3. **Monitor status** - Implement alerts for status changes, especially SUSPENDED or RELEASED.
-
-4. **Maintain metadata** - Store provider-specific details and compliance info in metadata.
-
-### Phone Purchase
-
-5. **Verify capabilities** - Check voice/SMS/MMS capabilities before purchasing.
-
-6. **Use correct number type** - Match numberType to use case (LOCAL for regional, TOLL_FREE for national).
-
-7. **Handle failures gracefully** - Implement retry logic for FAILED purchases.
-
-8. **Track completedAt** - Use completion timestamp for billing and audit purposes.
-
-### Provider Management
-
-9. **Use consistent providers** - Standardize on one provider per region when possible.
-
-10. **Handle ported numbers** - Set isPorted correctly for numbers moved from other providers.
-
-11. **Plan for release** - Use markedForRelease to schedule number disconnection.
-
-### Compliance
-
-12. **Enable US SMS compliance** - Set isUSSMSPermitted for A2P 10DLC registration.
-
-13. **Record interactions** - Enable recording in channels for compliance and QA.
-
-14. **Document regional requirements** - Different regions have different telephony regulations.
-
----
-
-## Quick Reference
-
-### Phone Status Lifecycle
-
-```
-Purchase ──► PENDING ──► INACTIVE ──► ACTIVE
-                              │          │
-                              │          ▼
-                              │      SUSPENDED
-                              │          │
-                              └──────────┴──► RELEASED
-```
-
-### Purchase Status Flow
-
-```
-PENDING ──► PROCESSING ──► COMPLETED
-     │                         │
-     └──► CANCELLED            └──► Creates PhoneConfiguration
-     │
-     └──► FAILED
-```
-
-### Channel Configuration
-
-| Channel Type | Requires | Optional |
-|--------------|----------|----------|
-| CALLS | phoneConfigurationId | forwardingPhoneNumber |
-| SMS | phoneConfigurationId | - |
-
-### Number Types by Use Case
-
-| Use Case | Number Type | Example |
-|----------|-------------|---------|
-| Local support | LOCAL | +1 (212) 555-1234 |
-| National toll-free | TOLL_FREE | +1 (800) 555-1234 |
-| SMS campaigns | SHORT_CODE | 12345 |
-| Mobile outreach | MOBILE | +1 (555) 123-4567 |
+1. **Use friendly names** - Set a descriptive `friendlyName` for easy identification.
+2. **Track both channels** - A single phone number can serve both voice and SMS.
+3. **Verify capabilities** - Check `voice`/`SMS`/`MMS` capabilities before purchasing, and skip numbers whose `requiresAdditionalRequirements` is `true`; they cannot be bought directly.
+4. **Check purchase status** - A purchase is complete only when `status` is `completed`.
+5. **Mind US SMS compliance** - `isUSSMSPermitted` reflects A2P 10DLC registration.

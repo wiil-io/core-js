@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.87**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const TtsModelConfigSchema: ZodObject<TtsModelConfig>;
 ```
 
-Defined in: [src/core/service-configuration/provisioning-config.ts:78](https://github.com/wiil-io/core-js/blob/a3fbb6877bc211552fb5e6d3fbaa8c1c62241099/src/core/service-configuration/provisioning-config.ts#L78)
+Defined in: [src/core/service-configuration/provisioning-config.ts:79](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/provisioning-config.ts#L79)
 
 Zod schema for Text-to-Speech (TTS) model configuration.
 
@@ -31,6 +31,7 @@ Part of the provisioning chain's output generation stage.
 const ttsConfig: TtsModelConfig = {
   modelId: 'eleven-labs-v2',
   voiceId: 'adam',
+  isCustomVoice: false,
   defaultLanguage: 'en-US',
   voiceSettings: { stability: 0.75, similarity_boost: 0.5 }
 };
