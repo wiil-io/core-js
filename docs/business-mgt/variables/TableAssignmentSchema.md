@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const TableAssignmentSchema: ZodObject<TableAssignment>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:58](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L58)
+Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:58](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L58)
 
 Table assignment schema.
 Records the physical table instance assigned to a table reservation.

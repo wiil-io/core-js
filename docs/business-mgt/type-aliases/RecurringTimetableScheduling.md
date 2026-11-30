@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
 
 ***
 
@@ -33,7 +33,7 @@ type RecurringTimetableScheduling = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/service-scheduling.schema.ts:237](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L237)
+Defined in: [src/core/business-mgt/service-management/service-scheduling.schema.ts:237](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L237)
 
 Recurring timetable scheduling. Entry IDs are unique; each exception references an existing
 entry, and at most one exception exists per entry and local date.
@@ -42,6 +42,6 @@ entry, and at most one exception exists per entry and local date.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="mode"></a> `mode` | [`RECURRING_TIMETABLE`](../enumerations/ServiceSchedulingMode.md#recurring_timetable) | [src/core/business-mgt/service-management/service-scheduling.schema.ts:153](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L153) |
-| <a id="entries"></a> `entries` | \{ `providerId?`: `string` \| `null`; `serviceProviderId?`: `string` \| `null`; `id`: `string`; `startTime`: `string`; `durationMinutes?`: `number` \| `null`; `capacity?`: `number` \| `null`; `daysOfWeek`: `number`[]; `effectiveFrom?`: `string` \| `null`; `effectiveUntil?`: `string` \| `null`; \}[] | [src/core/business-mgt/service-management/service-scheduling.schema.ts:154](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L154) |
-| <a id="exceptions"></a> `exceptions` | \{ `providerId?`: `string` \| `null`; `serviceProviderId?`: `string` \| `null`; `scheduleEntryId`: `string`; `localDate`: `string`; `isCancelled`: `boolean`; `startTimeOverride?`: `string` \| `null`; `durationMinutesOverride?`: `number` \| `null`; `capacityOverride?`: `number` \| `null`; \}[] | [src/core/business-mgt/service-management/service-scheduling.schema.ts:155](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L155) |
+| <a id="mode"></a> `mode` | [`RECURRING_TIMETABLE`](../enumerations/ServiceSchedulingMode.md#recurring_timetable) | [src/core/business-mgt/service-management/service-scheduling.schema.ts:153](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L153) |
+| <a id="entries"></a> `entries` | \{ `providerId?`: `string` \| `null`; `serviceProviderId?`: `string` \| `null`; `id`: `string`; `startTime`: `string`; `durationMinutes?`: `number` \| `null`; `capacity?`: `number` \| `null`; `daysOfWeek`: `number`[]; `effectiveFrom?`: `string` \| `null`; `effectiveUntil?`: `string` \| `null`; \}[] | [src/core/business-mgt/service-management/service-scheduling.schema.ts:154](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L154) |
+| <a id="exceptions"></a> `exceptions` | \{ `providerId?`: `string` \| `null`; `serviceProviderId?`: `string` \| `null`; `scheduleEntryId`: `string`; `localDate`: `string`; `isCancelled`: `boolean`; `startTimeOverride?`: `string` \| `null`; `durationMinutesOverride?`: `number` \| `null`; `capacityOverride?`: `number` \| `null`; \}[] | [src/core/business-mgt/service-management/service-scheduling.schema.ts:155](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L155) |

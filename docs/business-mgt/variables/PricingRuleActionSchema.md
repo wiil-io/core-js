@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const PricingRuleActionSchema: ZodObject<PricingRuleAction>;
 ```
 
-Defined in: [src/core/business-mgt/pricing-rule.shared.schema.ts:77](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/pricing-rule.shared.schema.ts#L77)
+Defined in: [src/core/business-mgt/pricing-rule.shared.schema.ts:77](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/pricing-rule.shared.schema.ts#L77)
 
 Pricing rule action schema.
 Defines the price adjustment to apply when rule conditions are met.

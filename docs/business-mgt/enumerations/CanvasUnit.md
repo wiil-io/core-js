@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: CanvasUnit
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:19](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L19)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:19](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L19)
 
 Canvas coordinate unit.
 
@@ -14,6 +14,6 @@ Canvas coordinate unit.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="px"></a> `PX` | `"px"` | [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:20](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L20) |
-| <a id="ft"></a> `FT` | `"ft"` | [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:21](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L21) |
-| <a id="m"></a> `M` | `"m"` | [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:22](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L22) |
+| <a id="px"></a> `PX` | `"px"` | [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:20](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L20) |
+| <a id="ft"></a> `FT` | `"ft"` | [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:21](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L21) |
+| <a id="m"></a> `M` | `"m"` | [src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts:22](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table-layout.schema.ts#L22) |

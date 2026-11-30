@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
 
 ***
 
@@ -10,6 +10,6 @@
 const CustomerEmergencyContactSchema: ZodObject<CustomerEmergencyContact>;
 ```
 
-Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:76](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/customer-management/customer.schema.ts#L76)
+Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:76](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/customer-management/customer.schema.ts#L76)
 
 Emergency contact for a customer.

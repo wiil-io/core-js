@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const UpdateDynamicPhoneAgentSchema: ZodObject<UpdateDynamicPhoneAgent>;
 ```
 
-Defined in: [src/core/service-configuration/dynamic\_setup/phone-agent-setup.ts:65](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/dynamic_setup/phone-agent-setup.ts#L65)
+Defined in: [src/core/service-configuration/dynamic\_setup/phone-agent-setup.ts:65](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/dynamic_setup/phone-agent-setup.ts#L65)
 
 Schema for updating an existing phone agent configuration.
 

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
 
 ***
 
@@ -17,7 +17,7 @@ type CreateBusinessWebsiteKnowledgeSource = {
 };
 ```
 
-Defined in: [src/core/service-configuration/knowledge.schema.ts:192](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/knowledge.schema.ts#L192)
+Defined in: [src/core/service-configuration/knowledge.schema.ts:192](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L192)
 
 Type definition for the create-business-website-knowledge-source payload.
 
@@ -25,9 +25,9 @@ Type definition for the create-business-website-knowledge-source payload.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="name"></a> `name` | `string` | - | [src/core/service-configuration/knowledge.schema.ts:181](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/knowledge.schema.ts#L181) |
-| <a id="sourcetype"></a> `sourceType` | [`BUSINESS_WEBSITE`](../../type-definitions/enumerations/KnowledgeTypes.md#business_website) | - | [src/core/service-configuration/knowledge.schema.ts:182](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/knowledge.schema.ts#L182) |
-| <a id="websiteurl"></a> `websiteUrl` | `string` | - | [src/core/service-configuration/knowledge.schema.ts:183](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/knowledge.schema.ts#L183) |
-| <a id="crawldepth"></a> `crawlDepth?` | `number` | - | [src/core/service-configuration/knowledge.schema.ts:184](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/knowledge.schema.ts#L184) |
-| <a id="maxpages"></a> `maxPages?` | `number` | - | [src/core/service-configuration/knowledge.schema.ts:185](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/knowledge.schema.ts#L185) |
-| <a id="merge_strategy"></a> `merge_strategy?` | `"merge"` \| `"overwrite"` | `KnowledgeMergeStrategySchema` | [src/core/service-configuration/knowledge.schema.ts:186](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/service-configuration/knowledge.schema.ts#L186) |
+| <a id="name"></a> `name` | `string` | - | [src/core/service-configuration/knowledge.schema.ts:181](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L181) |
+| <a id="sourcetype"></a> `sourceType` | [`BUSINESS_WEBSITE`](../../type-definitions/enumerations/KnowledgeTypes.md#business_website) | - | [src/core/service-configuration/knowledge.schema.ts:182](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L182) |
+| <a id="websiteurl"></a> `websiteUrl` | `string` | - | [src/core/service-configuration/knowledge.schema.ts:183](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L183) |
+| <a id="crawldepth"></a> `crawlDepth?` | `number` | - | [src/core/service-configuration/knowledge.schema.ts:184](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L184) |
+| <a id="maxpages"></a> `maxPages?` | `number` | - | [src/core/service-configuration/knowledge.schema.ts:185](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L185) |
+| <a id="merge_strategy"></a> `merge_strategy?` | `"merge"` \| `"overwrite"` | `KnowledgeMergeStrategySchema` | [src/core/service-configuration/knowledge.schema.ts:186](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L186) |
