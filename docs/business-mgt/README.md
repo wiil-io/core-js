@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../README.md)
 
 ***
 
@@ -32,9 +32,15 @@ Central export point for business management schemas.
 | [TableAssignmentType](enumerations/TableAssignmentType.md) | Table assignment lock type. |
 | [TableAssignmentStatus](enumerations/TableAssignmentStatus.md) | Table assignment lifecycle status. |
 | [RentalReservationStatus](enumerations/RentalReservationStatus.md) | Rental reservation lifecycle status. |
+| [RoomReservationOccupantRole](enumerations/RoomReservationOccupantRole.md) | - |
+| [TableStatusState](enumerations/TableStatusState.md) | - |
+| [FloorTableState](enumerations/FloorTableState.md) | - |
+| [SeatingErrorCode](enumerations/SeatingErrorCode.md) | - |
 | [TableShape](enumerations/TableShape.md) | Rendered table shape for floor plan layouts. |
 | [CanvasUnit](enumerations/CanvasUnit.md) | Canvas coordinate unit. |
 | [ResourceInstanceStatus](enumerations/ResourceInstanceStatus.md) | Operational status of a physical resource instance. |
+| [RoomMealPlan](enumerations/RoomMealPlan.md) | - |
+| [RoomRatePlanStatus](enumerations/RoomRatePlanStatus.md) | - |
 | [ServicePriceMode](enumerations/ServicePriceMode.md) | Service pricing mode options. |
 | [ServiceGratuityMode](enumerations/ServiceGratuityMode.md) | Service gratuity mode options. |
 | [ServiceAvailabilityMode](enumerations/ServiceAvailabilityMode.md) | Service availability mode options. |
@@ -240,11 +246,33 @@ Central export point for business management schemas.
 | [CreateRentalReservation](type-aliases/CreateRentalReservation.md) | Schema for creating a new rental reservation. Omits auto-generated and server-managed fields (creation origin, payment status, amount paid) and requires a pricing snapshot. |
 | [UpdateRentalReservation](type-aliases/UpdateRentalReservation.md) | Schema for updating an existing rental reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. |
 | [RentalReAssignment](type-aliases/RentalReAssignment.md) | Schema for reassigning a rental reservation to a different rental instance. |
+| [RoomReservationGroup](type-aliases/RoomReservationGroup.md) | - |
+| [CreateRoomReservationGroup](type-aliases/CreateRoomReservationGroup.md) | - |
+| [UpdateRoomReservationGroup](type-aliases/UpdateRoomReservationGroup.md) | - |
+| [RoomReservationGroupMember](type-aliases/RoomReservationGroupMember.md) | - |
+| [CreateRoomReservationGroupMember](type-aliases/CreateRoomReservationGroupMember.md) | - |
+| [ReplaceRoomReservationGroupMembers](type-aliases/ReplaceRoomReservationGroupMembers.md) | - |
+| [RoomReservationOccupant](type-aliases/RoomReservationOccupant.md) | - |
+| [CreateRoomReservationOccupant](type-aliases/CreateRoomReservationOccupant.md) | - |
+| [RoomReservationOccupantInput](type-aliases/RoomReservationOccupantInput.md) | - |
+| [ReplaceRoomReservationOccupants](type-aliases/ReplaceRoomReservationOccupants.md) | - |
 | [RoomRatePerNight](type-aliases/RoomRatePerNight.md) | Room rate per night schema. Captures the nightly rate snapshot for a room reservation. |
 | [RoomReservation](type-aliases/RoomReservation.md) | Room reservation schema. Represents a lodging reservation with check-in/check-out dates and nightly pricing. |
 | [CreateRoomReservation](type-aliases/CreateRoomReservation.md) | Schema for creating a new room reservation. Omits auto-generated and server-managed fields (creation origin, payment status, amount paid). |
 | [UpdateRoomReservation](type-aliases/UpdateRoomReservation.md) | Schema for updating an existing room reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. |
 | [RoomReAssignment](type-aliases/RoomReAssignment.md) | Schema for reassigning a room reservation to a different room instance. |
+| [TableStatus](type-aliases/TableStatus.md) | - |
+| [SeatWalkIn](type-aliases/SeatWalkIn.md) | - |
+| [SeatParty](type-aliases/SeatParty.md) | - |
+| [SeatPartyRequest](type-aliases/SeatPartyRequest.md) | - |
+| [SeatedTab](type-aliases/SeatedTab.md) | - |
+| [SeatPartyResult](type-aliases/SeatPartyResult.md) | - |
+| [JoinWaitlistRequest](type-aliases/JoinWaitlistRequest.md) | - |
+| [TableOutOfServiceRequest](type-aliases/TableOutOfServiceRequest.md) | - |
+| [RestoreTableResult](type-aliases/RestoreTableResult.md) | - |
+| [FloorTableView](type-aliases/FloorTableView.md) | - |
+| [FloorSectionView](type-aliases/FloorSectionView.md) | - |
+| [FloorView](type-aliases/FloorView.md) | - |
 | [Point2D](type-aliases/Point2D.md) | Two-dimensional point schema. Uses the same coordinate system as table placement x/y values. |
 | [SectionGeometry](type-aliases/SectionGeometry.md) | Section geometry schema. Supports automatic, rectangular, and polygon-based section boundaries. |
 | [TablePlacement](type-aliases/TablePlacement.md) | Table placement schema. Represents a physical table's position and seating constraints within a floor plan section. |
@@ -302,6 +330,29 @@ Central export point for business management schemas.
 | [RentalFixedPricing](type-aliases/RentalFixedPricing.md) | Fixed rental pricing schema. Prices a rental with one or more fixed-duration options. |
 | [RentalPricing](type-aliases/RentalPricing.md) | Rental pricing schema. Discriminated union of the pricing models available to rental resources. |
 | [ResourceInstanceRef](type-aliases/ResourceInstanceRef.md) | - |
+| [ResourceCatalogBootstrapReferenceKey](type-aliases/ResourceCatalogBootstrapReferenceKey.md) | - |
+| [ResourceCatalogBootstrapCategory](type-aliases/ResourceCatalogBootstrapCategory.md) | - |
+| [ResourceCatalogBootstrapProposal](type-aliases/ResourceCatalogBootstrapProposal.md) | - |
+| [CreateResourceCatalogBootstrapPlan](type-aliases/CreateResourceCatalogBootstrapPlan.md) | - |
+| [ResourceCatalogBootstrapResult](type-aliases/ResourceCatalogBootstrapResult.md) | - |
+| [RoomInventoryCalendar](type-aliases/RoomInventoryCalendar.md) | - |
+| [CreateRoomInventoryCalendar](type-aliases/CreateRoomInventoryCalendar.md) | - |
+| [UpdateRoomInventoryCalendar](type-aliases/UpdateRoomInventoryCalendar.md) | - |
+| [ReplaceRoomInventoryCalendar](type-aliases/ReplaceRoomInventoryCalendar.md) | - |
+| [RoomOccupancyRate](type-aliases/RoomOccupancyRate.md) | - |
+| [RoomRateRestrictions](type-aliases/RoomRateRestrictions.md) | - |
+| [RoomRateCalendar](type-aliases/RoomRateCalendar.md) | - |
+| [CreateRoomRateCalendar](type-aliases/CreateRoomRateCalendar.md) | - |
+| [UpdateRoomRateCalendar](type-aliases/UpdateRoomRateCalendar.md) | - |
+| [RoomRateCalendarWindow](type-aliases/RoomRateCalendarWindow.md) | - |
+| [ReplaceRoomRateCalendar](type-aliases/ReplaceRoomRateCalendar.md) | - |
+| [RoomRatePlanResourceBinding](type-aliases/RoomRatePlanResourceBinding.md) | - |
+| [CreateRoomRatePlanResourceBinding](type-aliases/CreateRoomRatePlanResourceBinding.md) | - |
+| [RoomRatePlanResourceBindingInput](type-aliases/RoomRatePlanResourceBindingInput.md) | - |
+| [RoomRatePlanChannelMapping](type-aliases/RoomRatePlanChannelMapping.md) | - |
+| [RoomRatePlan](type-aliases/RoomRatePlan.md) | - |
+| [CreateRoomRatePlan](type-aliases/CreateRoomRatePlan.md) | - |
+| [UpdateRoomRatePlan](type-aliases/UpdateRoomRatePlan.md) | - |
 | [DynamicFieldValue](type-aliases/DynamicFieldValue.md) | Schema for dynamic field value types. Accepts any value type to support the various DynamicFieldType values (text, number, boolean, date, select options, etc.) |
 | [AppointmentAdditionalInfo](type-aliases/AppointmentAdditionalInfo.md) | Appointment Additional Info schema. Stores dynamic field values captured during appointment booking. |
 | [CreateAppointmentAdditionalInfo](type-aliases/CreateAppointmentAdditionalInfo.md) | Schema for creating appointment additional info. Omits auto-generated fields. |
@@ -537,11 +588,33 @@ Central export point for business management schemas.
 | [CreateRentalReservationSchema](variables/CreateRentalReservationSchema.md) | Schema for creating a new rental reservation. Omits auto-generated and server-managed fields (creation origin, payment status, amount paid) and requires a pricing snapshot. |
 | [UpdateRentalReservationSchema](variables/UpdateRentalReservationSchema.md) | Schema for updating an existing rental reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. |
 | [RentalReAssignmentSchema](variables/RentalReAssignmentSchema.md) | Schema for reassigning a rental reservation to a different rental instance. |
+| [RoomReservationGroupSchema](variables/RoomReservationGroupSchema.md) | - |
+| [CreateRoomReservationGroupSchema](variables/CreateRoomReservationGroupSchema.md) | - |
+| [UpdateRoomReservationGroupSchema](variables/UpdateRoomReservationGroupSchema.md) | - |
+| [RoomReservationGroupMemberSchema](variables/RoomReservationGroupMemberSchema.md) | - |
+| [CreateRoomReservationGroupMemberSchema](variables/CreateRoomReservationGroupMemberSchema.md) | - |
+| [ReplaceRoomReservationGroupMembersSchema](variables/ReplaceRoomReservationGroupMembersSchema.md) | - |
+| [RoomReservationOccupantSchema](variables/RoomReservationOccupantSchema.md) | - |
+| [CreateRoomReservationOccupantSchema](variables/CreateRoomReservationOccupantSchema.md) | - |
+| [RoomReservationOccupantInputSchema](variables/RoomReservationOccupantInputSchema.md) | - |
+| [ReplaceRoomReservationOccupantsSchema](variables/ReplaceRoomReservationOccupantsSchema.md) | - |
 | [RoomRatePerNightSchema](variables/RoomRatePerNightSchema.md) | Room rate per night schema. Captures the nightly rate snapshot for a room reservation. |
 | [RoomReservationSchema](variables/RoomReservationSchema.md) | Room reservation schema. Represents a lodging reservation with check-in/check-out dates and nightly pricing. |
 | [CreateRoomReservationSchema](variables/CreateRoomReservationSchema.md) | Schema for creating a new room reservation. Omits auto-generated and server-managed fields (creation origin, payment status, amount paid). |
 | [UpdateRoomReservationSchema](variables/UpdateRoomReservationSchema.md) | Schema for updating an existing room reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. |
 | [RoomReAssignmentSchema](variables/RoomReAssignmentSchema.md) | Schema for reassigning a room reservation to a different room instance. |
+| [TableStatusSchema](variables/TableStatusSchema.md) | - |
+| [SeatWalkInSchema](variables/SeatWalkInSchema.md) | - |
+| [SeatPartySchema](variables/SeatPartySchema.md) | - |
+| [SeatPartyRequestSchema](variables/SeatPartyRequestSchema.md) | - |
+| [SeatedTabSchema](variables/SeatedTabSchema.md) | - |
+| [SeatPartyResultSchema](variables/SeatPartyResultSchema.md) | - |
+| [JoinWaitlistRequestSchema](variables/JoinWaitlistRequestSchema.md) | - |
+| [TableOutOfServiceRequestSchema](variables/TableOutOfServiceRequestSchema.md) | - |
+| [RestoreTableResultSchema](variables/RestoreTableResultSchema.md) | - |
+| [FloorTableViewSchema](variables/FloorTableViewSchema.md) | - |
+| [FloorSectionViewSchema](variables/FloorSectionViewSchema.md) | - |
+| [FloorViewSchema](variables/FloorViewSchema.md) | - |
 | [point2DSchema](variables/point2DSchema.md) | Two-dimensional point schema. Uses the same coordinate system as table placement x/y values. |
 | [SectionGeometrySchema](variables/SectionGeometrySchema.md) | Section geometry schema. Supports automatic, rectangular, and polygon-based section boundaries. |
 | [TablePlacementSchema](variables/TablePlacementSchema.md) | Table placement schema. Represents a physical table's position and seating constraints within a floor plan section. |
@@ -604,6 +677,32 @@ Central export point for business management schemas.
 | [ResourceSchema](variables/ResourceSchema.md) | Resource schema. Defines a reservable resource category such as a table type, room type, or rental item type. |
 | [CreateResourceSchema](variables/CreateResourceSchema.md) | Schema for creating a new reservation resource. |
 | [UpdateResourceSchema](variables/UpdateResourceSchema.md) | Schema for updating an existing reservation resource. All fields optional except id. Physical instances are managed through the resource instance schemas, so instances are neither created nor relinked by a resource update. The supplied capacity, pricing, and deposit fields are checked against each other and the supplied resource type. |
+| [ResourceCatalogBootstrapReferenceKeySchema](variables/ResourceCatalogBootstrapReferenceKeySchema.md) | - |
+| [ResourceCatalogBootstrapCategorySchema](variables/ResourceCatalogBootstrapCategorySchema.md) | - |
+| [ResourceCatalogBootstrapProposalSchema](variables/ResourceCatalogBootstrapProposalSchema.md) | - |
+| [CreateResourceCatalogBootstrapPlanSchema](variables/CreateResourceCatalogBootstrapPlanSchema.md) | - |
+| [ResourceCatalogBootstrapResultSchema](variables/ResourceCatalogBootstrapResultSchema.md) | - |
+| [RoomInventoryCalendarSchema](variables/RoomInventoryCalendarSchema.md) | - |
+| [CreateRoomInventoryCalendarSchema](variables/CreateRoomInventoryCalendarSchema.md) | - |
+| [UpdateRoomInventoryCalendarSchema](variables/UpdateRoomInventoryCalendarSchema.md) | - |
+| [ReplaceRoomInventoryCalendarSchema](variables/ReplaceRoomInventoryCalendarSchema.md) | - |
+| [RoomRateStayDateSchema](variables/RoomRateStayDateSchema.md) | - |
+| [RoomOccupancyRateSchema](variables/RoomOccupancyRateSchema.md) | - |
+| [RoomRateRestrictionsSchema](variables/RoomRateRestrictionsSchema.md) | - |
+| [RoomRateCalendarSchema](variables/RoomRateCalendarSchema.md) | - |
+| [CreateRoomRateCalendarSchema](variables/CreateRoomRateCalendarSchema.md) | - |
+| [UpdateRoomRateCalendarSchema](variables/UpdateRoomRateCalendarSchema.md) | - |
+| [RoomRateCalendarWindowSchema](variables/RoomRateCalendarWindowSchema.md) | - |
+| [ReplaceRoomRateCalendarSchema](variables/ReplaceRoomRateCalendarSchema.md) | - |
+| [RoomRatePlanResourceBindingSchema](variables/RoomRatePlanResourceBindingSchema.md) | - |
+| [CreateRoomRatePlanResourceBindingSchema](variables/CreateRoomRatePlanResourceBindingSchema.md) | - |
+| [RoomRatePlanResourceBindingInputSchema](variables/RoomRatePlanResourceBindingInputSchema.md) | - |
+| [ReplaceRoomRatePlanResourcesSchema](variables/ReplaceRoomRatePlanResourcesSchema.md) | - |
+| [RoomRateCurrencySchema](variables/RoomRateCurrencySchema.md) | - |
+| [RoomRatePlanChannelMappingSchema](variables/RoomRatePlanChannelMappingSchema.md) | - |
+| [RoomRatePlanSchema](variables/RoomRatePlanSchema.md) | - |
+| [CreateRoomRatePlanSchema](variables/CreateRoomRatePlanSchema.md) | - |
+| [UpdateRoomRatePlanSchema](variables/UpdateRoomRatePlanSchema.md) | - |
 | [DynamicFieldValueSchema](variables/DynamicFieldValueSchema.md) | Schema for dynamic field value types. Accepts any value type to support the various DynamicFieldType values (text, number, boolean, date, select options, etc.) |
 | [AppointmentAdditionalInfoSchema](variables/AppointmentAdditionalInfoSchema.md) | Appointment Additional Info schema. Stores dynamic field values captured during appointment booking. |
 | [CreateAppointmentAdditionalInfoSchema](variables/CreateAppointmentAdditionalInfoSchema.md) | Schema for creating appointment additional info. Omits auto-generated fields. |

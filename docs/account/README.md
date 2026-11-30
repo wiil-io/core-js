@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../README.md)
 
 ***
 

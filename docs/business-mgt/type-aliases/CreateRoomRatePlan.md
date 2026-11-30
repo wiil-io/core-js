@@ -1,0 +1,52 @@
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+
+***
+
+[Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [business-mgt](../README.md) / CreateRoomRatePlan
+
+# Type Alias: CreateRoomRatePlan
+
+```ts
+type CreateRoomRatePlan = {
+  locationId?: string | null;
+  code: string;
+  name: string;
+  description?: string | null;
+  currency: string;
+  mealPlan?:   | ROOM_ONLY
+     | BREAKFAST_INCLUDED
+     | HALF_BOARD
+     | FULL_BOARD
+     | ALL_INCLUSIVE
+     | OTHER
+     | null;
+  cancellationPolicyId?: string | null;
+  depositPolicyId?: string | null;
+  isRefundable?: boolean | null;
+  status?:   | ACTIVE
+     | INACTIVE;
+  channelMappings?: {
+     externalRatePlanId: string;
+     businessIntegrationConfigurationId: string;
+     businessIntegrationProvider: BusinessIntegrationProvider;
+  }[];
+};
+```
+
+Defined in: src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:59
+
+## Type Declaration
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| <a id="locationid"></a> `locationId?` | `string` \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:30 |
+| <a id="code"></a> `code` | `string` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:31 |
+| <a id="name"></a> `name` | `string` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:32 |
+| <a id="description"></a> `description?` | `string` \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:33 |
+| <a id="currency"></a> `currency` | `string` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:34 |
+| <a id="mealplan"></a> `mealPlan?` | \| [`ROOM_ONLY`](../enumerations/RoomMealPlan.md#room_only) \| [`BREAKFAST_INCLUDED`](../enumerations/RoomMealPlan.md#breakfast_included) \| [`HALF_BOARD`](../enumerations/RoomMealPlan.md#half_board) \| [`FULL_BOARD`](../enumerations/RoomMealPlan.md#full_board) \| [`ALL_INCLUSIVE`](../enumerations/RoomMealPlan.md#all_inclusive) \| [`OTHER`](../enumerations/RoomMealPlan.md#other) \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:35 |
+| <a id="cancellationpolicyid"></a> `cancellationPolicyId?` | `string` \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:36 |
+| <a id="depositpolicyid"></a> `depositPolicyId?` | `string` \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:37 |
+| <a id="isrefundable"></a> `isRefundable?` | `boolean` \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:38 |
+| <a id="status"></a> `status?` | \| [`ACTIVE`](../enumerations/RoomRatePlanStatus.md#active) \| [`INACTIVE`](../enumerations/RoomRatePlanStatus.md#inactive) | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:39 |
+| <a id="channelmappings"></a> `channelMappings?` | \{ `externalRatePlanId`: `string`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] | src/core/business-mgt/reservation-mgt/room-rates/room-rate-plan.schema.ts:40 |

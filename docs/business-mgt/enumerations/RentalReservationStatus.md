@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: RentalReservationStatus
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:26](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L26)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:26](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L26)
 
 Rental reservation lifecycle status.
 
@@ -14,9 +14,9 @@ Rental reservation lifecycle status.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="upcoming"></a> `UPCOMING` | `"upcoming"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:27](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L27) |
-| <a id="pickup_soon"></a> `PICKUP_SOON` | `"pickup_soon"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:28](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L28) |
-| <a id="out"></a> `OUT` | `"out"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:29](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L29) |
-| <a id="returned"></a> `RETURNED` | `"returned"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:30](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L30) |
-| <a id="overdue"></a> `OVERDUE` | `"overdue"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:31](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L31) |
-| <a id="cancelled"></a> `CANCELLED` | `"cancelled"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:32](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L32) |
+| <a id="upcoming"></a> `UPCOMING` | `"upcoming"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:27](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L27) |
+| <a id="pickup_soon"></a> `PICKUP_SOON` | `"pickup_soon"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:28](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L28) |
+| <a id="out"></a> `OUT` | `"out"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:29](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L29) |
+| <a id="returned"></a> `RETURNED` | `"returned"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:30](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L30) |
+| <a id="overdue"></a> `OVERDUE` | `"overdue"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:31](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L31) |
+| <a id="cancelled"></a> `CANCELLED` | `"cancelled"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:32](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L32) |

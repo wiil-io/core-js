@@ -1,0 +1,66 @@
+import z from "zod";
+/**
+ * @fileoverview Service check-in schema definitions.
+ * @module business-mgt/service-check-in
+ *
+ * Class and service check-in: an attendee's arrival at a booked class or appointment,
+ * recorded on the appointment. A service configures when and how its bookings accept check-in.
+ */
+/**
+ * How an attendee was checked in.
+ * @enum {string}
+ */
+export declare enum ServiceAppointmentCheckInMethod {
+    /** Staff checked the attendee in, for example from the class roster */
+    STAFF = "staff",
+    /** The member's QR access pass was scanned at the class */
+    QR_PASS = "qr_pass",
+    /** The attendee, or their guardian, found their name on the location's check-in kiosk */
+    KIOSK = "kiosk",
+    /** The member checked in from the customer portal, at the location */
+    SELF_PORTAL = "self_portal",
+    /** Attendance recorded by the appointment's linked external provider */
+    EXTERNAL = "external"
+}
+/**
+ * Whether a class admits attendees who did not book first. With `open`, checking in to an
+ * occurrence the attendee has no booking for creates the booking and checks it in.
+ * @enum {string}
+ */
+export declare enum ServiceCheckInAttendance {
+    /** A booking must exist before check-in; without one the check-in is refused */
+    BOOKING_REQUIRED = "booking_required",
+    /** Checking in creates the booking when there is none */
+    OPEN = "open"
+}
+/**
+ * An appointment's check-in; null until the attendee has checked in. Set by the platform
+ * through check-in only; read-only.
+ * @typedef {Object} ServiceAppointmentCheckIn
+ * @property {number} checkedInAt - When the attendee checked in (Unix milliseconds)
+ * @property {string} checkedInBy - Staff user account, or the member's actor for a pass scan
+ * @property {ServiceAppointmentCheckInMethod} method - How the attendee was checked in
+ * @property {string|null} accessEventId - Membership access event of the scan that checked them in
+ */
+export declare const ServiceAppointmentCheckInSchema: z.ZodObject<{
+    checkedInAt: z.ZodNumber;
+    checkedInBy: z.ZodString;
+    method: z.ZodEnum<typeof ServiceAppointmentCheckInMethod>;
+    accessEventId: z.ZodNullable<z.ZodString>;
+}, z.core.$strip>;
+/**
+ * When and how a class or service accepts check-in. Absent settings use the defaults.
+ * @typedef {Object} ServiceCheckInSettings
+ * @property {boolean} requireConfirmedBooking - Refuse check-in on a booking that is still pending
+ * @property {number} opensMinutesBefore - Check-in opens this many minutes before the start (0-1440)
+ * @property {number} closesMinutesAfterEnd - Check-in closes this many minutes after the end (0-1440); 0 closes it when the class ends
+ * @property {ServiceCheckInAttendance} attendance - Whether attendees must book before checking in
+ */
+export declare const ServiceCheckInSettingsSchema: z.ZodObject<{
+    requireConfirmedBooking: z.ZodDefault<z.ZodBoolean>;
+    opensMinutesBefore: z.ZodDefault<z.ZodNumber>;
+    closesMinutesAfterEnd: z.ZodDefault<z.ZodNumber>;
+    attendance: z.ZodDefault<z.ZodEnum<typeof ServiceCheckInAttendance>>;
+}, z.core.$strip>;
+export type ServiceAppointmentCheckIn = z.infer<typeof ServiceAppointmentCheckInSchema>;
+export type ServiceCheckInSettings = z.infer<typeof ServiceCheckInSettingsSchema>;

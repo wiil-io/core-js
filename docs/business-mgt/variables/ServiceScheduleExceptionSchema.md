@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const ServiceScheduleExceptionSchema: ZodObject<ServiceScheduleException>;
 ```
 
-Defined in: src/core/business-mgt/service-management/service-scheduling.schema.ts:121
+Defined in: [src/core/business-mgt/service-management/service-scheduling.schema.ts:121](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L121)
 
 Date-specific cancellation or override of a recurring timetable entry.
 Omitting providerId or serviceProviderId inherits the entry's value.

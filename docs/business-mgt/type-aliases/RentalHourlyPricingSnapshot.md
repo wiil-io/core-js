@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
 
 ***
 
@@ -16,7 +16,7 @@ type RentalHourlyPricingSnapshot = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:331](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L331)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:331](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L331)
 
 Hourly rental pricing snapshot schema.
 Captures an hourly-priced rental calculation at booking time.
@@ -25,8 +25,8 @@ Captures an hourly-priced rental calculation at booking time.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="kind"></a> `kind` | `"hourly"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:51](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L51) |
-| <a id="durationminutes"></a> `durationMinutes` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:52](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L52) |
-| <a id="priceperhour"></a> `pricePerHour` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:53](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L53) |
-| <a id="quantityhours"></a> `quantityHours` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:54](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L54) |
-| <a id="rentalcharge"></a> `rentalCharge` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:55](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L55) |
+| <a id="kind"></a> `kind` | `"hourly"` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:51](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L51) |
+| <a id="durationminutes"></a> `durationMinutes` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:52](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L52) |
+| <a id="priceperhour"></a> `pricePerHour` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:53](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L53) |
+| <a id="quantityhours"></a> `quantityHours` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:54](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L54) |
+| <a id="rentalcharge"></a> `rentalCharge` | `number` | [src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts:55](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-rental.schema.ts#L55) |

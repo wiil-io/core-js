@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type KitchenTiming = {
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:315](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L315)
+Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:315](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/menu-management/menu.order.schema.ts#L315)
 
 Kitchen timing schema.
 Timing computed by the server for kitchen work at the time of a read; never persisted.
@@ -22,5 +22,5 @@ Timing computed by the server for kitchen work at the time of a read; never pers
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="dueat"></a> `dueAt` | `number` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:62](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L62) |
-| <a id="islate"></a> `isLate` | `boolean` | [src/core/business-mgt/menu-management/menu.order.schema.ts:63](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L63) |
+| <a id="dueat"></a> `dueAt` | `number` \| `null` | [src/core/business-mgt/menu-management/menu.order.schema.ts:62](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/menu-management/menu.order.schema.ts#L62) |
+| <a id="islate"></a> `isLate` | `boolean` | [src/core/business-mgt/menu-management/menu.order.schema.ts:63](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/menu-management/menu.order.schema.ts#L63) |

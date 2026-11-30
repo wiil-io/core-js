@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type EmailRecipient = {
 };
 ```
 
-Defined in: [src/core/conversation/outbound-email.schema.ts:53](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L53)
+Defined in: [src/core/conversation/outbound-email.schema.ts:53](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L53)
 
 Email recipient schema (embedded in EmailRequestSchema).
 
@@ -23,8 +23,8 @@ Strict: unknown keys are rejected.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="email"></a> `email` | `string` | [src/core/conversation/outbound-email.schema.ts:49](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L49) |
-| <a id="name"></a> `name?` | `string` | [src/core/conversation/outbound-email.schema.ts:50](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/conversation/outbound-email.schema.ts#L50) |
+| <a id="email"></a> `email` | `string` | [src/core/conversation/outbound-email.schema.ts:49](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L49) |
+| <a id="name"></a> `name?` | `string` | [src/core/conversation/outbound-email.schema.ts:50](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L50) |
 
 ## See
 

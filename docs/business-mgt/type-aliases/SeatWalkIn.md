@@ -1,0 +1,25 @@
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+
+***
+
+[Wiil Platform JavaScript Data Model Definitions - API Reference](../../README.md) / [business-mgt](../README.md) / SeatWalkIn
+
+# Type Alias: SeatWalkIn
+
+```ts
+type SeatWalkIn = {
+  partySize: number;
+  partyName?: string | null;
+  customerId?: string | null;
+};
+```
+
+Defined in: src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:132
+
+## Type Declaration
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| <a id="partysize"></a> `partySize` | `number` | src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:18 |
+| <a id="partyname"></a> `partyName?` | `string` \| `null` | src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:19 |
+| <a id="customerid"></a> `customerId?` | `string` \| `null` | src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:20 |

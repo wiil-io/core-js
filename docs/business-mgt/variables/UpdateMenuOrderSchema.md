@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const UpdateMenuOrderSchema: ZodObject<UpdateMenuOrder>;
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:272](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/business-mgt/menu-management/menu.order.schema.ts#L272)
+Defined in: [src/core/business-mgt/menu-management/menu.order.schema.ts:272](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/menu-management/menu.order.schema.ts#L272)
 
 Schema for updating an existing menu order.
 All fields are optional except id; omitted fields are left unchanged.

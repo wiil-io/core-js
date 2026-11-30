@@ -35,6 +35,9 @@ The Reservation Management system models reservable inventory and bookings acros
 | [Floor Plans](./reservation-management/floor-plans.md) | Floor plans, sections, geometry, table placements, and floor plan definitions |
 | [Slot Queries](./reservation-management/slot-queries.md) | Table, room, and rental availability request/response schemas |
 | [Settings and Operations](./reservation-management/settings-and-operations.md) | Reservation settings, customer activity policies, and maintenance blocks |
+| [Room Rate Plans and Calendars](./reservation-management/room-rates.md) | Room rate plans, resource bindings, nightly rates, and inventory calendars |
+| [Room Reservation Groups](./reservation-management/room-reservation-groups.md) | Group related room reservations and manage group membership |
+| [Room Reservation Occupants](./reservation-management/room-reservation-occupants.md) | Name room occupants and query a customer's room stays |
 
 ---
 

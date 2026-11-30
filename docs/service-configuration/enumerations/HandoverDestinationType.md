@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: HandoverDestinationType
 
-Defined in: [src/core/service-configuration/call-transfer-config.schema.ts:18](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/call-transfer-config.schema.ts#L18)
+Defined in: [src/core/service-configuration/call-transfer-config.schema.ts:18](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/service-configuration/call-transfer-config.schema.ts#L18)
 
 Kind of handover destination a call transfer bridge resolves to.
 
@@ -14,6 +14,6 @@ Kind of handover destination a call transfer bridge resolves to.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="human_unit"></a> `HUMAN_UNIT` | `"HUMAN_UNIT"` | A team or unit of human operators | [src/core/service-configuration/call-transfer-config.schema.ts:20](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/call-transfer-config.schema.ts#L20) |
-| <a id="human_account"></a> `HUMAN_ACCOUNT` | `"HUMAN_ACCOUNT"` | A specific human user account | [src/core/service-configuration/call-transfer-config.schema.ts:22](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/call-transfer-config.schema.ts#L22) |
-| <a id="agent"></a> `AGENT` | `"AGENT"` | Another AI agent | [src/core/service-configuration/call-transfer-config.schema.ts:24](https://github.com/wiil-io/core-js/blob/59b796683089fd2297ca80ec02f08eed18f98966/src/core/service-configuration/call-transfer-config.schema.ts#L24) |
+| <a id="human_unit"></a> `HUMAN_UNIT` | `"HUMAN_UNIT"` | A team or unit of human operators | [src/core/service-configuration/call-transfer-config.schema.ts:20](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/service-configuration/call-transfer-config.schema.ts#L20) |
+| <a id="human_account"></a> `HUMAN_ACCOUNT` | `"HUMAN_ACCOUNT"` | A specific human user account | [src/core/service-configuration/call-transfer-config.schema.ts:22](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/service-configuration/call-transfer-config.schema.ts#L22) |
+| <a id="agent"></a> `AGENT` | `"AGENT"` | Another AI agent | [src/core/service-configuration/call-transfer-config.schema.ts:24](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/service-configuration/call-transfer-config.schema.ts#L24) |

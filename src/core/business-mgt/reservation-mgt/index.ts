@@ -12,3 +12,8 @@ export * from "./reservation-table-layout.schema";
 export * from "./reservation-section.schema";
 export * from "./reservation-floor-plan-definition.schema";
 export * from "./reservation-settings.schema";
+export * from "./reservation-room-group.schema";
+export * from "./reservation-room-occupant.schema";
+export * from "./reservation-seating.schema";
+export * from "./resource/resource-catalog-bootstrap.schema";
+export * from "./room-rates";

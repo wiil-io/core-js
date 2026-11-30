@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.88**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../README.md)
 
 ***
 
@@ -112,5 +112,4 @@ Central export point for all type definitions.
 | [DisplayOrderPositionModeSchema](variables/DisplayOrderPositionModeSchema.md) | Display order position mode enum. |
 | [DisplayOrderPositionIntentSchema](variables/DisplayOrderPositionIntentSchema.md) | Display order position intent schema. |
 | [CreateDisplayOrderPlacementSchema](variables/CreateDisplayOrderPlacementSchema.md) | Create display order placement schema for create-time positioning. |
-| [DynamicFieldTypes](variables/DynamicFieldTypes.md) | Array of all dynamic field types for Zod enum usage |
 | [AgentCapabilities](variables/AgentCapabilities.md) | - |
