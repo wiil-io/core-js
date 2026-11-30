@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -17,7 +17,7 @@ type RentalHourlyPricing = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:507](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L507)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:507](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L507)
 
 Hourly rental pricing schema.
 Prices a rental by the hour within a minimum, optional maximum, and booking increment.
@@ -26,9 +26,9 @@ Prices a rental by the hour within a minimum, optional maximum, and booking incr
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="kind"></a> `kind` | `"rentalHourly"` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:161](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L161) |
-| <a id="currency"></a> `currency?` | `string` \| `null` | `ResourcePricingCurrencySchema` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:162](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L162) |
-| <a id="priceperhour"></a> `pricePerHour` | `number` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:163](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L163) |
-| <a id="minimumdurationminutes"></a> `minimumDurationMinutes` | `number` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:164](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L164) |
-| <a id="maximumdurationminutes"></a> `maximumDurationMinutes?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:165](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L165) |
-| <a id="incrementminutes"></a> `incrementMinutes` | `number` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:166](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L166) |
+| <a id="kind"></a> `kind` | `"rentalHourly"` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:161](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L161) |
+| <a id="currency"></a> `currency?` | `string` \| `null` | `ResourcePricingCurrencySchema` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:162](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L162) |
+| <a id="priceperhour"></a> `pricePerHour` | `number` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:163](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L163) |
+| <a id="minimumdurationminutes"></a> `minimumDurationMinutes` | `number` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:164](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L164) |
+| <a id="maximumdurationminutes"></a> `maximumDurationMinutes?` | `number` \| `null` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:165](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L165) |
+| <a id="incrementminutes"></a> `incrementMinutes` | `number` | - | [src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts:166](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource.schema.ts#L166) |

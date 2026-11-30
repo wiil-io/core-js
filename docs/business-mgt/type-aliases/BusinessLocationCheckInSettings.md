@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type BusinessLocationCheckInSettings = {
 };
 ```
 
-Defined in: [src/core/business-mgt/business-location.schema.ts:441](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/business-location.schema.ts#L441)
+Defined in: [src/core/business-mgt/business-location.schema.ts:441](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/business-location.schema.ts#L441)
 
 Class check-in settings for a location.
 Self check-in from the customer portal is accepted only from a device within
@@ -24,5 +24,5 @@ coordinates never offers it.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="selfcheckinenabled"></a> `selfCheckInEnabled` | `boolean` | [src/core/business-mgt/business-location.schema.ts:184](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/business-location.schema.ts#L184) |
-| <a id="selfcheckinradiusmeters"></a> `selfCheckInRadiusMeters` | `number` | [src/core/business-mgt/business-location.schema.ts:186](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/business-location.schema.ts#L186) |
+| <a id="selfcheckinenabled"></a> `selfCheckInEnabled` | `boolean` | [src/core/business-mgt/business-location.schema.ts:184](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/business-location.schema.ts#L184) |
+| <a id="selfcheckinradiusmeters"></a> `selfCheckInRadiusMeters` | `number` | [src/core/business-mgt/business-location.schema.ts:186](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/business-location.schema.ts#L186) |

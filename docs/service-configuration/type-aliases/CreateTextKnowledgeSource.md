@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -15,7 +15,7 @@ type CreateTextKnowledgeSource = {
 };
 ```
 
-Defined in: [src/core/service-configuration/knowledge.schema.ts:151](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L151)
+Defined in: [src/core/service-configuration/knowledge.schema.ts:151](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/knowledge.schema.ts#L151)
 
 Type definition for the create-text-knowledge-source payload.
 
@@ -23,7 +23,7 @@ Type definition for the create-text-knowledge-source payload.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="name"></a> `name?` | `string` \| `null` | - | [src/core/service-configuration/knowledge.schema.ts:142](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L142) |
-| <a id="content"></a> `content` | `string` | - | [src/core/service-configuration/knowledge.schema.ts:143](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L143) |
-| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> | - | [src/core/service-configuration/knowledge.schema.ts:144](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L144) |
-| <a id="merge_strategy"></a> `merge_strategy?` | `"merge"` \| `"overwrite"` | `KnowledgeMergeStrategySchema` | [src/core/service-configuration/knowledge.schema.ts:145](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/knowledge.schema.ts#L145) |
+| <a id="name"></a> `name?` | `string` \| `null` | - | [src/core/service-configuration/knowledge.schema.ts:142](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/knowledge.schema.ts#L142) |
+| <a id="content"></a> `content` | `string` | - | [src/core/service-configuration/knowledge.schema.ts:143](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/knowledge.schema.ts#L143) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> | - | [src/core/service-configuration/knowledge.schema.ts:144](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/knowledge.schema.ts#L144) |
+| <a id="merge_strategy"></a> `merge_strategy?` | `"merge"` \| `"overwrite"` | `KnowledgeMergeStrategySchema` | [src/core/service-configuration/knowledge.schema.ts:145](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/knowledge.schema.ts#L145) |

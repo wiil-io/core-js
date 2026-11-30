@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: ResourceInstanceStatus
 
-Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:20](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L20)
+Defined in: [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:20](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L20)
 
 Operational status of a physical resource instance.
 
@@ -14,9 +14,9 @@ Operational status of a physical resource instance.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="available"></a> `AVAILABLE` | `"available"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:21](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L21) |
-| <a id="reserved"></a> `RESERVED` | `"reserved"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:22](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L22) |
-| <a id="occupied"></a> `OCCUPIED` | `"occupied"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:23](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L23) |
-| <a id="maintenance"></a> `MAINTENANCE` | `"maintenance"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:24](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L24) |
-| <a id="cleaning"></a> `CLEANING` | `"cleaning"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:25](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L25) |
-| <a id="out_of_service"></a> `OUT_OF_SERVICE` | `"out_of_service"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:26](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L26) |
+| <a id="available"></a> `AVAILABLE` | `"available"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:21](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L21) |
+| <a id="reserved"></a> `RESERVED` | `"reserved"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:22](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L22) |
+| <a id="occupied"></a> `OCCUPIED` | `"occupied"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:23](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L23) |
+| <a id="maintenance"></a> `MAINTENANCE` | `"maintenance"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:24](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L24) |
+| <a id="cleaning"></a> `CLEANING` | `"cleaning"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:25](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L25) |
+| <a id="out_of_service"></a> `OUT_OF_SERVICE` | `"out_of_service"` | [src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts:26](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/resource/reservation-resource-instance.schema.ts#L26) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: DiscountRuleFilters
 
-Defined in: [src/core/business-mgt/discount-rule.schema.ts:147](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L147)
+Defined in: [src/core/business-mgt/discount-rule.schema.ts:147](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L147)
 
 Discount rule filter options.
  DiscountRuleFilters
@@ -15,11 +15,11 @@ Discount rule filter options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="search"></a> `search?` | `string` | Text search across discount name and code | [src/core/business-mgt/discount-rule.schema.ts:149](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L149) |
-| <a id="locationid"></a> `locationId?` | `string` | Filter by business location ID | [src/core/business-mgt/discount-rule.schema.ts:151](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L151) |
-| <a id="code"></a> `code?` | `string` | Filter by discount code | [src/core/business-mgt/discount-rule.schema.ts:153](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L153) |
-| <a id="scope"></a> `scope?` | [`DiscountScope`](../../type-definitions/enumerations/DiscountScope.md) | Filter by discount scope | [src/core/business-mgt/discount-rule.schema.ts:155](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L155) |
-| <a id="type"></a> `type?` | [`DiscountType`](../../type-definitions/enumerations/DiscountType.md) | Filter by discount type | [src/core/business-mgt/discount-rule.schema.ts:157](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L157) |
-| <a id="catalogscope"></a> `catalogScope?` | [`DiscountCatalogScope`](../../type-definitions/enumerations/DiscountCatalogScope.md) | Filter by catalog scope | [src/core/business-mgt/discount-rule.schema.ts:159](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L159) |
-| <a id="isstackable"></a> `isStackable?` | `boolean` | Filter by stackable status | [src/core/business-mgt/discount-rule.schema.ts:161](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L161) |
-| <a id="isactive"></a> `isActive?` | `boolean` | Filter by active status | [src/core/business-mgt/discount-rule.schema.ts:163](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/discount-rule.schema.ts#L163) |
+| <a id="search"></a> `search?` | `string` | Text search across discount name and code | [src/core/business-mgt/discount-rule.schema.ts:149](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L149) |
+| <a id="locationid"></a> `locationId?` | `string` | Filter by business location ID | [src/core/business-mgt/discount-rule.schema.ts:151](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L151) |
+| <a id="code"></a> `code?` | `string` | Filter by discount code | [src/core/business-mgt/discount-rule.schema.ts:153](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L153) |
+| <a id="scope"></a> `scope?` | [`DiscountScope`](../../type-definitions/enumerations/DiscountScope.md) | Filter by discount scope | [src/core/business-mgt/discount-rule.schema.ts:155](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L155) |
+| <a id="type"></a> `type?` | [`DiscountType`](../../type-definitions/enumerations/DiscountType.md) | Filter by discount type | [src/core/business-mgt/discount-rule.schema.ts:157](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L157) |
+| <a id="catalogscope"></a> `catalogScope?` | [`DiscountCatalogScope`](../../type-definitions/enumerations/DiscountCatalogScope.md) | Filter by catalog scope | [src/core/business-mgt/discount-rule.schema.ts:159](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L159) |
+| <a id="isstackable"></a> `isStackable?` | `boolean` | Filter by stackable status | [src/core/business-mgt/discount-rule.schema.ts:161](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L161) |
+| <a id="isactive"></a> `isActive?` | `boolean` | Filter by active status | [src/core/business-mgt/discount-rule.schema.ts:163](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/discount-rule.schema.ts#L163) |

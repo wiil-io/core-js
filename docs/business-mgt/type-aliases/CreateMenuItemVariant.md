@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -26,7 +26,7 @@ type CreateMenuItemVariant = {
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:110](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L110)
+Defined in: [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:110](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L110)
 
 Schema for creating a new menu item variant.
 Omits auto-generated and read-only fields.
@@ -35,12 +35,12 @@ Omits auto-generated and read-only fields.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="menuitemid"></a> `menuItemId` | `string` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:58](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L58) |
-| <a id="variantchannelmappings"></a> `variantChannelMappings?` | \| \{ `externalVariantId`: `string`; `externalMenuItemId?`: `string` \| `null`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:60](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L60) |
-| <a id="name"></a> `name` | `string` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:62](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L62) |
-| <a id="description"></a> `description?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:63](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L63) |
-| <a id="price"></a> `price` | `number` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:64](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L64) |
-| <a id="isavailable"></a> `isAvailable?` | `boolean` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:66](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L66) |
-| <a id="isactive"></a> `isActive?` | `boolean` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:67](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L67) |
-| <a id="isdefault"></a> `isDefault?` | `boolean` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:68](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L68) |
-| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:75](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L75) |
+| <a id="menuitemid"></a> `menuItemId` | `string` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:58](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L58) |
+| <a id="variantchannelmappings"></a> `variantChannelMappings?` | \| \{ `externalVariantId`: `string`; `externalMenuItemId?`: `string` \| `null`; `businessIntegrationConfigurationId`: `string`; `businessIntegrationProvider`: [`BusinessIntegrationProvider`](../../type-definitions/enumerations/BusinessIntegrationProvider.md); \}[] \| `null` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:60](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L60) |
+| <a id="name"></a> `name` | `string` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:62](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L62) |
+| <a id="description"></a> `description?` | `string` \| `null` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:63](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L63) |
+| <a id="price"></a> `price` | `number` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:64](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L64) |
+| <a id="isavailable"></a> `isAvailable?` | `boolean` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:66](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L66) |
+| <a id="isactive"></a> `isActive?` | `boolean` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:67](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L67) |
+| <a id="isdefault"></a> `isDefault?` | `boolean` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:68](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L68) |
+| <a id="metadata"></a> `metadata?` | `Record`\<`string`, `any`\> \| `null` | [src/core/business-mgt/menu-management/menu-item-variant.schema.ts:75](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-item-variant.schema.ts#L75) |

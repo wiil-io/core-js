@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const BusinessMenuItemSchema: ZodObject<BusinessMenuItem>;
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu-config.schema.ts:113](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/menu-config.schema.ts#L113)
+Defined in: [src/core/business-mgt/menu-management/menu-config.schema.ts:113](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/menu-config.schema.ts#L113)
 
 Business menu item schema.
 Individual menu items available for ordering. Prices are set on the item's variants.

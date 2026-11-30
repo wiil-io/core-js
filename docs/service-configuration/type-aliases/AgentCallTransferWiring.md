@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type AgentCallTransferWiring = {
 };
 ```
 
-Defined in: [src/core/service-configuration/call-transfer-config.schema.ts:55](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/call-transfer-config.schema.ts#L55)
+Defined in: [src/core/service-configuration/call-transfer-config.schema.ts:55](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/call-transfer-config.schema.ts#L55)
 
 Type definition for an agent call transfer wiring entry.
 
@@ -21,5 +21,5 @@ Type definition for an agent call transfer wiring entry.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="bridgeid"></a> `bridgeId` | `string` | [src/core/service-configuration/call-transfer-config.schema.ts:48](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/call-transfer-config.schema.ts#L48) |
-| <a id="destinationtype"></a> `destinationType` | [`HandoverDestinationType`](../enumerations/HandoverDestinationType.md) | [src/core/service-configuration/call-transfer-config.schema.ts:49](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/call-transfer-config.schema.ts#L49) |
+| <a id="bridgeid"></a> `bridgeId` | `string` | [src/core/service-configuration/call-transfer-config.schema.ts:48](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/call-transfer-config.schema.ts#L48) |
+| <a id="destinationtype"></a> `destinationType` | [`HandoverDestinationType`](../enumerations/HandoverDestinationType.md) | [src/core/service-configuration/call-transfer-config.schema.ts:49](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/call-transfer-config.schema.ts#L49) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -19,7 +19,7 @@ type AppliedModifier = {
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:398](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L398)
+Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:398](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L398)
 
 Applied modifier schema.
 Modifier selected on an order item.
@@ -28,11 +28,11 @@ Modifier selected on an order item.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="modifiergroupid"></a> `modifierGroupId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:234](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L234) |
-| <a id="modifieroptionid"></a> `modifierOptionId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:235](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L235) |
-| <a id="externalmodifiergroupid"></a> `externalModifierGroupId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:236](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L236) |
-| <a id="externalmodifieroptionid"></a> `externalModifierOptionId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:237](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L237) |
-| <a id="groupname"></a> `groupName` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:238](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L238) |
-| <a id="optionname"></a> `optionName` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:239](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L239) |
-| <a id="quantity"></a> `quantity` | `number` | [src/core/business-mgt/menu-management/modifier.schema.ts:240](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L240) |
-| <a id="pricedelta"></a> `priceDelta` | `number` | [src/core/business-mgt/menu-management/modifier.schema.ts:241](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/menu-management/modifier.schema.ts#L241) |
+| <a id="modifiergroupid"></a> `modifierGroupId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:234](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L234) |
+| <a id="modifieroptionid"></a> `modifierOptionId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:235](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L235) |
+| <a id="externalmodifiergroupid"></a> `externalModifierGroupId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:236](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L236) |
+| <a id="externalmodifieroptionid"></a> `externalModifierOptionId?` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:237](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L237) |
+| <a id="groupname"></a> `groupName` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:238](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L238) |
+| <a id="optionname"></a> `optionName` | `string` | [src/core/business-mgt/menu-management/modifier.schema.ts:239](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L239) |
+| <a id="quantity"></a> `quantity` | `number` | [src/core/business-mgt/menu-management/modifier.schema.ts:240](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L240) |
+| <a id="pricedelta"></a> `priceDelta` | `number` | [src/core/business-mgt/menu-management/modifier.schema.ts:241](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/menu-management/modifier.schema.ts#L241) |

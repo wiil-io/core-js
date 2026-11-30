@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateProjectSchema: ZodObject<CreateProject>;
 ```
 
-Defined in: [src/core/account/project.schema.ts:76](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/account/project.schema.ts#L76)
+Defined in: [src/core/account/project.schema.ts:76](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/account/project.schema.ts#L76)
 
 Zod schema for creating a new project.
 

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -20,7 +20,7 @@ type RecurringServiceScheduleEntry = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/service-scheduling.schema.ts:233](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L233)
+Defined in: [src/core/business-mgt/service-management/service-scheduling.schema.ts:233](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L233)
 
 Recurring timetable entry.
 
@@ -28,12 +28,12 @@ Recurring timetable entry.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="providerid"></a> `providerId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:29](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L29) |
-| <a id="serviceproviderid"></a> `serviceProviderId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:30](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L30) |
-| <a id="id"></a> `id` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:35](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L35) |
-| <a id="starttime"></a> `startTime` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:36](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L36) |
-| <a id="durationminutes"></a> `durationMinutes?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:37](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L37) |
-| <a id="capacity"></a> `capacity?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:39](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L39) |
-| <a id="daysofweek"></a> `daysOfWeek` | `number`[] | [src/core/business-mgt/service-management/service-scheduling.schema.ts:75](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L75) |
-| <a id="effectivefrom"></a> `effectiveFrom?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:78](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L78) |
-| <a id="effectiveuntil"></a> `effectiveUntil?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:79](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-scheduling.schema.ts#L79) |
+| <a id="providerid"></a> `providerId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:29](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L29) |
+| <a id="serviceproviderid"></a> `serviceProviderId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:30](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L30) |
+| <a id="id"></a> `id` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:35](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L35) |
+| <a id="starttime"></a> `startTime` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:36](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L36) |
+| <a id="durationminutes"></a> `durationMinutes?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:37](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L37) |
+| <a id="capacity"></a> `capacity?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:39](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L39) |
+| <a id="daysofweek"></a> `daysOfWeek` | `number`[] | [src/core/business-mgt/service-management/service-scheduling.schema.ts:75](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L75) |
+| <a id="effectivefrom"></a> `effectiveFrom?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:78](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L78) |
+| <a id="effectiveuntil"></a> `effectiveUntil?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:79](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-scheduling.schema.ts#L79) |

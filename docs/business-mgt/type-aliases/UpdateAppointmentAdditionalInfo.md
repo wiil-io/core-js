@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -16,7 +16,7 @@ type UpdateAppointmentAdditionalInfo = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:91](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L91)
+Defined in: [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:91](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L91)
 
 Schema for updating appointment additional info.
 All fields optional except id (required).
@@ -25,8 +25,8 @@ All fields optional except id (required).
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="businessserviceid"></a> `businessServiceId?` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:57](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L57) |
-| <a id="appointmentid"></a> `appointmentId?` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:58](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L58) |
-| <a id="customerid"></a> `customerId?` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:59](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L59) |
-| <a id="data"></a> `data?` | `Record`\<`string`, `any`\> | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:60](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L60) |
-| <a id="id"></a> `id` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:82](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L82) |
+| <a id="businessserviceid"></a> `businessServiceId?` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:57](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L57) |
+| <a id="appointmentid"></a> `appointmentId?` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:58](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L58) |
+| <a id="customerid"></a> `customerId?` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:59](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L59) |
+| <a id="data"></a> `data?` | `Record`\<`string`, `any`\> | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:60](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L60) |
+| <a id="id"></a> `id` | `string` | [src/core/business-mgt/service-management/appointment-additional-info.schema.ts:82](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/appointment-additional-info.schema.ts#L82) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -15,7 +15,7 @@ type TableReAssignment = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:121](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L121)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:121](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L121)
 
 Schema for reassigning a table reservation to a different table instance.
 
@@ -23,7 +23,7 @@ Schema for reassigning a table reservation to a different table instance.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="reservationid"></a> `reservationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:108](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L108) |
-| <a id="totableinstanceid"></a> `toTableInstanceId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:109](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L109) |
-| <a id="fromtableinstanceid"></a> `fromTableInstanceId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:110](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L110) |
-| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:111](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L111) |
+| <a id="reservationid"></a> `reservationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:108](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L108) |
+| <a id="totableinstanceid"></a> `toTableInstanceId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:109](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L109) |
+| <a id="fromtableinstanceid"></a> `fromTableInstanceId?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:110](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L110) |
+| <a id="reason"></a> `reason?` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-table.schema.ts:111](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/reservation-table.schema.ts#L111) |

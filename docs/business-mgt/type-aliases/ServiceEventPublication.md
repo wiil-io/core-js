@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -25,7 +25,7 @@ type ServiceEventPublication = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/service-location-config.schema.ts:131](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-location-config.schema.ts#L131)
+Defined in: [src/core/business-mgt/service-management/service-location-config.schema.ts:131](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-location-config.schema.ts#L131)
 
 One existing dated occurrence selected for customer-facing event discovery.
 
@@ -33,6 +33,6 @@ One existing dated occurrence selected for customer-facing event discovery.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="occurrencekey"></a> `occurrenceKey` | `string` | [src/core/business-mgt/service-management/service-location-config.schema.ts:31](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-location-config.schema.ts#L31) |
-| <a id="localdate"></a> `localDate` | `string` | [src/core/business-mgt/service-management/service-location-config.schema.ts:32](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-location-config.schema.ts#L32) |
-| <a id="venue"></a> `venue?` | \| \{ `name`: `string`; `address`: \{ `street`: `string`; `street2?`: `string` \| `null`; `city`: `string`; `state`: `string`; `country`: `string`; `postalCode?`: `string` \| `null`; \}; \} \| `null` | [src/core/business-mgt/service-management/service-location-config.schema.ts:33](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/service-management/service-location-config.schema.ts#L33) |
+| <a id="occurrencekey"></a> `occurrenceKey` | `string` | [src/core/business-mgt/service-management/service-location-config.schema.ts:31](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-location-config.schema.ts#L31) |
+| <a id="localdate"></a> `localDate` | `string` | [src/core/business-mgt/service-management/service-location-config.schema.ts:32](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-location-config.schema.ts#L32) |
+| <a id="venue"></a> `venue?` | \| \{ `name`: `string`; `address`: \{ `street`: `string`; `street2?`: `string` \| `null`; `city`: `string`; `state`: `string`; `country`: `string`; `postalCode?`: `string` \| `null`; \}; \} \| `null` | [src/core/business-mgt/service-management/service-location-config.schema.ts:33](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/service-management/service-location-config.schema.ts#L33) |

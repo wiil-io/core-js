@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -10,6 +10,6 @@
 const DeploymentConfigurationResultSchema: ZodObject<DeploymentConfigurationResult>;
 ```
 
-Defined in: [src/core/service-configuration/deployment-config.schema.ts:220](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/service-configuration/deployment-config.schema.ts#L220)
+Defined in: [src/core/service-configuration/deployment-config.schema.ts:220](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/deployment-config.schema.ts#L220)
 
 Zod schema for the deployment configuration API response (without populated relations).

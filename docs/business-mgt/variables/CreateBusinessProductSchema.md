@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const CreateBusinessProductSchema: ZodObject<CreateBusinessProduct>;
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:332](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/product-management/product-config.schema.ts#L332)
+Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:332](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/product-management/product-config.schema.ts#L332)
 
 Schema for creating a new business product together with its variants.
 Omits auto-generated fields, the resolved category, draft status, and analytics.

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -15,7 +15,7 @@ type MenuItemDaypart = {
 };
 ```
 
-Defined in: [src/core/business-mgt/order.schema.ts:253](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/order.schema.ts#L253)
+Defined in: [src/core/business-mgt/order.schema.ts:253](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/order.schema.ts#L253)
 
 Menu item daypart schema.
 Defines time-based availability windows for menu items.
@@ -24,7 +24,7 @@ Defines time-based availability windows for menu items.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="name"></a> `name` | `string` | [src/core/business-mgt/order.schema.ts:247](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/order.schema.ts#L247) |
-| <a id="starttime"></a> `startTime` | `string` | [src/core/business-mgt/order.schema.ts:248](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/order.schema.ts#L248) |
-| <a id="endtime"></a> `endTime` | `string` | [src/core/business-mgt/order.schema.ts:249](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/order.schema.ts#L249) |
-| <a id="daysofweek"></a> `daysOfWeek?` | `string`[] | [src/core/business-mgt/order.schema.ts:250](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/order.schema.ts#L250) |
+| <a id="name"></a> `name` | `string` | [src/core/business-mgt/order.schema.ts:247](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/order.schema.ts#L247) |
+| <a id="starttime"></a> `startTime` | `string` | [src/core/business-mgt/order.schema.ts:248](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/order.schema.ts#L248) |
+| <a id="endtime"></a> `endTime` | `string` | [src/core/business-mgt/order.schema.ts:249](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/order.schema.ts#L249) |
+| <a id="daysofweek"></a> `daysOfWeek?` | `string`[] | [src/core/business-mgt/order.schema.ts:250](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/order.schema.ts#L250) |

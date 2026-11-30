@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.91**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const MaintenanceBlockChannelMappingSchema: ZodObject<MaintenanceBlockChannelMapping>;
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-maintenance-block.schema.ts:24](https://github.com/wiil-io/core-js/blob/befbd9ea637b94940464b57512bc7820e5b0b96d/src/core/business-mgt/reservation-mgt/reservation-maintenance-block.schema.ts#L24)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-maintenance-block.schema.ts:24](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/reservation-maintenance-block.schema.ts#L24)
 
 Maintenance block channel mapping schema.
 Maps a maintenance block to its resource-block ID in a connected business integration.
