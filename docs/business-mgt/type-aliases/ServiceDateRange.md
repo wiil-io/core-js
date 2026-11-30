@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -14,7 +14,7 @@ type ServiceDateRange = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:167](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L167)
+Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:167](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L167)
 
 Service date range schema.
 Defines seasonal availability or blackout periods.
@@ -23,6 +23,6 @@ Defines seasonal availability or blackout periods.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="startdate"></a> `startDate` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:137](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L137) |
-| <a id="enddate"></a> `endDate` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:138](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L138) |
-| <a id="isexclusion"></a> `isExclusion` | `boolean` | [src/core/business-mgt/service-management/business-service-config.schema.ts:139](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L139) |
+| <a id="startdate"></a> `startDate` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:137](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L137) |
+| <a id="enddate"></a> `endDate` | `string` | [src/core/business-mgt/service-management/business-service-config.schema.ts:138](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L138) |
+| <a id="isexclusion"></a> `isExclusion` | `boolean` | [src/core/business-mgt/service-management/business-service-config.schema.ts:139](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L139) |

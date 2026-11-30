@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -18,16 +18,16 @@ type RoomRateRestrictions = {
 };
 ```
 
-Defined in: src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:72
+Defined in: [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:72](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L72)
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="minimumlengthofstay"></a> `minimumLengthOfStay` | `number` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:17 |
-| <a id="maximumlengthofstay"></a> `maximumLengthOfStay?` | `number` \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:18 |
-| <a id="minimumadvancebookingdays"></a> `minimumAdvanceBookingDays` | `number` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:19 |
-| <a id="maximumadvancebookingdays"></a> `maximumAdvanceBookingDays?` | `number` \| `null` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:20 |
-| <a id="closedtoarrival"></a> `closedToArrival` | `boolean` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:21 |
-| <a id="closedtodeparture"></a> `closedToDeparture` | `boolean` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:22 |
-| <a id="stopsell"></a> `stopSell` | `boolean` | src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:23 |
+| <a id="minimumlengthofstay"></a> `minimumLengthOfStay` | `number` | [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:17](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L17) |
+| <a id="maximumlengthofstay"></a> `maximumLengthOfStay?` | `number` \| `null` | [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:18](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L18) |
+| <a id="minimumadvancebookingdays"></a> `minimumAdvanceBookingDays` | `number` | [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:19](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L19) |
+| <a id="maximumadvancebookingdays"></a> `maximumAdvanceBookingDays?` | `number` \| `null` | [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:20](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L20) |
+| <a id="closedtoarrival"></a> `closedToArrival` | `boolean` | [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:21](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L21) |
+| <a id="closedtodeparture"></a> `closedToDeparture` | `boolean` | [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:22](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L22) |
+| <a id="stopsell"></a> `stopSell` | `boolean` | [src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts:23](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/room-rates/room-rate-calendar.schema.ts#L23) |

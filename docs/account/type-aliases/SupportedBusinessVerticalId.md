@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -10,4 +10,4 @@
 type SupportedBusinessVerticalId = typeof SUPPORTED_BUSINESS_VERTICALS[number];
 ```
 
-Defined in: [src/core/account/supported-business-verticals.ts:27](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/account/supported-business-verticals.ts#L27)
+Defined in: [src/core/account/supported-business-verticals.ts:27](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/account/supported-business-verticals.ts#L27)

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const ModifierOptionChannelMappingSchema: ZodObject<ModifierOptionChannelMapping>;
 ```
 
-Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:45](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/menu-management/modifier.schema.ts#L45)
+Defined in: [src/core/business-mgt/menu-management/modifier.schema.ts:45](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/menu-management/modifier.schema.ts#L45)
 
 Modifier option channel mapping schema.
 Maps a modifier option to its ID on an external platform integration.

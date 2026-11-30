@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const MenuSetSelectorSchema: ZodObject<MenuSetSelector>;
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu-set.schema.ts:96](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/menu-management/menu-set.schema.ts#L96)
+Defined in: [src/core/business-mgt/menu-management/menu-set.schema.ts:96](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/menu-management/menu-set.schema.ts#L96)
 
 Menu set selector schema.
 Defines dynamic rules for set membership.

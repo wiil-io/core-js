@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: BusinessSupportServices
 
-Defined in: [src/core/type-definitions/account-definitions.ts:70](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L70)
+Defined in: [src/core/type-definitions/account-definitions.ts:70](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L70)
 
 Business support services enumeration.
 
@@ -25,13 +25,13 @@ const enabledServices: BusinessSupportServices[] = [
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="appointment_management"></a> `APPOINTMENT_MANAGEMENT` | `"appointment_management"` | Appointment scheduling and management functionality | [src/core/type-definitions/account-definitions.ts:72](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L72) |
-| <a id="menu_order_management"></a> `MENU_ORDER_MANAGEMENT` | `"menu_order_management"` | Restaurant menu and food order management functionality | [src/core/type-definitions/account-definitions.ts:74](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L74) |
-| <a id="product_order_management"></a> `PRODUCT_ORDER_MANAGEMENT` | `"product_order_management"` | E-commerce product order management functionality | [src/core/type-definitions/account-definitions.ts:76](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L76) |
-| <a id="table_reservation_management"></a> `TABLE_RESERVATION_MANAGEMENT` | `"table_reservation_management"` | Table reservation management functionality | [src/core/type-definitions/account-definitions.ts:78](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L78) |
-| <a id="room_reservation_management"></a> `ROOM_RESERVATION_MANAGEMENT` | `"room_reservation_management"` | Room reservation management functionality | [src/core/type-definitions/account-definitions.ts:80](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L80) |
-| <a id="rental_reservation_management"></a> `RENTAL_RESERVATION_MANAGEMENT` | `"rental_reservation_management"` | Rental reservation management functionality | [src/core/type-definitions/account-definitions.ts:82](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L82) |
-| <a id="reservation_management"></a> `RESERVATION_MANAGEMENT` | `"reservation_management"` | Combined reservation management functionality; still carried by existing organizations | [src/core/type-definitions/account-definitions.ts:84](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L84) |
-| <a id="property_management"></a> `PROPERTY_MANAGEMENT` | `"property_management"` | Property listing and rental management functionality | [src/core/type-definitions/account-definitions.ts:86](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L86) |
-| <a id="membership_management"></a> `MEMBERSHIP_MANAGEMENT` | `"membership_management"` | Membership and subscription management functionality | [src/core/type-definitions/account-definitions.ts:88](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L88) |
-| <a id="none"></a> `NONE` | `"none"` | No business support services enabled | [src/core/type-definitions/account-definitions.ts:90](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/account-definitions.ts#L90) |
+| <a id="appointment_management"></a> `APPOINTMENT_MANAGEMENT` | `"appointment_management"` | Appointment scheduling and management functionality | [src/core/type-definitions/account-definitions.ts:72](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L72) |
+| <a id="menu_order_management"></a> `MENU_ORDER_MANAGEMENT` | `"menu_order_management"` | Restaurant menu and food order management functionality | [src/core/type-definitions/account-definitions.ts:74](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L74) |
+| <a id="product_order_management"></a> `PRODUCT_ORDER_MANAGEMENT` | `"product_order_management"` | E-commerce product order management functionality | [src/core/type-definitions/account-definitions.ts:76](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L76) |
+| <a id="table_reservation_management"></a> `TABLE_RESERVATION_MANAGEMENT` | `"table_reservation_management"` | Table reservation management functionality | [src/core/type-definitions/account-definitions.ts:78](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L78) |
+| <a id="room_reservation_management"></a> `ROOM_RESERVATION_MANAGEMENT` | `"room_reservation_management"` | Room reservation management functionality | [src/core/type-definitions/account-definitions.ts:80](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L80) |
+| <a id="rental_reservation_management"></a> `RENTAL_RESERVATION_MANAGEMENT` | `"rental_reservation_management"` | Rental reservation management functionality | [src/core/type-definitions/account-definitions.ts:82](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L82) |
+| <a id="reservation_management"></a> `RESERVATION_MANAGEMENT` | `"reservation_management"` | Combined reservation management functionality; still carried by existing organizations | [src/core/type-definitions/account-definitions.ts:84](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L84) |
+| <a id="property_management"></a> `PROPERTY_MANAGEMENT` | `"property_management"` | Property listing and rental management functionality | [src/core/type-definitions/account-definitions.ts:86](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L86) |
+| <a id="membership_management"></a> `MEMBERSHIP_MANAGEMENT` | `"membership_management"` | Membership and subscription management functionality | [src/core/type-definitions/account-definitions.ts:88](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L88) |
+| <a id="none"></a> `NONE` | `"none"` | No business support services enabled | [src/core/type-definitions/account-definitions.ts:90](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/account-definitions.ts#L90) |

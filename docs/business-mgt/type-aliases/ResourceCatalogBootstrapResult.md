@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -15,13 +15,13 @@ type ResourceCatalogBootstrapResult = {
 };
 ```
 
-Defined in: src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:118
+Defined in: [src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:118](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts#L118)
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="categoryids"></a> `categoryIds` | `string`[] | src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:100 |
-| <a id="resourceids"></a> `resourceIds` | `string`[] | src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:101 |
-| <a id="resourceinstanceids"></a> `resourceInstanceIds` | `string`[] | src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:102 |
-| <a id="floorplanids"></a> `floorPlanIds` | `string`[] | src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:103 |
+| <a id="categoryids"></a> `categoryIds` | `string`[] | [src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:100](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts#L100) |
+| <a id="resourceids"></a> `resourceIds` | `string`[] | [src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:101](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts#L101) |
+| <a id="resourceinstanceids"></a> `resourceInstanceIds` | `string`[] | [src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:102](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts#L102) |
+| <a id="floorplanids"></a> `floorPlanIds` | `string`[] | [src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts:103](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/resource/resource-catalog-bootstrap.schema.ts#L103) |

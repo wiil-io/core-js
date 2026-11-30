@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: CustomerLifecycleStage
 
-Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:44](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/customer-management/customer.schema.ts#L44)
+Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:44](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/customer-management/customer.schema.ts#L44)
 
 Whether a person is still a lead or already a customer.
 
@@ -14,5 +14,5 @@ Whether a person is still a lead or already a customer.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="lead"></a> `LEAD` | `"lead"` | [src/core/business-mgt/customer-management/customer.schema.ts:45](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/customer-management/customer.schema.ts#L45) |
-| <a id="customer"></a> `CUSTOMER` | `"customer"` | [src/core/business-mgt/customer-management/customer.schema.ts:46](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/customer-management/customer.schema.ts#L46) |
+| <a id="lead"></a> `LEAD` | `"lead"` | [src/core/business-mgt/customer-management/customer.schema.ts:45](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/customer-management/customer.schema.ts#L45) |
+| <a id="customer"></a> `CUSTOMER` | `"customer"` | [src/core/business-mgt/customer-management/customer.schema.ts:46](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/customer-management/customer.schema.ts#L46) |

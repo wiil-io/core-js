@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -16,7 +16,7 @@ type ServiceDurationSegments = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:369](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L369)
+Defined in: [src/core/business-mgt/service-management/business-service-config.schema.ts:369](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L369)
 
 Service duration segments schema.
 Breaks down service time into distinct phases.
@@ -25,8 +25,8 @@ Breaks down service time into distinct phases.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="prep"></a> `prep` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:117](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L117) |
-| <a id="active"></a> `active` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:118](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L118) |
-| <a id="processing"></a> `processing` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:119](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L119) |
-| <a id="finish"></a> `finish` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:120](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L120) |
-| <a id="turnover"></a> `turnover` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:121](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/business-service-config.schema.ts#L121) |
+| <a id="prep"></a> `prep` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:117](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L117) |
+| <a id="active"></a> `active` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:118](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L118) |
+| <a id="processing"></a> `processing` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:119](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L119) |
+| <a id="finish"></a> `finish` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:120](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L120) |
+| <a id="turnover"></a> `turnover` | `number` | [src/core/business-mgt/service-management/business-service-config.schema.ts:121](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/business-service-config.schema.ts#L121) |

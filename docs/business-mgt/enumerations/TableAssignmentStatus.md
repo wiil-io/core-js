@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: TableAssignmentStatus
 
-Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:28](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L28)
+Defined in: [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:28](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L28)
 
 Table assignment lifecycle status.
 
@@ -14,6 +14,6 @@ Table assignment lifecycle status.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="assigned"></a> `ASSIGNED` | `"assigned"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:29](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L29) |
-| <a id="reassigned"></a> `REASSIGNED` | `"reassigned"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:30](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L30) |
-| <a id="released"></a> `RELEASED` | `"released"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:31](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L31) |
+| <a id="assigned"></a> `ASSIGNED` | `"assigned"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:29](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L29) |
+| <a id="reassigned"></a> `REASSIGNED` | `"reassigned"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:30](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L30) |
+| <a id="released"></a> `RELEASED` | `"released"` | [src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts:31](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/assignment/reservation-table-assignment.schema.ts#L31) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -6,13 +6,13 @@
 
 # Enumeration: TaxScope
 
-Defined in: [src/core/type-definitions/business-definitions.ts:372](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/business-definitions.ts#L372)
+Defined in: [src/core/type-definitions/business-definitions.ts:372](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/business-definitions.ts#L372)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="order"></a> `ORDER` | `"ORDER"` | [src/core/type-definitions/business-definitions.ts:373](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/business-definitions.ts#L373) |
-| <a id="item"></a> `ITEM` | `"ITEM"` | [src/core/type-definitions/business-definitions.ts:374](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/business-definitions.ts#L374) |
-| <a id="service"></a> `SERVICE` | `"SERVICE"` | [src/core/type-definitions/business-definitions.ts:375](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/business-definitions.ts#L375) |
-| <a id="delivery"></a> `DELIVERY` | `"DELIVERY"` | [src/core/type-definitions/business-definitions.ts:376](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/type-definitions/business-definitions.ts#L376) |
+| <a id="order"></a> `ORDER` | `"ORDER"` | [src/core/type-definitions/business-definitions.ts:373](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/business-definitions.ts#L373) |
+| <a id="item"></a> `ITEM` | `"ITEM"` | [src/core/type-definitions/business-definitions.ts:374](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/business-definitions.ts#L374) |
+| <a id="service"></a> `SERVICE` | `"SERVICE"` | [src/core/type-definitions/business-definitions.ts:375](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/business-definitions.ts#L375) |
+| <a id="delivery"></a> `DELIVERY` | `"DELIVERY"` | [src/core/type-definitions/business-definitions.ts:376](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/type-definitions/business-definitions.ts#L376) |

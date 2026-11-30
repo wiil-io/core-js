@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -19,7 +19,7 @@ type SingleServiceEventScheduleEntry = {
 };
 ```
 
-Defined in: [src/core/business-mgt/service-management/service-scheduling.schema.ts:234](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L234)
+Defined in: [src/core/business-mgt/service-management/service-scheduling.schema.ts:234](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L234)
 
 One-off dated event entry.
 
@@ -27,11 +27,11 @@ One-off dated event entry.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="providerid"></a> `providerId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:29](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L29) |
-| <a id="serviceproviderid"></a> `serviceProviderId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:30](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L30) |
-| <a id="id"></a> `id` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:35](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L35) |
-| <a id="starttime"></a> `startTime` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:36](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L36) |
-| <a id="durationminutes"></a> `durationMinutes?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:37](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L37) |
-| <a id="capacity"></a> `capacity?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:39](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L39) |
-| <a id="localdate"></a> `localDate` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:104](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L104) |
-| <a id="iscancelled"></a> `isCancelled` | `boolean` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:105](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/service-management/service-scheduling.schema.ts#L105) |
+| <a id="providerid"></a> `providerId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:29](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L29) |
+| <a id="serviceproviderid"></a> `serviceProviderId?` | `string` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:30](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L30) |
+| <a id="id"></a> `id` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:35](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L35) |
+| <a id="starttime"></a> `startTime` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:36](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L36) |
+| <a id="durationminutes"></a> `durationMinutes?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:37](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L37) |
+| <a id="capacity"></a> `capacity?` | `number` \| `null` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:39](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L39) |
+| <a id="localdate"></a> `localDate` | `string` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:104](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L104) |
+| <a id="iscancelled"></a> `isCancelled` | `boolean` | [src/core/business-mgt/service-management/service-scheduling.schema.ts:105](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/service-management/service-scheduling.schema.ts#L105) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -25,7 +25,7 @@ type TableReservationSlotQueryResponse = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:344](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L344)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:344](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L344)
 
 Table reservation slot query response schema.
 Returns generated table slot candidates for the requested date.
@@ -34,7 +34,7 @@ Returns generated table slot candidates for the requested date.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="resourcetype"></a> `resourceType` | [`TABLE`](../../type-definitions/enumerations/ResourceType.md#table) | - | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:272](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L272) |
-| <a id="localdate"></a> `localDate` | `string` | `ReservationLocalDateSchema` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:273](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L273) |
-| <a id="generatedat"></a> `generatedAt` | `number` | - | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:274](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L274) |
-| <a id="slots"></a> `slots` | \{ `resourceId`: `string`; `startTimeOfDay`: `string`; `startMinuteOfDay`: `number`; `endMinuteOfDay`: `number`; `startTimeUtcSec`: `number`; `endTimeUtcSec`: `number`; `isAvailable`: `boolean`; `capacityRemaining?`: `number` \| `null`; `priceQuote?`: `number` \| `null`; \}[] | - | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:275](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L275) |
+| <a id="resourcetype"></a> `resourceType` | [`TABLE`](../../type-definitions/enumerations/ResourceType.md#table) | - | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:272](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L272) |
+| <a id="localdate"></a> `localDate` | `string` | `ReservationLocalDateSchema` | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:273](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L273) |
+| <a id="generatedat"></a> `generatedAt` | `number` | - | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:274](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L274) |
+| <a id="slots"></a> `slots` | \{ `resourceId`: `string`; `startTimeOfDay`: `string`; `startMinuteOfDay`: `number`; `endMinuteOfDay`: `number`; `startTimeUtcSec`: `number`; `endTimeUtcSec`: `number`; `isAvailable`: `boolean`; `capacityRemaining?`: `number` \| `null`; `priceQuote?`: `number` \| `null`; \}[] | - | [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:275](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L275) |

@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: EmailRecordType
 
-Defined in: [src/core/conversation/outbound-email.schema.ts:26](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L26)
+Defined in: [src/core/conversation/outbound-email.schema.ts:26](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/conversation/outbound-email.schema.ts#L26)
 
 Business purpose of an email.
 
@@ -17,7 +17,7 @@ identify emails the platform sends or receives on the organization's behalf.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="merchant_notification"></a> `MERCHANT_NOTIFICATION` | `"merchant_notification"` | Notification sent to the merchant by the platform | [src/core/conversation/outbound-email.schema.ts:28](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L28) |
-| <a id="customer_notification"></a> `CUSTOMER_NOTIFICATION` | `"customer_notification"` | Notification sent to one of the merchant's customers by the platform | [src/core/conversation/outbound-email.schema.ts:30](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L30) |
-| <a id="merchant_request"></a> `MERCHANT_REQUEST` | `"merchant_request"` | Email requested by the merchant (API or console) | [src/core/conversation/outbound-email.schema.ts:32](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L32) |
-| <a id="inbound"></a> `INBOUND` | `"inbound"` | Email received by the organization | [src/core/conversation/outbound-email.schema.ts:34](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/conversation/outbound-email.schema.ts#L34) |
+| <a id="merchant_notification"></a> `MERCHANT_NOTIFICATION` | `"merchant_notification"` | Notification sent to the merchant by the platform | [src/core/conversation/outbound-email.schema.ts:28](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/conversation/outbound-email.schema.ts#L28) |
+| <a id="customer_notification"></a> `CUSTOMER_NOTIFICATION` | `"customer_notification"` | Notification sent to one of the merchant's customers by the platform | [src/core/conversation/outbound-email.schema.ts:30](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/conversation/outbound-email.schema.ts#L30) |
+| <a id="merchant_request"></a> `MERCHANT_REQUEST` | `"merchant_request"` | Email requested by the merchant (API or console) | [src/core/conversation/outbound-email.schema.ts:32](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/conversation/outbound-email.schema.ts#L32) |
+| <a id="inbound"></a> `INBOUND` | `"inbound"` | Email received by the organization | [src/core/conversation/outbound-email.schema.ts:34](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/conversation/outbound-email.schema.ts#L34) |

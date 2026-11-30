@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.89**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.90**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Interface: ProductSetFilters
 
-Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:304](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/product-management/product-set.schema.ts#L304)
+Defined in: [src/core/business-mgt/product-management/product-set.schema.ts:304](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/product-management/product-set.schema.ts#L304)
 
 Product set filter options.
  ProductSetFilters
@@ -15,9 +15,9 @@ Product set filter options.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="search"></a> `search?` | `string` | Text search across name/description | [src/core/business-mgt/product-management/product-set.schema.ts:306](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/product-management/product-set.schema.ts#L306) |
-| <a id="locationid"></a> `locationId?` | `string` | Filter by location ID | [src/core/business-mgt/product-management/product-set.schema.ts:308](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/product-management/product-set.schema.ts#L308) |
-| <a id="code"></a> `code?` | `string` | Filter by internal code | [src/core/business-mgt/product-management/product-set.schema.ts:310](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/product-management/product-set.schema.ts#L310) |
-| <a id="targetingmode"></a> `targetingMode?` | [`ProductSetTargetingMode`](../enumerations/ProductSetTargetingMode.md) | Filter by targeting mode | [src/core/business-mgt/product-management/product-set.schema.ts:312](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/product-management/product-set.schema.ts#L312) |
-| <a id="isactive"></a> `isActive?` | `boolean` | Filter by active status | [src/core/business-mgt/product-management/product-set.schema.ts:314](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/product-management/product-set.schema.ts#L314) |
-| <a id="pricingmode"></a> `pricingMode?` | [`ProductSetPricingMode`](../enumerations/ProductSetPricingMode.md) | Filter by pricing mode | [src/core/business-mgt/product-management/product-set.schema.ts:316](https://github.com/wiil-io/core-js/blob/11e705c56823c01e2b24f658642f915d06a27a6c/src/core/business-mgt/product-management/product-set.schema.ts#L316) |
+| <a id="search"></a> `search?` | `string` | Text search across name/description | [src/core/business-mgt/product-management/product-set.schema.ts:306](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/product-management/product-set.schema.ts#L306) |
+| <a id="locationid"></a> `locationId?` | `string` | Filter by location ID | [src/core/business-mgt/product-management/product-set.schema.ts:308](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/product-management/product-set.schema.ts#L308) |
+| <a id="code"></a> `code?` | `string` | Filter by internal code | [src/core/business-mgt/product-management/product-set.schema.ts:310](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/product-management/product-set.schema.ts#L310) |
+| <a id="targetingmode"></a> `targetingMode?` | [`ProductSetTargetingMode`](../enumerations/ProductSetTargetingMode.md) | Filter by targeting mode | [src/core/business-mgt/product-management/product-set.schema.ts:312](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/product-management/product-set.schema.ts#L312) |
+| <a id="isactive"></a> `isActive?` | `boolean` | Filter by active status | [src/core/business-mgt/product-management/product-set.schema.ts:314](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/product-management/product-set.schema.ts#L314) |
+| <a id="pricingmode"></a> `pricingMode?` | [`ProductSetPricingMode`](../enumerations/ProductSetPricingMode.md) | Filter by pricing mode | [src/core/business-mgt/product-management/product-set.schema.ts:316](https://github.com/wiil-io/core-js/blob/86d6dd04da6521f037d1720465d7b3c1dd4c04c3/src/core/business-mgt/product-management/product-set.schema.ts#L316) |
