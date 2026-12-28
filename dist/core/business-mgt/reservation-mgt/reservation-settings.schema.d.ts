@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { BusinessIntegrationProvider, ReservationSettingType } from "../../type-definitions";
+import { RoomPriceManager } from "./room-rates/room-price-management.schema";
 /**
  * Rental late fee policy schema.
  * One fixed fee assessed when a rental is returned after its scheduled end plus the grace period.
@@ -53,7 +54,7 @@ export declare const TableReservationSettingsSchema: z.ZodObject<{
 /**
  * Room reservation settings schema.
  * Configures customer limits, catalog visibility, stay length, check-in/check-out defaults,
- * and booking window for room reservations.
+ * booking window, seasons, and who manages prices for room reservations.
  *
  * @typedef {Object} RoomReservationSettings
  * @property {Object} customerActivityPolicy - Per-customer reservation limits
@@ -63,6 +64,9 @@ export declare const TableReservationSettingsSchema: z.ZodObject<{
  * @property {number} minStayNights - Minimum nights per booking
  * @property {number} [maxStayNights] - Maximum nights per booking
  * @property {number} advanceBookingDays - Number of days ahead that guests can book
+ * @property {RoomSeason[]} [seasons] - Seasons offered when setting up room prices
+ * @property {RoomPriceManager|null} [pricesManagedBy] - Who manages room prices, closed nights, and stay rules
+ * @property {string|null} [externalRatePlanId] - Imported rate plan sold while an external system manages prices
  */
 export declare const RoomReservationSettingsSchema: z.ZodObject<{
     customerActivityPolicy: z.ZodDefault<z.ZodObject<{
@@ -78,6 +82,15 @@ export declare const RoomReservationSettingsSchema: z.ZodObject<{
     minStayNights: z.ZodDefault<z.ZodNumber>;
     maxStayNights: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     advanceBookingDays: z.ZodDefault<z.ZodNumber>;
+    seasons: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        name: z.ZodString;
+        firstDate: z.ZodISODate;
+        lastDate: z.ZodISODate;
+        percentChange: z.ZodNumber;
+        repeatsYearly: z.ZodBoolean;
+    }, z.core.$strip>>>;
+    pricesManagedBy: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof RoomPriceManager>>>;
+    externalRatePlanId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 /**
  * Rental reservation settings schema.
@@ -138,6 +151,15 @@ export declare const UpdateTableReservationSettingsSchema: z.ZodObject<{
  */
 export declare const UpdateRoomReservationSettingsSchema: z.ZodObject<{
     maxStayNights: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNumber>>>;
+    seasons: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodObject<{
+        name: z.ZodString;
+        firstDate: z.ZodISODate;
+        lastDate: z.ZodISODate;
+        percentChange: z.ZodNumber;
+        repeatsYearly: z.ZodBoolean;
+    }, z.core.$strip>>>>;
+    pricesManagedBy: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof RoomPriceManager>>>>;
+    externalRatePlanId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
     customerActivityPolicy: z.ZodOptional<z.ZodObject<{
         creationLimits: z.ZodArray<z.ZodObject<{
             maxCount: z.ZodNumber;
@@ -224,6 +246,15 @@ export declare const ReservationSettingsSchema: z.ZodObject<{
         minStayNights: z.ZodDefault<z.ZodNumber>;
         maxStayNights: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         advanceBookingDays: z.ZodDefault<z.ZodNumber>;
+        seasons: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            name: z.ZodString;
+            firstDate: z.ZodISODate;
+            lastDate: z.ZodISODate;
+            percentChange: z.ZodNumber;
+            repeatsYearly: z.ZodBoolean;
+        }, z.core.$strip>>>;
+        pricesManagedBy: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof RoomPriceManager>>>;
+        externalRatePlanId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>>;
     rental: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         lateFeePolicy: z.ZodOptional<z.ZodObject<{
@@ -289,6 +320,15 @@ export declare const CreateReservationSettingsSchema: z.ZodObject<{
         minStayNights: z.ZodDefault<z.ZodNumber>;
         maxStayNights: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         advanceBookingDays: z.ZodDefault<z.ZodNumber>;
+        seasons: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            name: z.ZodString;
+            firstDate: z.ZodISODate;
+            lastDate: z.ZodISODate;
+            percentChange: z.ZodNumber;
+            repeatsYearly: z.ZodBoolean;
+        }, z.core.$strip>>>;
+        pricesManagedBy: z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof RoomPriceManager>>>;
+        externalRatePlanId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>>;
     rental: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         lateFeePolicy: z.ZodOptional<z.ZodObject<{
@@ -344,6 +384,15 @@ export declare const UpdateReservationSettingsSchema: z.ZodObject<import("../../
     }, z.core.$strip>>>;
     room: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         maxStayNights: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNumber>>>;
+        seasons: z.ZodOptional<z.ZodOptional<z.ZodArray<z.ZodObject<{
+            name: z.ZodString;
+            firstDate: z.ZodISODate;
+            lastDate: z.ZodISODate;
+            percentChange: z.ZodNumber;
+            repeatsYearly: z.ZodBoolean;
+        }, z.core.$strip>>>>;
+        pricesManagedBy: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodEnum<typeof RoomPriceManager>>>>;
+        externalRatePlanId: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodString>>>;
         customerActivityPolicy: z.ZodOptional<z.ZodObject<{
             creationLimits: z.ZodArray<z.ZodObject<{
                 maxCount: z.ZodNumber;

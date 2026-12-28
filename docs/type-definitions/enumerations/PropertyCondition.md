@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
 
 ***
 
@@ -6,14 +6,14 @@
 
 # Enumeration: PropertyCondition
 
-Defined in: [src/core/type-definitions/business-definitions.ts:335](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L335)
+Defined in: [src/core/type-definitions/business-definitions.ts:342](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L342)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="new"></a> `NEW` | `"new"` | [src/core/type-definitions/business-definitions.ts:336](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L336) |
-| <a id="excellent"></a> `EXCELLENT` | `"excellent"` | [src/core/type-definitions/business-definitions.ts:337](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L337) |
-| <a id="good"></a> `GOOD` | `"good"` | [src/core/type-definitions/business-definitions.ts:338](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L338) |
-| <a id="fair"></a> `FAIR` | `"fair"` | [src/core/type-definitions/business-definitions.ts:339](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L339) |
-| <a id="needs_work"></a> `NEEDS_WORK` | `"needs_work"` | [src/core/type-definitions/business-definitions.ts:340](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L340) |
+| <a id="new"></a> `NEW` | `"new"` | [src/core/type-definitions/business-definitions.ts:343](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L343) |
+| <a id="excellent"></a> `EXCELLENT` | `"excellent"` | [src/core/type-definitions/business-definitions.ts:344](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L344) |
+| <a id="good"></a> `GOOD` | `"good"` | [src/core/type-definitions/business-definitions.ts:345](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L345) |
+| <a id="fair"></a> `FAIR` | `"fair"` | [src/core/type-definitions/business-definitions.ts:346](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L346) |
+| <a id="needs_work"></a> `NEEDS_WORK` | `"needs_work"` | [src/core/type-definitions/business-definitions.ts:347](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L347) |

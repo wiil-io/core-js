@@ -343,6 +343,7 @@ Registry entry for supported models from various providers. Returned by the supp
 | `Microsoft` | Microsoft |
 | `Soniox` | Soniox |
 | `Qwen` | Qwen |
+| `Meta` | Meta |
 | `Custom Model` | Custom model |
 
 ---

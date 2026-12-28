@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
 
 ***
 
@@ -10,7 +10,7 @@
 const PhoneConfigurationSchema: ZodObject<PhoneConfiguration>;
 ```
 
-Defined in: [src/core/service-configuration/phone-config.schema.ts:87](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/service-configuration/phone-config.schema.ts#L87)
+Defined in: [src/core/service-configuration/phone-config.schema.ts:87](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/service-configuration/phone-config.schema.ts#L87)
 
 Zod schema for Phone Configuration validation.
 

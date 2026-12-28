@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ResourceType } from "../../type-definitions";
-import { RoomRatePerNightSchema } from "./reservation-room.schema";
+import { DiscountRuleSchema } from "../discount-rule.schema";
+import { RoomRatePerNightSchema, RoomStayPriceChoiceSchema } from "./reservation-room.schema";
 
 /**
  * @fileoverview Reservation slot query request and response schemas.
@@ -65,7 +66,9 @@ export const TableReservationSlotQueryRequestSchema = ReservationSlotQueryReques
 
 /**
  * Room reservation slot query request schema.
- * Requests candidate room stay slots for a business-local check-in date.
+ * Requests candidate room stay slots for a business-local check-in date. To price a change of a booked stay
+ * before saving it, name the stay in `excludeReservationId`; `nightlyRate` and `discountRuleId` are accepted
+ * only with it.
  *
  * @typedef {Object} RoomReservationSlotQueryRequest
  * @property {ResourceType} resourceType - Room resource type discriminator
@@ -75,11 +78,19 @@ export const TableReservationSlotQueryRequestSchema = ReservationSlotQueryReques
  * @property {number} maxResults - Maximum number of slots returned
  * @property {number} nights - Requested stay length in nights
  * @property {number} [occupancy] - Requested room occupancy
+ * @property {string|null} [excludeReservationId] - Room reservation being changed
+ * @property {number} [nightlyRate] - Rate each night of the changed stay costs, before discount and tax
+ * @property {string|null} [discountRuleId] - Discount rule for the changed stay; null for no discount
  */
 export const RoomReservationSlotQueryRequestSchema = ReservationSlotQueryRequestBaseSchema.extend({
     resourceType: z.literal(ResourceType.ROOM),
     nights: z.number().int().positive().default(1).describe("Requested stay length in nights."),
     occupancy: z.number().int().positive().nullable().optional().describe("Requested room occupancy."),
+    excludeReservationId: z.string().nullable().optional().describe("The room reservation being changed: it and its room are left out of the count, its own check-in date is accepted once passed, and its room type's price is what saving the change charges."),
+    ...RoomStayPriceChoiceSchema.shape,
+}).refine((query) => query.excludeReservationId != null || (query.nightlyRate === undefined && query.discountRuleId === undefined), {
+    path: ["excludeReservationId"],
+    message: "nightlyRate and discountRuleId price a change of a booked stay, so excludeReservationId is required",
 });
 
 /**
@@ -276,6 +287,25 @@ export const TableReservationSlotQueryResponseSchema = z.object({
 });
 
 /**
+ * Room stay discount option schema.
+ * A discount rule a booked stay qualifies for.
+ *
+ * @typedef {Object} RoomStayDiscountOption
+ * @property {string} id - Discount rule ID
+ * @property {string} name - Discount display name
+ * @property {DiscountType} type - Discount type (percentage, fixed)
+ * @property {number} value - Discount value (percentage or fixed amount)
+ * @property {string} currency - Currency code for fixed discounts
+ */
+export const RoomStayDiscountOptionSchema = DiscountRuleSchema.pick({
+    id: true,
+    name: true,
+    type: true,
+    value: true,
+    currency: true,
+}).describe("Discount rule a booked stay qualifies for");
+
+/**
  * Room reservation slot query response schema.
  * Returns generated room slot candidates for the requested stay.
  *
@@ -286,6 +316,7 @@ export const TableReservationSlotQueryResponseSchema = z.object({
  * @property {number} nights - Requested number of nights
  * @property {number} generatedAt - Generation timestamp in UTC seconds
  * @property {RoomCandidateSlot[]} slots - Candidate room slots
+ * @property {RoomStayDiscountOption[]} [discounts] - Discounts the changed stay qualifies for
  */
 export const RoomReservationSlotQueryResponseSchema = z.object({
     resourceType: z.literal(ResourceType.ROOM),
@@ -294,6 +325,7 @@ export const RoomReservationSlotQueryResponseSchema = z.object({
     nights: z.number().int().positive().describe("Requested number of nights."),
     generatedAt: z.number().describe("Generation timestamp in UTC seconds."),
     slots: z.array(RoomCandidateSlotSchema).describe("Available candidate room slots."),
+    discounts: z.array(RoomStayDiscountOptionSchema).optional().describe("With excludeReservationId: the discounts the changed stay qualifies for in the requested room type, or in its own when none is requested."),
 });
 
 /**
@@ -339,6 +371,7 @@ export type RoomReservationSlotQueryRequest = z.infer<typeof RoomReservationSlot
 export type RentalReservationSlotQueryRequest = z.infer<typeof RentalReservationSlotQueryRequestSchema>;
 
 export type ReservationCandidateSlot = z.infer<typeof ReservationCandidateSlotSchema>;
+export type RoomStayDiscountOption = z.infer<typeof RoomStayDiscountOptionSchema>;
 export type RoomCandidateSlot = z.infer<typeof RoomCandidateSlotSchema>;
 export type RentalCandidateSlot = z.infer<typeof RentalCandidateSlotSchema>;
 export type TableReservationSlotQueryResponse = z.infer<typeof TableReservationSlotQueryResponseSchema>;

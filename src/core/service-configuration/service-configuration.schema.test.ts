@@ -435,7 +435,7 @@ test("phone number info and pricing accept provider type and monthly price", () 
 });
 
 test("support model accepts every proprietor and drops internal registry fields", () => {
-    for (const proprietor of ["Soniox", "Qwen", "Custom Model", "Microsoft"]) {
+    for (const proprietor of ["Soniox", "Qwen", "Meta", "Custom Model", "Microsoft"]) {
         const model = WiilSupportModelSchema.parse({ ...supportModelRecord, proprietor });
         expect(model.proprietor).toBe(proprietor);
         expect(model).not.toHaveProperty("priority");

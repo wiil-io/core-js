@@ -156,6 +156,7 @@ export type AppliedPricingRule = z.infer<typeof AppliedPricingRuleSchema>;
  * @property {string} [menuItemId] - Menu item taxed by an ITEM-scope tax
  * @property {string} [businessServiceId] - Service taxed by a SERVICE-scope tax
  * @property {string} [resourceId] - Resource taxed by a reservation ORDER-scope tax
+ * @property {string} [membershipPlanId] - Membership plan taxed by a membership ORDER-scope tax
  * @property {string} [variantId] - Product or menu variant taxed by an ITEM-scope tax
  * @property {string} name - Tax display name
  * @property {TaxScope} scope - Tax scope (order, item, service, delivery)
@@ -172,6 +173,7 @@ export const AppliedTaxSchema = z.object({
     menuItemId: z.string().optional().describe("Menu item taxed by an ITEM-scope tax snapshot"),
     businessServiceId: z.string().optional().describe("Service taxed by a SERVICE-scope tax snapshot"),
     resourceId: z.string().optional().describe("Resource taxed by a reservation ORDER-scope tax snapshot"),
+    membershipPlanId: z.string().optional().describe("Membership plan taxed by a membership ORDER-scope tax snapshot"),
     variantId: z.string().optional().describe("Product or menu variant taxed by an ITEM-scope tax snapshot"),
     name: z.string().min(1).describe("Tax display name"),
     scope: z.enum(TaxScope).default(TaxScope.ORDER).describe("Transaction component the tax applied to"),

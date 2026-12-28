@@ -65,7 +65,7 @@ const voice_language_schema_1 = require("./voice-language.schema");
  */
 exports.WiilSupportModelSchema = zod_1.z.object({
     modelId: zod_1.z.string().describe("WIIL Platform unique model identifier (NOT the provider's model ID) used in Agent Configuration references (e.g., 'YUSI21217J1', 'EYUW&*EU@H$#')"),
-    proprietor: zod_1.z.enum(service_config_definitions_1.SupportedProprietor).describe("Model proprietor/provider organization that developed and maintains the model: 'OpenAI', 'Google', 'Anthropic', 'Groq', 'xAI', 'Deepgram', 'ElevenLabs', 'DeepSeek', 'Cartesia', 'Microsoft', 'Soniox', 'Qwen' or 'Custom Model'"),
+    proprietor: zod_1.z.enum(service_config_definitions_1.SupportedProprietor).describe("Model proprietor/provider organization that developed and maintains the model: 'OpenAI', 'Google', 'Anthropic', 'Groq', 'xAI', 'Deepgram', 'ElevenLabs', 'DeepSeek', 'Cartesia', 'Microsoft', 'Soniox', 'Qwen', 'Meta' or 'Custom Model'"),
     name: zod_1.z.string().describe("Human-readable name of the model for display in administrative interfaces and model selection UI (e.g., 'GPT-4 Turbo', 'Claude 3 Sonnet')"),
     provider_model_id: zod_1.z.string().describe("Original model identifier from the provider's system (e.g., 'gpt-4-1106-preview' for OpenAI, 'claude-3-sonnet-20240229' for Anthropic, used for API calls to the provider)"),
     description: zod_1.z.string().describe("Comprehensive description of the model's capabilities, recommended use cases, strengths, limitations, and selection guidance for administrators"),

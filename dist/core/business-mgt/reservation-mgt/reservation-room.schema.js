@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.RoomReAssignmentSchema = exports.UpdateRoomReservationSchema = exports.CreateRoomReservationSchema = exports.RoomReservationSchema = exports.RoomRatePerNightSchema = void 0;
+exports.RoomReAssignmentSchema = exports.UpdateRoomReservationSchema = exports.CreateRoomReservationSchema = exports.RoomReservationSchema = exports.RoomStayPriceChoiceSchema = exports.RoomRatePerNightSchema = void 0;
 const zod_1 = require("zod");
 const base_schema_1 = require("../../base.schema");
 const type_definitions_1 = require("../../type-definitions");
@@ -25,6 +25,18 @@ exports.RoomRatePerNightSchema = zod_1.z.object({
     date: zod_1.z.string().describe("Business-local rate date in YYYY-MM-DD format."),
     amount: zod_1.z.number().nonnegative().describe("Nightly room rate amount for this date before aggregation."),
 });
+/**
+ * Room stay price choice schema.
+ * What staff set on the price of a booked stay. Never stored: the stay is priced from it.
+ *
+ * @typedef {Object} RoomStayPriceChoice
+ * @property {number} [nightlyRate] - Rate each night of the stay costs, before discount and tax
+ * @property {string|null} [discountRuleId] - Discount rule applied to the stay; null for no discount
+ */
+exports.RoomStayPriceChoiceSchema = zod_1.z.object({
+    nightlyRate: zod_1.z.number().nonnegative().optional().describe("Rate each night of the stay costs, before discount and tax; replaces the room's prices and extra guest fee."),
+    discountRuleId: zod_1.z.string().trim().min(1).nullable().optional().describe("Discount rule applied to the stay in place of the one it has; null for no discount, absent to leave it."),
+}).describe("Price staff set on a booked stay");
 /** A stay must end after it starts. */
 function refineRoomStay(data, ctx) {
     if (data.checkOut <= data.checkIn) {
@@ -104,9 +116,13 @@ exports.CreateRoomReservationSchema = exports.RoomReservationSchema.omit({
  * Schema for updating an existing room reservation.
  * All fields optional except id; omitted fields are left unchanged.
  * A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted.
+ * nightlyRate and discountRuleId set the price of the booked stay and are not returned as fields; the
+ * reservation's ratePerNight and pricing carry the result. The API refuses them once the stay has a payment,
+ * where an external system manages room prices, and for a discount the stay does not qualify for.
  */
 exports.UpdateRoomReservationSchema = (0, update_schema_utils_1.withoutUpdateDefaults)(exports.CreateRoomReservationSchema.omit({ paymentLinkRequested: true }).partial().safeExtend({
     id: zod_1.z.string().describe("Unique identifier of the room reservation to update."),
+    ...exports.RoomStayPriceChoiceSchema.shape,
 }));
 // ============================================================================
 // REASSIGNMENT SCHEMA

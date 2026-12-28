@@ -171,7 +171,7 @@ Defines tax configurations for orders (`TaxRuleSchema`).
 | businessIntegrationProvider | BusinessIntegrationProvider | Yes | Business integration provider for this mapping |
 | externalTaxId | string | Yes | External tax rule ID for this specific channel |
 
-`BusinessIntegrationProvider` values: `SQUARE`, `TOAST`, `CLOVER`, `HUBSPOT`, `HIGHLEVEL`, `SALESFORCE`, `SHOPIFY`, `ETSY`, `ZOHO`, `ZOHO_BOOKINGS`, `ZOHO_COMMERCE`, `LIGHTSPEED`, `MEWS`, `CLOUDBEDS`, `STRIPE`, `OPENTABLE`, `UBER_EATS`, `WOLT`, `BOLT_FOOD`, `DOORDASH`, `ZEN_PLANNER`, `QUICKBOOKS_ONLINE`, `XERO`, `OTHER`.
+`BusinessIntegrationProvider` values: `SQUARE`, `TOAST`, `CLOVER`, `HUBSPOT`, `HIGHLEVEL`, `SALESFORCE`, `SHOPIFY`, `ETSY`, `ZOHO`, `ZOHO_BOOKINGS`, `ZOHO_COMMERCE`, `LIGHTSPEED`, `MEWS`, `CLOUDBEDS`, `STRIPE`, `STRIPE_CONNECT`, `OPENTABLE`, `UBER_EATS`, `WOLT`, `BOLT_FOOD`, `DOORDASH`, `ZEN_PLANNER`, `QUICKBOOKS_ONLINE`, `XERO`, `EASYPOST`, `SHIPPO`, `UBER_DIRECT`, `TERMINAL_AFRICA`, `CHOWDECK`, `DOORDASH_DRIVE`, `OTHER`.
 
 The top-level `externalTaxId` field is a legacy single external identifier; `channelMappings` holds per-channel IDs.
 
@@ -476,10 +476,13 @@ Enum values are sent on the wire exactly as shown (upper case).
 | Value | Description |
 |-------|-------------|
 | ALL | All catalog families |
+| ROOM | Room catalog items |
+| RENTAL | Rental catalog items |
 | MENU | Menu catalog items |
 | PRODUCT | Product catalog items |
 | SERVICE | Service catalog items |
 | SET | Set catalog items |
+| MEMBERSHIP | Membership plans |
 
 ---
 

@@ -117,6 +117,9 @@ Defines a service offering with pricing, scheduling, and booking rules.
 | `depositValue` | number \| null | No | - | Deposit amount/percentage |
 | `lateCancelFeePercent` | number | Yes | 0 | Late cancellation fee % |
 | `noShowFeePercent` | number | Yes | 0 | No-show fee % |
+| `ageGroup` | enum | Yes | all | Who the service is for: `all`, `kids`, or `adults`. A label for presenting and filtering; it never blocks a booking |
+| `minAge` | number \| null | No | - | Youngest age in years, 0-120; null for no minimum. A label only |
+| `maxAge` | number \| null | No | - | Oldest age in years, 0-120; null for no maximum. A label only |
 | `requiredDatafieldConfig` | object \| null | No | - | Dynamic field configuration |
 | `metadata` | object \| null | No | - | Additional metadata for service-specific extensions and integrations |
 | `isPropertyInquiry` | boolean \| null | No | - | Whether the service handles property inquiries. Read-only |
@@ -181,6 +184,9 @@ Defines a service offering with pricing, scheduling, and booking rules.
   "depositValue": 25,
   "lateCancelFeePercent": 50,
   "noShowFeePercent": 100,
+  "ageGroup": "adults",
+  "minAge": 18,
+  "maxAge": null,
   "metadata": null,
   "isPropertyInquiry": null,
   "draft": null,
@@ -733,6 +739,7 @@ Services, categories, providers, field configs, and pricing rules synced with a 
 |------|--------|
 | ServicePriceMode | FIXED, STARTS_AT, VARIABLE |
 | ServiceGratuityMode | NONE, OPTIONAL, REQUIRED |
+| ServiceAgeGroup | all, kids, adults |
 | ServiceAvailabilityMode | ALWAYS, SCHEDULED, INHERIT |
 | ServiceSchedulingMode | FLEXIBLE_APPOINTMENT, RECURRING_TIMETABLE, SINGLE_EVENT |
 | ServiceDepositStrategy | NONE, FIXED, PERCENTAGE |

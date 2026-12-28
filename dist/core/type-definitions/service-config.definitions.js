@@ -99,6 +99,7 @@ var SupportedProprietor;
     SupportedProprietor["MICROSOFT"] = "Microsoft";
     SupportedProprietor["SONIOX"] = "Soniox";
     SupportedProprietor["QWEN"] = "Qwen";
+    SupportedProprietor["META"] = "Meta";
     SupportedProprietor["CUSTOM_MODEL"] = "Custom Model";
 })(SupportedProprietor || (exports.SupportedProprietor = SupportedProprietor = {}));
 var AgentRoleTemplateIdentifier;

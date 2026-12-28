@@ -115,6 +115,7 @@ export declare const SeatPartyResultSchema: z.ZodObject<{
                 menuItemId: z.ZodOptional<z.ZodString>;
                 businessServiceId: z.ZodOptional<z.ZodString>;
                 resourceId: z.ZodOptional<z.ZodString>;
+                membershipPlanId: z.ZodOptional<z.ZodString>;
                 variantId: z.ZodOptional<z.ZodString>;
                 name: z.ZodString;
                 scope: z.ZodDefault<z.ZodEnum<typeof import("../..").TaxScope>>;
@@ -338,6 +339,7 @@ export declare const FloorViewSchema: z.ZodObject<{
                 menuItemId: z.ZodOptional<z.ZodString>;
                 businessServiceId: z.ZodOptional<z.ZodString>;
                 resourceId: z.ZodOptional<z.ZodString>;
+                membershipPlanId: z.ZodOptional<z.ZodString>;
                 variantId: z.ZodOptional<z.ZodString>;
                 name: z.ZodString;
                 scope: z.ZodDefault<z.ZodEnum<typeof import("../..").TaxScope>>;
@@ -434,6 +436,7 @@ export declare const FloorViewSchema: z.ZodObject<{
                 menuItemId: z.ZodOptional<z.ZodString>;
                 businessServiceId: z.ZodOptional<z.ZodString>;
                 resourceId: z.ZodOptional<z.ZodString>;
+                membershipPlanId: z.ZodOptional<z.ZodString>;
                 variantId: z.ZodOptional<z.ZodString>;
                 name: z.ZodString;
                 scope: z.ZodDefault<z.ZodEnum<typeof import("../..").TaxScope>>;

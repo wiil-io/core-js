@@ -20,6 +20,7 @@ export declare enum BusinessIntegrationProvider {
     MEWS = "MEWS",
     CLOUDBEDS = "CLOUDBEDS",
     STRIPE = "STRIPE",
+    STRIPE_CONNECT = "STRIPE_CONNECT",
     OPENTABLE = "OPENTABLE",
     UBER_EATS = "UBER_EATS",
     WOLT = "WOLT",
@@ -28,6 +29,12 @@ export declare enum BusinessIntegrationProvider {
     ZEN_PLANNER = "ZEN_PLANNER",
     QUICKBOOKS_ONLINE = "QUICKBOOKS_ONLINE",
     XERO = "XERO",
+    EASYPOST = "EASYPOST",
+    SHIPPO = "SHIPPO",
+    UBER_DIRECT = "UBER_DIRECT",
+    TERMINAL_AFRICA = "TERMINAL_AFRICA",
+    CHOWDECK = "CHOWDECK",
+    DOORDASH_DRIVE = "DOORDASH_DRIVE",
     OTHER = "OTHER"
 }
 /**
@@ -349,7 +356,8 @@ export declare enum TaxCatalogScope {
     MENU = "MENU",
     PRODUCT = "PRODUCT",
     SERVICE = "SERVICE",
-    SET = "SET"
+    SET = "SET",
+    MEMBERSHIP = "MEMBERSHIP"
 }
 export declare enum DiscountScope {
     ORDER = "ORDER",

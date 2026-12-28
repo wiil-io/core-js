@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../README.md)
 
 ***
 
@@ -39,12 +39,16 @@ Central export point for business management schemas.
 | [TableShape](enumerations/TableShape.md) | Rendered table shape for floor plan layouts. |
 | [CanvasUnit](enumerations/CanvasUnit.md) | Canvas coordinate unit. |
 | [ResourceInstanceStatus](enumerations/ResourceInstanceStatus.md) | Operational status of a physical resource instance. |
+| [RoomNightlyPriceSource](enumerations/RoomNightlyPriceSource.md) | Where a night's price comes from. |
+| [RoomPriceManager](enumerations/RoomPriceManager.md) | Who sets room prices, closed nights, and stay rules. They always move together. |
+| [RoomManagementModel](enumerations/RoomManagementModel.md) | How a location's rooms and prices are managed. |
 | [RoomMealPlan](enumerations/RoomMealPlan.md) | - |
 | [RoomRatePlanStatus](enumerations/RoomRatePlanStatus.md) | - |
 | [ServicePriceMode](enumerations/ServicePriceMode.md) | Service pricing mode options. |
 | [ServiceGratuityMode](enumerations/ServiceGratuityMode.md) | Service gratuity mode options. |
 | [ServiceAvailabilityMode](enumerations/ServiceAvailabilityMode.md) | Service availability mode options. |
 | [ServiceSchedulingMode](enumerations/ServiceSchedulingMode.md) | How bookable times are produced for a service. |
+| [ServiceAgeGroup](enumerations/ServiceAgeGroup.md) | Who a service is for. A label for presenting and filtering services; it never blocks a booking. |
 | [ServiceAppointmentCheckInMethod](enumerations/ServiceAppointmentCheckInMethod.md) | How an attendee was checked in. |
 | [ServiceCheckInAttendance](enumerations/ServiceCheckInAttendance.md) | Whether a class admits attendees who did not book first. With `open`, checking in to an occurrence the attendee has no booking for creates the booking and checks it in. |
 
@@ -257,9 +261,10 @@ Central export point for business management schemas.
 | [RoomReservationOccupantInput](type-aliases/RoomReservationOccupantInput.md) | - |
 | [ReplaceRoomReservationOccupants](type-aliases/ReplaceRoomReservationOccupants.md) | - |
 | [RoomRatePerNight](type-aliases/RoomRatePerNight.md) | Room rate per night schema. Captures the nightly rate snapshot for a room reservation. |
+| [RoomStayPriceChoice](type-aliases/RoomStayPriceChoice.md) | Room stay price choice schema. What staff set on the price of a booked stay. Never stored: the stay is priced from it. |
 | [RoomReservation](type-aliases/RoomReservation.md) | Room reservation schema. Represents a lodging reservation with check-in/check-out dates and nightly pricing. |
 | [CreateRoomReservation](type-aliases/CreateRoomReservation.md) | Schema for creating a new room reservation. Omits auto-generated and server-managed fields (creation origin, payment status, amount paid). |
-| [UpdateRoomReservation](type-aliases/UpdateRoomReservation.md) | Schema for updating an existing room reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. |
+| [UpdateRoomReservation](type-aliases/UpdateRoomReservation.md) | Schema for updating an existing room reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. nightlyRate and discountRuleId set the price of the booked stay and are not returned as fields; the reservation's ratePerNight and pricing carry the result. The API refuses them once the stay has a payment, where an external system manages room prices, and for a discount the stay does not qualify for. |
 | [RoomReAssignment](type-aliases/RoomReAssignment.md) | Schema for reassigning a room reservation to a different room instance. |
 | [TableStatus](type-aliases/TableStatus.md) | - |
 | [SeatWalkIn](type-aliases/SeatWalkIn.md) | - |
@@ -281,7 +286,7 @@ Central export point for business management schemas.
 | [UpdateSection](type-aliases/UpdateSection.md) | Schema for updating an existing floor plan section. All fields optional except id. |
 | [RentalLateFeePolicy](type-aliases/RentalLateFeePolicy.md) | Rental late fee policy schema. One fixed fee assessed when a rental is returned after its scheduled end plus the grace period. A supplied policy replaces the whole policy; an absent or disabled policy assesses no fee. |
 | [TableReservationSettings](type-aliases/TableReservationSettings.md) | Table reservation settings schema. Configures customer limits, catalog visibility, slot duration, turnover, party limits, booking window, table holds, and waitlist for table reservations. |
-| [RoomReservationSettings](type-aliases/RoomReservationSettings.md) | Room reservation settings schema. Configures customer limits, catalog visibility, stay length, check-in/check-out defaults, and booking window for room reservations. |
+| [RoomReservationSettings](type-aliases/RoomReservationSettings.md) | Room reservation settings schema. Configures customer limits, catalog visibility, stay length, check-in/check-out defaults, booking window, seasons, and who manages prices for room reservations. |
 | [RentalReservationSettings](type-aliases/RentalReservationSettings.md) | Rental reservation settings schema. Configures late fees, customer limits, catalog visibility, waiver requirements, identity verification, and deposits. Rental pricing is defined on each rental resource. |
 | [UpdateTableReservationSettings](type-aliases/UpdateTableReservationSettings.md) | Partial table reservation settings update. Omitted fields are left unchanged; no defaults are applied. |
 | [UpdateRoomReservationSettings](type-aliases/UpdateRoomReservationSettings.md) | Partial room reservation settings update. Omitted fields are left unchanged; no defaults are applied. |
@@ -292,9 +297,10 @@ Central export point for business management schemas.
 | [ReservationLocalDate](type-aliases/ReservationLocalDate.md) | Reservation local date schema. Validates business-local dates in YYYY-MM-DD format. |
 | [ReservationTimeOfDayValue](type-aliases/ReservationTimeOfDayValue.md) | Reservation time-of-day value schema. Validates human-readable 12-hour local times such as "9:30 AM". |
 | [TableReservationSlotQueryRequest](type-aliases/TableReservationSlotQueryRequest.md) | Table reservation slot query request schema. Requests candidate table reservation slots for a business-local date. |
-| [RoomReservationSlotQueryRequest](type-aliases/RoomReservationSlotQueryRequest.md) | Room reservation slot query request schema. Requests candidate room stay slots for a business-local check-in date. |
+| [RoomReservationSlotQueryRequest](type-aliases/RoomReservationSlotQueryRequest.md) | Room reservation slot query request schema. Requests candidate room stay slots for a business-local check-in date. To price a change of a booked stay before saving it, name the stay in `excludeReservationId`; `nightlyRate` and `discountRuleId` are accepted only with it. |
 | [RentalReservationSlotQueryRequest](type-aliases/RentalReservationSlotQueryRequest.md) | Rental reservation slot query request schema. Requests candidate rental slots for one rental resource. The return time is calculated from the resource's pricing: give `durationMinutes` for hourly pricing or `pricingOptionId` for fixed-option pricing — exactly one of the two. |
 | [ReservationCandidateSlot](type-aliases/ReservationCandidateSlot.md) | Reservation candidate slot schema. Shared time-of-day window model for table availability candidates. |
+| [RoomStayDiscountOption](type-aliases/RoomStayDiscountOption.md) | Room stay discount option schema. A discount rule a booked stay qualifies for. |
 | [RoomCandidateSlot](type-aliases/RoomCandidateSlot.md) | Room candidate slot schema. Date-range model for room availability candidates measured in nights. |
 | [RentalCandidateSlot](type-aliases/RentalCandidateSlot.md) | Rental candidate slot schema. Hybrid model supporting both intra-day time windows and multi-day date ranges. |
 | [TableReservationSlotQueryResponse](type-aliases/TableReservationSlotQueryResponse.md) | Table reservation slot query response schema. Returns generated table slot candidates for the requested date. |
@@ -339,6 +345,14 @@ Central export point for business management schemas.
 | [CreateRoomInventoryCalendar](type-aliases/CreateRoomInventoryCalendar.md) | - |
 | [UpdateRoomInventoryCalendar](type-aliases/UpdateRoomInventoryCalendar.md) | - |
 | [ReplaceRoomInventoryCalendar](type-aliases/ReplaceRoomInventoryCalendar.md) | - |
+| [RoomNightRangeQuery](type-aliases/RoomNightRangeQuery.md) | Room night range query schema. A range of nights for one or all room types at a location. |
+| [RoomNightlyPriceInput](type-aliases/RoomNightlyPriceInput.md) | Room nightly price input schema. The price and rules to save for one night. |
+| [SaveRoomNightlyPrices](type-aliases/SaveRoomNightlyPrices.md) | Save room nightly prices schema. Replaces one room type's prices and rules for a range of nights. A night of the range left out of `nights` returns to the weekday price with no rules. |
+| [RoomNightlyPrice](type-aliases/RoomNightlyPrice.md) | Room nightly price schema. The price and rules in effect for one night. |
+| [RoomTypeNightlyPrices](type-aliases/RoomTypeNightlyPrices.md) | Room type nightly prices schema. |
+| [RoomNightlyPriceCalendar](type-aliases/RoomNightlyPriceCalendar.md) | Room nightly price calendar schema. Nightly room prices and rules for a location. |
+| [SellableRoomRate](type-aliases/SellableRoomRate.md) | Sellable room rate schema. An imported rate the merchant can choose to sell while an external system manages prices. |
+| [RoomPriceManagementView](type-aliases/RoomPriceManagementView.md) | Room price management view schema. Who manages room prices at a location. Read-only; change it through the room reservation settings. |
 | [RoomOccupancyRate](type-aliases/RoomOccupancyRate.md) | - |
 | [RoomRateRestrictions](type-aliases/RoomRateRestrictions.md) | - |
 | [RoomRateCalendar](type-aliases/RoomRateCalendar.md) | - |
@@ -353,6 +367,7 @@ Central export point for business management schemas.
 | [RoomRatePlan](type-aliases/RoomRatePlan.md) | - |
 | [CreateRoomRatePlan](type-aliases/CreateRoomRatePlan.md) | - |
 | [UpdateRoomRatePlan](type-aliases/UpdateRoomRatePlan.md) | - |
+| [RoomSeason](type-aliases/RoomSeason.md) | Room season schema. A named stretch of dates whose nightly room prices are a percent above or below the weekday price. |
 | [DynamicFieldValue](type-aliases/DynamicFieldValue.md) | Schema for dynamic field value types. Accepts any value type to support the various DynamicFieldType values (text, number, boolean, date, select options, etc.) |
 | [AppointmentAdditionalInfo](type-aliases/AppointmentAdditionalInfo.md) | Appointment Additional Info schema. Stores dynamic field values captured during appointment booking. |
 | [CreateAppointmentAdditionalInfo](type-aliases/CreateAppointmentAdditionalInfo.md) | Schema for creating appointment additional info. Omits auto-generated fields. |
@@ -599,9 +614,10 @@ Central export point for business management schemas.
 | [RoomReservationOccupantInputSchema](variables/RoomReservationOccupantInputSchema.md) | - |
 | [ReplaceRoomReservationOccupantsSchema](variables/ReplaceRoomReservationOccupantsSchema.md) | - |
 | [RoomRatePerNightSchema](variables/RoomRatePerNightSchema.md) | Room rate per night schema. Captures the nightly rate snapshot for a room reservation. |
+| [RoomStayPriceChoiceSchema](variables/RoomStayPriceChoiceSchema.md) | Room stay price choice schema. What staff set on the price of a booked stay. Never stored: the stay is priced from it. |
 | [RoomReservationSchema](variables/RoomReservationSchema.md) | Room reservation schema. Represents a lodging reservation with check-in/check-out dates and nightly pricing. |
 | [CreateRoomReservationSchema](variables/CreateRoomReservationSchema.md) | Schema for creating a new room reservation. Omits auto-generated and server-managed fields (creation origin, payment status, amount paid). |
-| [UpdateRoomReservationSchema](variables/UpdateRoomReservationSchema.md) | Schema for updating an existing room reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. |
+| [UpdateRoomReservationSchema](variables/UpdateRoomReservationSchema.md) | Schema for updating an existing room reservation. All fields optional except id; omitted fields are left unchanged. A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted. nightlyRate and discountRuleId set the price of the booked stay and are not returned as fields; the reservation's ratePerNight and pricing carry the result. The API refuses them once the stay has a payment, where an external system manages room prices, and for a discount the stay does not qualify for. |
 | [RoomReAssignmentSchema](variables/RoomReAssignmentSchema.md) | Schema for reassigning a room reservation to a different room instance. |
 | [TableStatusSchema](variables/TableStatusSchema.md) | - |
 | [SeatWalkInSchema](variables/SeatWalkInSchema.md) | - |
@@ -623,7 +639,7 @@ Central export point for business management schemas.
 | [UpdateSectionSchema](variables/UpdateSectionSchema.md) | Schema for updating an existing floor plan section. All fields optional except id. |
 | [RentalLateFeePolicySchema](variables/RentalLateFeePolicySchema.md) | Rental late fee policy schema. One fixed fee assessed when a rental is returned after its scheduled end plus the grace period. A supplied policy replaces the whole policy; an absent or disabled policy assesses no fee. |
 | [TableReservationSettingsSchema](variables/TableReservationSettingsSchema.md) | Table reservation settings schema. Configures customer limits, catalog visibility, slot duration, turnover, party limits, booking window, table holds, and waitlist for table reservations. |
-| [RoomReservationSettingsSchema](variables/RoomReservationSettingsSchema.md) | Room reservation settings schema. Configures customer limits, catalog visibility, stay length, check-in/check-out defaults, and booking window for room reservations. |
+| [RoomReservationSettingsSchema](variables/RoomReservationSettingsSchema.md) | Room reservation settings schema. Configures customer limits, catalog visibility, stay length, check-in/check-out defaults, booking window, seasons, and who manages prices for room reservations. |
 | [RentalReservationSettingsSchema](variables/RentalReservationSettingsSchema.md) | Rental reservation settings schema. Configures late fees, customer limits, catalog visibility, waiver requirements, identity verification, and deposits. Rental pricing is defined on each rental resource. |
 | [UpdateTableReservationSettingsSchema](variables/UpdateTableReservationSettingsSchema.md) | Partial table reservation settings update. Omitted fields are left unchanged; no defaults are applied. |
 | [UpdateRoomReservationSettingsSchema](variables/UpdateRoomReservationSettingsSchema.md) | Partial room reservation settings update. Omitted fields are left unchanged; no defaults are applied. |
@@ -634,12 +650,13 @@ Central export point for business management schemas.
 | [ReservationLocalDateSchema](variables/ReservationLocalDateSchema.md) | Reservation local date schema. Validates business-local dates in YYYY-MM-DD format. |
 | [ReservationTimeOfDayValueSchema](variables/ReservationTimeOfDayValueSchema.md) | Reservation time-of-day value schema. Validates human-readable 12-hour local times such as "9:30 AM". |
 | [TableReservationSlotQueryRequestSchema](variables/TableReservationSlotQueryRequestSchema.md) | Table reservation slot query request schema. Requests candidate table reservation slots for a business-local date. |
-| [RoomReservationSlotQueryRequestSchema](variables/RoomReservationSlotQueryRequestSchema.md) | Room reservation slot query request schema. Requests candidate room stay slots for a business-local check-in date. |
+| [RoomReservationSlotQueryRequestSchema](variables/RoomReservationSlotQueryRequestSchema.md) | Room reservation slot query request schema. Requests candidate room stay slots for a business-local check-in date. To price a change of a booked stay before saving it, name the stay in `excludeReservationId`; `nightlyRate` and `discountRuleId` are accepted only with it. |
 | [RentalReservationSlotQueryRequestSchema](variables/RentalReservationSlotQueryRequestSchema.md) | Rental reservation slot query request schema. Requests candidate rental slots for one rental resource. The return time is calculated from the resource's pricing: give `durationMinutes` for hourly pricing or `pricingOptionId` for fixed-option pricing — exactly one of the two. |
 | [ReservationCandidateSlotSchema](variables/ReservationCandidateSlotSchema.md) | Reservation candidate slot schema. Shared time-of-day window model for table availability candidates. |
 | [RoomCandidateSlotSchema](variables/RoomCandidateSlotSchema.md) | Room candidate slot schema. Date-range model for room availability candidates measured in nights. |
 | [RentalCandidateSlotSchema](variables/RentalCandidateSlotSchema.md) | Rental candidate slot schema. Hybrid model supporting both intra-day time windows and multi-day date ranges. |
 | [TableReservationSlotQueryResponseSchema](variables/TableReservationSlotQueryResponseSchema.md) | Table reservation slot query response schema. Returns generated table slot candidates for the requested date. |
+| [RoomStayDiscountOptionSchema](variables/RoomStayDiscountOptionSchema.md) | Room stay discount option schema. A discount rule a booked stay qualifies for. |
 | [RoomReservationSlotQueryResponseSchema](variables/RoomReservationSlotQueryResponseSchema.md) | Room reservation slot query response schema. Returns generated room slot candidates for the requested stay. |
 | [RentalReservationSlotQueryResponseSchema](variables/RentalReservationSlotQueryResponseSchema.md) | Rental reservation slot query response schema. Returns generated rental slot candidates for the requested period. |
 | [ReservationSlotQueryResponseSchema](variables/ReservationSlotQueryResponseSchema.md) | Reservation slot query response schema. Discriminated union of supported slot query response types. |
@@ -686,6 +703,15 @@ Central export point for business management schemas.
 | [CreateRoomInventoryCalendarSchema](variables/CreateRoomInventoryCalendarSchema.md) | - |
 | [UpdateRoomInventoryCalendarSchema](variables/UpdateRoomInventoryCalendarSchema.md) | - |
 | [ReplaceRoomInventoryCalendarSchema](variables/ReplaceRoomInventoryCalendarSchema.md) | - |
+| [MAX\_ROOM\_NIGHT\_RANGE](variables/MAX_ROOM_NIGHT_RANGE.md) | Most nights one nightly price request covers: 12 months, leap year included. |
+| [RoomNightRangeQuerySchema](variables/RoomNightRangeQuerySchema.md) | Room night range query schema. A range of nights for one or all room types at a location. |
+| [RoomNightlyPriceInputSchema](variables/RoomNightlyPriceInputSchema.md) | Room nightly price input schema. The price and rules to save for one night. |
+| [SaveRoomNightlyPricesSchema](variables/SaveRoomNightlyPricesSchema.md) | Save room nightly prices schema. Replaces one room type's prices and rules for a range of nights. A night of the range left out of `nights` returns to the weekday price with no rules. |
+| [RoomNightlyPriceSchema](variables/RoomNightlyPriceSchema.md) | Room nightly price schema. The price and rules in effect for one night. |
+| [RoomTypeNightlyPricesSchema](variables/RoomTypeNightlyPricesSchema.md) | Room type nightly prices schema. |
+| [RoomNightlyPriceCalendarSchema](variables/RoomNightlyPriceCalendarSchema.md) | Room nightly price calendar schema. Nightly room prices and rules for a location. |
+| [SellableRoomRateSchema](variables/SellableRoomRateSchema.md) | Sellable room rate schema. An imported rate the merchant can choose to sell while an external system manages prices. |
+| [RoomPriceManagementViewSchema](variables/RoomPriceManagementViewSchema.md) | Room price management view schema. Who manages room prices at a location. Read-only; change it through the room reservation settings. |
 | [RoomRateStayDateSchema](variables/RoomRateStayDateSchema.md) | - |
 | [RoomOccupancyRateSchema](variables/RoomOccupancyRateSchema.md) | - |
 | [RoomRateRestrictionsSchema](variables/RoomRateRestrictionsSchema.md) | - |
@@ -703,6 +729,7 @@ Central export point for business management schemas.
 | [RoomRatePlanSchema](variables/RoomRatePlanSchema.md) | - |
 | [CreateRoomRatePlanSchema](variables/CreateRoomRatePlanSchema.md) | - |
 | [UpdateRoomRatePlanSchema](variables/UpdateRoomRatePlanSchema.md) | - |
+| [RoomSeasonSchema](variables/RoomSeasonSchema.md) | Room season schema. A named stretch of dates whose nightly room prices are a percent above or below the weekday price. |
 | [DynamicFieldValueSchema](variables/DynamicFieldValueSchema.md) | Schema for dynamic field value types. Accepts any value type to support the various DynamicFieldType values (text, number, boolean, date, select options, etc.) |
 | [AppointmentAdditionalInfoSchema](variables/AppointmentAdditionalInfoSchema.md) | Appointment Additional Info schema. Stores dynamic field values captured during appointment booking. |
 | [CreateAppointmentAdditionalInfoSchema](variables/CreateAppointmentAdditionalInfoSchema.md) | Schema for creating appointment additional info. Omits auto-generated fields. |

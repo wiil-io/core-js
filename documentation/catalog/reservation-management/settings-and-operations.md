@@ -200,10 +200,28 @@ A supplied policy is a complete replacement: both fields are required and unknow
     "checkOutTime": { "type": "string", "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$", "default": "11:00" },
     "minStayNights": { "type": "integer", "exclusiveMinimum": 0, "default": 1 },
     "maxStayNights": { "type": ["integer", "null"], "exclusiveMinimum": 0 },
-    "advanceBookingDays": { "type": "integer", "exclusiveMinimum": 0, "default": 90 }
+    "advanceBookingDays": { "type": "integer", "exclusiveMinimum": 0, "default": 90 },
+    "seasons": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/RoomSeason" } },
+    "pricesManagedBy": { "type": ["string", "null"], "enum": ["WIIL", "EXTERNAL", null] },
+    "externalRatePlanId": { "type": ["string", "null"], "minLength": 1 }
   }
 }
 ```
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `seasons` | none | Seasons offered when setting up room prices, 50 at most. Supplied replaces the complete list |
+| `pricesManagedBy` | none | Who manages room prices, closed nights, and stay rules: `WIIL` or `EXTERNAL` (the system that masters the room catalog). Null or absent on a location inherits the organization's choice; on the organization it follows the room catalog's external master. The API refuses a manager the connected system does not support |
+| `externalRatePlanId` | none | Imported rate plan sold while the external system manages prices |
+
+### RoomSeason
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `name` | Yes | Season name, 1-100 characters |
+| `firstDate` / `lastDate` | Yes | First and last night (YYYY-MM-DD); `lastDate` is on or after `firstDate` |
+| `percentChange` | Yes | Percent added to the weekday price, -100 to 1000; negative lowers it |
+| `repeatsYearly` | Yes | Whether the season repeats on the same dates every year |
 
 ---
 

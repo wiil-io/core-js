@@ -14,6 +14,7 @@ import {
     BusinessServiceConfigSchema,
     CreateBusinessServiceSchema,
     CreateServiceCategorySchema,
+    ServiceAgeGroup,
     ServiceCategorySchema,
     ServiceSchedulingMode,
     UpdateBusinessServiceSchema,
@@ -61,6 +62,25 @@ const integration = {
 };
 
 const draft = { revisionId: "rev_1", state: CatalogItemDraftState.UPDATED, content: { name: "Pending" } };
+
+describe("service age labels", () => {
+    test("a service is for all ages unless it says otherwise", () => {
+        const service = CreateBusinessServiceSchema.parse({ name: "Group Class" });
+        expect(service.ageGroup).toBe(ServiceAgeGroup.ALL);
+        expect(service).not.toHaveProperty("minAge");
+        expect(CreateBusinessServiceSchema.parse({ name: "Kids Class", ageGroup: "kids", minAge: 0, maxAge: 120 }))
+            .toMatchObject({ ageGroup: ServiceAgeGroup.KIDS, minAge: 0, maxAge: 120 });
+        for (const ages of [{ ageGroup: "teens" }, { ageGroup: null }, { minAge: -1 }, { maxAge: 121 }, { minAge: 4.5 }]) {
+            expect(CreateBusinessServiceSchema.safeParse({ name: "Kids Class", ...ages }).success).toBe(false);
+        }
+    });
+
+    test("an update leaves the ages alone and null clears a limit", () => {
+        expect(UpdateBusinessServiceSchema.parse({ id: "svc_1", name: "Class" })).toEqual({ id: "svc_1", name: "Class" });
+        expect(UpdateBusinessServiceSchema.parse({ id: "svc_1", ageGroup: "adults", minAge: null }))
+            .toEqual({ id: "svc_1", ageGroup: ServiceAgeGroup.ADULTS, minAge: null });
+    });
+});
 
 describe("ServiceCategorySchema", () => {
     test("parses an upstream record and exposes only the draft state", () => {

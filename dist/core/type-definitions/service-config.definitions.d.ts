@@ -79,6 +79,7 @@ export declare enum SupportedProprietor {
     MICROSOFT = "Microsoft",
     SONIOX = "Soniox",
     QWEN = "Qwen",
+    META = "Meta",
     CUSTOM_MODEL = "Custom Model"
 }
 export declare enum AgentRoleTemplateIdentifier {

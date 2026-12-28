@@ -140,6 +140,7 @@ export type AppliedPricingRule = z.infer<typeof AppliedPricingRuleSchema>;
  * @property {string} [menuItemId] - Menu item taxed by an ITEM-scope tax
  * @property {string} [businessServiceId] - Service taxed by a SERVICE-scope tax
  * @property {string} [resourceId] - Resource taxed by a reservation ORDER-scope tax
+ * @property {string} [membershipPlanId] - Membership plan taxed by a membership ORDER-scope tax
  * @property {string} [variantId] - Product or menu variant taxed by an ITEM-scope tax
  * @property {string} name - Tax display name
  * @property {TaxScope} scope - Tax scope (order, item, service, delivery)
@@ -156,6 +157,7 @@ export declare const AppliedTaxSchema: z.ZodObject<{
     menuItemId: z.ZodOptional<z.ZodString>;
     businessServiceId: z.ZodOptional<z.ZodString>;
     resourceId: z.ZodOptional<z.ZodString>;
+    membershipPlanId: z.ZodOptional<z.ZodString>;
     variantId: z.ZodOptional<z.ZodString>;
     name: z.ZodString;
     scope: z.ZodDefault<z.ZodEnum<typeof TaxScope>>;
@@ -225,6 +227,7 @@ export declare const OrderPricingSchema: z.ZodObject<{
         menuItemId: z.ZodOptional<z.ZodString>;
         businessServiceId: z.ZodOptional<z.ZodString>;
         resourceId: z.ZodOptional<z.ZodString>;
+        membershipPlanId: z.ZodOptional<z.ZodString>;
         variantId: z.ZodOptional<z.ZodString>;
         name: z.ZodString;
         scope: z.ZodDefault<z.ZodEnum<typeof TaxScope>>;

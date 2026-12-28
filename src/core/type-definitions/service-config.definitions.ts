@@ -96,6 +96,7 @@ export enum SupportedProprietor {
     MICROSOFT = 'Microsoft',
     SONIOX = 'Soniox',
     QWEN = 'Qwen',
+    META = 'Meta',
     CUSTOM_MODEL = 'Custom Model',
 }
 

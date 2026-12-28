@@ -75,6 +75,19 @@ export enum ServiceSchedulingMode {
     SINGLE_EVENT = "SINGLE_EVENT",
 }
 
+/**
+ * Who a service is for. A label for presenting and filtering services; it never blocks a booking.
+ * @enum {string}
+ */
+export enum ServiceAgeGroup {
+    /** All ages */
+    ALL = "all",
+    /** Kids */
+    KIDS = "kids",
+    /** Adults */
+    ADULTS = "adults",
+}
+
 // ============================================================================
 // CHANNEL MAPPING SCHEMAS
 // ============================================================================
@@ -283,6 +296,9 @@ export type UpdateServiceCategory = z.input<typeof UpdateServiceCategorySchema>;
  * @property {number|null} [depositValue] - Deposit amount or percentage depending on strategy
  * @property {number} lateCancelFeePercent - Late cancellation fee percentage
  * @property {number} noShowFeePercent - No-show fee percentage
+ * @property {ServiceAgeGroup} ageGroup - Who the service is for: all ages, kids, or adults
+ * @property {number|null} [minAge] - Youngest age, in years, the service is for
+ * @property {number|null} [maxAge] - Oldest age, in years, the service is for
  * @property {ServiceAppointmentFieldConfig|null} [requiredDatafieldConfig] - Dynamic field configuration
  * @property {Record<string, any>|null} [metadata] - Additional metadata for service-specific extensions and integrations
  * @property {boolean|null} [isPropertyInquiry] - Whether this service handles property inquiries (read-only)
@@ -331,6 +347,11 @@ export const BusinessServiceConfigSchema = BaseModelSchema.safeExtend({
     depositValue: z.number().nonnegative().nullable().optional().describe("Deposit amount or percentage depending on strategy"),
     lateCancelFeePercent: z.number().min(0).max(100).default(0).describe("Late cancellation fee percentage"),
     noShowFeePercent: z.number().min(0).max(100).default(0).describe("No-show fee percentage"),
+
+    // Audience
+    ageGroup: z.enum(ServiceAgeGroup).default(ServiceAgeGroup.ALL).describe("Who the service is for: all ages, kids, or adults. A label for presenting and filtering services; it never blocks a booking."),
+    minAge: z.number().int().min(0).max(120).nullable().optional().describe("Youngest age, in years, the service is for; null when there is no minimum. A label for presenting and filtering; it never blocks a booking."),
+    maxAge: z.number().int().min(0).max(120).nullable().optional().describe("Oldest age, in years, the service is for; null when there is no maximum. A label for presenting and filtering; it never blocks a booking."),
 
     // Dynamic Field Configuration
     requiredDatafieldConfig: ServiceAppointmentFieldConfigSchema.nullable().optional().describe("Service-level appointment field configuration"),

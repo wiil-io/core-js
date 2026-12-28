@@ -128,6 +128,7 @@ export declare const ServiceCandidateSlotSchema: z.ZodObject<{
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../..").TaxScope>>;
@@ -225,6 +226,7 @@ export declare const ServiceSlotQueryResponseSchema: z.ZodObject<{
                 menuItemId: z.ZodOptional<z.ZodString>;
                 businessServiceId: z.ZodOptional<z.ZodString>;
                 resourceId: z.ZodOptional<z.ZodString>;
+                membershipPlanId: z.ZodOptional<z.ZodString>;
                 variantId: z.ZodOptional<z.ZodString>;
                 name: z.ZodString;
                 scope: z.ZodDefault<z.ZodEnum<typeof import("../..").TaxScope>>;

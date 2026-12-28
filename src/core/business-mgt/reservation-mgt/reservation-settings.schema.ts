@@ -2,6 +2,8 @@ import { z } from "zod";
 import { BaseModelSchema } from "../../base.schema";
 import { BusinessIntegrationProvider, ReservationSettingType } from "../../type-definitions";
 import { withoutUpdateDefaults } from "../../utils/update-schema.utils";
+import { RoomPriceManager } from "./room-rates/room-price-management.schema";
+import { RoomSeasonSchema } from "./room-rates/room-season.schema";
 
 /**
  * @fileoverview Reservation settings schema definitions.
@@ -125,7 +127,7 @@ export const TableReservationSettingsSchema = z.object({
 /**
  * Room reservation settings schema.
  * Configures customer limits, catalog visibility, stay length, check-in/check-out defaults,
- * and booking window for room reservations.
+ * booking window, seasons, and who manages prices for room reservations.
  *
  * @typedef {Object} RoomReservationSettings
  * @property {Object} customerActivityPolicy - Per-customer reservation limits
@@ -135,6 +137,9 @@ export const TableReservationSettingsSchema = z.object({
  * @property {number} minStayNights - Minimum nights per booking
  * @property {number} [maxStayNights] - Maximum nights per booking
  * @property {number} advanceBookingDays - Number of days ahead that guests can book
+ * @property {RoomSeason[]} [seasons] - Seasons offered when setting up room prices
+ * @property {RoomPriceManager|null} [pricesManagedBy] - Who manages room prices, closed nights, and stay rules
+ * @property {string|null} [externalRatePlanId] - Imported rate plan sold while an external system manages prices
  */
 export const RoomReservationSettingsSchema = z.object({
     customerActivityPolicy: ReservationCustomerActivityPolicySchema.default(defaultCustomerActivityPolicy).describe("Customer room reservation limits; omitted uses the organization creation defaults."),
@@ -144,6 +149,9 @@ export const RoomReservationSettingsSchema = z.object({
     minStayNights: z.number().int().positive().default(1).describe("Minimum nights per booking"),
     maxStayNights: z.number().int().positive().nullable().optional().describe("Maximum nights per booking"),
     advanceBookingDays: z.number().int().positive().default(90).describe("How far ahead guests can book"),
+    seasons: z.array(RoomSeasonSchema).max(50).optional().describe("Seasons offered when setting up room prices; supplied replaces the complete list."),
+    pricesManagedBy: z.enum(RoomPriceManager).nullable().optional().describe("Who manages room prices, closed nights, and stay rules. Null or absent on a location inherits the organization's choice; on the organization it follows the room catalog's external master."),
+    externalRatePlanId: z.string().min(1).nullable().optional().describe("Imported rate plan sold while the external system manages prices, and the rate a booking is sent on."),
 }).describe("Room reservation behavior for an organization or location");
 
 /**

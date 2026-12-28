@@ -1,8 +1,9 @@
 import { describe, expect, test } from "vitest";
-import { BusinessIntegrationProvider, ReservationSettingType, ResourceType } from "../../type-definitions";
+import { BusinessIntegrationProvider, DiscountType, ReservationSettingType, ResourceType } from "../../type-definitions";
 import {
     RentalReservationSlotQueryRequestSchema,
     ReservationSlotQueryResponseSchema,
+    RoomReservationSlotQueryRequestSchema,
 } from "./reservation-slot-query.schema";
 import {
     CreateReservationSettingsSchema,
@@ -18,6 +19,8 @@ import {
 } from "./reservation-maintenance-block.schema";
 import { CreateSectionSchema, SectionSchema, TablePlacementSchema, UpdateSectionSchema } from "./reservation-section.schema";
 import { FloorPlanDefinitionSchema } from "./reservation-floor-plan-definition.schema";
+import { RoomPriceManager } from "./room-rates/room-price-management.schema";
+import { RoomSeasonSchema } from "./room-rates/room-season.schema";
 
 const integration = {
     businessIntegrationConfigurationId: "bic_1",
@@ -61,6 +64,55 @@ describe("rental slot queries", () => {
             }],
         });
         expect(response.resourceType).toBe(ResourceType.RENTAL);
+    });
+});
+
+describe("room slot queries", () => {
+    const query = { resourceType: ResourceType.ROOM, localDate: "2026-12-30", nights: 2 };
+
+    test("a price choice needs the booked stay it changes", () => {
+        expect(RoomReservationSlotQueryRequestSchema.safeParse(query).success).toBe(true);
+        expect(RoomReservationSlotQueryRequestSchema.safeParse({ ...query, excludeReservationId: "rr_1" }).success).toBe(true);
+        for (const choice of [{ nightlyRate: 0 }, { discountRuleId: "disc_1" }, { discountRuleId: null }]) {
+            const refused = RoomReservationSlotQueryRequestSchema.safeParse({ ...query, ...choice });
+            expect(refused.error?.issues[0].path).toEqual(["excludeReservationId"]);
+            expect(RoomReservationSlotQueryRequestSchema.parse({ ...query, ...choice, excludeReservationId: "rr_1" })).toMatchObject(choice);
+        }
+    });
+
+    test("returns only the public part of the discounts a changed stay qualifies for", () => {
+        const response = {
+            resourceType: ResourceType.ROOM,
+            checkInDate: "2026-12-30",
+            checkOutDate: "2027-01-01",
+            nights: 2,
+            generatedAt: 1_760_000_000,
+            slots: [],
+        };
+        const discount = { id: "disc_1", name: "Loyal guest", type: DiscountType.PERCENTAGE, value: 10, currency: "USD" };
+        expect(ReservationSlotQueryResponseSchema.parse({ ...response, discounts: [{ ...discount, organizationId: "org_1", priority: 2 }] }))
+            .toEqual({ ...response, discounts: [discount] });
+        expect(ReservationSlotQueryResponseSchema.parse(response)).not.toHaveProperty("discounts");
+    });
+});
+
+describe("room price settings", () => {
+    const season = { name: "Summer", firstDate: "2027-06-01", lastDate: "2027-08-31", percentChange: 25, repeatsYearly: true };
+
+    test("room settings carry seasons, the price manager, and the imported rate", () => {
+        const room = { seasons: [season], pricesManagedBy: RoomPriceManager.EXTERNAL, externalRatePlanId: "rrp_1" };
+        expect(CreateReservationSettingsSchema.parse({ room }).room).toMatchObject(room);
+        expect(UpdateReservationSettingsSchema.parse({ id: "rs_1", room: { pricesManagedBy: null, externalRatePlanId: null } }))
+            .toEqual({ id: "rs_1", room: { pricesManagedBy: null, externalRatePlanId: null } });
+        expect(UpdateReservationSettingsSchema.safeParse({ id: "rs_1", room: { pricesManagedBy: "HYBRID" } }).success).toBe(false);
+        expect(UpdateReservationSettingsSchema.safeParse({ id: "rs_1", room: { seasons: Array(51).fill(season) } }).success).toBe(false);
+    });
+
+    test("a season is a real date range within the allowed percent", () => {
+        expect(RoomSeasonSchema.parse({ ...season, name: " Summer ", lastDate: season.firstDate }).name).toBe("Summer");
+        for (const change of [{ lastDate: "2027-05-31" }, { firstDate: "2027-02-30" }, { percentChange: -101 }, { percentChange: 1001 }, { name: " " }]) {
+            expect(RoomSeasonSchema.safeParse({ ...season, ...change }).success).toBe(false);
+        }
     });
 });
 

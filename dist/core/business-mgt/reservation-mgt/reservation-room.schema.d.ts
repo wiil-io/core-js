@@ -17,6 +17,18 @@ export declare const RoomRatePerNightSchema: z.ZodObject<{
     amount: z.ZodNumber;
 }, z.core.$strip>;
 /**
+ * Room stay price choice schema.
+ * What staff set on the price of a booked stay. Never stored: the stay is priced from it.
+ *
+ * @typedef {Object} RoomStayPriceChoice
+ * @property {number} [nightlyRate] - Rate each night of the stay costs, before discount and tax
+ * @property {string|null} [discountRuleId] - Discount rule applied to the stay; null for no discount
+ */
+export declare const RoomStayPriceChoiceSchema: z.ZodObject<{
+    nightlyRate: z.ZodOptional<z.ZodNumber>;
+    discountRuleId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>;
+/**
  * Room reservation schema.
  * Represents a lodging reservation with check-in/check-out dates and nightly pricing.
  *
@@ -111,6 +123,7 @@ export declare const RoomReservationSchema: z.ZodObject<{
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
@@ -201,6 +214,7 @@ export declare const CreateRoomReservationSchema: z.ZodObject<{
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
@@ -241,6 +255,9 @@ export declare const CreateRoomReservationSchema: z.ZodObject<{
  * Schema for updating an existing room reservation.
  * All fields optional except id; omitted fields are left unchanged.
  * A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted.
+ * nightlyRate and discountRuleId set the price of the booked stay and are not returned as fields; the
+ * reservation's ratePerNight and pricing carry the result. The API refuses them once the stay has a payment,
+ * where an external system manages room prices, and for a discount the stay does not qualify for.
  */
 export declare const UpdateRoomReservationSchema: z.ZodObject<import("../../utils/update-schema.utils").WithoutUpdateDefaults<{
     nights: z.ZodOptional<z.ZodNumber>;
@@ -297,6 +314,7 @@ export declare const UpdateRoomReservationSchema: z.ZodObject<import("../../util
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
@@ -332,6 +350,8 @@ export declare const UpdateRoomReservationSchema: z.ZodObject<import("../../util
     }, z.core.$strip>>>>;
     totalWithTax: z.ZodOptional<z.ZodNumber>;
     deposit: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+    nightlyRate: z.ZodOptional<z.ZodNumber>;
+    discountRuleId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     id: z.ZodString;
 }>, z.core.$strip>;
 /**
@@ -344,6 +364,7 @@ export declare const RoomReAssignmentSchema: z.ZodObject<{
     reason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 export type RoomRatePerNight = z.infer<typeof RoomRatePerNightSchema>;
+export type RoomStayPriceChoice = z.infer<typeof RoomStayPriceChoiceSchema>;
 export type RoomReservation = z.infer<typeof RoomReservationSchema>;
 export type CreateRoomReservation = z.input<typeof CreateRoomReservationSchema>;
 export type UpdateRoomReservation = z.input<typeof UpdateRoomReservationSchema>;

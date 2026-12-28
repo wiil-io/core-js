@@ -56,6 +56,18 @@ export declare enum ServiceSchedulingMode {
     SINGLE_EVENT = "SINGLE_EVENT"
 }
 /**
+ * Who a service is for. A label for presenting and filtering services; it never blocks a booking.
+ * @enum {string}
+ */
+export declare enum ServiceAgeGroup {
+    /** All ages */
+    ALL = "all",
+    /** Kids */
+    KIDS = "kids",
+    /** Adults */
+    ADULTS = "adults"
+}
+/**
  * Per-integration external service category ID mapping.
  * @typedef {Object} ServiceCategoryChannelMapping
  * @property {string} businessIntegrationConfigurationId - Business integration configuration ID for this mapping
@@ -368,6 +380,9 @@ export type UpdateServiceCategory = z.input<typeof UpdateServiceCategorySchema>;
  * @property {number|null} [depositValue] - Deposit amount or percentage depending on strategy
  * @property {number} lateCancelFeePercent - Late cancellation fee percentage
  * @property {number} noShowFeePercent - No-show fee percentage
+ * @property {ServiceAgeGroup} ageGroup - Who the service is for: all ages, kids, or adults
+ * @property {number|null} [minAge] - Youngest age, in years, the service is for
+ * @property {number|null} [maxAge] - Oldest age, in years, the service is for
  * @property {ServiceAppointmentFieldConfig|null} [requiredDatafieldConfig] - Dynamic field configuration
  * @property {Record<string, any>|null} [metadata] - Additional metadata for service-specific extensions and integrations
  * @property {boolean|null} [isPropertyInquiry] - Whether this service handles property inquiries (read-only)
@@ -445,6 +460,9 @@ export declare const BusinessServiceConfigSchema: z.ZodObject<{
     depositValue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     lateCancelFeePercent: z.ZodDefault<z.ZodNumber>;
     noShowFeePercent: z.ZodDefault<z.ZodNumber>;
+    ageGroup: z.ZodDefault<z.ZodEnum<typeof ServiceAgeGroup>>;
+    minAge: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    maxAge: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     requiredDatafieldConfig: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         inheritedFieldKeys: z.ZodDefault<z.ZodArray<z.ZodString>>;
         fieldOverrides: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -611,6 +629,9 @@ export declare const CreateBusinessServiceSchema: z.ZodObject<{
     requiredResources: z.ZodDefault<z.ZodArray<z.ZodString>>;
     lateCancelFeePercent: z.ZodDefault<z.ZodNumber>;
     noShowFeePercent: z.ZodDefault<z.ZodNumber>;
+    ageGroup: z.ZodDefault<z.ZodEnum<typeof ServiceAgeGroup>>;
+    minAge: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    maxAge: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     requiredDatafieldConfig: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         inheritedFieldKeys: z.ZodDefault<z.ZodArray<z.ZodString>>;
         fieldOverrides: z.ZodDefault<z.ZodArray<z.ZodObject<{
@@ -786,6 +807,9 @@ export declare const UpdateBusinessServiceSchema: z.ZodObject<import("../../util
     requiredResources: z.ZodOptional<z.ZodDefault<z.ZodArray<z.ZodString>>>;
     lateCancelFeePercent: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
     noShowFeePercent: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
+    ageGroup: z.ZodOptional<z.ZodDefault<z.ZodEnum<typeof ServiceAgeGroup>>>;
+    minAge: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNumber>>>;
+    maxAge: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodNumber>>>;
     requiredDatafieldConfig: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
         inheritedFieldKeys: z.ZodDefault<z.ZodArray<z.ZodString>>;
         fieldOverrides: z.ZodDefault<z.ZodArray<z.ZodObject<{

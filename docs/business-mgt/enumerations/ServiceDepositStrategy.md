@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: ServiceDepositStrategy
 
-Defined in: [src/core/business-mgt/bookings.shared.schema.ts:17](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/bookings.shared.schema.ts#L17)
+Defined in: [src/core/business-mgt/bookings.shared.schema.ts:17](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/bookings.shared.schema.ts#L17)
 
 Service deposit strategy options.
 
@@ -14,6 +14,6 @@ Service deposit strategy options.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="none"></a> `NONE` | `"NONE"` | [src/core/business-mgt/bookings.shared.schema.ts:18](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/bookings.shared.schema.ts#L18) |
-| <a id="fixed"></a> `FIXED` | `"FIXED"` | [src/core/business-mgt/bookings.shared.schema.ts:19](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/bookings.shared.schema.ts#L19) |
-| <a id="percentage"></a> `PERCENTAGE` | `"PERCENTAGE"` | [src/core/business-mgt/bookings.shared.schema.ts:20](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/bookings.shared.schema.ts#L20) |
+| <a id="none"></a> `NONE` | `"NONE"` | [src/core/business-mgt/bookings.shared.schema.ts:18](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/bookings.shared.schema.ts#L18) |
+| <a id="fixed"></a> `FIXED` | `"FIXED"` | [src/core/business-mgt/bookings.shared.schema.ts:19](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/bookings.shared.schema.ts#L19) |
+| <a id="percentage"></a> `PERCENTAGE` | `"PERCENTAGE"` | [src/core/business-mgt/bookings.shared.schema.ts:20](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/bookings.shared.schema.ts#L20) |

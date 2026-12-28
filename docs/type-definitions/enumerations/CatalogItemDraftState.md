@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: CatalogItemDraftState
 
-Defined in: [src/core/type-definitions/business-definitions.ts:61](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L61)
+Defined in: [src/core/type-definitions/business-definitions.ts:68](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L68)
 
 Pending change a working draft holds on a catalog item.
 
@@ -14,6 +14,6 @@ Pending change a working draft holds on a catalog item.
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="created"></a> `CREATED` | `"CREATED"` | The item was created in the draft and is not live until the draft is published. | [src/core/type-definitions/business-definitions.ts:63](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L63) |
-| <a id="updated"></a> `UPDATED` | `"UPDATED"` | The item is live; the draft holds its pending content. | [src/core/type-definitions/business-definitions.ts:65](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L65) |
-| <a id="deleted"></a> `DELETED` | `"DELETED"` | The item is live; publishing the draft deletes it. | [src/core/type-definitions/business-definitions.ts:67](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/type-definitions/business-definitions.ts#L67) |
+| <a id="created"></a> `CREATED` | `"CREATED"` | The item was created in the draft and is not live until the draft is published. | [src/core/type-definitions/business-definitions.ts:70](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L70) |
+| <a id="updated"></a> `UPDATED` | `"UPDATED"` | The item is live; the draft holds its pending content. | [src/core/type-definitions/business-definitions.ts:72](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L72) |
+| <a id="deleted"></a> `DELETED` | `"DELETED"` | The item is live; publishing the draft deletes it. | [src/core/type-definitions/business-definitions.ts:74](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/business-definitions.ts#L74) |

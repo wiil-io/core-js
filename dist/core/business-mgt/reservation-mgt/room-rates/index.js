@@ -18,3 +18,6 @@ __exportStar(require("./room-rate-plan.schema"), exports);
 __exportStar(require("./room-rate-plan-resource-binding.schema"), exports);
 __exportStar(require("./room-rate-calendar.schema"), exports);
 __exportStar(require("./room-inventory-calendar.schema"), exports);
+__exportStar(require("./room-season.schema"), exports);
+__exportStar(require("./room-price-management.schema"), exports);
+__exportStar(require("./room-nightly-price.schema"), exports);

@@ -5,6 +5,8 @@ const zod_1 = require("zod");
 const base_schema_1 = require("../../base.schema");
 const type_definitions_1 = require("../../type-definitions");
 const update_schema_utils_1 = require("../../utils/update-schema.utils");
+const room_price_management_schema_1 = require("./room-rates/room-price-management.schema");
+const room_season_schema_1 = require("./room-rates/room-season.schema");
 /**
  * @fileoverview Reservation settings schema definitions.
  * @module business-mgt/reservation-mgt/reservation-settings
@@ -116,7 +118,7 @@ exports.TableReservationSettingsSchema = zod_1.z.object({
 /**
  * Room reservation settings schema.
  * Configures customer limits, catalog visibility, stay length, check-in/check-out defaults,
- * and booking window for room reservations.
+ * booking window, seasons, and who manages prices for room reservations.
  *
  * @typedef {Object} RoomReservationSettings
  * @property {Object} customerActivityPolicy - Per-customer reservation limits
@@ -126,6 +128,9 @@ exports.TableReservationSettingsSchema = zod_1.z.object({
  * @property {number} minStayNights - Minimum nights per booking
  * @property {number} [maxStayNights] - Maximum nights per booking
  * @property {number} advanceBookingDays - Number of days ahead that guests can book
+ * @property {RoomSeason[]} [seasons] - Seasons offered when setting up room prices
+ * @property {RoomPriceManager|null} [pricesManagedBy] - Who manages room prices, closed nights, and stay rules
+ * @property {string|null} [externalRatePlanId] - Imported rate plan sold while an external system manages prices
  */
 exports.RoomReservationSettingsSchema = zod_1.z.object({
     customerActivityPolicy: ReservationCustomerActivityPolicySchema.default(defaultCustomerActivityPolicy).describe("Customer room reservation limits; omitted uses the organization creation defaults."),
@@ -135,6 +140,9 @@ exports.RoomReservationSettingsSchema = zod_1.z.object({
     minStayNights: zod_1.z.number().int().positive().default(1).describe("Minimum nights per booking"),
     maxStayNights: zod_1.z.number().int().positive().nullable().optional().describe("Maximum nights per booking"),
     advanceBookingDays: zod_1.z.number().int().positive().default(90).describe("How far ahead guests can book"),
+    seasons: zod_1.z.array(room_season_schema_1.RoomSeasonSchema).max(50).optional().describe("Seasons offered when setting up room prices; supplied replaces the complete list."),
+    pricesManagedBy: zod_1.z.enum(room_price_management_schema_1.RoomPriceManager).nullable().optional().describe("Who manages room prices, closed nights, and stay rules. Null or absent on a location inherits the organization's choice; on the organization it follows the room catalog's external master."),
+    externalRatePlanId: zod_1.z.string().min(1).nullable().optional().describe("Imported rate plan sold while the external system manages prices, and the rate a booking is sent on."),
 }).describe("Room reservation behavior for an organization or location");
 /**
  * Rental reservation settings schema.

@@ -31,6 +31,19 @@ export const RoomRatePerNightSchema = z.object({
     amount: z.number().nonnegative().describe("Nightly room rate amount for this date before aggregation."),
 });
 
+/**
+ * Room stay price choice schema.
+ * What staff set on the price of a booked stay. Never stored: the stay is priced from it.
+ *
+ * @typedef {Object} RoomStayPriceChoice
+ * @property {number} [nightlyRate] - Rate each night of the stay costs, before discount and tax
+ * @property {string|null} [discountRuleId] - Discount rule applied to the stay; null for no discount
+ */
+export const RoomStayPriceChoiceSchema = z.object({
+    nightlyRate: z.number().nonnegative().optional().describe("Rate each night of the stay costs, before discount and tax; replaces the room's prices and extra guest fee."),
+    discountRuleId: z.string().trim().min(1).nullable().optional().describe("Discount rule applied to the stay in place of the one it has; null for no discount, absent to leave it."),
+}).describe("Price staff set on a booked stay");
+
 /** A stay must end after it starts. */
 function refineRoomStay(data: { checkIn: number; checkOut: number }, ctx: z.RefinementCtx): void {
     if (data.checkOut <= data.checkIn) {
@@ -114,9 +127,13 @@ export const CreateRoomReservationSchema = RoomReservationSchema.omit({
  * Schema for updating an existing room reservation.
  * All fields optional except id; omitted fields are left unchanged.
  * A payment link is requested only when the reservation is created, so paymentLinkRequested is not accepted.
+ * nightlyRate and discountRuleId set the price of the booked stay and are not returned as fields; the
+ * reservation's ratePerNight and pricing carry the result. The API refuses them once the stay has a payment,
+ * where an external system manages room prices, and for a discount the stay does not qualify for.
  */
 export const UpdateRoomReservationSchema = withoutUpdateDefaults(CreateRoomReservationSchema.omit({ paymentLinkRequested: true }).partial().safeExtend({
     id: z.string().describe("Unique identifier of the room reservation to update."),
+    ...RoomStayPriceChoiceSchema.shape,
 }));
 
 // ============================================================================
@@ -138,6 +155,7 @@ export const RoomReAssignmentSchema = z.object({
 // ============================================================================
 
 export type RoomRatePerNight = z.infer<typeof RoomRatePerNightSchema>;
+export type RoomStayPriceChoice = z.infer<typeof RoomStayPriceChoiceSchema>;
 export type RoomReservation = z.infer<typeof RoomReservationSchema>;
 export type CreateRoomReservation = z.input<typeof CreateRoomReservationSchema>;
 export type UpdateRoomReservation = z.input<typeof UpdateRoomReservationSchema>;

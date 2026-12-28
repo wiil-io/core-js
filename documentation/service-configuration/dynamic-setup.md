@@ -236,7 +236,7 @@ In update requests the same fields apply without defaults (`UpdateDynamicSTTMode
 
 #### SupportedProprietor (`providerType`)
 
-`OpenAI`, `Google`, `Anthropic`, `Groq`, `xAI`, `Deepgram`, `ElevenLabs`, `DeepSeek`, `Cartesia`, `Microsoft`, `Soniox`, `Qwen`, `Custom Model`
+`OpenAI`, `Google`, `Anthropic`, `Groq`, `xAI`, `Deepgram`, `ElevenLabs`, `DeepSeek`, `Cartesia`, `Microsoft`, `Soniox`, `Qwen`, `Meta`, `Custom Model`
 
 ---
 

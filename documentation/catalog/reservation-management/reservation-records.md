@@ -306,6 +306,15 @@ Represents a lodging stay with check-in, check-out, nightly rates, deposit, and 
 
 `CreateRoomReservationSchema` additionally omits `creationOrigin`, `paymentStatus`, and `amountPaid`, and enforces `checkOut > checkIn`. `UpdateRoomReservationSchema` also omits `paymentLinkRequested`.
 
+`UpdateRoomReservationSchema` also accepts two fields that set the price of the booked stay. They are not returned as fields; `ratePerNight` and `pricing` carry the result.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `nightlyRate` | number | Rate each night costs, before discount and tax. Replaces the room's prices and extra guest fee |
+| `discountRuleId` | string \| null | Discount rule applied in place of the stay's current one; null for no discount, absent to leave it |
+
+The API refuses either one once the stay has a payment, where an external system manages room prices, and for a discount the stay does not qualify for. Quote a change first with a [room slot query](./slot-queries.md#pricing-a-change-of-a-booked-stay).
+
 ### Example
 
 ```json

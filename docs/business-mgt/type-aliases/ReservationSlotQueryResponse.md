@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.92**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
 
 ***
 
@@ -44,6 +44,13 @@ type ReservationSlotQueryResponse =
      totalWithTax: number;
      isAvailable: boolean;
   }[];
+  discounts?: {
+     id: string;
+     name: string;
+     type: DiscountType;
+     value: number;
+     currency: string;
+  }[];
 }
   | {
   resourceType: RENTAL;
@@ -67,7 +74,7 @@ type ReservationSlotQueryResponse =
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:347](https://github.com/wiil-io/core-js/blob/70e6c3d250abb648d893493a9e8111b4d5231e23/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L347)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts:380](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/reservation-mgt/reservation-slot-query.schema.ts#L380)
 
 Reservation slot query response schema.
 Discriminated union of supported slot query response types.

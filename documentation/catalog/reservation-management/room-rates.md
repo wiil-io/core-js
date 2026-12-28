@@ -24,6 +24,21 @@ Each occupancy rate requires a positive `occupancy` and non-negative `amountBefo
 
 `RoomInventoryCalendarSchema` stores one nightly inventory entry for a `resourceId` and `stayDate`. `roomsToSell` is required and non-negative; out-of-service count and oversell limit default to zero, and `isClosed` defaults to false. The replacement schema accepts a complete list of entries for the selected resource and date window.
 
+## Nightly Prices
+
+Nightly prices are what room quotes and bookings charge. They are read and saved per room type and date, separately from the rate plans and calendars above.
+
+| Operation | Route | Schemas |
+|-----------|-------|---------|
+| Read a location's prices | `GET /reservation-resources/by-location/:locationId/nightly-prices?from=&to=&resourceId=` | `RoomNightRangeQuerySchema`, `RoomNightlyPriceCalendarSchema` |
+| Save a room type's prices | `PUT /reservation-resources/:resourceId/nightly-prices` | `SaveRoomNightlyPricesSchema`, `RoomTypeNightlyPricesSchema` |
+
+- A range runs from `from` to `to`, both inclusive (`YYYY-MM-DD`), and covers at most 366 nights.
+- Each saved night has a `date` and a `price` (before tax, for the standard number of guests), and optionally `closed` (default false) and `minimumStay` (default 1, at most 365). Dates must be unique and inside the range.
+- Saving replaces the whole range. A night left out of `nights` returns to the room's weekday price with no rules.
+- A returned night's `source` is `saved`, `weekday`, or `external`. `price` and `source` are null when the room has no price.
+- `management` tells who manages the location's prices and which imported rates can be sold. When `externallyManaged` is true the prices are read-only, and saving returns 409 `ROOM_PRICES_EXTERNALLY_MANAGED`. Change the manager through `pricesManagedBy` in the room reservation settings.
+
 ## Public Schema Rules
 
 All schemas omit `organizationId` and internal audit fields. Organization scope is derived by the API. Create defaults apply only to create/replacement inputs; update schemas do not fill in omitted fields.

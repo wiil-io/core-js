@@ -140,6 +140,7 @@ exports.AppliedPricingRuleSchema = zod_1.default.object({
  * @property {string} [menuItemId] - Menu item taxed by an ITEM-scope tax
  * @property {string} [businessServiceId] - Service taxed by a SERVICE-scope tax
  * @property {string} [resourceId] - Resource taxed by a reservation ORDER-scope tax
+ * @property {string} [membershipPlanId] - Membership plan taxed by a membership ORDER-scope tax
  * @property {string} [variantId] - Product or menu variant taxed by an ITEM-scope tax
  * @property {string} name - Tax display name
  * @property {TaxScope} scope - Tax scope (order, item, service, delivery)
@@ -156,6 +157,7 @@ exports.AppliedTaxSchema = zod_1.default.object({
     menuItemId: zod_1.default.string().optional().describe("Menu item taxed by an ITEM-scope tax snapshot"),
     businessServiceId: zod_1.default.string().optional().describe("Service taxed by a SERVICE-scope tax snapshot"),
     resourceId: zod_1.default.string().optional().describe("Resource taxed by a reservation ORDER-scope tax snapshot"),
+    membershipPlanId: zod_1.default.string().optional().describe("Membership plan taxed by a membership ORDER-scope tax snapshot"),
     variantId: zod_1.default.string().optional().describe("Product or menu variant taxed by an ITEM-scope tax snapshot"),
     name: zod_1.default.string().min(1).describe("Tax display name"),
     scope: zod_1.default.enum(type_definitions_1.TaxScope).default(type_definitions_1.TaxScope.ORDER).describe("Transaction component the tax applied to"),

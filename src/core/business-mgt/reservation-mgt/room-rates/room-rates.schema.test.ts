@@ -24,6 +24,13 @@ import {
     UpdateRoomInventoryCalendarSchema,
     ReplaceRoomInventoryCalendarSchema,
 } from "./room-inventory-calendar.schema";
+import {
+    RoomNightlyPriceCalendarSchema,
+    RoomNightlyPriceSource,
+    RoomNightRangeQuerySchema,
+    SaveRoomNightlyPricesSchema,
+} from "./room-nightly-price.schema";
+import { RoomManagementModel, RoomPriceManager } from "./room-price-management.schema";
 
 const channelMapping = {
     businessIntegrationConfigurationId: "bic_1",
@@ -188,5 +195,55 @@ describe("room inventory calendars", () => {
         }).roomsToSell).toBe(8);
         expect(UpdateRoomInventoryCalendarSchema.parse({ id: "ri_1", roomsToSell: 5 }))
             .toEqual({ id: "ri_1", roomsToSell: 5 });
+    });
+});
+
+describe("nightly room prices", () => {
+    const save = { from: "2027-06-01", to: "2027-06-03", nights: [{ date: "2027-06-01", price: 180 }] };
+
+    test("a saved night is open for a one-night stay unless it says otherwise", () => {
+        expect(SaveRoomNightlyPricesSchema.parse(save).nights).toEqual([{ date: "2027-06-01", price: 180, closed: false, minimumStay: 1 }]);
+        expect(SaveRoomNightlyPricesSchema.parse({ ...save, nights: [] }).nights).toEqual([]);
+    });
+
+    test("each saved date is a real night of the range, once", () => {
+        const [night] = save.nights;
+        for (const nights of [[night, night], [{ ...night, date: "2027-06-04" }], [{ ...night, date: "2027-06-31" }], [{ ...night, price: -1 }], [{ ...night, minimumStay: 366 }]]) {
+            expect(SaveRoomNightlyPricesSchema.safeParse({ ...save, nights }).success).toBe(false);
+        }
+    });
+
+    test("a range runs forward and covers at most 366 nights", () => {
+        const range = (from: string, to: string) => RoomNightRangeQuerySchema.safeParse({ locationId: "loc_1", from, to }).success;
+        expect(range("2027-06-01", "2027-06-01")).toBe(true);
+        expect(range("2028-01-01", "2028-12-31")).toBe(true);
+        expect(range("2028-01-01", "2029-01-01")).toBe(false);
+        expect(range("2027-06-02", "2027-06-01")).toBe(false);
+    });
+
+    test("a calendar tells who manages the prices and keeps a room without a price", () => {
+        const calendar = {
+            locationId: "loc_1",
+            from: "2027-06-01",
+            to: "2027-06-02",
+            currency: "USD",
+            externallyManaged: true,
+            management: {
+                model: RoomManagementModel.EXTERNAL,
+                pricesManagedBy: RoomPriceManager.EXTERNAL,
+                provider: BusinessIntegrationProvider.MEWS,
+                supportedManagers: [RoomPriceManager.EXTERNAL, RoomPriceManager.WIIL],
+                externalRatePlanId: "rp_1",
+                sellableRates: [{ ratePlanId: "rp_1", name: "Flexible" }],
+            },
+            rooms: [{
+                resourceId: "room_1",
+                nights: [
+                    { date: "2027-06-01", price: 180, source: RoomNightlyPriceSource.EXTERNAL, closed: false, minimumStay: 2 },
+                    { date: "2027-06-02", price: null, source: null, closed: false, minimumStay: 1 },
+                ],
+            }],
+        };
+        expect(RoomNightlyPriceCalendarSchema.parse(calendar)).toEqual(calendar);
     });
 });

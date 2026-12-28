@@ -239,6 +239,7 @@ Customer contact details captured on the order. Read-only: returned in responses
 | menuItemId | string | No | - | Menu item the tax applies to |
 | businessServiceId | string | No | - | Business service the tax applies to |
 | resourceId | string | No | - | Reservation resource the tax applies to |
+| membershipPlanId | string | No | - | Membership plan the tax applies to |
 | variantId | string | No | - | Product or menu variant the tax applies to |
 
 ### External Reference Object (externalRef)

@@ -44,7 +44,9 @@ export declare const TableReservationSlotQueryRequestSchema: z.ZodObject<{
 }, z.core.$strip>;
 /**
  * Room reservation slot query request schema.
- * Requests candidate room stay slots for a business-local check-in date.
+ * Requests candidate room stay slots for a business-local check-in date. To price a change of a booked stay
+ * before saving it, name the stay in `excludeReservationId`; `nightlyRate` and `discountRuleId` are accepted
+ * only with it.
  *
  * @typedef {Object} RoomReservationSlotQueryRequest
  * @property {ResourceType} resourceType - Room resource type discriminator
@@ -54,15 +56,21 @@ export declare const TableReservationSlotQueryRequestSchema: z.ZodObject<{
  * @property {number} maxResults - Maximum number of slots returned
  * @property {number} nights - Requested stay length in nights
  * @property {number} [occupancy] - Requested room occupancy
+ * @property {string|null} [excludeReservationId] - Room reservation being changed
+ * @property {number} [nightlyRate] - Rate each night of the changed stay costs, before discount and tax
+ * @property {string|null} [discountRuleId] - Discount rule for the changed stay; null for no discount
  */
 export declare const RoomReservationSlotQueryRequestSchema: z.ZodObject<{
     locationId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     resourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     localDate: z.ZodString;
     maxResults: z.ZodDefault<z.ZodNumber>;
+    nightlyRate: z.ZodOptional<z.ZodNumber>;
+    discountRuleId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     resourceType: z.ZodLiteral<ResourceType.ROOM>;
     nights: z.ZodDefault<z.ZodNumber>;
     occupancy: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    excludeReservationId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 /**
  * Rental reservation slot query request schema.
@@ -202,6 +210,24 @@ export declare const TableReservationSlotQueryResponseSchema: z.ZodObject<{
     }, z.core.$strip>>;
 }, z.core.$strip>;
 /**
+ * Room stay discount option schema.
+ * A discount rule a booked stay qualifies for.
+ *
+ * @typedef {Object} RoomStayDiscountOption
+ * @property {string} id - Discount rule ID
+ * @property {string} name - Discount display name
+ * @property {DiscountType} type - Discount type (percentage, fixed)
+ * @property {number} value - Discount value (percentage or fixed amount)
+ * @property {string} currency - Currency code for fixed discounts
+ */
+export declare const RoomStayDiscountOptionSchema: z.ZodObject<{
+    id: z.ZodString;
+    type: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").DiscountType>>;
+    value: z.ZodNumber;
+    name: z.ZodString;
+    currency: z.ZodDefault<z.ZodString>;
+}, z.core.$strip>;
+/**
  * Room reservation slot query response schema.
  * Returns generated room slot candidates for the requested stay.
  *
@@ -212,6 +238,7 @@ export declare const TableReservationSlotQueryResponseSchema: z.ZodObject<{
  * @property {number} nights - Requested number of nights
  * @property {number} generatedAt - Generation timestamp in UTC seconds
  * @property {RoomCandidateSlot[]} slots - Candidate room slots
+ * @property {RoomStayDiscountOption[]} [discounts] - Discounts the changed stay qualifies for
  */
 export declare const RoomReservationSlotQueryResponseSchema: z.ZodObject<{
     resourceType: z.ZodLiteral<ResourceType.ROOM>;
@@ -233,6 +260,13 @@ export declare const RoomReservationSlotQueryResponseSchema: z.ZodObject<{
         totalWithTax: z.ZodNumber;
         isAvailable: z.ZodDefault<z.ZodBoolean>;
     }, z.core.$strip>>;
+    discounts: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        type: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").DiscountType>>;
+        value: z.ZodNumber;
+        name: z.ZodString;
+        currency: z.ZodDefault<z.ZodString>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 /**
  * Rental reservation slot query response schema.
@@ -306,6 +340,13 @@ export declare const ReservationSlotQueryResponseSchema: z.ZodDiscriminatedUnion
         totalWithTax: z.ZodNumber;
         isAvailable: z.ZodDefault<z.ZodBoolean>;
     }, z.core.$strip>>;
+    discounts: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        type: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").DiscountType>>;
+        value: z.ZodNumber;
+        name: z.ZodString;
+        currency: z.ZodDefault<z.ZodString>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>, z.ZodObject<{
     resourceType: z.ZodLiteral<ResourceType.RENTAL>;
     pickupDate: z.ZodString;
@@ -332,6 +373,7 @@ export type TableReservationSlotQueryRequest = z.infer<typeof TableReservationSl
 export type RoomReservationSlotQueryRequest = z.infer<typeof RoomReservationSlotQueryRequestSchema>;
 export type RentalReservationSlotQueryRequest = z.infer<typeof RentalReservationSlotQueryRequestSchema>;
 export type ReservationCandidateSlot = z.infer<typeof ReservationCandidateSlotSchema>;
+export type RoomStayDiscountOption = z.infer<typeof RoomStayDiscountOptionSchema>;
 export type RoomCandidateSlot = z.infer<typeof RoomCandidateSlotSchema>;
 export type RentalCandidateSlot = z.infer<typeof RentalCandidateSlotSchema>;
 export type TableReservationSlotQueryResponse = z.infer<typeof TableReservationSlotQueryResponseSchema>;

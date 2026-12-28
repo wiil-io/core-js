@@ -96,6 +96,10 @@ describe("TaxRuleSchema", () => {
         expect(rule.channelMappings?.[0].externalTaxId).toBe("sq_tax_1");
     });
 
+    test("accepts a tax rule scoped to memberships", () => {
+        expect(TaxRuleSchema.parse({ ...record, catalogScope: "MEMBERSHIP" }).catalogScope).toBe("MEMBERSHIP");
+    });
+
     test("rejects a percentage above 100", () => {
         expect(TaxRuleSchema.safeParse({ ...record, rateValue: 101 }).success).toBe(false);
     });

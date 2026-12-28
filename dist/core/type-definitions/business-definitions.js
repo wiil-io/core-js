@@ -27,6 +27,7 @@ var BusinessIntegrationProvider;
     BusinessIntegrationProvider["MEWS"] = "MEWS";
     BusinessIntegrationProvider["CLOUDBEDS"] = "CLOUDBEDS";
     BusinessIntegrationProvider["STRIPE"] = "STRIPE";
+    BusinessIntegrationProvider["STRIPE_CONNECT"] = "STRIPE_CONNECT";
     BusinessIntegrationProvider["OPENTABLE"] = "OPENTABLE";
     BusinessIntegrationProvider["UBER_EATS"] = "UBER_EATS";
     BusinessIntegrationProvider["WOLT"] = "WOLT";
@@ -35,6 +36,12 @@ var BusinessIntegrationProvider;
     BusinessIntegrationProvider["ZEN_PLANNER"] = "ZEN_PLANNER";
     BusinessIntegrationProvider["QUICKBOOKS_ONLINE"] = "QUICKBOOKS_ONLINE";
     BusinessIntegrationProvider["XERO"] = "XERO";
+    BusinessIntegrationProvider["EASYPOST"] = "EASYPOST";
+    BusinessIntegrationProvider["SHIPPO"] = "SHIPPO";
+    BusinessIntegrationProvider["UBER_DIRECT"] = "UBER_DIRECT";
+    BusinessIntegrationProvider["TERMINAL_AFRICA"] = "TERMINAL_AFRICA";
+    BusinessIntegrationProvider["CHOWDECK"] = "CHOWDECK";
+    BusinessIntegrationProvider["DOORDASH_DRIVE"] = "DOORDASH_DRIVE";
     BusinessIntegrationProvider["OTHER"] = "OTHER";
 })(BusinessIntegrationProvider || (exports.BusinessIntegrationProvider = BusinessIntegrationProvider = {}));
 /**
@@ -365,6 +372,7 @@ var TaxCatalogScope;
     TaxCatalogScope["PRODUCT"] = "PRODUCT";
     TaxCatalogScope["SERVICE"] = "SERVICE";
     TaxCatalogScope["SET"] = "SET";
+    TaxCatalogScope["MEMBERSHIP"] = "MEMBERSHIP";
 })(TaxCatalogScope || (exports.TaxCatalogScope = TaxCatalogScope = {}));
 // Discount Rule Enums
 var DiscountScope;

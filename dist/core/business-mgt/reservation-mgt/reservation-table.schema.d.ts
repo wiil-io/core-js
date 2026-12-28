@@ -94,6 +94,7 @@ export declare const TableReservationSchema: z.ZodObject<{
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
@@ -190,6 +191,7 @@ export declare const CreateTableReservationSchema: z.ZodObject<{
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
@@ -284,6 +286,7 @@ export declare const UpdateTableReservationSchema: z.ZodObject<import("../../uti
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;

@@ -218,6 +218,20 @@ describe("RoomReservationSchema", () => {
             paymentStatus: PaymentStatus.PAID,
         })).toEqual({ id: "rr_1" });
     });
+
+    test("only update takes the staff price choice, and null removes the discount", () => {
+        expect(UpdateRoomReservationSchema.parse({ id: "rr_1", nightlyRate: 0, discountRuleId: null }))
+            .toEqual({ id: "rr_1", nightlyRate: 0, discountRuleId: null });
+        expect(UpdateRoomReservationSchema.safeParse({ id: "rr_1", nightlyRate: -1 }).success).toBe(false);
+        expect(UpdateRoomReservationSchema.safeParse({ id: "rr_1", discountRuleId: " " }).success).toBe(false);
+
+        const choice = { nightlyRate: 180, discountRuleId: "disc_1" };
+        const { id: _id, organizationId: _org, ...payload } = room;
+        for (const parsed of [CreateRoomReservationSchema.parse({ ...payload, ...choice }), RoomReservationSchema.parse({ ...room, ...choice })]) {
+            expect(parsed).not.toHaveProperty("nightlyRate");
+            expect(parsed).not.toHaveProperty("discountRuleId");
+        }
+    });
 });
 
 describe("RentalReservationSchema", () => {

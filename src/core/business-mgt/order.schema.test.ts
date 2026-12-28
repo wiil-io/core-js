@@ -55,6 +55,11 @@ describe("OrderPricingSchema", () => {
         expect(pricing.currency).toBe("USD");
     });
 
+    test("keeps the membership plan a tax applied to", () => {
+        const tax = { name: "Sales tax", membershipPlanId: "plan_1", rateType: "PERCENTAGE", rateValue: 8, taxableAmount: 100, taxAmount: 8 };
+        expect(OrderPricingSchema.parse({ subtotal: 100, appliedTaxes: [tax], total: 108 }).appliedTaxes[0].membershipPlanId).toBe("plan_1");
+    });
+
     test("parses line-level discount, linked-discount pricing, and item tax snapshots", () => {
         const pricing = OrderPricingSchema.parse({
             subtotal: 40,

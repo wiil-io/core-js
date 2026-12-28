@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateBusinessServiceSchema = exports.CreateBusinessServiceSchema = exports.BusinessServiceConfigSchema = exports.UpdateServiceCategorySchema = exports.CreateServiceCategorySchema = exports.ServiceCategorySchema = exports.ServiceAppointmentFieldConfigSchema = exports.ServiceAvailabilitySchema = exports.ServiceDateRangeSchema = exports.ServiceDurationSegmentsSchema = exports.ServiceChannelMappingSchema = exports.ServiceCategoryChannelMappingSchema = exports.ServiceSchedulingMode = exports.ServiceAvailabilityMode = exports.ServiceGratuityMode = exports.ServicePriceMode = void 0;
+exports.UpdateBusinessServiceSchema = exports.CreateBusinessServiceSchema = exports.BusinessServiceConfigSchema = exports.UpdateServiceCategorySchema = exports.CreateServiceCategorySchema = exports.ServiceCategorySchema = exports.ServiceAppointmentFieldConfigSchema = exports.ServiceAvailabilitySchema = exports.ServiceDateRangeSchema = exports.ServiceDurationSegmentsSchema = exports.ServiceChannelMappingSchema = exports.ServiceCategoryChannelMappingSchema = exports.ServiceAgeGroup = exports.ServiceSchedulingMode = exports.ServiceAvailabilityMode = exports.ServiceGratuityMode = exports.ServicePriceMode = void 0;
 const zod_1 = __importDefault(require("zod"));
 const base_schema_1 = require("../../base.schema");
 const display_order_1 = require("../../type-definitions/display-order");
@@ -74,6 +74,19 @@ var ServiceSchedulingMode;
     /** The service publishes explicitly dated one-off occurrences */
     ServiceSchedulingMode["SINGLE_EVENT"] = "SINGLE_EVENT";
 })(ServiceSchedulingMode || (exports.ServiceSchedulingMode = ServiceSchedulingMode = {}));
+/**
+ * Who a service is for. A label for presenting and filtering services; it never blocks a booking.
+ * @enum {string}
+ */
+var ServiceAgeGroup;
+(function (ServiceAgeGroup) {
+    /** All ages */
+    ServiceAgeGroup["ALL"] = "all";
+    /** Kids */
+    ServiceAgeGroup["KIDS"] = "kids";
+    /** Adults */
+    ServiceAgeGroup["ADULTS"] = "adults";
+})(ServiceAgeGroup || (exports.ServiceAgeGroup = ServiceAgeGroup = {}));
 // ============================================================================
 // CHANNEL MAPPING SCHEMAS
 // ============================================================================
@@ -258,6 +271,9 @@ exports.UpdateServiceCategorySchema = (0, update_schema_utils_1.withoutUpdateDef
  * @property {number|null} [depositValue] - Deposit amount or percentage depending on strategy
  * @property {number} lateCancelFeePercent - Late cancellation fee percentage
  * @property {number} noShowFeePercent - No-show fee percentage
+ * @property {ServiceAgeGroup} ageGroup - Who the service is for: all ages, kids, or adults
+ * @property {number|null} [minAge] - Youngest age, in years, the service is for
+ * @property {number|null} [maxAge] - Oldest age, in years, the service is for
  * @property {ServiceAppointmentFieldConfig|null} [requiredDatafieldConfig] - Dynamic field configuration
  * @property {Record<string, any>|null} [metadata] - Additional metadata for service-specific extensions and integrations
  * @property {boolean|null} [isPropertyInquiry] - Whether this service handles property inquiries (read-only)
@@ -301,6 +317,10 @@ exports.BusinessServiceConfigSchema = base_schema_1.BaseModelSchema.safeExtend({
     depositValue: zod_1.default.number().nonnegative().nullable().optional().describe("Deposit amount or percentage depending on strategy"),
     lateCancelFeePercent: zod_1.default.number().min(0).max(100).default(0).describe("Late cancellation fee percentage"),
     noShowFeePercent: zod_1.default.number().min(0).max(100).default(0).describe("No-show fee percentage"),
+    // Audience
+    ageGroup: zod_1.default.enum(ServiceAgeGroup).default(ServiceAgeGroup.ALL).describe("Who the service is for: all ages, kids, or adults. A label for presenting and filtering services; it never blocks a booking."),
+    minAge: zod_1.default.number().int().min(0).max(120).nullable().optional().describe("Youngest age, in years, the service is for; null when there is no minimum. A label for presenting and filtering; it never blocks a booking."),
+    maxAge: zod_1.default.number().int().min(0).max(120).nullable().optional().describe("Oldest age, in years, the service is for; null when there is no maximum. A label for presenting and filtering; it never blocks a booking."),
     // Dynamic Field Configuration
     requiredDatafieldConfig: exports.ServiceAppointmentFieldConfigSchema.nullable().optional().describe("Service-level appointment field configuration"),
     metadata: zod_1.default.record(zod_1.default.string(), zod_1.default.any()).nullable().optional().describe("Additional metadata for service-specific extensions and integrations"),

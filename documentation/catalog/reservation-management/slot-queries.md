@@ -184,7 +184,10 @@ Room slot queries search a stay starting on a business-local check-in date.
     "localDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "maxResults": { "type": "integer", "exclusiveMinimum": 0, "maximum": 1000, "default": 20 },
     "nights": { "type": "integer", "exclusiveMinimum": 0, "default": 1 },
-    "occupancy": { "type": ["integer", "null"], "exclusiveMinimum": 0 }
+    "occupancy": { "type": ["integer", "null"], "exclusiveMinimum": 0 },
+    "excludeReservationId": { "type": ["string", "null"] },
+    "nightlyRate": { "type": "number", "minimum": 0 },
+    "discountRuleId": { "type": ["string", "null"], "minLength": 1 }
   },
   "required": ["resourceType", "localDate"]
 }
@@ -234,7 +237,21 @@ Room slot queries search a stay starting on a business-local check-in date.
     "checkOutDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "nights": { "type": "integer", "exclusiveMinimum": 0 },
     "generatedAt": { "type": "number" },
-    "slots": { "type": "array", "items": { "$ref": "#/$defs/RoomCandidateSlot" } }
+    "slots": { "type": "array", "items": { "$ref": "#/$defs/RoomCandidateSlot" } },
+    "discounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["PERCENTAGE", "FIXED"] },
+          "value": { "type": "number", "minimum": 0 },
+          "currency": { "type": "string" }
+        },
+        "required": ["id", "name", "value"]
+      }
+    }
   },
   "required": ["resourceType", "checkInDate", "checkOutDate", "nights", "generatedAt", "slots"]
 }
@@ -279,6 +296,12 @@ Room slot queries search a stay starting on a business-local check-in date.
   ]
 }
 ```
+
+### Pricing a Change of a Booked Stay
+
+Set `excludeReservationId` to the room reservation being changed. The stay and its room are left out of the count, its own check-in date is accepted once passed, and each slot is priced as saving the change would charge. `discounts` then lists the discount rules the stay qualifies for.
+
+`nightlyRate` and `discountRuleId` preview a price set by staff, and are accepted only with `excludeReservationId`. In the query string, send `discountRuleId` empty (`discountRuleId=`) for no discount; the SDKs do this for `null` / `None`. Save the change with a room reservation update carrying the same two fields.
 
 ---
 
@@ -429,6 +452,7 @@ Exactly one of `durationMinutes` and `pricingOptionId` must be provided.
 | Rule | Error Message |
 |------|---------------|
 | Rental request: exactly one of `durationMinutes` and `pricingOptionId` | "Provide exactly one of durationMinutes for hourly pricing or pricingOptionId for fixed pricing" |
+| Room request: `nightlyRate` or `discountRuleId` needs `excludeReservationId` | "nightlyRate and discountRuleId price a change of a booked stay, so excludeReservationId is required" |
 | Table candidate `endMinuteOfDay` > `startMinuteOfDay` | "endMinuteOfDay must be greater than startMinuteOfDay" |
 | Table and rental candidate `endTimeUtcSec` > `startTimeUtcSec` | "endTimeUtcSec must be greater than startTimeUtcSec" |
 | Room candidate `checkOutDate` after `checkInDate` | "checkOutDate must be after checkInDate" |

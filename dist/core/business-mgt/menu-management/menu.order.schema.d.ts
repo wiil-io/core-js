@@ -326,6 +326,7 @@ export declare const MenuOrderSchema: z.ZodObject<{
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
@@ -472,6 +473,7 @@ export declare const CreateMenuOrderSchema: z.ZodObject<{
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
@@ -633,6 +635,7 @@ export declare const UpdateMenuOrderSchema: z.ZodObject<import("../../utils/upda
             menuItemId: z.ZodOptional<z.ZodString>;
             businessServiceId: z.ZodOptional<z.ZodString>;
             resourceId: z.ZodOptional<z.ZodString>;
+            membershipPlanId: z.ZodOptional<z.ZodString>;
             variantId: z.ZodOptional<z.ZodString>;
             name: z.ZodString;
             scope: z.ZodDefault<z.ZodEnum<typeof import("../../type-definitions").TaxScope>>;
