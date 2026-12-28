@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.94**](../../README.md)
 
 ***
 
@@ -17,7 +17,7 @@ type MenuSetSelector = {
 };
 ```
 
-Defined in: [src/core/business-mgt/menu-management/menu-set.schema.ts:280](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/menu-management/menu-set.schema.ts#L280)
+Defined in: [src/core/business-mgt/menu-management/menu-set.schema.ts:280](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/menu-management/menu-set.schema.ts#L280)
 
 Menu set selector schema.
 Defines dynamic rules for set membership.
@@ -26,9 +26,9 @@ Defines dynamic rules for set membership.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="menuitemidsany"></a> `menuItemIdsAny` | `string`[] | [src/core/business-mgt/menu-management/menu-set.schema.ts:97](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/menu-management/menu-set.schema.ts#L97) |
-| <a id="menuitemidsall"></a> `menuItemIdsAll` | `string`[] | [src/core/business-mgt/menu-management/menu-set.schema.ts:98](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/menu-management/menu-set.schema.ts#L98) |
-| <a id="allmenuitems"></a> `allMenuItems` | `boolean` | [src/core/business-mgt/menu-management/menu-set.schema.ts:99](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/menu-management/menu-set.schema.ts#L99) |
-| <a id="quantityexact"></a> `quantityExact?` | `number` | [src/core/business-mgt/menu-management/menu-set.schema.ts:100](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/menu-management/menu-set.schema.ts#L100) |
-| <a id="quantitymin"></a> `quantityMin?` | `number` | [src/core/business-mgt/menu-management/menu-set.schema.ts:101](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/menu-management/menu-set.schema.ts#L101) |
-| <a id="quantitymax"></a> `quantityMax?` | `number` | [src/core/business-mgt/menu-management/menu-set.schema.ts:102](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/menu-management/menu-set.schema.ts#L102) |
+| <a id="menuitemidsany"></a> `menuItemIdsAny` | `string`[] | [src/core/business-mgt/menu-management/menu-set.schema.ts:97](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/menu-management/menu-set.schema.ts#L97) |
+| <a id="menuitemidsall"></a> `menuItemIdsAll` | `string`[] | [src/core/business-mgt/menu-management/menu-set.schema.ts:98](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/menu-management/menu-set.schema.ts#L98) |
+| <a id="allmenuitems"></a> `allMenuItems` | `boolean` | [src/core/business-mgt/menu-management/menu-set.schema.ts:99](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/menu-management/menu-set.schema.ts#L99) |
+| <a id="quantityexact"></a> `quantityExact?` | `number` | [src/core/business-mgt/menu-management/menu-set.schema.ts:100](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/menu-management/menu-set.schema.ts#L100) |
+| <a id="quantitymin"></a> `quantityMin?` | `number` | [src/core/business-mgt/menu-management/menu-set.schema.ts:101](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/menu-management/menu-set.schema.ts#L101) |
+| <a id="quantitymax"></a> `quantityMax?` | `number` | [src/core/business-mgt/menu-management/menu-set.schema.ts:102](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/menu-management/menu-set.schema.ts#L102) |

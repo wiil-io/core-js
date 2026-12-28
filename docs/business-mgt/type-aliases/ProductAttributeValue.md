@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.94**](../../README.md)
 
 ***
 
@@ -13,7 +13,7 @@ type ProductAttributeValue = {
 };
 ```
 
-Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:364](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/product-management/product-config.schema.ts#L364)
+Defined in: [src/core/business-mgt/product-management/product-config.schema.ts:364](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/product-management/product-config.schema.ts#L364)
 
 Product attribute value schema.
 Stores actual attribute values for products.
@@ -22,5 +22,5 @@ Stores actual attribute values for products.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="attributedefid"></a> `attributeDefId` | `string` | [src/core/business-mgt/product-management/product-config.schema.ts:82](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/product-management/product-config.schema.ts#L82) |
-| <a id="value"></a> `value` | `string` \| `number` \| `boolean` | [src/core/business-mgt/product-management/product-config.schema.ts:83](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/product-management/product-config.schema.ts#L83) |
+| <a id="attributedefid"></a> `attributeDefId` | `string` | [src/core/business-mgt/product-management/product-config.schema.ts:82](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/product-management/product-config.schema.ts#L82) |
+| <a id="value"></a> `value` | `string` \| `number` \| `boolean` | [src/core/business-mgt/product-management/product-config.schema.ts:83](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/product-management/product-config.schema.ts#L83) |

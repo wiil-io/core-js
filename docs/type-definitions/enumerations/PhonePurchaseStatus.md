@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.94**](../../README.md)
 
 ***
 
@@ -6,13 +6,13 @@
 
 # Enumeration: PhonePurchaseStatus
 
-Defined in: [src/core/type-definitions/service-config.definitions.ts:29](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/service-config.definitions.ts#L29)
+Defined in: [src/core/type-definitions/service-config.definitions.ts:29](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/service-config.definitions.ts#L29)
 
 ## Enumeration Members
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="pending"></a> `PENDING` | `"pending"` | [src/core/type-definitions/service-config.definitions.ts:30](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/service-config.definitions.ts#L30) |
-| <a id="completed"></a> `COMPLETED` | `"completed"` | [src/core/type-definitions/service-config.definitions.ts:31](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/service-config.definitions.ts#L31) |
-| <a id="failed"></a> `FAILED` | `"failed"` | [src/core/type-definitions/service-config.definitions.ts:32](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/service-config.definitions.ts#L32) |
-| <a id="cancelled"></a> `CANCELLED` | `"cancelled"` | [src/core/type-definitions/service-config.definitions.ts:33](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/service-config.definitions.ts#L33) |
+| <a id="pending"></a> `PENDING` | `"pending"` | [src/core/type-definitions/service-config.definitions.ts:30](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/service-config.definitions.ts#L30) |
+| <a id="completed"></a> `COMPLETED` | `"completed"` | [src/core/type-definitions/service-config.definitions.ts:31](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/service-config.definitions.ts#L31) |
+| <a id="failed"></a> `FAILED` | `"failed"` | [src/core/type-definitions/service-config.definitions.ts:32](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/service-config.definitions.ts#L32) |
+| <a id="cancelled"></a> `CANCELLED` | `"cancelled"` | [src/core/type-definitions/service-config.definitions.ts:33](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/service-config.definitions.ts#L33) |

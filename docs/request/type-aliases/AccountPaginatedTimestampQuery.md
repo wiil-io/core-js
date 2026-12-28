@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.94**](../../README.md)
 
 ***
 
@@ -16,7 +16,7 @@ type AccountPaginatedTimestampQuery = {
 };
 ```
 
-Defined in: [src/request/models/paginated-quest.schema.ts:41](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/request/models/paginated-quest.schema.ts#L41)
+Defined in: [src/request/models/paginated-quest.schema.ts:41](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/request/models/paginated-quest.schema.ts#L41)
 
 Schema for paginated queries based on a specific timestamp.
 
@@ -26,8 +26,8 @@ The organization is resolved from the API credentials, so it is not part of the 
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="fromtimestamp"></a> `fromTimestamp` | `number` | [src/request/models/paginated-quest.schema.ts:17](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/request/models/paginated-quest.schema.ts#L17) |
-| <a id="totimestamp"></a> `toTimestamp?` | `number` | [src/request/models/paginated-quest.schema.ts:18](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/request/models/paginated-quest.schema.ts#L18) |
-| <a id="timezone"></a> `timezone` | `string` | [src/request/models/paginated-quest.schema.ts:19](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/request/models/paginated-quest.schema.ts#L19) |
-| <a id="page"></a> `page` | `number` | [src/request/models/paginated-quest.schema.ts:37](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/request/models/paginated-quest.schema.ts#L37) |
-| <a id="pagesize"></a> `pageSize` | `number` | [src/request/models/paginated-quest.schema.ts:38](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/request/models/paginated-quest.schema.ts#L38) |
+| <a id="fromtimestamp"></a> `fromTimestamp` | `number` | [src/request/models/paginated-quest.schema.ts:17](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/request/models/paginated-quest.schema.ts#L17) |
+| <a id="totimestamp"></a> `toTimestamp?` | `number` | [src/request/models/paginated-quest.schema.ts:18](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/request/models/paginated-quest.schema.ts#L18) |
+| <a id="timezone"></a> `timezone` | `string` | [src/request/models/paginated-quest.schema.ts:19](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/request/models/paginated-quest.schema.ts#L19) |
+| <a id="page"></a> `page` | `number` | [src/request/models/paginated-quest.schema.ts:37](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/request/models/paginated-quest.schema.ts#L37) |
+| <a id="pagesize"></a> `pageSize` | `number` | [src/request/models/paginated-quest.schema.ts:38](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/request/models/paginated-quest.schema.ts#L38) |

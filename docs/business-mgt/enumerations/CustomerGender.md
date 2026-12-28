@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.94**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: CustomerGender
 
-Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:32](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/customer-management/customer.schema.ts#L32)
+Defined in: [src/core/business-mgt/customer-management/customer.schema.ts:32](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/customer-management/customer.schema.ts#L32)
 
 Customer gender, recorded only when the customer chose to share it.
 
@@ -14,8 +14,8 @@ Customer gender, recorded only when the customer chose to share it.
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| <a id="female"></a> `FEMALE` | `"female"` | [src/core/business-mgt/customer-management/customer.schema.ts:33](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/customer-management/customer.schema.ts#L33) |
-| <a id="male"></a> `MALE` | `"male"` | [src/core/business-mgt/customer-management/customer.schema.ts:34](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/customer-management/customer.schema.ts#L34) |
-| <a id="non_binary"></a> `NON_BINARY` | `"non_binary"` | [src/core/business-mgt/customer-management/customer.schema.ts:35](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/customer-management/customer.schema.ts#L35) |
-| <a id="other"></a> `OTHER` | `"other"` | [src/core/business-mgt/customer-management/customer.schema.ts:36](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/customer-management/customer.schema.ts#L36) |
-| <a id="prefer_not_to_say"></a> `PREFER_NOT_TO_SAY` | `"prefer_not_to_say"` | [src/core/business-mgt/customer-management/customer.schema.ts:37](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/customer-management/customer.schema.ts#L37) |
+| <a id="female"></a> `FEMALE` | `"female"` | [src/core/business-mgt/customer-management/customer.schema.ts:33](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/customer-management/customer.schema.ts#L33) |
+| <a id="male"></a> `MALE` | `"male"` | [src/core/business-mgt/customer-management/customer.schema.ts:34](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/customer-management/customer.schema.ts#L34) |
+| <a id="non_binary"></a> `NON_BINARY` | `"non_binary"` | [src/core/business-mgt/customer-management/customer.schema.ts:35](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/customer-management/customer.schema.ts#L35) |
+| <a id="other"></a> `OTHER` | `"other"` | [src/core/business-mgt/customer-management/customer.schema.ts:36](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/customer-management/customer.schema.ts#L36) |
+| <a id="prefer_not_to_say"></a> `PREFER_NOT_TO_SAY` | `"prefer_not_to_say"` | [src/core/business-mgt/customer-management/customer.schema.ts:37](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/customer-management/customer.schema.ts#L37) |

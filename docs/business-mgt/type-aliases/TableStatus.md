@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.94**](../../README.md)
 
 ***
 
@@ -19,17 +19,17 @@ type TableStatus = {
 };
 ```
 
-Defined in: [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:131](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L131)
+Defined in: [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:131](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L131)
 
 ## Type Declaration
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/base.schema.ts#L8) |
-| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/base.schema.ts#L9) |
-| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/base.schema.ts#L10) |
-| <a id="locationid"></a> `locationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:10](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L10) |
-| <a id="tableplacementid"></a> `tablePlacementId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:11](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L11) |
-| <a id="state"></a> `state` | [`OUT_OF_SERVICE`](../enumerations/TableStatusState.md#out_of_service) | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:12](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L12) |
-| <a id="since"></a> `since` | `number` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:13](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L13) |
-| <a id="reason"></a> `reason` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:14](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L14) |
+| <a id="id"></a> `id` | `string` | [src/core/base.schema.ts:8](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/base.schema.ts#L8) |
+| <a id="createdat"></a> `createdAt?` | `number` | [src/core/base.schema.ts:9](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/base.schema.ts#L9) |
+| <a id="updatedat"></a> `updatedAt?` | `number` | [src/core/base.schema.ts:10](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/base.schema.ts#L10) |
+| <a id="locationid"></a> `locationId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:10](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L10) |
+| <a id="tableplacementid"></a> `tablePlacementId` | `string` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:11](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L11) |
+| <a id="state"></a> `state` | [`OUT_OF_SERVICE`](../enumerations/TableStatusState.md#out_of_service) | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:12](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L12) |
+| <a id="since"></a> `since` | `number` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:13](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L13) |
+| <a id="reason"></a> `reason` | `string` \| `null` | [src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts:14](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/business-mgt/reservation-mgt/reservation-seating.schema.ts#L14) |

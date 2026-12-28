@@ -1,4 +1,4 @@
-[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.93**](../../README.md)
+[**Wiil Platform JavaScript Data Model Definitions - API Reference v0.0.94**](../../README.md)
 
 ***
 
@@ -6,7 +6,7 @@
 
 # Enumeration: OutboundTemplateChannel
 
-Defined in: [src/core/type-definitions/conversation.type.definition.ts:143](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/conversation.type.definition.ts#L143)
+Defined in: [src/core/type-definitions/conversation.type.definition.ts:143](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/conversation.type.definition.ts#L143)
 
 Outbound template channel types.
 
@@ -20,6 +20,6 @@ OutboundTemplateSchema - Uses this for channel identification
 
 | Enumeration Member | Value | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="email"></a> `EMAIL` | `"EMAIL"` | Email template | [src/core/type-definitions/conversation.type.definition.ts:145](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/conversation.type.definition.ts#L145) |
-| <a id="sms"></a> `SMS` | `"SMS"` | SMS text template | [src/core/type-definitions/conversation.type.definition.ts:147](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/conversation.type.definition.ts#L147) |
-| <a id="whatsapp"></a> `WHATSAPP` | `"WHATSAPP"` | WhatsApp message template | [src/core/type-definitions/conversation.type.definition.ts:149](https://github.com/wiil-io/core-js/blob/dab0e24c4eb1459237186ad1c99f5849c56cc548/src/core/type-definitions/conversation.type.definition.ts#L149) |
+| <a id="email"></a> `EMAIL` | `"EMAIL"` | Email template | [src/core/type-definitions/conversation.type.definition.ts:145](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/conversation.type.definition.ts#L145) |
+| <a id="sms"></a> `SMS` | `"SMS"` | SMS text template | [src/core/type-definitions/conversation.type.definition.ts:147](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/conversation.type.definition.ts#L147) |
+| <a id="whatsapp"></a> `WHATSAPP` | `"WHATSAPP"` | WhatsApp message template | [src/core/type-definitions/conversation.type.definition.ts:149](https://github.com/wiil-io/core-js/blob/67134ff739b605610774f71e2597cb10a3197bf2/src/core/type-definitions/conversation.type.definition.ts#L149) |
